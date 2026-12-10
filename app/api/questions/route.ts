@@ -1,3 +1,4 @@
+import { isAdminRequest, forbidden } from "@/lib/admin-token"
 import { NextResponse } from "next/server"
 import { promises as fs } from 'fs'
 import path from 'path'
@@ -147,6 +148,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!isAdminRequest(request)) return forbidden()
   try {
     const newQuestion = await request.json()
     const questionsData = await readQuestionsFile()

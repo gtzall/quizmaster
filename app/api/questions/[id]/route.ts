@@ -1,3 +1,4 @@
+import { isAdminRequest, forbidden } from "@/lib/admin-token"
 import { NextResponse } from "next/server"
 import { promises as fs } from 'fs'
 import path from 'path'
@@ -45,6 +46,7 @@ export async function PUT(
   request: Request,
   context: { params: { id: string } }
 ) {
+  if (!isAdminRequest(request)) return forbidden()
   const { params } = context;
   try {
     const updatedQuestion = await request.json()
@@ -102,6 +104,7 @@ export async function DELETE(
   request: Request,
   context: { params: { id: string } }
 ) {
+  if (!isAdminRequest(request)) return forbidden()
   const { params } = context;
   try {
     const questionsData = await readQuestionsFile()

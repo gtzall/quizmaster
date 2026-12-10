@@ -145,7 +145,8 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
       const response = await fetch(url, {
         method,
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          'x-admin-token': adminToken()
         },
         body: JSON.stringify(formData)
       })
@@ -161,6 +162,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         resetForm()
         loadQuestions()
       } else {
+        if (response.status === 403) sessionStorage.removeItem('qm_admin_token')
         throw new Error('Erro na requisição')
       }
     } catch (error) {
@@ -181,7 +183,8 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   const handleDelete = async (questionId: string) => {
     try {
       const response = await fetch(`/api/questions/${questionId}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: { 'x-admin-token': adminToken() }
       })
 
       if (response.ok) {
@@ -191,6 +194,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         })
         loadQuestions()
       } else {
+        if (response.status === 403) sessionStorage.removeItem('qm_admin_token')
         throw new Error('Erro na requisição')
       }
     } catch (error) {
@@ -603,6 +607,15 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
 }
 
 // Componente principal que controla o acesso
+// Writes need the admin token set on the server (ADMIN_TOKEN); it is asked once per tab and never stored in the code.
+const adminToken = () => {
+  const saved = sessionStorage.getItem("qm_admin_token")
+  if (saved) return saved
+  const typed = window.prompt("Token de administrador") ?? ""
+  sessionStorage.setItem("qm_admin_token", typed)
+  return typed
+}
+
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
 
