@@ -31,8 +31,13 @@ export const isQuizId = (id: string) => ID_RE.test(id);
 
 const quizKey = (id: string) => `quizzes/${id}.json`;
 const ownerKey = (owner: string, id: string) => `owners/${owner}/${id}.json`;
-const modKey = (status: 'pending' | 'approved', id: string) => `moderation/${status}/${id}.json`;
-const idFromKey = (key: string) => key.split('/').pop()!.replace(/\.json$/, '');
+const modKey = (status: 'pending' | 'approved', id: string) =>
+  `moderation/${status}/${id}.json`;
+const idFromKey = (key: string) =>
+  key
+    .split('/')
+    .pop()!
+    .replace(/\.json$/, '');
 
 export const summarise = (q: QuizRecord): QuizSummary => ({
   id: q.id,
@@ -51,7 +56,10 @@ export async function getQuiz(id: string): Promise<QuizRecord | null> {
 }
 
 /** Who may open a quiz: owner and admin always; others only by link or approved public. */
-export function canView(q: QuizRecord, viewer: { userId: string | null; admin: boolean }): boolean {
+export function canView(
+  q: QuizRecord,
+  viewer: { userId: string | null; admin: boolean }
+): boolean {
   if (viewer.admin || q.ownerId === viewer.userId) return true;
   return q.visibility !== 'private';
 }
@@ -59,7 +67,8 @@ export function canView(q: QuizRecord, viewer: { userId: string | null; admin: b
 async function syncModeration(q: QuizRecord): Promise<void> {
   await del(modKey('pending', q.id));
   await del(modKey('approved', q.id));
-  if (q.status === 'pending' || q.status === 'approved') await putJSON(modKey(q.status, q.id), {});
+  if (q.status === 'pending' || q.status === 'approved')
+    await putJSON(modKey(q.status, q.id), {});
 }
 
 export async function saveQuiz(
@@ -69,7 +78,8 @@ export async function saveQuiz(
 ): Promise<QuizRecord> {
   const now = new Date().toISOString();
   // Any edit to a public quiz sends it back to moderation.
-  const status: ModerationStatus = input.visibility === 'public' ? 'pending' : 'none';
+  const status: ModerationStatus =
+    input.visibility === 'public' ? 'pending' : 'none';
   const record: QuizRecord = {
     ...input,
     id: existing?.id ?? newId(12),
@@ -92,7 +102,10 @@ export async function deleteQuiz(q: QuizRecord): Promise<void> {
   await del(modKey('approved', q.id));
 }
 
-export async function setStatus(q: QuizRecord, status: 'approved' | 'rejected'): Promise<QuizRecord> {
+export async function setStatus(
+  q: QuizRecord,
+  status: 'approved' | 'rejected'
+): Promise<QuizRecord> {
   const next = { ...q, status };
   await putJSON(quizKey(q.id), next);
   await syncModeration(next);
@@ -106,10 +119,17 @@ async function load(keys: string[]): Promise<QuizRecord[]> {
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
-export const listByOwner = async (ownerId: string) => load(await list(`owners/${ownerId}/`));
+export const listByOwner = async (ownerId: string) =>
+  load(await list(`owners/${ownerId}/`));
 // shortcut: reads each record; fine for a few hundred quizzes, add an index file beyond that.
-export const listApproved = async () => (await load(await list('moderation/approved/'))).filter(q => q.status === 'approved' && q.visibility === 'public');
-export const listPending = async () => (await load(await list('moderation/pending/'))).filter(q => q.status === 'pending');
+export const listApproved = async () =>
+  (await load(await list('moderation/approved/'))).filter(
+    q => q.status === 'approved' && q.visibility === 'public'
+  );
+export const listPending = async () =>
+  (await load(await list('moderation/pending/'))).filter(
+    q => q.status === 'pending'
+  );
 
 /** A user quiz as playable questions. */
 export function quizToQuestions(q: QuizRecord): Question[] {
@@ -122,7 +142,11 @@ export function quizToQuestions(q: QuizRecord): Question[] {
     lang: 'pt',
     context: '',
     prompt: item.prompt,
-    alternatives: item.alternatives.map((text, j) => ({ letter: LETTERS[j], text, image: null })),
+    alternatives: item.alternatives.map((text, j) => ({
+      letter: LETTERS[j],
+      text,
+      image: null,
+    })),
     correct: item.correct,
     explanation: item.explanation || null,
   }));

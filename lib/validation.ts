@@ -14,7 +14,11 @@ export const loginSchema = z.object({
 });
 
 export const adminSchema = z.object({
-  username: z.string().trim().toLowerCase().regex(/^[a-z0-9._-]{3,32}$/),
+  username: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9._-]{3,32}$/),
   password: z.string().min(12).max(200),
 });
 
@@ -25,11 +29,19 @@ export const quizQuestionSchema = z
     correct: z.number().int().min(0).max(4),
     explanation: z.string().trim().max(600).optional().default(''),
   })
-  .refine(q => q.correct < q.alternatives.length, { message: 'Resposta certa fora das alternativas', path: ['correct'] })
-  .refine(q => new Set(q.alternatives.map(a => a.toLowerCase())).size === q.alternatives.length, {
-    message: 'Alternativas repetidas',
-    path: ['alternatives'],
-  });
+  .refine(q => q.correct < q.alternatives.length, {
+    message: 'Resposta certa fora das alternativas',
+    path: ['correct'],
+  })
+  .refine(
+    q =>
+      new Set(q.alternatives.map(a => a.toLowerCase())).size ===
+      q.alternatives.length,
+    {
+      message: 'Alternativas repetidas',
+      path: ['alternatives'],
+    }
+  );
 
 export const VISIBILITIES = ['private', 'link', 'public'] as const;
 export type Visibility = (typeof VISIBILITIES)[number];
@@ -46,7 +58,10 @@ export type QuizInput = z.infer<typeof quizInputSchema>;
 export const MODES = ['prova', 'treino', 'estudo', 'duelo', 'quiz'] as const;
 export type Mode = (typeof MODES)[number];
 
-const areaStats = z.object({ correct: z.number().int().min(0).max(200), total: z.number().int().min(1).max(200) });
+const areaStats = z.object({
+  correct: z.number().int().min(0).max(200),
+  total: z.number().int().min(1).max(200),
+});
 
 export const attemptSchema = z
   .object({
@@ -55,7 +70,11 @@ export const attemptSchema = z
     label: text(1, 120),
     total: z.number().int().min(1).max(200),
     correct: z.number().int().min(0).max(200),
-    durationMs: z.number().int().min(0).max(1000 * 60 * 60 * 8),
+    durationMs: z
+      .number()
+      .int()
+      .min(0)
+      .max(1000 * 60 * 60 * 8),
     at: z.iso.datetime(),
     byArea: z.record(z.string().max(40), areaStats).optional(),
     outcome: z.enum(['win', 'loss', 'draw']).optional(),
@@ -63,10 +82,14 @@ export const attemptSchema = z
   .refine(a => a.correct <= a.total, { message: 'correct > total' });
 export type Attempt = z.infer<typeof attemptSchema>;
 
-export const mergeSchema = z.object({ attempts: z.array(attemptSchema).max(300) });
+export const mergeSchema = z.object({
+  attempts: z.array(attemptSchema).max(300),
+});
 
 /** First zod issue as a short Portuguese-friendly message. */
 export function firstIssue(error: z.ZodError): string {
   const issue = error.issues[0];
-  return issue ? `${issue.path.join('.') || 'dados'}: ${issue.message}` : 'Dados inválidos';
+  return issue
+    ? `${issue.path.join('.') || 'dados'}: ${issue.message}`
+    : 'Dados inválidos';
 }

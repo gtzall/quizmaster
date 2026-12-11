@@ -12,7 +12,14 @@ export interface Stats {
 }
 
 export function computeStats(history: readonly Attempt[]): Stats {
-  const s: Stats = { attempts: 0, questions: 0, correct: 0, byMode: {}, byArea: {}, duels: { win: 0, loss: 0, draw: 0 } };
+  const s: Stats = {
+    attempts: 0,
+    questions: 0,
+    correct: 0,
+    byMode: {},
+    byArea: {},
+    duels: { win: 0, loss: 0, draw: 0 },
+  };
   for (const a of history) {
     s.attempts++;
     s.questions += a.total;
@@ -29,8 +36,14 @@ export function computeStats(history: readonly Attempt[]): Stats {
 }
 
 /** Union by id, newest first, capped. Used for guest merge and appends. */
-export function mergeHistory(current: readonly Attempt[], incoming: readonly Attempt[]): Attempt[] {
+export function mergeHistory(
+  current: readonly Attempt[],
+  incoming: readonly Attempt[]
+): Attempt[] {
   const byId = new Map<string, Attempt>();
-  for (const a of [...current, ...incoming]) if (!byId.has(a.id)) byId.set(a.id, a);
-  return [...byId.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, MAX_HISTORY);
+  for (const a of [...current, ...incoming])
+    if (!byId.has(a.id)) byId.set(a.id, a);
+  return [...byId.values()]
+    .sort((a, b) => b.at.localeCompare(a.at))
+    .slice(0, MAX_HISTORY);
 }

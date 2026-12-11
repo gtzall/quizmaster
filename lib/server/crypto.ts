@@ -9,7 +9,11 @@ import {
 } from 'node:crypto';
 import { promisify } from 'node:util';
 
-const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
+const scrypt = promisify(scryptCb) as (
+  pw: string,
+  salt: Buffer,
+  len: number
+) => Promise<Buffer>;
 
 function rootSecret(): string {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
@@ -27,7 +31,9 @@ export function deriveKey(purpose: 'store' | 'session'): Buffer {
   const id = `${purpose}:${secret}`;
   let key = keyCache.get(id);
   if (!key) {
-    key = Buffer.from(hkdfSync('sha256', secret, 'quizmaster-v2', `quizmaster:${purpose}`, 32));
+    key = Buffer.from(
+      hkdfSync('sha256', secret, 'quizmaster-v2', `quizmaster:${purpose}`, 32)
+    );
     keyCache.set(id, key);
   }
   return key;
@@ -45,9 +51,16 @@ export function encrypt(plain: string): string {
 export function decrypt(sealed: string): string {
   const raw = Buffer.from(sealed, 'base64url');
   if (raw.length < 28) throw new Error('sealed data too short');
-  const decipher = createDecipheriv('aes-256-gcm', deriveKey('store'), raw.subarray(0, 12));
+  const decipher = createDecipheriv(
+    'aes-256-gcm',
+    deriveKey('store'),
+    raw.subarray(0, 12)
+  );
   decipher.setAuthTag(raw.subarray(12, 28));
-  return Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]).toString('utf8');
+  return Buffer.concat([
+    decipher.update(raw.subarray(28)),
+    decipher.final(),
+  ]).toString('utf8');
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -56,11 +69,18 @@ export async function hashPassword(password: string): Promise<string> {
   return `scrypt$${salt.toString('base64url')}$${hash.toString('base64url')}`;
 }
 
-export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+export async function verifyPassword(
+  password: string,
+  stored: string
+): Promise<boolean> {
   const [kind, saltB64, hashB64] = stored.split('$');
   if (kind !== 'scrypt' || !saltB64 || !hashB64) return false;
   const expected = Buffer.from(hashB64, 'base64url');
-  const actual = await scrypt(password.normalize('NFKC'), Buffer.from(saltB64, 'base64url'), expected.length);
+  const actual = await scrypt(
+    password.normalize('NFKC'),
+    Buffer.from(saltB64, 'base64url'),
+    expected.length
+  );
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
@@ -74,20 +94,35 @@ export const SESSION_TTL_S = 60 * 60 * 24 * 7;
 
 export function signSession(payload: SessionPayload): string {
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  const mac = createHmac('sha256', deriveKey('session')).update(body).digest('base64url');
+  const mac = createHmac('sha256', deriveKey('session'))
+    .update(body)
+    .digest('base64url');
   return `${body}.${mac}`;
 }
 
-export function verifySession(token: string | undefined, now = Date.now()): SessionPayload | null {
+export function verifySession(
+  token: string | undefined,
+  now = Date.now()
+): SessionPayload | null {
   if (!token) return null;
   const [body, mac] = token.split('.');
   if (!body || !mac) return null;
-  const expected = createHmac('sha256', deriveKey('session')).update(body).digest();
+  const expected = createHmac('sha256', deriveKey('session'))
+    .update(body)
+    .digest();
   const given = Buffer.from(mac, 'base64url');
-  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
+  if (given.length !== expected.length || !timingSafeEqual(given, expected))
+    return null;
   try {
-    const p = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as Partial<SessionPayload>;
-    if (typeof p.sub !== 'string' || (p.role !== 'user' && p.role !== 'admin') || typeof p.exp !== 'number') return null;
+    const p = JSON.parse(
+      Buffer.from(body, 'base64url').toString('utf8')
+    ) as Partial<SessionPayload>;
+    if (
+      typeof p.sub !== 'string' ||
+      (p.role !== 'user' && p.role !== 'admin') ||
+      typeof p.exp !== 'number'
+    )
+      return null;
     if (p.exp * 1000 < now) return null;
     return { sub: p.sub, role: p.role, exp: p.exp };
   } catch {

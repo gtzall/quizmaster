@@ -1,6 +1,11 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import { del as blobDel, get as blobGet, list as blobList, put as blobPut } from '@vercel/blob';
+import {
+  del as blobDel,
+  get as blobGet,
+  list as blobList,
+  put as blobPut,
+} from '@vercel/blob';
 import { decrypt, encrypt } from './crypto';
 
 /**
@@ -12,11 +17,13 @@ import { decrypt, encrypt } from './crypto';
 const KEY_RE = /^[a-z0-9][a-z0-9_-]*(\/[a-z0-9_-]+)*\.json$/i;
 
 export function assertKey(key: string): void {
-  if (!KEY_RE.test(key) || key.length > 300) throw new Error(`invalid store key: ${key}`);
+  if (!KEY_RE.test(key) || key.length > 300)
+    throw new Error(`invalid store key: ${key}`);
 }
 
 const useBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
-const dataDir = () => process.env.QM_DATA_DIR ?? path.join(process.cwd(), '.data');
+const dataDir = () =>
+  process.env.QM_DATA_DIR ?? path.join(process.cwd(), '.data');
 const localPath = (key: string) => path.join(dataDir(), ...key.split('/'));
 
 export async function getJSON<T>(key: string): Promise<T | null> {
@@ -41,7 +48,11 @@ export async function getJSON<T>(key: string): Promise<T | null> {
  * Writes a record. With `createOnly` it refuses to overwrite and returns false
  * when the key already exists (used for unique emails and the single admin).
  */
-export async function putJSON(key: string, value: unknown, opts: { createOnly?: boolean } = {}): Promise<boolean> {
+export async function putJSON(
+  key: string,
+  value: unknown,
+  opts: { createOnly?: boolean } = {}
+): Promise<boolean> {
   assertKey(key);
   const sealed = encrypt(JSON.stringify(value));
   if (useBlob()) {
@@ -55,7 +66,8 @@ export async function putJSON(key: string, value: unknown, opts: { createOnly?: 
       });
       return true;
     } catch (e) {
-      if (opts.createOnly && e instanceof Error && /exist/i.test(e.message)) return false;
+      if (opts.createOnly && e instanceof Error && /exist/i.test(e.message))
+        return false;
       throw e;
     }
   }
@@ -72,7 +84,8 @@ export async function putJSON(key: string, value: unknown, opts: { createOnly?: 
 
 /** Keys under a prefix such as "owners/abc/". */
 export async function list(prefix: string): Promise<string[]> {
-  if (!/^[a-z0-9_/-]*$/i.test(prefix) || prefix.includes('..')) throw new Error('invalid prefix');
+  if (!/^[a-z0-9_/-]*$/i.test(prefix) || prefix.includes('..'))
+    throw new Error('invalid prefix');
   if (useBlob()) {
     const keys: string[] = [];
     let cursor: string | undefined;

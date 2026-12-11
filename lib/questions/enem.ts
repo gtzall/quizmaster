@@ -53,7 +53,12 @@ export function normaliseEnem(raw: RawEnemQuestion): Question | null {
   const discipline = str(raw.discipline);
   const year = typeof raw.year === 'number' ? raw.year : NaN;
   const index = typeof raw.index === 'number' ? raw.index : NaN;
-  if (!isEnemArea(discipline) || !Number.isInteger(year) || !Number.isInteger(index)) return null;
+  if (
+    !isEnemArea(discipline) ||
+    !Number.isInteger(year) ||
+    !Number.isInteger(index)
+  )
+    return null;
   const language = str(raw.language);
   // Questions 1 to 5 exist twice (English and Spanish); we keep the English one.
   if (language && language !== 'ingles') return null;
@@ -64,7 +69,11 @@ export function normaliseEnem(raw: RawEnemQuestion): Question | null {
     text: str(a.text),
     image: safeImageUrl(a.file),
   }));
-  if (alternatives.length < 2 || alternatives.some(a => !a.letter || (!a.text && !a.image))) return null;
+  if (
+    alternatives.length < 2 ||
+    alternatives.some(a => !a.letter || (!a.text && !a.image))
+  )
+    return null;
 
   const correctLetter = str(raw.correctAlternative).toUpperCase();
   const correct = alternatives.findIndex(a => a.letter === correctLetter);
@@ -72,7 +81,9 @@ export function normaliseEnem(raw: RawEnemQuestion): Question | null {
 
   let context = str(raw.context);
   // Some questions list images only in `files`, without referencing them in the text.
-  const files = Array.isArray(raw.files) ? raw.files.map(safeImageUrl).filter((u): u is string => !!u) : [];
+  const files = Array.isArray(raw.files)
+    ? raw.files.map(safeImageUrl).filter((u): u is string => !!u)
+    : [];
   for (const f of files) if (!context.includes(f)) context += `\n\n![](${f})`;
 
   const prompt = str(raw.alternativesIntroduction);
@@ -109,7 +120,9 @@ export async function fetchEnemYears(): Promise<number[]> {
     const data = await getJSON(`${API}/exams`);
     if (!Array.isArray(data)) return KNOWN_YEARS;
     const years = data
-      .map(e => (e && typeof e === 'object' ? (e as { year?: unknown }).year : null))
+      .map(e =>
+        e && typeof e === 'object' ? (e as { year?: unknown }).year : null
+      )
       .filter((y): y is number => typeof y === 'number')
       .sort((a, b) => b - a);
     return years.length ? years : KNOWN_YEARS;
@@ -126,7 +139,9 @@ export async function fetchEnemYear(year: number): Promise<Question[]> {
     const data = (await getJSON(
       `${API}/exams/${year}/questions?limit=50&offset=${offset}`
     )) as { questions?: unknown; metadata?: { hasMore?: unknown } };
-    const list = Array.isArray(data.questions) ? (data.questions as RawEnemQuestion[]) : [];
+    const list = Array.isArray(data.questions)
+      ? (data.questions as RawEnemQuestion[])
+      : [];
     for (const raw of list) {
       const q = normaliseEnem(raw);
       if (q) out.push(q);

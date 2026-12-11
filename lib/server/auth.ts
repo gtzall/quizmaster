@@ -1,6 +1,14 @@
 import { createHash } from 'node:crypto';
 import { cookies } from 'next/headers';
-import { hashPassword, newId, SESSION_TTL_S, signSession, verifyPassword, verifySession, type SessionPayload } from './crypto';
+import {
+  hashPassword,
+  newId,
+  SESSION_TTL_S,
+  signSession,
+  verifyPassword,
+  verifySession,
+  type SessionPayload,
+} from './crypto';
 import { getJSON, putJSON } from './store';
 
 export const USER_COOKIE = 'qm_session';
@@ -31,13 +39,25 @@ const emailKey = (email: string) =>
 const userKey = (id: string) => `users/${id}.json`;
 const ADMIN_KEY = 'admin/account.json';
 
-export const toPublic = (u: UserRecord): PublicUser => ({ id: u.id, name: u.name, email: u.email });
+export const toPublic = (u: UserRecord): PublicUser => ({
+  id: u.id,
+  name: u.name,
+  email: u.email,
+});
 
-export async function createUser(name: string, email: string, password: string): Promise<UserRecord | 'taken'> {
+export async function createUser(
+  name: string,
+  email: string,
+  password: string
+): Promise<UserRecord | 'taken'> {
   const id = newId();
   const normalised = email.trim().toLowerCase();
   // createOnly makes the email index the uniqueness lock.
-  const claimed = await putJSON(emailKey(normalised), { userId: id }, { createOnly: true });
+  const claimed = await putJSON(
+    emailKey(normalised),
+    { userId: id },
+    { createOnly: true }
+  );
   if (!claimed) return 'taken';
   const user: UserRecord = {
     id,
@@ -58,7 +78,10 @@ export async function getUser(id: string): Promise<UserRecord | null> {
 // Equalises timing between "no such email" and "wrong password".
 const DUMMY_HASH = 'scrypt$AAAAAAAAAAAAAAAAAAAAAA$' + 'A'.repeat(86);
 
-export async function checkLogin(email: string, password: string): Promise<UserRecord | null> {
+export async function checkLogin(
+  email: string,
+  password: string
+): Promise<UserRecord | null> {
   const ref = await getJSON<{ userId: string }>(emailKey(email));
   const user = ref ? await getUser(ref.userId) : null;
   const ok = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
@@ -70,7 +93,10 @@ export async function adminExists(): Promise<boolean> {
 }
 
 /** Creates the single admin. Returns false if one already exists. */
-export async function createAdmin(username: string, password: string): Promise<boolean> {
+export async function createAdmin(
+  username: string,
+  password: string
+): Promise<boolean> {
   const record: AdminRecord = {
     username: username.trim().toLowerCase(),
     passwordHash: await hashPassword(password),
@@ -79,7 +105,10 @@ export async function createAdmin(username: string, password: string): Promise<b
   return putJSON(ADMIN_KEY, record, { createOnly: true });
 }
 
-export async function checkAdminLogin(username: string, password: string): Promise<boolean> {
+export async function checkAdminLogin(
+  username: string,
+  password: string
+): Promise<boolean> {
   const admin = await getJSON<AdminRecord>(ADMIN_KEY);
   const ok = await verifyPassword(password, admin?.passwordHash ?? DUMMY_HASH);
   return ok && !!admin && admin.username === username.trim().toLowerCase();
@@ -93,9 +122,20 @@ const cookieOptions = {
   maxAge: SESSION_TTL_S,
 };
 
-export async function startSession(sub: string, role: SessionPayload['role']): Promise<void> {
-  const token = signSession({ sub, role, exp: Math.floor(Date.now() / 1000) + SESSION_TTL_S });
-  (await cookies()).set(role === 'admin' ? ADMIN_COOKIE : USER_COOKIE, token, cookieOptions);
+export async function startSession(
+  sub: string,
+  role: SessionPayload['role']
+): Promise<void> {
+  const token = signSession({
+    sub,
+    role,
+    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_S,
+  });
+  (await cookies()).set(
+    role === 'admin' ? ADMIN_COOKIE : USER_COOKIE,
+    token,
+    cookieOptions
+  );
 }
 
 export async function endSession(role: SessionPayload['role']): Promise<void> {
@@ -115,7 +155,11 @@ export async function isAdmin(): Promise<boolean> {
 
 // shortcut: in-memory limiter per serverless instance; move to a shared store if abused.
 const attempts = new Map<string, { count: number; reset: number }>();
-export function rateLimited(key: string, max = 8, windowMs = 15 * 60_000): boolean {
+export function rateLimited(
+  key: string,
+  max = 8,
+  windowMs = 15 * 60_000
+): boolean {
   const now = Date.now();
   const entry = attempts.get(key);
   if (!entry || entry.reset < now) {

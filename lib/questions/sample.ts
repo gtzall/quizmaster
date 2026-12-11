@@ -21,7 +21,11 @@ export function shuffle<T>(items: readonly T[], rng: Rng = Math.random): T[] {
   return out;
 }
 
-export function sample<T>(items: readonly T[], count: number, rng: Rng = Math.random): T[] {
+export function sample<T>(
+  items: readonly T[],
+  count: number,
+  rng: Rng = Math.random
+): T[] {
   return shuffle(items, rng).slice(0, Math.max(0, count));
 }
 
@@ -39,7 +43,11 @@ export function sampleEvenly<T, K extends string>(
   }
   const out: T[] = [];
   const lists = [...groups.values()];
-  for (let round = 0; out.length < count && lists.some(l => l.length > round); round++) {
+  for (
+    let round = 0;
+    out.length < count && lists.some(l => l.length > round);
+    round++
+  ) {
     for (const list of lists) {
       if (out.length < count && list[round]) out.push(list[round]);
     }

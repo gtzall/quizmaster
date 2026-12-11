@@ -10,7 +10,10 @@ export async function getHistory(userId: string): Promise<Attempt[]> {
 
 // shortcut: read-modify-write without a lock; two tabs saving in the same
 // second can drop one attempt. Use ifMatch etags if that ever matters.
-export async function addAttempts(userId: string, incoming: Attempt[]): Promise<Attempt[]> {
+export async function addAttempts(
+  userId: string,
+  incoming: Attempt[]
+): Promise<Attempt[]> {
   const attempts = mergeHistory(await getHistory(userId), incoming);
   await putJSON(key(userId), { attempts });
   return attempts;

@@ -14,7 +14,10 @@ export interface ExamResult {
   byArea: Partial<Record<Area, AreaScore>>;
 }
 
-export function scoreExam(questions: readonly Question[], answers: Answers): ExamResult {
+export function scoreExam(
+  questions: readonly Question[],
+  answers: Answers
+): ExamResult {
   const byArea: Partial<Record<Area, AreaScore>> = {};
   let correct = 0;
   let unanswered = 0;
@@ -31,7 +34,8 @@ export function scoreExam(questions: readonly Question[], answers: Answers): Exa
   return { total: questions.length, correct, unanswered, byArea };
 }
 
-export const percent = (correct: number, total: number) => (total ? Math.round((correct / total) * 100) : 0);
+export const percent = (correct: number, total: number) =>
+  total ? Math.round((correct / total) * 100) : 0;
 
 /**
  * Seconds per question in Prova ENEM, from the real exam: day 2 (Natureza and
