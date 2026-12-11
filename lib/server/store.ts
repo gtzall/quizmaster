@@ -21,15 +21,15 @@ export function assertKey(key: string): void {
     throw new Error(`invalid store key: ${key}`);
 }
 
-const useBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+const blobEnabled = () => !!process.env.BLOB_READ_WRITE_TOKEN;
 const dataDir = () =>
-  process.env.QM_DATA_DIR ?? path.join(process.cwd(), '.data');
+  process.env.QM_DATA_DIR ?? path.join(/* turbopackIgnore: true */ process.cwd(), '.data');
 const localPath = (key: string) => path.join(dataDir(), ...key.split('/'));
 
 export async function getJSON<T>(key: string): Promise<T | null> {
   assertKey(key);
   let sealed: string;
-  if (useBlob()) {
+  if (blobEnabled()) {
     const res = await blobGet(key, { access: 'private', useCache: false });
     if (!res || res.statusCode !== 200) return null;
     sealed = await new Response(res.stream).text();
@@ -55,7 +55,7 @@ export async function putJSON(
 ): Promise<boolean> {
   assertKey(key);
   const sealed = encrypt(JSON.stringify(value));
-  if (useBlob()) {
+  if (blobEnabled()) {
     try {
       await blobPut(key, sealed, {
         access: 'private',
@@ -86,7 +86,7 @@ export async function putJSON(
 export async function list(prefix: string): Promise<string[]> {
   if (!/^[a-z0-9_/-]*$/i.test(prefix) || prefix.includes('..'))
     throw new Error('invalid prefix');
-  if (useBlob()) {
+  if (blobEnabled()) {
     const keys: string[] = [];
     let cursor: string | undefined;
     do {
@@ -116,7 +116,7 @@ export async function list(prefix: string): Promise<string[]> {
 
 export async function del(key: string): Promise<void> {
   assertKey(key);
-  if (useBlob()) {
+  if (blobEnabled()) {
     await blobDel(key);
     return;
   }

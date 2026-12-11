@@ -15,6 +15,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     await deleteQuiz(quiz);
     return json({ ok: true });
   }
+  if (quiz.visibility !== 'public') return fail('Só quizzes públicos passam pela moderação.', 409);
   const next = await setStatus(quiz, body.data.action === 'approve' ? 'approved' : 'rejected');
   return json({ quiz: summarise(next) });
 }

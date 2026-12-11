@@ -25,7 +25,9 @@ export function ExamRunner({ questions, label, notice, onExit }: Props) {
   const [finished, setFinished] = useState<{ ms: number; timeout: boolean } | null>(null);
   const startedAt = useRef(0);
   const answersRef = useRef(answers);
-  answersRef.current = answers;
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
   const topRef = useRef<HTMLDivElement>(null);
 
   const finish = useCallback(

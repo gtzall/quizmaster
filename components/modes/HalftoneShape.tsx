@@ -17,15 +17,21 @@ const SDF: Record<ShapeKind, (p: Vec, t: number) => number> = {
     return out + Math.min(Math.max(qx, qy, qz), 0) - r;
   },
   torus: ([x, y, z]) => Math.hypot(Math.hypot(x, z) - 0.62, y) - 0.27,
-  sphere: ([x, y, z], t) => Math.hypot(x, y, z) - 0.78 - 0.045 * Math.sin(6 * x + t) * Math.sin(6 * y + t * 0.7) * Math.sin(6 * z),
-  octa: ([x, y, z]) => (Math.abs(x) + Math.abs(y) + Math.abs(z) - 1.0) * 0.57735,
+  sphere: ([x, y, z], t) =>
+    Math.hypot(x, y, z) -
+    0.78 -
+    0.045 * Math.sin(6 * x + t) * Math.sin(6 * y + t * 0.7) * Math.sin(6 * z),
+  octa: ([x, y, z]) =>
+    (Math.abs(x) + Math.abs(y) + Math.abs(z) - 1.0) * 0.57735,
 };
 
 function rotate([x, y, z]: Vec, ax: number, ay: number): Vec {
-  const cy = Math.cos(ay), sy = Math.sin(ay);
+  const cy = Math.cos(ay),
+    sy = Math.sin(ay);
   const x1 = x * cy + z * sy;
   const z1 = -x * sy + z * cy;
-  const cx = Math.cos(ax), sx = Math.sin(ax);
+  const cx = Math.cos(ax),
+    sx = Math.sin(ax);
   return [x1, y * cx - z1 * sx, y * sx + z1 * cx];
 }
 
@@ -42,7 +48,11 @@ interface Props {
  * from the light that hits the surface. Pauses off screen; static with
  * reduced motion.
  */
-export function HalftoneShape({ kind, ink = '#f4efe2', active = false }: Props) {
+export function HalftoneShape({
+  kind,
+  ink = '#f4efe2',
+  active = false,
+}: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(active);
   const pointer = useRef<[number, number]>([0.35, -0.45]);
@@ -56,14 +66,17 @@ export function HalftoneShape({ kind, ink = '#f4efe2', active = false }: Props) 
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
     const sdf = SDF[kind];
     let raf = 0;
     let visible = true;
     let angle = kind === 'box' ? 0.6 : 0;
     let speed = 0.25;
     let last = performance.now();
-    let w = 0, h = 0;
+    let w = 0,
+      h = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -80,9 +93,13 @@ export function HalftoneShape({ kind, ink = '#f4efe2', active = false }: Props) 
       const cell = w < 260 ? 6 : 7;
       const scale = Math.min(w, h) * 0.42;
       const [px, py] = pointer.current;
-      let lx = px * 1.4, ly = -py * 1.4, lz = 1;
+      let lx = px * 1.4,
+        ly = -py * 1.4,
+        lz = 1;
       const ll = Math.hypot(lx, ly, lz);
-      lx /= ll; ly /= ll; lz /= ll;
+      lx /= ll;
+      ly /= ll;
+      lz /= ll;
       const ax = 0.45 + Math.sin(angle * 0.6) * 0.25;
       const t = time / 900;
 
@@ -98,15 +115,21 @@ export function HalftoneShape({ kind, ink = '#f4efe2', active = false }: Props) 
           for (let i = 0; i < 28; i++) {
             p = rotate([ox, oy, z], ax, angle);
             const d = sdf(p, t);
-            if (d < 0.004) { hit = true; break; }
+            if (d < 0.004) {
+              hit = true;
+              break;
+            }
             z -= d;
             if (z < -1.6) break;
           }
           if (!hit) continue;
           const e = 0.01;
-          const nx = sdf([p[0] + e, p[1], p[2]], t) - sdf([p[0] - e, p[1], p[2]], t);
-          const ny = sdf([p[0], p[1] + e, p[2]], t) - sdf([p[0], p[1] - e, p[2]], t);
-          const nz = sdf([p[0], p[1], p[2] + e], t) - sdf([p[0], p[1], p[2] - e], t);
+          const nx =
+            sdf([p[0] + e, p[1], p[2]], t) - sdf([p[0] - e, p[1], p[2]], t);
+          const ny =
+            sdf([p[0], p[1] + e, p[2]], t) - sdf([p[0], p[1] - e, p[2]], t);
+          const nz =
+            sdf([p[0], p[1], p[2] + e], t) - sdf([p[0], p[1], p[2] - e], t);
           // Normal back into view space so the light stays put while the shape turns.
           const nl = Math.hypot(nx, ny, nz) || 1;
           const [vx, vy, vz] = inverse([nx / nl, ny / nl, nz / nl], ax, angle);
@@ -158,7 +181,10 @@ export function HalftoneShape({ kind, ink = '#f4efe2', active = false }: Props) 
     const onMove = (e: Event) => {
       const me = e as PointerEvent;
       const rect = (card as HTMLElement).getBoundingClientRect();
-      pointer.current = [(me.clientX - rect.left) / rect.width - 0.5, (me.clientY - rect.top) / rect.height - 0.5];
+      pointer.current = [
+        (me.clientX - rect.left) / rect.width - 0.5,
+        (me.clientY - rect.top) / rect.height - 0.5,
+      ];
       if (reduce) draw(0);
     };
     card.addEventListener('pointermove', onMove);
@@ -171,14 +197,22 @@ export function HalftoneShape({ kind, ink = '#f4efe2', active = false }: Props) 
     };
   }, [kind, ink]);
 
-  return <canvas ref={canvasRef} aria-hidden='true' style={{ width: '100%', height: '100%', display: 'block' }} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden='true'
+      style={{ width: '100%', height: '100%', display: 'block' }}
+    />
+  );
 }
 
 /** Inverse of rotate(): undo the y then the x rotation. */
 function inverse([x, y, z]: Vec, ax: number, ay: number): Vec {
-  const cx = Math.cos(-ax), sx = Math.sin(-ax);
+  const cx = Math.cos(-ax),
+    sx = Math.sin(-ax);
   const y1 = y * cx - z * sx;
   const z1 = y * sx + z * cx;
-  const cy = Math.cos(-ay), sy = Math.sin(-ay);
+  const cy = Math.cos(-ay),
+    sy = Math.sin(-ay);
   return [x * cy + z1 * sy, y1, -x * sy + z1 * cy];
 }

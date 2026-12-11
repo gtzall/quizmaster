@@ -1,41 +1,24 @@
 # QuizMaster
 
-Plataforma de quizzes para estudar e se preparar para provas. Trabalho de conclusão de curso (TCC).
+Plataforma de estudo com questões reais do ENEM (2009 a 2023, via [enem.dev](https://enem.dev)), treino rápido, modo estudo, duelo contra um robô e quizzes criados pelos usuários. TCC de Gustavo Almeida.
 
-Site: https://tcc-2-0-ten.vercel.app
-
-## O que tem
-
-- Mais de 55 questões em mais de 20 temas, com níveis de dificuldade até "muito difícil"
-- Modo Estudos: escolha de tema, dificuldade, quantidade de questões e tempo, com cronômetro e relatório no fim da sessão
-- Feedback a cada resposta, estatísticas de desempenho e conquistas por categoria e raridade
-- Sete temas visuais
-- Interface responsiva e instalável como PWA
-
-## Stack
-
-- Next.js 15, React 19 e TypeScript
-- Tailwind CSS, Radix UI e Framer Motion
-- React Context e LocalStorage para o estado, Zod para validação
-- Jest, ESLint, Prettier e Husky
-
-## Rodando localmente
-
-Requer Node.js 18 ou superior.
+## Rodar
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev
+npm run dev        # http://localhost:3000
+npm run verify     # typecheck, lint, testes e build
 ```
 
-Outros comandos: `npm run build`, `npm test`, `npm run lint`, `npm run type-check`.
+Sem `BLOB_READ_WRITE_TOKEN`, contas, progresso e quizzes ficam em `.data/` (ignorado pelo git). Com o token, vão para um Vercel Blob privado, sempre criptografados (AES-256-GCM, chave derivada por HKDF do token).
+
+## Admin
+
+Existe um único administrador. Na primeira visita a `/admin` aparece "Criar administrador"; depois disso a tela de criação fecha para sempre e `/admin` pede login.
 
 ## Estrutura
 
-```
-app/          rotas (quiz, modo estudos, ranking, conquistas, estatísticas, perfil, login)
-components/   interface
-contexts/     estado global
-hooks/ lib/ types/
-```
+- `lib/questions`: tipos, normalizadores (ENEM, Open Trivia DB) e o banco local de reserva
+- `lib/game`: pontuação, tempo da prova, robô do duelo e estatísticas
+- `lib/server`: store (Blob ou `.data/`), criptografia, autenticação, quizzes e progresso
+- `app/api`: rotas que validam tudo no servidor

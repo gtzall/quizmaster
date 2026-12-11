@@ -1,0 +1,12 @@
+.doc {
+  max-width: 72ch;
+}
+
+.doc h2 {
+  font-size: 30px;
+  margin: 34px 0 10px;
+}
+
+.doc li {
+  margin-bottom: 8px;
+}

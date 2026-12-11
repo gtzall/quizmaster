@@ -15,6 +15,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  turbopack: { root: process.cwd() },
   async headers() {
     return [{ source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: csp }] }];
   },

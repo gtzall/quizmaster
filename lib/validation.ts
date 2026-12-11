@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+z.config(z.locales.pt());
+
 const text = (min: number, max: number) => z.string().trim().min(min).max(max);
 
 export const signupSchema = z.object({
@@ -86,10 +88,30 @@ export const mergeSchema = z.object({
   attempts: z.array(attemptSchema).max(300),
 });
 
-/** First zod issue as a short Portuguese-friendly message. */
+const FIELD: Record<string, string> = {
+  title: 'Título',
+  subject: 'Matéria',
+  description: 'Descrição',
+  prompt: 'enunciado',
+  alternatives: 'alternativas',
+  explanation: 'explicação',
+  correct: 'resposta certa',
+  name: 'Nome',
+  email: 'E-mail',
+  password: 'Senha',
+  username: 'Usuário',
+};
+
+/** First zod issue as a short Portuguese message, e.g. "Questão 2, enunciado: ...". */
 export function firstIssue(error: z.ZodError): string {
   const issue = error.issues[0];
-  return issue
-    ? `${issue.path.join('.') || 'dados'}: ${issue.message}`
-    : 'Dados inválidos';
+  if (!issue) return 'Dados inválidos';
+  const parts: string[] = [];
+  for (let i = 0; i < issue.path.length; i++) {
+    const p = issue.path[i];
+    if (p === 'questions' && typeof issue.path[i + 1] === 'number') {
+      parts.push(`Questão ${Number(issue.path[++i]) + 1}`);
+    } else if (typeof p === 'string' && FIELD[p]) parts.push(FIELD[p]);
+  }
+  return parts.length ? `${parts.join(', ')}: ${issue.message}` : issue.message;
 }
