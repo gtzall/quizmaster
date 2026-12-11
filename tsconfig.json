@@ -5,8 +5,8 @@
       "dom.iterable",
       "esnext"
     ],
-    "allowJs": true,
-    "target": "ES6",
+    "allowJs": false,
+    "target": "ES2022",
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
@@ -24,9 +24,7 @@
     ],
     "types": [
       "node",
-      "react",
-      "react-dom",
-      "next"
+      "jest"
     ],
     "paths": {
       "@/*": [
@@ -41,6 +39,7 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".data"
   ]
 }

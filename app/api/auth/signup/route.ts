@@ -1,0 +1,13 @@
+import { clientIp, createUser, rateLimited, startSession, toPublic } from '@/lib/server/auth';
+import { fail, json, readBody } from '@/lib/server/http';
+import { signupSchema } from '@/lib/validation';
+
+export async function POST(req: Request) {
+  if (rateLimited(`signup:${clientIp(req)}`, 10, 60 * 60_000)) return fail('Muitas contas criadas daqui. Tente mais tarde.', 429);
+  const body = await readBody(req, signupSchema);
+  if (!body.ok) return body.res;
+  const user = await createUser(body.data.name, body.data.email, body.data.password);
+  if (user === 'taken') return fail('Já existe uma conta com esse e-mail.', 409);
+  await startSession(user.id, 'user');
+  return json({ user: toPublic(user) }, 201);
+}

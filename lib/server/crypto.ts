@@ -1,0 +1,100 @@
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHmac,
+  hkdfSync,
+  randomBytes,
+  scrypt as scryptCb,
+  timingSafeEqual,
+} from 'node:crypto';
+import { promisify } from 'node:util';
+
+const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
+
+function rootSecret(): string {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (token) return token;
+  if (process.env.NODE_ENV === 'production' && process.env.VERCEL) {
+    throw new Error('BLOB_READ_WRITE_TOKEN is required in production');
+  }
+  // Local development and tests only: data lives in the gitignored .data/ folder.
+  return 'quizmaster-local-dev-secret';
+}
+
+const keyCache = new Map<string, Buffer>();
+export function deriveKey(purpose: 'store' | 'session'): Buffer {
+  const secret = rootSecret();
+  const id = `${purpose}:${secret}`;
+  let key = keyCache.get(id);
+  if (!key) {
+    key = Buffer.from(hkdfSync('sha256', secret, 'quizmaster-v2', `quizmaster:${purpose}`, 32));
+    keyCache.set(id, key);
+  }
+  return key;
+}
+
+/** AES-256-GCM. Output: base64url(iv | tag | ciphertext). */
+export function encrypt(plain: string): string {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', deriveKey('store'), iv);
+  const body = Buffer.concat([cipher.update(plain, 'utf8'), cipher.final()]);
+  return Buffer.concat([iv, cipher.getAuthTag(), body]).toString('base64url');
+}
+
+/** Throws when the data was tampered with or encrypted with another key. */
+export function decrypt(sealed: string): string {
+  const raw = Buffer.from(sealed, 'base64url');
+  if (raw.length < 28) throw new Error('sealed data too short');
+  const decipher = createDecipheriv('aes-256-gcm', deriveKey('store'), raw.subarray(0, 12));
+  decipher.setAuthTag(raw.subarray(12, 28));
+  return Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]).toString('utf8');
+}
+
+export async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16);
+  const hash = await scrypt(password.normalize('NFKC'), salt, 64);
+  return `scrypt$${salt.toString('base64url')}$${hash.toString('base64url')}`;
+}
+
+export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  const [kind, saltB64, hashB64] = stored.split('$');
+  if (kind !== 'scrypt' || !saltB64 || !hashB64) return false;
+  const expected = Buffer.from(hashB64, 'base64url');
+  const actual = await scrypt(password.normalize('NFKC'), Buffer.from(saltB64, 'base64url'), expected.length);
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
+
+export interface SessionPayload {
+  sub: string;
+  role: 'user' | 'admin';
+  exp: number;
+}
+
+export const SESSION_TTL_S = 60 * 60 * 24 * 7;
+
+export function signSession(payload: SessionPayload): string {
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const mac = createHmac('sha256', deriveKey('session')).update(body).digest('base64url');
+  return `${body}.${mac}`;
+}
+
+export function verifySession(token: string | undefined, now = Date.now()): SessionPayload | null {
+  if (!token) return null;
+  const [body, mac] = token.split('.');
+  if (!body || !mac) return null;
+  const expected = createHmac('sha256', deriveKey('session')).update(body).digest();
+  const given = Buffer.from(mac, 'base64url');
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
+  try {
+    const p = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as Partial<SessionPayload>;
+    if (typeof p.sub !== 'string' || (p.role !== 'user' && p.role !== 'admin') || typeof p.exp !== 'number') return null;
+    if (p.exp * 1000 < now) return null;
+    return { sub: p.sub, role: p.role, exp: p.exp };
+  } catch {
+    return null;
+  }
+}
+
+export function newId(bytes = 12): string {
+  return randomBytes(bytes).toString('base64url');
+}
