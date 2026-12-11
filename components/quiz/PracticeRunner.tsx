@@ -31,6 +31,7 @@ export function PracticeRunner({ questions, mode, label, notice, study = false, 
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    window.scrollTo({ top: 0 });
     started.current = Date.now();
   }, []);
 

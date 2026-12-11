@@ -232,12 +232,12 @@ img {
   padding: 6px 12px;
 }
 
-.menu-toggle {
+.site-header .menu-toggle {
   display: none;
 }
 
 @media (max-width: 880px) {
-  .menu-toggle {
+  .site-header .menu-toggle {
     display: inline-flex;
     margin-left: auto;
   }
@@ -400,7 +400,7 @@ img {
 }
 
 .page-head {
-  padding: clamp(32px, 7vw, 72px) 0 clamp(20px, 4vw, 36px);
+  padding-block: clamp(32px, 7vw, 72px) clamp(20px, 4vw, 36px);
 }
 
 .page-head h1 {
@@ -415,7 +415,7 @@ img {
 }
 
 .section {
-  padding: clamp(48px, 9vw, 112px) 0;
+  padding-block: clamp(48px, 9vw, 112px);
 }
 
 /* Forms --------------------------------------------------------------------- */
@@ -650,8 +650,9 @@ img {
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  /* --len is the on-screen length, measured in PenMarks.tsx. */
+  stroke-dasharray: var(--len, 4000);
+  stroke-dashoffset: var(--len, 4000);
   animation: pen-draw 0.62s var(--ease-pen) forwards;
 }
 

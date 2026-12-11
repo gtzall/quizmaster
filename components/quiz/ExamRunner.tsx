@@ -42,6 +42,7 @@ export function ExamRunner({ questions, label, notice, onExit }: Props) {
   );
 
   useEffect(() => {
+    window.scrollTo({ top: 0 });
     startedAt.current = Date.now();
     const id = window.setInterval(() => {
       const remaining = total - Math.floor((Date.now() - startedAt.current) / 1000);

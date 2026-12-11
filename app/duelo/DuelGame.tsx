@@ -55,6 +55,10 @@ export function DuelGame({
   const roundStart = useRef(0);
   const saved = useRef(false);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
+
   const q = questions[round];
   const current = results[round];
   const revealed = !!current;
@@ -194,6 +198,7 @@ export function DuelGame({
   return (
     <div>
       {notice && <p className='notice'>{notice}</p>}
+      <div className={s.sticky}>
       <div className={s.board} aria-label='Placar'>
         <div className={s.side}>
           <span className={s.name}>Você</span>
@@ -250,6 +255,7 @@ export function DuelGame({
         ) : (
           <span className={s.thinking}>{bot.name} está pensando</span>
         )}
+      </div>
       </div>
 
       <div

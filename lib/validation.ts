@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-z.config(z.locales.pt());
+z.config(z.locales.ptBR());
 
 const text = (min: number, max: number) => z.string().trim().min(min).max(max);
 

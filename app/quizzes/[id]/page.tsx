@@ -18,7 +18,7 @@ async function load(id: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await load((await params).id);
-  if (!data) return { title: 'Quiz não encontrado', robots: { index: false } };
+  if (!data) notFound();
   const { quiz } = data;
   const listed = quiz.visibility === 'public' && quiz.status === 'approved';
   return {

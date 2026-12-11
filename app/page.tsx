@@ -43,7 +43,7 @@ export default function Home() {
               </Link>
             </div>
             <p className={s.scribble} aria-hidden='true'>
-              tente a do lado: teclas 1 a 5
+              responda aqui mesmo: teclas 1 a 5
             </p>
           </div>
           <HeroQuestion questions={heroQuestions} />

@@ -100,7 +100,7 @@ export function HalftoneShape({
       lx /= ll;
       ly /= ll;
       lz /= ll;
-      const ax = 0.45 + Math.sin(angle * 0.6) * 0.25;
+      const ax = (kind === 'torus' ? 1.05 : 0.45) + Math.sin(angle * 0.6) * 0.25;
       const t = time / 900;
 
       for (let sy = cell / 2; sy < h; sy += cell) {

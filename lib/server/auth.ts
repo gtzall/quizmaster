@@ -170,6 +170,11 @@ export function rateLimited(
   return entry.count > max;
 }
 
+/** Forget failures for a key after a successful login. */
+export function resetLimit(key: string): void {
+  attempts.delete(key);
+}
+
 export function clientIp(req: Request): string {
   return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
 }

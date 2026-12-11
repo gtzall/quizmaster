@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { safeImageUrl } from '@/lib/questions/enem';
 
-const INLINE = /(!\[[^\]]*\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*\n]+\*)/g;
+const INLINE = /(!\[[^\]]*\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*\n]+\*|(?<![\p{L}\d])_[^_\n]+_(?![\p{L}\d]))/gu;
 
 function inline(text: string, key: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
@@ -12,8 +12,8 @@ function inline(text: string, key: string): ReactNode[] {
       // eslint-disable-next-line @next/next/no-img-element -- remote exam images of unknown size
       return src ? <img key={k} src={src} alt={img[1] || 'Imagem da questão'} loading='lazy' /> : null;
     }
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={k}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) return <em key={k}>{part.slice(1, -1)}</em>;
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={k}>{inline(part.slice(2, -2), k)}</strong>;
+    if (/^(\*[^*]+\*|_[^_]+_)$/.test(part)) return <em key={k}>{part.slice(1, -1)}</em>;
     const lines = part.split('\n');
     return (
       <Fragment key={k}>
