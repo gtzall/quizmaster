@@ -1,3 +1,4 @@
+import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { pageMeta } from '@/lib/site';
 import { DueloClient } from './DueloClient';
 
@@ -5,12 +6,16 @@ export const metadata = pageMeta('Duelo contra o robô', 'Dez rodadas contra um 
 
 export default function DueloPage() {
   return (
-    <div className='wrap'>
-      <header className='page-head'>
-        <h1>Duelo contra o robô</h1>
-        <p>Mesma questão, mesmo relógio. O robô erra de verdade, e quanto mais fácil o nível, mais ele erra e mais demora.</p>
-      </header>
+    <Booklet>
+      <BookletHead
+        title='Duelo contra o robô'
+        fields={[
+          { label: 'Rodadas', value: '10, de 20 segundos' },
+          { label: 'Adversário', value: 'Rabisco, Grafite ou Nanquim' },
+          { label: 'Instrução', value: 'Mesma questão, mesmo relógio. Quanto mais fácil o robô, mais ele erra e mais demora.', full: true },
+        ]}
+      />
       <DueloClient />
-    </div>
+    </Booklet>
   );
 }

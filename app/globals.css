@@ -54,8 +54,8 @@ body {
   background-position: -1px -1px;
   color: var(--graphite);
   font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 16.5px;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
 }
 
@@ -67,9 +67,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
   color: var(--graphite);
@@ -399,23 +399,87 @@ img {
   opacity: 0.55;
 }
 
-.page-head {
-  padding-block: clamp(32px, 7vw, 72px) clamp(20px, 4vw, 36px);
+/* Booklet: every page opens like the cover of an exam booklet. -------- */
+
+.booklet {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px) var(--gutter) 0;
 }
 
-.page-head h1 {
-  font-size: clamp(40px, 7vw, 84px);
+.booklet-wide {
+  max-width: var(--max);
 }
 
-.page-head p {
-  max-width: 58ch;
-  font-size: 19px;
-  margin-top: 14px;
+.booklet-head {
+  border: 2px solid var(--graphite);
+  background: #fbf8f0;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.booklet-head h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--graphite);
+}
+
+.booklet-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0;
+}
+
+.booklet-fields div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: -1px;
+}
+
+.booklet-fields div + div {
+  border-left: 1px solid var(--rule-strong);
+}
+
+.booklet-fields dt {
+  font-size: 14px;
   color: var(--graphite-soft);
 }
 
-.section {
-  padding-block: clamp(48px, 9vw, 112px);
+.booklet-fields dd {
+  margin: 0;
+  border-bottom: 1px dotted var(--graphite-soft);
+  min-height: 1.5em;
+}
+
+.booklet-fields .full {
+  grid-column: 1 / -1;
+  border-left: 0;
+}
+
+/* Perforation between parts of a sheet: the line you tear along. */
+.perforation {
+  border: 0;
+  height: 14px;
+  margin: clamp(28px, 5vw, 56px) 0;
+  background:
+    radial-gradient(circle, var(--paper) 3px, transparent 3.5px) 0 50% / 14px 14px repeat-x,
+    linear-gradient(var(--paper-edge), var(--paper-edge)) 0 50% / 100% 1px no-repeat;
+}
+
+.ruled {
+  border: 0;
+  border-top: 1px solid var(--graphite);
+  margin: 26px 0;
+}
+
+@media (max-width: 560px) {
+  .booklet-fields div + div {
+    border-left: 0;
+  }
 }
 
 /* Forms --------------------------------------------------------------------- */
@@ -543,81 +607,39 @@ img {
   }
 }
 
-/* Footer -------------------------------------------------------------------- */
+/* Footer: the last strip of the booklet, below a perforation. --------- */
 
 .site-footer {
-  position: relative;
-  margin-top: 64px;
-  background: var(--carbon);
-  color: #d9d4c6;
-  overflow: hidden;
-}
-
-.site-footer a {
-  color: #f4efe2;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 32px;
-  padding: 56px 0 24px;
-  position: relative;
-  z-index: 1;
-}
-
-.footer-grid h2 {
+  margin-top: clamp(48px, 8vw, 96px);
   font-size: 15px;
-  font-family: var(--font-body);
-  font-weight: 700;
-  color: #f4efe2;
-  margin-bottom: 10px;
 }
 
-.footer-grid ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
+.site-footer .perforation {
+  margin: 0 0 22px;
 }
 
-.footer-word {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: clamp(64px, 17.5vw, 260px);
-  line-height: 0.8;
-  letter-spacing: -0.045em;
-  color: #f4efe2;
-  white-space: nowrap;
-  margin: 8px 0 -0.08em;
-  user-select: none;
-}
-
-.footer-word svg {
-  position: absolute;
-  overflow: visible;
-}
-
-.footer-small {
+.footer-row {
   display: flex;
   flex-wrap: wrap;
+  gap: 10px 28px;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 14px;
-  padding: 14px 0 20px;
-  border-top: 1px solid rgba(244, 239, 226, 0.14);
-  position: relative;
-  z-index: 1;
+  padding-bottom: 28px;
 }
 
-@media (max-width: 760px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .footer-grid > :first-child {
-    grid-column: 1 / -1;
-  }
+.footer-row ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-row p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--graphite-soft);
 }
 
 /* Motion preferences -------------------------------------------------------- */

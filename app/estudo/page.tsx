@@ -1,3 +1,4 @@
+import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { fetchEnemYears } from '@/lib/questions/enem';
 import { pageMeta } from '@/lib/site';
 import { EstudoClient } from './EstudoClient';
@@ -7,12 +8,16 @@ export const metadata = pageMeta('Modo estudo', 'Questões do ENEM sem relógio:
 export default async function EstudoPage() {
   const years = await fetchEnemYears();
   return (
-    <div className='wrap'>
-      <header className='page-head'>
-        <h1>Modo estudo</h1>
-        <p>Sem relógio. Abra uma prova, tente, veja o gabarito e volte quantas vezes quiser.</p>
-      </header>
+    <Booklet>
+      <BookletHead
+        title='Modo estudo'
+        fields={[
+          { label: 'Tempo', value: 'sem relógio' },
+          { label: 'Gabarito', value: 'quando você quiser ver' },
+          { label: 'Instrução', value: 'Abra uma prova, tente, confira a resposta e a fonte. Volte e avance à vontade.', full: true },
+        ]}
+      />
       <EstudoClient years={years} />
-    </div>
+    </Booklet>
   );
 }

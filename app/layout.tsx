@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Atkinson_Hyperlegible, Nanum_Pen_Script, Newsreader } from 'next/font/google';
+import { Lexend, Nanum_Pen_Script, Zilla_Slab } from 'next/font/google';
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
 import { AccountProvider } from '@/lib/client/account';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const display = Newsreader({ subsets: ['latin'], axes: ['opsz'], variable: '--f-display', display: 'swap' });
-const body = Atkinson_Hyperlegible({ subsets: ['latin'], weight: ['400', '700'], variable: '--f-body', display: 'swap' });
+// Slab serif of a printed exam booklet.
+const display = Zilla_Slab({ subsets: ['latin'], weight: ['400', '600', '700'], style: ['normal', 'italic'], variable: '--f-display', display: 'swap' });
+// Lexend was designed for reading fluency, which suits long exam texts.
+const body = Lexend({ subsets: ['latin'], variable: '--f-body', display: 'swap' });
+// Handwriting only for the teacher's marks.
 const hand = Nanum_Pen_Script({ subsets: ['latin'], weight: '400', variable: '--f-hand', display: 'swap' });
 
 export const metadata: Metadata = {
