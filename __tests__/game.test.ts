@@ -1,6 +1,7 @@
-import { BOT_PROFILES, botMove, duelOutcome, roundPoints, ROUND_MS } from '@/lib/game/bot';
+import { BOT_PROFILES, botMove, duelOutcome, MAX_ROUND_MS, roundLimit, roundPoints, ROUND_MS, ROUNDS } from '@/lib/game/bot';
 import { examDurationSeconds, formatClock, scoreExam } from '@/lib/game/scoring';
 import { computeStats, mergeHistory } from '@/lib/game/stats';
+import { DUEL_AREAS, DUEL_POOL, duelQuestions } from '@/lib/questions/duel';
 import { LOCAL_QUESTIONS } from '@/lib/questions/local';
 import { sampleEvenly, seeded } from '@/lib/questions/sample';
 import type { Attempt } from '@/lib/validation';
@@ -51,6 +52,30 @@ describe('bot', () => {
     expect(roundPoints(true, 99_999)).toBe(100);
     expect(duelOutcome(300, 300)).toBe('draw');
     expect(duelOutcome(301, 300)).toBe('win');
+  });
+});
+
+describe('duel questions', () => {
+  it('are all short, text only and complete', () => {
+    expect(DUEL_POOL.filter(q => q.source === 'enem')).toHaveLength(49);
+    for (const q of DUEL_POOL) {
+      expect(q.context.length + q.prompt.length).toBeLessThanOrEqual(400);
+      expect(q.context).not.toContain('![');
+      expect(q.prompt.length).toBeGreaterThan(0);
+      for (const a of q.alternatives) expect(a.text.length > 0 && a.text.length <= 60 && !a.image).toBe(true);
+    }
+  });
+  it('fill a whole duel in every area on offer, without repeats', () => {
+    for (const area of ['todas' as const, ...DUEL_AREAS])
+      expect(new Set(duelQuestions(area, ROUNDS, seeded(7)).map(q => q.id)).size).toBe(ROUNDS);
+  });
+  it('get time to be read, and the bot stays inside it', () => {
+    for (const q of DUEL_POOL) {
+      const limit = roundLimit(q);
+      expect(limit).toBeGreaterThanOrEqual(ROUND_MS);
+      expect(limit).toBeLessThanOrEqual(MAX_ROUND_MS);
+      expect(botMove(q, 'facil', () => 0.999, limit).timeMs).toBeLessThan(limit);
+    }
   });
 });
 

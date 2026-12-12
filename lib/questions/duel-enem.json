@@ -1,0 +1,1472 @@
+[
+ {
+  "year": 2012,
+  "index": 47,
+  "discipline": "ciencias-natureza",
+  "context": "Um dos problemas ambientais vivenciados pela agricultura hoje em dia é a compactação do solo, devida ao intenso tráfego de máquinas cada vez mais pesadas, reduzindo a produtividade das culturas.",
+  "alternativesIntroduction": "Uma das formas de prevenir o problema de compactação do solo é substituir os pneus dos tratores por pneus mais",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Largos, reduzindo a pressão sobre o solo."
+   },
+   {
+    "letter": "B",
+    "text": "Estreitos, reduzindo a pressão sobre o solo."
+   },
+   {
+    "letter": "C",
+    "text": "Largos, aumentando a pressão sobre o solo."
+   },
+   {
+    "letter": "D",
+    "text": "Estreitos, aumentando a pressão sobre o solo."
+   },
+   {
+    "letter": "E",
+    "text": "Altos, reduzindo a pressão sobre o solo."
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "index": 50,
+  "discipline": "ciencias-natureza",
+  "context": "Os carrinhos de brinquedo podem ser de vários tipos. Dentre eles, há os movidos a corda, em que uma mola em seu interior é comprimida quando a criança puxa o carrinho para trás. Ao ser solto, o carrinho entra em movimento enquanto a mola volta à sua forma inicial.",
+  "alternativesIntroduction": "O processo de conversão de energia que ocorre no carrinho descrito também é verificado em",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Um dínamo."
+   },
+   {
+    "letter": "B",
+    "text": "Um freio de automóvel."
+   },
+   {
+    "letter": "C",
+    "text": "Um motor a combustão."
+   },
+   {
+    "letter": "D",
+    "text": "Uma usina hidroelétrica."
+   },
+   {
+    "letter": "E",
+    "text": "Uma atiradeira (estilingue)."
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "index": 57,
+  "discipline": "ciencias-natureza",
+  "context": "Muitas espécies de plantas lenhosas são encontradas no cerrado brasileiro. Para a sobrevivência nas condições de longos períodos de seca e queimadas periódicas, próprias desse ecossistema, essas plantas desenvolveram estruturas muito peculiares.",
+  "alternativesIntroduction": "As estruturas adaptativas mais apropriadas para a sobrevivência desse grupo de plantas nas condições ambientais do referido ecossistema são:",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Cascas finas e sem sulcos ou fendas."
+   },
+   {
+    "letter": "B",
+    "text": "Caules estreitos e retilíneos."
+   },
+   {
+    "letter": "C",
+    "text": "Folhas estreitas e membranosas."
+   },
+   {
+    "letter": "D",
+    "text": "Gemas apicais com densa pilosidade."
+   },
+   {
+    "letter": "E",
+    "text": "Raízes superficiais, em geral, aéreas."
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "index": 63,
+  "discipline": "ciencias-natureza",
+  "context": "Há milhares de anos o homem faz uso da biotecnologia para a produção de alimentos como pães, cervejas e vinhos. Na fabricação de pães, por exemplo, são usados fungos unicelulares, chamados de leveduras, que são comercializados como fermento biológico. Eles são usados para promover o crescimento da massa, deixando-a leve e macia.",
+  "alternativesIntroduction": "O crescimento da massa do pão pelo processo citado é resultante da",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Liberação de gás carbônico."
+   },
+   {
+    "letter": "B",
+    "text": "Formação de ácido lático."
+   },
+   {
+    "letter": "C",
+    "text": "Formação de água."
+   },
+   {
+    "letter": "D",
+    "text": "Produção de ATP."
+   },
+   {
+    "letter": "E",
+    "text": "Liberação de calor."
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "index": 75,
+  "discipline": "ciencias-natureza",
+  "context": "O chuveiro elétrico é um dispositivo capaz de transformar energia elétrica em energia térmica, o que possibilita a elevação da temperatura da água. Um chuveiro projetado para funcionar em 110 V pode ser adaptado para funcionar em 220 V, de modo a manter inalterada sua potência.",
+  "alternativesIntroduction": "Uma das maneiras de fazer essa adaptação é trocar a resistência do chuveiro por outra, de mesmo material e com o(a)",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Dobro do comprimento do fio."
+   },
+   {
+    "letter": "B",
+    "text": "Metade do comprimento do fio."
+   },
+   {
+    "letter": "C",
+    "text": "Metade da área da seção reta do fio."
+   },
+   {
+    "letter": "D",
+    "text": "Quádruplo da área da seção reta do fio."
+   },
+   {
+    "letter": "E",
+    "text": "Quarta parte da área da seção reta do fio."
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "index": 76,
+  "discipline": "ciencias-natureza",
+  "context": "Uma pessoa necessita da força de atrito em seus pés para se deslocar sobre uma superfície. Logo, uma pessoa que sobe uma rampa em linha reta será auxiliada pela força de atrito exercida pelo chão em seus pés.",
+  "alternativesIntroduction": "Em relação ao movimento dessa pessoa, quais são a direção e o sentido da força de atrito mencionada no texto?",
+  "correctAlternative": "C",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Perpendicular ao plano e no mesmo sentido do movimento."
+   },
+   {
+    "letter": "B",
+    "text": "Paralelo ao plano e no sentido contrário ao movimento."
+   },
+   {
+    "letter": "C",
+    "text": "Paralelo ao plano e no mesmo sentido do movimento"
+   },
+   {
+    "letter": "D",
+    "text": "Horizontal e no mesmo sentido do movimento."
+   },
+   {
+    "letter": "E",
+    "text": "Vertical e sentido para cima."
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "index": 81,
+  "discipline": "ciencias-natureza",
+  "context": "Entre as substâncias usadas para o tratamento de água está o sulfato de alumínio que, em meio alcalino, forma partículas em suspensão na água, às quais as impurezas presentes no meio se aderem.",
+  "alternativesIntroduction": "O método de separação comumente usado para retirar o sulfato de alumínio com as impurezas aderidas é a",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Flotação."
+   },
+   {
+    "letter": "B",
+    "text": "Levigação."
+   },
+   {
+    "letter": "C",
+    "text": "Ventilação."
+   },
+   {
+    "letter": "D",
+    "text": "Peneiração."
+   },
+   {
+    "letter": "E",
+    "text": "Centrifugação."
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "index": 53,
+  "discipline": "ciencias-natureza",
+  "context": "Embora seja um conceito fundamental da Biologia, o termo “evolução” pode adquirir significados diferentes no senso comum. A ideia de que a espécie humana é o ápice do processo evolutivo é amplamente difundida, mas não é compartilhada por muitos cientistas.",
+  "alternativesIntroduction": "Para esses cientistas, a compreensão do processo citado baseia-se na ideia de que os seres vivos, ao longo do tempo, passam por",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Modificação de características."
+   },
+   {
+    "letter": "B",
+    "text": "Incremento no tamanho corporal."
+   },
+   {
+    "letter": "C",
+    "text": "Complexificação de seus sistemas."
+   },
+   {
+    "letter": "D",
+    "text": "Melhoria de processos e estruturas."
+   },
+   {
+    "letter": "E",
+    "text": "Especialização para uma determinada finalidade."
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "index": 84,
+  "discipline": "ciencias-natureza",
+  "context": "Ao sintonizarmos uma estação de rádio ou um canal de TV em um aparelho, estamos alterando algumas características elétricas de seu circuito receptor. Das inúmeras ondas eletromagnéticas que chegam simultaneamente ao receptor, somente aquelas que oscilam com determinada frequência resultarão em máxima absorção de energia.",
+  "alternativesIntroduction": "O fenômeno descrito é a",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Difração."
+   },
+   {
+    "letter": "B",
+    "text": "Refração."
+   },
+   {
+    "letter": "C",
+    "text": "Polarização."
+   },
+   {
+    "letter": "D",
+    "text": "Interferência."
+   },
+   {
+    "letter": "E",
+    "text": "Ressonância."
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "index": 89,
+  "discipline": "ciencias-natureza",
+  "context": "Na década de 1990, células do cordão umbilical de recém-nascidos humanos começaram a ser guardadas por criopreservação, uma vez que apresentam alto potencial terapêutico em consequência de suas características peculiares.",
+  "alternativesIntroduction": "O poder terapêutico dessas células baseia-se em sua capacidade de",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Multiplicação lenta."
+   },
+   {
+    "letter": "B",
+    "text": "Comunicação entre células."
+   },
+   {
+    "letter": "C",
+    "text": "Adesão a diferentes tecidos."
+   },
+   {
+    "letter": "D",
+    "text": "Diferenciação em células especializadas."
+   },
+   {
+    "letter": "E",
+    "text": "Reconhecimento de células semelhantes."
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "index": 56,
+  "discipline": "ciencias-natureza",
+  "context": "Algumas raças de cães domésticos não conseguem copular entre si devido à grande diferença em seus tamanhos corporais. Ainda assim, tal dificuldade reprodutiva não ocasiona a formação de novas espécies (especiação).",
+  "alternativesIntroduction": "Essa especiação não ocorre devido ao(à)",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Oscilação genética das raças."
+   },
+   {
+    "letter": "B",
+    "text": "Convergência adaptativa das raças."
+   },
+   {
+    "letter": "C",
+    "text": "Isolamento geógrafico entre as raças."
+   },
+   {
+    "letter": "D",
+    "text": "Seleção natural que ocorre entre as raças."
+   },
+   {
+    "letter": "E",
+    "text": "Manutenção do fluxo gênico entre as raças."
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "index": 67,
+  "discipline": "ciencias-natureza",
+  "context": "Durante uma expedição, um grupo de estudantes perdeu-se de seu guia. Ao longo do dia em que esse grupo estava perdido, sem água e debaixo de sol, os estudantes passaram a sentir cada vez mais sede. Consequentemente, o sistema excretor desses indivíduos teve um acréscimo em um dos seus processos funcionais.",
+  "alternativesIntroduction": "Nessa situação o sistema excretor dos estudantes",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Aumentou a filtração glomerular."
+   },
+   {
+    "letter": "B",
+    "text": "Produziu maior volume de urina."
+   },
+   {
+    "letter": "C",
+    "text": "Produziu urina com menos ureia."
+   },
+   {
+    "letter": "D",
+    "text": "Produziu urina com maior concentração de sais."
+   },
+   {
+    "letter": "E",
+    "text": "Reduziu a reabsorção de glicose e aminoácidos."
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "index": 74,
+  "discipline": "ciencias-natureza",
+  "context": "A palavra “biotecnologia” surgiu no século XX, quando o cientista Herbert Boyer introduziu a informação responsável pela fabricação da insulina humana em uma bactéria, para que ela passasse a produzir a substância.",
+  "alternativesIntroduction": "As bactérias modificadas por Herbert Boyer passaram a produzir insulina humana porque receberam",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "A sequência de DNA codificante de insulina humana."
+   },
+   {
+    "letter": "B",
+    "text": "A proteína sintetizada por células humanas."
+   },
+   {
+    "letter": "C",
+    "text": "Um RNA recombinante de insulina humana."
+   },
+   {
+    "letter": "D",
+    "text": "O RNA mensageiro de insulina humana."
+   },
+   {
+    "letter": "E",
+    "text": "Um cromossomo da espécie humana."
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "index": 80,
+  "discipline": "ciencias-natureza",
+  "context": "Pesticidas são substâncias utilizadas para promover o controle de pragas. No entanto, após sua aplicação em ambientes abertos, alguns pesticidas organoclorados são arrastados pela água até lagos e rios e, ao passar pelas guelras dos peixes, podem difundir-se para seus tecidos lipídicos e lá se acumularem.",
+  "alternativesIntroduction": "A característica desses compostos, responsável pelo processo descrito no texto, é o(a)",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Baixa polaridade."
+   },
+   {
+    "letter": "B",
+    "text": "Baixa massa molecular."
+   },
+   {
+    "letter": "C",
+    "text": "Ocorrência de halogênios."
+   },
+   {
+    "letter": "D",
+    "text": "Tamanho pequeno das moléculas."
+   },
+   {
+    "letter": "E",
+    "text": "Presença de hidroxilas nas cadeias."
+   }
+  ]
+ },
+ {
+  "year": 2015,
+  "index": 87,
+  "discipline": "ciencias-natureza",
+  "context": "O formato das células de organismos pluricelulares é extremamente variado. Existem células discoides, como é o caso das hemácias, as que lembram uma estrela, como os neurônios, e ainda algumas alongadas, como as musculares.",
+  "alternativesIntroduction": "Em um mesmo organismo, a diferenciação dessas células ocorre por",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Produzirem mutações específicas."
+   },
+   {
+    "letter": "B",
+    "text": "Possuírem DNA mitocondrial diferentes."
+   },
+   {
+    "letter": "C",
+    "text": "Apresentarem conjunto de genes distintos."
+   },
+   {
+    "letter": "D",
+    "text": "Expressarem porções distintas do genoma."
+   },
+   {
+    "letter": "E",
+    "text": "Terem um número distinto de cromossomos."
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "index": 92,
+  "discipline": "ciencias-natureza",
+  "context": "Os medicamentos são rotineiramente utilizados pelo ser humano com o intuito de diminuir ou, por muitas vezes, curar possíveis transtornos de saúde. Os antibióticos são grupos de fármacos inseridos no tratamento de doenças causadas por bactérias.",
+  "alternativesIntroduction": "Na terapêutica das doenças mencionadas, alguns desses fármacos atuam",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Ativando o sistema imunológico do hospedeiro."
+   },
+   {
+    "letter": "B",
+    "text": "Interferindo na cascata bioquímica da inflamação."
+   },
+   {
+    "letter": "C",
+    "text": "Removendo as toxinas sintetizadas pelas bactérias"
+   },
+   {
+    "letter": "D",
+    "text": "Combatendo as células hospedeiras das bactérias."
+   },
+   {
+    "letter": "E",
+    "text": "Danificando estruturas específicas da célula bacteriana."
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "index": 123,
+  "discipline": "ciencias-natureza",
+  "context": "A Mata Atlântica caracteriza-se por uma grande diversidade de epífitas, como as bromélias. Essas plantas estão adaptadas a esse ecossistema e conseguem captar luz, água e nutrientes mesmo vivendo sobre as árvores.",
+  "alternativesIntroduction": "Essas espécies captam água do(a)",
+  "correctAlternative": "C",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Organismo das plantas vizinhas"
+   },
+   {
+    "letter": "B",
+    "text": "Solo através de suas longas raízes."
+   },
+   {
+    "letter": "C",
+    "text": "Chuva acumulada entre suas folhas."
+   },
+   {
+    "letter": "D",
+    "text": "Seiva bruta das plantas hospedeiras."
+   },
+   {
+    "letter": "E",
+    "text": "Comunidade que vive em seu interior."
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "index": 135,
+  "discipline": "ciencias-natureza",
+  "context": "A terapia celular tem sido amplamente divulgada como revolucionária, por permitir a regeneração de tecidos a partir de células novas. Entretanto, a técnica de se introduzirem novas células em um tecido, para o tratamento de enfermidades em indivíduos, já era aplicada rotineiramente em hospitais.",
+  "alternativesIntroduction": "A que técnica refere-se o texto?",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Vacina."
+   },
+   {
+    "letter": "B",
+    "text": "Biópsia."
+   },
+   {
+    "letter": "C",
+    "text": "Hemodiálise."
+   },
+   {
+    "letter": "D",
+    "text": "Quimioterapia."
+   },
+   {
+    "letter": "E",
+    "text": "Transfusão de sangue."
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "index": 96,
+  "discipline": "ciencias-natureza",
+  "context": "Para serem absorvidos pelas células do intestino humano, os lipídios ingeridos precisam ser primeiramente emulsificados. Nessa etapa da digestão, torna-se necessária a ação dos ácidos biliares, visto que os lipídios apresentam uma natureza apolar e são insolúveis em água.",
+  "alternativesIntroduction": "Esses ácidos atuam no processo de modo a",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Hidrolisar os lipídios."
+   },
+   {
+    "letter": "B",
+    "text": "Agir como detergentes."
+   },
+   {
+    "letter": "C",
+    "text": "Tornar os lipídios anfifílicos."
+   },
+   {
+    "letter": "D",
+    "text": "Promover a secreção de lipases."
+   },
+   {
+    "letter": "E",
+    "text": "Estimular o trânsito intestinal dos lipídios."
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "index": 101,
+  "discipline": "ciencias-natureza",
+  "context": "O deserto é um bioma que se localiza em regiões de pouca umidade. A fauna é, predominantemente, composta por animais roedores, aves, répteis e artrópodes.",
+  "alternativesIntroduction": "Uma adaptação, associada a esse bioma, presente nos seres vivos dos grupos citados é o(a)",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Existência de numerosas glândulas sudoríparas na epiderme."
+   },
+   {
+    "letter": "B",
+    "text": "Eliminação de excretas nitrogenadas de forma concentrada."
+   },
+   {
+    "letter": "C",
+    "text": "Desenvolvimento do embrião no interior de ovo com casca."
+   },
+   {
+    "letter": "D",
+    "text": "Capacidade de controlar a temperatura corporal."
+   },
+   {
+    "letter": "E",
+    "text": "Respiração realizada por pulmões foliáceos."
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "index": 111,
+  "discipline": "ciencias-natureza",
+  "context": "A polinização, que viabiliza o transporte do grão de pólen de uma planta até o estigma de outra, pode ser realizada biótica ou abioticamente. Nos processos abióticos, as plantas dependem de fatores como o vento e a água.",
+  "alternativesIntroduction": "A estratégia evolutiva que resulta em polinização mais eficiente quando esta depende do vento é o(a)",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Diminuição do cálice."
+   },
+   {
+    "letter": "B",
+    "text": "Alongamento do ovário."
+   },
+   {
+    "letter": "C",
+    "text": "Disponibilização do néctar."
+   },
+   {
+    "letter": "D",
+    "text": "Intensificação da cor das pétalas."
+   },
+   {
+    "letter": "E",
+    "text": "Aumento do número de estames."
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "index": 119,
+  "discipline": "ciencias-natureza",
+  "context": "A utilização de extratos de origem natural tem recebido a atenção de pesquisadores em todo o mundo, principalmente nos países em desenvolvimento que são altamente acometidos por doenças infecciosas e parasitárias. Um bom exemplo dessa utilização são os produtos de origem botânica que combatem insetos.",
+  "alternativesIntroduction": "O uso desses produtos pode auxiliar no controle da",
+  "correctAlternative": "C",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Esquistossomose."
+   },
+   {
+    "letter": "B",
+    "text": "Leptospirose."
+   },
+   {
+    "letter": "C",
+    "text": "Leishmaniose."
+   },
+   {
+    "letter": "D",
+    "text": "Hanseníase."
+   },
+   {
+    "letter": "E",
+    "text": "Aids."
+   }
+  ]
+ },
+ {
+  "year": 2020,
+  "index": 109,
+  "discipline": "ciencias-natureza",
+  "context": "As panelas de pressão reduzem o tempo de cozimento dos alimentos por elevar a temperatura de ebulição da água. Os usuários conhecedores do utensílio normalmente abaixam a intensidade do fogo em panelas de pressão após estas iniciarem a saída dos vapores.",
+  "alternativesIntroduction": "Ao abaixar o fogo, reduz-se a chama, pois assim evita-se o(a)",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Aumento da pressão interna e os riscos de explosão."
+   },
+   {
+    "letter": "B",
+    "text": "Dilatação da panela e a desconexão com sua tampa."
+   },
+   {
+    "letter": "C",
+    "text": "Perda da qualidade nutritiva do alimento."
+   },
+   {
+    "letter": "D",
+    "text": "Deformação da borracha de vedação."
+   },
+   {
+    "letter": "E",
+    "text": "Consumo de gás desnecessário."
+   }
+  ]
+ },
+ {
+  "year": 2021,
+  "index": 123,
+  "discipline": "ciencias-natureza",
+  "context": "O plantio por estaquia é um método de propagação de plantas no qual partes de um espécime são colocadas no solo para produzir novas gerações. Na floricultura, é comum utilizar o caule das roseiras para estaquia, pois a propagação da planta é positiva em razão da aplicação de auxinas na porção inferior do caule.",
+  "alternativesIntroduction": "A utilização de auxinas no método de estaquia das roseiras contribui para",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Floração da planta."
+   },
+   {
+    "letter": "B",
+    "text": "Produção de gemas laterais."
+   },
+   {
+    "letter": "C",
+    "text": "Formação de folhas maiores."
+   },
+   {
+    "letter": "D",
+    "text": "Formação de raízes adventícias."
+   },
+   {
+    "letter": "E",
+    "text": "Produção de compostos energéticos."
+   }
+  ]
+ },
+ {
+  "year": 2021,
+  "index": 129,
+  "discipline": "ciencias-natureza",
+  "context": "Nas angiospermas, além da fertilização da oosfera, existe uma segunda fertilização que resulta num tecido triploide.",
+  "alternativesIntroduction": "Essa segunda fertilização foi importante evolutivamente, pois viabilizou a formação de um tecido de",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Nutrição para o fruto."
+   },
+   {
+    "letter": "B",
+    "text": "Reserva para o embrião."
+   },
+   {
+    "letter": "C",
+    "text": "Revestimento para a semente."
+   },
+   {
+    "letter": "D",
+    "text": "Proteção para o megagametófito."
+   },
+   {
+    "letter": "E",
+    "text": "Vascularização para a planta jovem."
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "index": 92,
+  "discipline": "ciencias-natureza",
+  "context": "De acordo com a Organização Mundial da Saúde, a filariose e a leishmaniose são consideradas doenças tropicais infecciosas e constituem uma preocupação para a saúde pública por ser alto o índice de mortalidade a elas associado.",
+  "alternativesIntroduction": "Uma medida profilática comum a essas duas doenças é o(a)",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Incineração do lixo orgânico."
+   },
+   {
+    "letter": "B",
+    "text": "Construção de rede de esgoto."
+   },
+   {
+    "letter": "C",
+    "text": "Uso de vermífugo pela população."
+   },
+   {
+    "letter": "D",
+    "text": "Controle das populações dos vetores."
+   },
+   {
+    "letter": "E",
+    "text": "Consumo de carnes vermelhas bem cozidas."
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "index": 92,
+  "discipline": "ciencias-natureza",
+  "context": "Os mais antigos cozinhavam o feijão na panela de ferro a fim de acabar com a palidez de seus filhos. Alguns chegavam até a colocar um prego enferrujado nesse cozimento para liberar o ferro contido nele. Sabe-se que esse elemento pode ser encontrado na sua forma metálica ou iônica, sendo essencial para a manutenção da vida humana.",
+  "alternativesIntroduction": "As estratégias citadas eram utilizadas com o objetivo de",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Tratar a diarreia."
+   },
+   {
+    "letter": "B",
+    "text": "Prevenir a anemia."
+   },
+   {
+    "letter": "C",
+    "text": "Evitar as verminoses."
+   },
+   {
+    "letter": "D",
+    "text": "Remediar o raquitismo"
+   },
+   {
+    "letter": "E",
+    "text": "Combater a febre amarela."
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "index": 95,
+  "discipline": "ciencias-natureza",
+  "context": "As aves apresentam dois tipos de músculos em seus corpos: vermelhos e brancos. Aves migratórias como garças, gansos e patos selvagens têm os músculos vermelhos bem desenvolvidos, com ampla rede de vasos sanguíneos.",
+  "alternativesIntroduction": "Nas viagens por grandes distâncias, tais músculos são fundamentais, pois favorecem o(a)",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Execução de manobras."
+   },
+   {
+    "letter": "B",
+    "text": "Metabolismo corpóreo elevado."
+   },
+   {
+    "letter": "C",
+    "text": "Manutenção da aerodinâmica."
+   },
+   {
+    "letter": "D",
+    "text": "Deslocamento a grandes velocidades."
+   },
+   {
+    "letter": "E",
+    "text": "Capacidade de voo em grandes altitudes."
+   }
+  ]
+ },
+ {
+  "year": 2023,
+  "index": 108,
+  "discipline": "ciencias-natureza",
+  "context": "O fogão por indução funciona a partir do surgimento de uma corrente elétrica induzida no fundo da panela, com consequente transformação de energia elétrica em calor por efeito Joule. A principal vantagem desses fogões é a eficiência energética, que é substancialmente maior que a dos fogões convencionais.",
+  "alternativesIntroduction": "A corrente elétrica mencionada é induzida por",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Radiação."
+   },
+   {
+    "letter": "B",
+    "text": "Condução."
+   },
+   {
+    "letter": "C",
+    "text": "Campo elétrico variável."
+   },
+   {
+    "letter": "D",
+    "text": "Campo magnético variável."
+   },
+   {
+    "letter": "E",
+    "text": "Ressonância eletromagnética."
+   }
+  ]
+ },
+ {
+  "year": 2010,
+  "index": 21,
+  "discipline": "ciencias-humanas",
+  "context": "As ruínas do povoado de Canudos, no sertão norte da Bahia, além de significativas para a identidade cultural, dessa região, são úteis às investigações sobre a Guerra de Canudos e o modo de vida dos antigos revoltosos.",
+  "alternativesIntroduction": "Essas ruínas foram reconhecidas como patrimônio cultural material pelo Iphan (Instituto do Patrimônio Histórico e Artístico Nacional) porque reúnem um conjunto de",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Objetos arqueológicos e paisagísticos."
+   },
+   {
+    "letter": "B",
+    "text": "Acervos museológicos e bibliográficos."
+   },
+   {
+    "letter": "C",
+    "text": "Núcleos urbanos e etnográficos"
+   },
+   {
+    "letter": "D",
+    "text": "Práticas e representações de uma sociedade."
+   },
+   {
+    "letter": "E",
+    "text": "Expressões e técnicas de uma sociedade extinta."
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "index": 13,
+  "discipline": "ciencias-humanas",
+  "context": "Quando é meio-dia nos Estados Unidos, o Sol, todo mundo sabe, está se deitando na França. Bastaria ir à França num minuto para assistir ao pôr do sol.\n\nSAINT-EXUPÉRY, A. **O Pequeno Príncipe.** Rio de Janeiro: Agir, 1996.",
+  "alternativesIntroduction": "A diferença espacial citada é causada por qual característica física da Terra?",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Achatamento de suas regiões polares."
+   },
+   {
+    "letter": "B",
+    "text": "Movimento em torno de seu próprio eixo."
+   },
+   {
+    "letter": "C",
+    "text": "Arredondamento de sua forma geométrica."
+   },
+   {
+    "letter": "D",
+    "text": "Variação periódica de sua distância do Sol."
+   },
+   {
+    "letter": "E",
+    "text": "Inclinação em relação ao seu plano de órbita."
+   }
+  ]
+ },
+ {
+  "year": 2014,
+  "index": 14,
+  "discipline": "ciencias-humanas",
+  "context": "Uma norma só deve pretender validez quando todos os que possam ser concernidos por ela cheguem (ou possam chegar), enquanto participantes de um discurso prático, a um acordo quanto à validade dessa norma.\n\n_HABERMAS, J. Consciência moral e agir comunicativo. Rio de Janeiro: Tempo Brasileiro, 1989._",
+  "alternativesIntroduction": "Segundo Habermas, a validez de uma norma deve ser estabelecida pelo(a):",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Liberdade humana, que consagra a vontade."
+   },
+   {
+    "letter": "B",
+    "text": "Razão comunicativa, que requer um consenso."
+   },
+   {
+    "letter": "C",
+    "text": "Conhecimento filosófico, que expressa a verdade."
+   },
+   {
+    "letter": "D",
+    "text": "Técnica científica, que aumento o poder do homem."
+   },
+   {
+    "letter": "E",
+    "text": "Poder político, que se concentra no sistema partidário."
+   }
+  ]
+ },
+ {
+  "year": 2018,
+  "index": 79,
+  "discipline": "ciencias-humanas",
+  "context": "A quem não basta pouco, nada basta.\n\nEPICURO. **Os pensadores.** São Paulo: Abril Cultural, 1985.",
+  "alternativesIntroduction": "Remanescente do período helenístico, a máxima apresentada valoriza a seguinte virtude:",
+  "correctAlternative": "C",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Esperança, tida como confiança no porvir."
+   },
+   {
+    "letter": "B",
+    "text": "Justiça, interpretada como retidão de caráter."
+   },
+   {
+    "letter": "C",
+    "text": "Temperança, marcada pelo domínio da vontade."
+   },
+   {
+    "letter": "D",
+    "text": "Coragem, definida como fortitude na dificuldade."
+   },
+   {
+    "letter": "E",
+    "text": "Prudência, caracterizada pelo correto uso da razão."
+   }
+  ]
+ },
+ {
+  "year": 2019,
+  "index": 81,
+  "discipline": "ciencias-humanas",
+  "context": "A partir da segunda metade do século XVII, o número de escravos recém-chegados cresce no Rio e se estabiliza na Bahia. Nenhum lugar servia tão bem à recepção de escravos quanto o Rio de Janeiro.\n\n**FRANÇA, R. O tamanho real da escravidão. O Globo, 5 abr. 2015 (adaptado).**",
+  "alternativesIntroduction": "Na matéria, o jornalista informa uma mudança na dinâmica do tráfico atlântico que está relacionada à seguinte atividade:",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Coleta de drogas do sertão."
+   },
+   {
+    "letter": "B",
+    "text": "Extração de metais preciosos."
+   },
+   {
+    "letter": "C",
+    "text": "Adoção da pecuária extensiva."
+   },
+   {
+    "letter": "D",
+    "text": "Retirada de madeira do litoral."
+   },
+   {
+    "letter": "E",
+    "text": "Exploração da lavoura de tabaco."
+   }
+  ]
+ },
+ {
+  "year": 2020,
+  "index": 72,
+  "discipline": "ciencias-humanas",
+  "context": "Montaigne deu o nome para um novo gênero literário; foi dos primeiros a instituir na literatura moderna um espaço privado, o espaço do “eu”, do texto íntimo. Ele cria um novo processo de escrita filosófica, no qual hesitações, autocríticas, correções entram no próprio texto.\n\nCOELHO, M. **Montaigne**. São Paulo: Publifolha, 2001 (adaptado).",
+  "alternativesIntroduction": "O novo gênero de escrita aludido no texto é o(a)",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Confissão, que relata experiências de transformação."
+   },
+   {
+    "letter": "B",
+    "text": "Ensaio, que expõe concepções subjetivas de um tema."
+   },
+   {
+    "letter": "C",
+    "text": "Carta, que comunica informações para um conhecido."
+   },
+   {
+    "letter": "D",
+    "text": "Meditação, que propõe preparações para o conhecimento."
+   },
+   {
+    "letter": "E",
+    "text": "Diálogo, que discute assuntos com diferentes interlocutores."
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "index": 88,
+  "discipline": "ciencias-humanas",
+  "context": "Entretanto, nosso amigo Basso tem o ânimo alegre. Isso resulta da filosofia: estar alegre diante da morte, forte e contente qualquer que seja o estado do corpo, sem desfalecer, ainda que desfaleça.\n\n**Sêneca, L. Cartas morais. Lisboa: Calouste Gulbenkian, 1990.**",
+  "alternativesIntroduction": "O excerto refere-se a uma carta de Sêneca na qual se apresenta como um bem fundamental da filosofia promover a",
+  "correctAlternative": "E",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Valorização de disputas dialógicas"
+   },
+   {
+    "letter": "B",
+    "text": "Rejeição das convenções sociais"
+   },
+   {
+    "letter": "C",
+    "text": "Inspiração de natureza religiosa"
+   },
+   {
+    "letter": "D",
+    "text": "Exaltação do sofrimento"
+   },
+   {
+    "letter": "E",
+    "text": "Moderação das paixões"
+   }
+  ]
+ },
+ {
+  "year": 2009,
+  "index": 154,
+  "discipline": "matematica",
+  "context": "A rampa de um hospital tem na sua parte mais elevada uma altura de 2,2 metros. Um paciente ao caminhar sobre a rampa percebe que se deslocou 3,2 metros e alcançou uma altura de 0,8 metro.",
+  "alternativesIntroduction": "A distância em metros que o paciente ainda deve caminhar para atingir o ponto mais alto da rampa é",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "1,16 metros."
+   },
+   {
+    "letter": "B",
+    "text": "3,0 metros."
+   },
+   {
+    "letter": "C",
+    "text": "5,4 metros."
+   },
+   {
+    "letter": "D",
+    "text": "5,6 metros."
+   },
+   {
+    "letter": "E",
+    "text": "7,04 metros."
+   }
+  ]
+ },
+ {
+  "year": 2011,
+  "index": 143,
+  "discipline": "matematica",
+  "context": "Para uma atividade realizada no laboratório de Matemática, um aluno precisa construir uma maquete da quadra de esportes da escola que tem 28 m de comprimento por 12 m de largura. A maquete deverá ser construída na escala de 1 : 250.",
+  "alternativesIntroduction": "Que medidas de comprimento e largura, em cm, o aluno utilizará na construção da maquete?",
+  "correctAlternative": "C",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "4,8 e 11,2"
+   },
+   {
+    "letter": "B",
+    "text": "7,0 e 3,0"
+   },
+   {
+    "letter": "C",
+    "text": "11,2 e 4,8"
+   },
+   {
+    "letter": "D",
+    "text": "28,0 e 12,0"
+   },
+   {
+    "letter": "E",
+    "text": "30,0 e 70,0"
+   }
+  ]
+ },
+ {
+  "year": 2011,
+  "index": 162,
+  "discipline": "matematica",
+  "context": "O número mensal de passagens de uma determinada empresa aérea aumentou no ano passado nas seguintes condições: em janeiro foram vendidas 33 000 passagens; em fevereiro, 34 500; em março, 36 000. Esse padrão de crescimento se mantém para os meses subsequentes.",
+  "alternativesIntroduction": "Quantas passagens foram vendidas por essa empresa em julho do ano passado?",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "38 000"
+   },
+   {
+    "letter": "B",
+    "text": "40 500"
+   },
+   {
+    "letter": "C",
+    "text": "41 000"
+   },
+   {
+    "letter": "D",
+    "text": "42 000"
+   },
+   {
+    "letter": "E",
+    "text": "48 000"
+   }
+  ]
+ },
+ {
+  "year": 2011,
+  "index": 164,
+  "discipline": "matematica",
+  "context": "Muitas medidas podem ser tomadas em nossas casas visando à utilização racional de energia elétrica. Isso deve ser uma atitude diária de cidadania. Uma delas pode ser a redução do tempo no banho. Um chuveiro com potência de 4 800 W consome 4,8 kW por hora.",
+  "alternativesIntroduction": "Uma pessoa que toma dois banhos diariamente, de 10 minutos cada, consumirá, em sete dias, quantos kW?",
+  "correctAlternative": "D",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "0,8"
+   },
+   {
+    "letter": "B",
+    "text": "1,6"
+   },
+   {
+    "letter": "C",
+    "text": "5,6"
+   },
+   {
+    "letter": "D",
+    "text": "11,2"
+   },
+   {
+    "letter": "E",
+    "text": "33,6"
+   }
+  ]
+ },
+ {
+  "year": 2012,
+  "index": 164,
+  "discipline": "matematica",
+  "context": "Uma mãe recorreu à bula para verificar a dosagem de um remédio que precisava dar a seu filho. Na bula, recomendava-se a seguinte dosagem: 5 gotas para cada 2 kg de massa corporal a cada 8 horas.",
+  "alternativesIntroduction": "Se a mãe ministrou corretamente 30 gotas do remédio a seu filho a cada 8 horas, então a massa corporal dele é de",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "12 kg."
+   },
+   {
+    "letter": "B",
+    "text": "16 kg."
+   },
+   {
+    "letter": "C",
+    "text": "24 kg."
+   },
+   {
+    "letter": "D",
+    "text": "36 kg."
+   },
+   {
+    "letter": "E",
+    "text": "75 kg."
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "index": 150,
+  "discipline": "matematica",
+  "context": "Numa escola com 1 200 alunos foi realizada uma pesquisa sobre o conhecimento desses em duas línguas estrangeiras, inglês e espanhol.\n\nNessa pesquisa constatou-se que 600 alunos falam inglês, 500 falam espanhol e 300 não falam qualquer um desses idiomas.",
+  "alternativesIntroduction": "Escolhendo-se um aluno dessa escola ao acaso e sabendo-se que ele não fala inglês, qual a probabilidade de que esse aluno fale espanhol?",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "1/2"
+   },
+   {
+    "letter": "B",
+    "text": "5/8"
+   },
+   {
+    "letter": "C",
+    "text": "1/4"
+   },
+   {
+    "letter": "D",
+    "text": "5/6"
+   },
+   {
+    "letter": "E",
+    "text": "5/14"
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "index": 159,
+  "discipline": "matematica",
+  "context": "Para se construir um contrapiso, é comum, na constituição do concreto, se utilizar cimento, areia e brita, na seguinte proporção: 1 parte de cimento, 4 partes de areia e 2 partes de brita. Para construir o contrapiso de uma garagem, uma construtora encomendou um caminhão betoneira com 14 m³ de concreto.",
+  "alternativesIntroduction": "Qual é o volume de cimento, em m³, na carga de concreto trazido pela betoneira?",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "1,75"
+   },
+   {
+    "letter": "B",
+    "text": "2,00"
+   },
+   {
+    "letter": "C",
+    "text": "2,33"
+   },
+   {
+    "letter": "D",
+    "text": "4,00"
+   },
+   {
+    "letter": "E",
+    "text": "8,00"
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "index": 167,
+  "discipline": "matematica",
+  "context": "Suponha que uma peça, quando moldada em argila, possuía uma base retangular cujos lados mediam 30 cm e 15 cm. Após o cozimento, esses lados foram reduzidos em 20%.",
+  "alternativesIntroduction": "Em relação à área original, a área da base dessa peça, após o cozimento, ficou reduzida em",
+  "correctAlternative": "C",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "4%"
+   },
+   {
+    "letter": "B",
+    "text": "20%"
+   },
+   {
+    "letter": "C",
+    "text": "36%"
+   },
+   {
+    "letter": "D",
+    "text": "64%"
+   },
+   {
+    "letter": "E",
+    "text": "96%"
+   }
+  ]
+ },
+ {
+  "year": 2013,
+  "index": 173,
+  "discipline": "matematica",
+  "context": "O ciclo de atividade magnética do Sol tem um período de 11 anos. O início do primeiro ciclo registrado se deu no começo de 1755 e se estendeu até o final de 1765. Desde então, todos os ciclos de atividade magnética do Sol têm sido registrados.",
+  "alternativesIntroduction": "No ano de 2101, o Sol estará no ciclo de atividade magnética de número",
+  "correctAlternative": "A",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "32"
+   },
+   {
+    "letter": "B",
+    "text": "34"
+   },
+   {
+    "letter": "C",
+    "text": "33"
+   },
+   {
+    "letter": "D",
+    "text": "35"
+   },
+   {
+    "letter": "E",
+    "text": "31"
+   }
+  ]
+ },
+ {
+  "year": 2016,
+  "index": 154,
+  "discipline": "matematica",
+  "context": "• Marca A: 2 g de fibras a cada 50 g de pão;\n• Marca B: 5 g de fibras a cada 40 g de pão;\n• Marca C: 5 g de fibras a cada 100 g de pão;\n• Marca D: 6 g de fibras a cada 90 g de pão;\n• Marca E: 7 g de fibras a cada 70 g de pão.\n\nRecomenda-se a ingestão do pão que possui a maior concentração de fibras.",
+  "alternativesIntroduction": "A marca a ser escolhida é",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "A"
+   },
+   {
+    "letter": "B",
+    "text": "B"
+   },
+   {
+    "letter": "C",
+    "text": "C"
+   },
+   {
+    "letter": "D",
+    "text": "D"
+   },
+   {
+    "letter": "E",
+    "text": "E"
+   }
+  ]
+ },
+ {
+  "year": 2017,
+  "index": 146,
+  "discipline": "matematica",
+  "context": "Em um teleférico turístico, bondinhos saem de estações ao nível do mar e do topo de uma montanha. A travessia dura 1,5 minuto e ambos os bondinhos se deslocam à mesma velocidade. Quarenta segundos após o bondinho A partir da estação ao nível do mar, ele cruza com o bondinho B, que havia saído do topo da montanha.",
+  "alternativesIntroduction": "Quantos segundos após a partida do bondinho B partiu o bondinho A?",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "5."
+   },
+   {
+    "letter": "B",
+    "text": "10."
+   },
+   {
+    "letter": "C",
+    "text": "15."
+   },
+   {
+    "letter": "D",
+    "text": "20."
+   },
+   {
+    "letter": "E",
+    "text": "25."
+   }
+  ]
+ },
+ {
+  "year": 2022,
+  "index": 164,
+  "discipline": "matematica",
+  "context": "Um borrifador de atuação automática libera, a cada acionamento, uma mesma quantidade de inseticida. O recipiente desse produto, quando cheio, contém 360 mL de inseticida, que duram 60 dias se o borrifador permanecer ligado ininterruptamente e for acionado a cada 48 minutos.",
+  "alternativesIntroduction": "A quantidade de inseticida que é liberada a cada acionamento do borrifador, em mililitro, é",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "0,125."
+   },
+   {
+    "letter": "B",
+    "text": "0,200."
+   },
+   {
+    "letter": "C",
+    "text": "4,800."
+   },
+   {
+    "letter": "D",
+    "text": "6,000."
+   },
+   {
+    "letter": "E",
+    "text": "12,000."
+   }
+  ]
+ },
+ {
+  "year": 2016,
+  "index": 135,
+  "discipline": "linguagens",
+  "context": "**L.J.C.**\n– 5 tiros?\n– É.\n– Brincando de pegador?\n– É. O PM pensou que…\n– Hoje?\n– Cedinho.\n\nCOELHO, M. In: FREIRE, M. (Org.). **Os cem menores contos brasileiros do século**. São Paulo: Ateliê Editorial, 2004.",
+  "alternativesIntroduction": "Os sinais de pontuação são elementos com importantes funções para a progressão temática. Nesse miniconto, as reticências foram utilizadas para indicar",
+  "correctAlternative": "B",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Uma fala hesitante."
+   },
+   {
+    "letter": "B",
+    "text": "Uma informação implícita."
+   },
+   {
+    "letter": "C",
+    "text": "Uma situação incoerente."
+   },
+   {
+    "letter": "D",
+    "text": "A eliminação de uma ideia."
+   },
+   {
+    "letter": "E",
+    "text": "A interrupção de uma ação."
+   }
+  ]
+ }
+]

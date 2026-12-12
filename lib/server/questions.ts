@@ -1,3 +1,4 @@
+import { duelQuestions } from '../questions/duel';
 import { fetchEnemYear, KNOWN_YEARS } from '../questions/enem';
 import { LOCAL_QUESTIONS } from '../questions/local';
 import { sample, sampleEvenly } from '../questions/sample';
@@ -11,6 +12,7 @@ export type SourceRequest =
       area: EnemArea | 'todas';
       count: number;
     }
+  | { source: 'duelo'; area: EnemArea | 'todas'; count: number }
   | { source: 'opentdb'; count: number }
   | { source: 'local'; count: number };
 
@@ -39,6 +41,9 @@ export async function loadQuestions(req: SourceRequest): Promise<QuestionSet> {
   const count = Math.max(1, Math.min(90, Math.floor(req.count)));
   if (req.source === 'local')
     return { questions: sample(LOCAL_QUESTIONS, count), notice: null };
+
+  if (req.source === 'duelo')
+    return { questions: duelQuestions(req.area, count), notice: null };
 
   if (req.source === 'opentdb') {
     try {

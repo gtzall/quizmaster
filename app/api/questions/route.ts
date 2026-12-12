@@ -11,6 +11,10 @@ export async function GET(req: Request) {
   let request: SourceRequest;
   if (source === 'opentdb' || source === 'local') {
     request = { source, count };
+  } else if (source === 'duelo') {
+    const area = p.get('area') ?? 'todas';
+    if (area !== 'todas' && !isEnemArea(area)) return fail('Área inválida.', 400);
+    request = { source, area, count };
   } else if (source === 'enem') {
     const yearParam = p.get('year') ?? 'any';
     const year = yearParam === 'any' ? 'any' : Number(yearParam);

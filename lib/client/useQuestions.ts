@@ -5,6 +5,7 @@ import type { Question } from '../questions/types';
 
 export type QuestionQuery =
   | { source: 'enem'; year: number | 'any'; area: string; count: number }
+  | { source: 'duelo'; area: string; count: number }
   | { source: 'opentdb' | 'local'; count: number };
 
 type State =
@@ -15,10 +16,8 @@ type State =
 
 export function toSearch(q: QuestionQuery): string {
   const p = new URLSearchParams({ source: q.source, count: String(q.count) });
-  if (q.source === 'enem') {
-    p.set('year', String(q.year));
-    p.set('area', q.area);
-  }
+  if (q.source === 'enem') p.set('year', String(q.year));
+  if ('area' in q) p.set('area', q.area);
   return p.toString();
 }
 
