@@ -1,9 +1,10 @@
-import { clientIp, createUser, rateLimited, startSession, toPublic } from '@/lib/server/auth';
+import { createUser, startSession, toPublic } from '@/lib/server/auth';
 import { fail, json, readBody } from '@/lib/server/http';
+import { clientIp, overLimit } from '@/lib/server/limits';
 import { signupSchema } from '@/lib/validation';
 
 export async function POST(req: Request) {
-  if (rateLimited(`signup:${clientIp(req)}`, 10, 60 * 60_000)) return fail('Muitas contas criadas daqui. Tente mais tarde.', 429);
+  if (overLimit(`signup:${clientIp(req)}`, 30, 60 * 60_000)) return fail('Muitas contas criadas daqui. Tente mais tarde.', 429);
   const body = await readBody(req, signupSchema);
   if (!body.ok) return body.res;
   const user = await createUser(body.data.name, body.data.email, body.data.password);

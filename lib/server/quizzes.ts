@@ -10,6 +10,8 @@ export interface QuizRecord extends QuizInput {
   ownerId: string;
   ownerName: string;
   status: ModerationStatus;
+  /** Set by a rejection and cleared only by an approval, so editing cannot bring it back. */
+  blocked?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -55,13 +57,13 @@ export async function getQuiz(id: string): Promise<QuizRecord | null> {
   return isQuizId(id) ? getJSON<QuizRecord>(quizKey(id)) : null;
 }
 
-/** Who may open a quiz: owner and admin always; others only by link or approved public. */
+/** Owner and admin always; others when it is shared and moderation has not turned it down. */
 export function canView(
   q: QuizRecord,
   viewer: { userId: string | null; admin: boolean }
 ): boolean {
   if (viewer.admin || q.ownerId === viewer.userId) return true;
-  return q.visibility !== 'private';
+  return q.visibility !== 'private' && !q.blocked && q.status !== 'rejected';
 }
 
 async function syncModeration(q: QuizRecord): Promise<void> {
@@ -86,6 +88,7 @@ export async function saveQuiz(
     ownerId: owner.id,
     ownerName: owner.name,
     status,
+    blocked: existing?.blocked || existing?.status === 'rejected',
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
   };
@@ -106,7 +109,7 @@ export async function setStatus(
   q: QuizRecord,
   status: 'approved' | 'rejected'
 ): Promise<QuizRecord> {
-  const next = { ...q, status };
+  const next = { ...q, status, blocked: status === 'rejected' };
   await putJSON(quizKey(q.id), next);
   await syncModeration(next);
   return next;

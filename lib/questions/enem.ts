@@ -37,7 +37,7 @@ export function safeImageUrl(v: unknown): string | null {
   if (!s) return null;
   try {
     const url = new URL(s);
-    return url.protocol === 'https:' && url.hostname.endsWith('enem.dev')
+    return url.protocol === 'https:' && /(^|\.)enem\.dev$/.test(url.hostname)
       ? url.href
       : null;
   } catch {

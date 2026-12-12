@@ -49,7 +49,12 @@ export default async function QuizPage({ params }: Props) {
             <ShareBox url={`${SITE_URL}/quizzes/${quiz.id}`} />
           )}
           {quiz.status === 'pending' && <p className='muted'>Aguardando moderação para entrar na lista pública.</p>}
-          {quiz.status === 'rejected' && <p className='form-error'>A moderação não aprovou este quiz para a lista pública. O link continua funcionando.</p>}
+          {(quiz.blocked || quiz.status === 'rejected') && (
+            <p className='form-error'>
+              A moderação não aprovou este quiz, então só você consegue abrir. Edite, deixe como &quot;Lista pública&quot; e salve para pedir outra
+              revisão.
+            </p>
+          )}
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Link className='btn btn-small' href={`/quizzes/${quiz.id}/editar`}>
               Editar

@@ -85,6 +85,8 @@ export async function verifyPassword(
 }
 
 export interface SessionPayload {
+  /** Id of the session record, so logout can revoke it. */
+  sid: string;
   sub: string;
   role: 'user' | 'admin';
   exp: number;
@@ -118,13 +120,15 @@ export function verifySession(
       Buffer.from(body, 'base64url').toString('utf8')
     ) as Partial<SessionPayload>;
     if (
+      typeof p.sid !== 'string' ||
+      !/^[A-Za-z0-9_-]{16,64}$/.test(p.sid) ||
       typeof p.sub !== 'string' ||
       (p.role !== 'user' && p.role !== 'admin') ||
       typeof p.exp !== 'number'
     )
       return null;
     if (p.exp * 1000 < now) return null;
-    return { sub: p.sub, role: p.role, exp: p.exp };
+    return { sid: p.sid, sub: p.sub, role: p.role, exp: p.exp };
   } catch {
     return null;
   }

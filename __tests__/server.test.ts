@@ -1,9 +1,22 @@
+const jar = new Map<string, string>();
+jest.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (k: string) => (jar.has(k) ? { value: jar.get(k) } : undefined),
+    set: (k: string, v: string) => void jar.set(k, v),
+    delete: (k: string) => void jar.delete(k),
+  }),
+}));
+
 import { mkdtempSync, readFileSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { decrypt, encrypt, hashPassword, signSession, verifyPassword, verifySession } from '@/lib/server/crypto';
 import { del, getJSON, list, putJSON } from '@/lib/server/store';
-import { adminExists, checkAdminLogin, checkLogin, createAdmin, createUser } from '@/lib/server/auth';
+import { ADMIN_COOKIE, adminExists, checkAdminLogin, checkLogin, createAdmin, createUser, currentUser, endSession, isAdmin, startSession, USER_COOKIE } from '@/lib/server/auth';
+import { clientIp, loginOk, takeTurn } from '@/lib/server/limits';
+import { POST as login } from '@/app/api/auth/login/route';
+import { POST as adminLogin } from '@/app/api/admin/login/route';
+import { GET as readQuiz } from '@/app/api/quizzes/[id]/route';
 import { canView, saveQuiz, getQuiz, listApproved, listPending, setStatus } from '@/lib/server/quizzes';
 
 let dir: string;
@@ -49,10 +62,11 @@ describe('auth', () => {
     expect(await verifyPassword('wrong', h1)).toBe(false);
   });
   it('signs sessions and rejects forged or expired ones', () => {
+    const sid = 's'.repeat(32);
     const exp = Math.floor(Date.now() / 1000) + 60;
-    const t = signSession({ sub: 'u1', role: 'user', exp });
-    expect(verifySession(t)).toEqual({ sub: 'u1', role: 'user', exp });
-    const forged = Buffer.from(JSON.stringify({ sub: 'u1', role: 'admin', exp })).toString('base64url') + '.' + t.split('.')[1];
+    const t = signSession({ sid, sub: 'u1', role: 'user', exp });
+    expect(verifySession(t)).toEqual({ sid, sub: 'u1', role: 'user', exp });
+    const forged = Buffer.from(JSON.stringify({ sid, sub: 'u1', role: 'admin', exp })).toString('base64url') + '.' + t.split('.')[1];
     expect(verifySession(forged)).toBeNull();
     expect(verifySession(t, (exp + 1) * 1000)).toBeNull();
     expect(verifySession('garbage')).toBeNull();
@@ -73,6 +87,65 @@ describe('auth', () => {
     expect(await createAdmin('intruso', 'outra-senha-longa')).toBe(false);
     expect(await checkAdminLogin('gustavo', 'uma-senha-longa')).toBe(true);
     expect(await checkAdminLogin('intruso', 'outra-senha-longa')).toBe(false);
+  });
+});
+
+const post = (body: unknown, headers: Record<string, string> = {}) =>
+  new Request('http://localhost/api', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+
+describe('login throttle', () => {
+  it('lets the owner in after a burst of wrong passwords', async () => {
+    await createUser('Bia', 'bia@example.com', 'senha-da-bia');
+    for (let i = 0; i < 9; i++) expect((await login(post({ email: 'bia@example.com', password: 'nope' + i }))).status).toBe(401);
+    expect((await login(post({ email: 'bia@example.com', password: 'senha-da-bia' }))).status).toBe(200);
+  }, 15_000);
+
+  it('never blocks the admin for logging in correctly', async () => {
+    for (let i = 0; i < 8; i++) expect((await adminLogin(post({ username: 'gustavo', password: 'uma-senha-longa' }))).status).toBe(200);
+  }, 15_000);
+
+  it('slows guessing down until it answers 429, also in parallel', () => {
+    const turns = Array.from({ length: 40 }, () => takeTurn('flood', 8));
+    expect(turns.filter(t => t.ok).length).toBeLessThan(18);
+    expect(turns[39].ok).toBe(false);
+    loginOk('flood');
+    expect(takeTurn('flood', 8)).toEqual({ ok: true, waitMs: 0 });
+  });
+
+  it('ignores a forwarded address the client can write', () => {
+    const spoofed = post({}, { 'x-forwarded-for': '10.0.0.9' });
+    expect(clientIp(spoofed)).toBe('local');
+    process.env.VERCEL = '1';
+    expect(clientIp(spoofed)).toBe('local');
+    expect(clientIp(post({}, { 'x-vercel-forwarded-for': '203.0.113.7', 'x-forwarded-for': '10.0.0.9' }))).toBe('203.0.113.7');
+    delete process.env.VERCEL;
+  });
+});
+
+describe('sessions', () => {
+  it('stop working at logout, even for a copied cookie', async () => {
+    const u = await createUser('Caio', 'caio@example.com', 'senha-do-caio');
+    if (u === 'taken') throw new Error('unexpected');
+    await startSession(u.id, 'user');
+    const copied = jar.get(USER_COOKIE)!;
+    expect((await currentUser())?.id).toBe(u.id);
+    await endSession('user');
+    jar.set(USER_COOKIE, copied);
+    expect(await currentUser()).toBeNull();
+  });
+
+  it('tie the admin to the admin record', async () => {
+    await startSession('admin', 'admin');
+    expect(await isAdmin()).toBe(true);
+    const record = await getJSON<object>('admin/account.json');
+    await putJSON('admin/account.json', { ...record, createdAt: '2020-01-01T00:00:00.000Z' });
+    expect(await isAdmin()).toBe(false);
+    await putJSON('admin/account.json', record);
+    // A user token in the admin cookie gets nothing.
+    await startSession('someone-else', 'user');
+    jar.set(ADMIN_COOKIE, jar.get(USER_COOKIE)!);
+    expect(await isAdmin()).toBe(false);
+    jar.clear();
   });
 });
 
@@ -98,5 +171,19 @@ describe('quizzes', () => {
     // Editing sends it back to the queue.
     await saveQuiz({ ...input, visibility: 'public', title: 'Novo título' }, { id: 'owner1', name: 'Ana' }, (await getQuiz(q.id))!);
     expect(await listApproved()).toHaveLength(0);
+  });
+  it('closes a rejected quiz to strangers until it is approved', async () => {
+    const owner = { id: 'owner2', name: 'Davi' };
+    const q = await setStatus(await saveQuiz({ ...input, visibility: 'public' }, owner), 'rejected');
+    const stranger = { userId: 'someone', admin: false };
+    expect(canView(q, stranger)).toBe(false);
+    expect((await readQuiz(new Request('http://localhost'), { params: Promise.resolve({ id: q.id }) })).status).toBe(404);
+    expect(canView(q, { userId: 'owner2', admin: false })).toBe(true);
+    // Saving it again, as link-only or public, does not reopen it.
+    const asLink = await saveQuiz({ ...input, visibility: 'link' }, owner, q);
+    expect(canView(asLink, stranger)).toBe(false);
+    const again = await saveQuiz({ ...input, visibility: 'public' }, owner, asLink);
+    expect(canView(again, stranger)).toBe(false);
+    expect(canView(await setStatus(again, 'approved'), stranger)).toBe(true);
   });
 });

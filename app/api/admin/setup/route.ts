@@ -1,9 +1,10 @@
-import { adminExists, clientIp, createAdmin, rateLimited, startSession } from '@/lib/server/auth';
+import { adminExists, createAdmin, startSession } from '@/lib/server/auth';
 import { fail, json, readBody } from '@/lib/server/http';
+import { clientIp, overLimit } from '@/lib/server/limits';
 import { adminSchema } from '@/lib/validation';
 
 export async function POST(req: Request) {
-  if (rateLimited(`admin-setup:${clientIp(req)}`, 5)) return fail('Muitas tentativas.', 429);
+  if (overLimit(`admin-setup:${clientIp(req)}`, 20, 15 * 60_000)) return fail('Muitas tentativas.', 429);
   if (await adminExists()) return fail('O administrador já foi criado.', 403);
   const body = await readBody(req, adminSchema);
   if (!body.ok) return body.res;
