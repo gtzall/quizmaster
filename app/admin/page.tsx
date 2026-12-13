@@ -2,13 +2,11 @@ import { AdminAuth } from '@/components/admin/AdminAuth';
 import { ModerationPanel } from '@/components/admin/ModerationPanel';
 import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { adminExists, isAdmin } from '@/lib/server/auth';
+import { pageMeta } from '@/lib/site';
 import { listApproved, listPending } from '@/lib/server/quizzes';
 
 export const metadata = {
-  title: 'Moderação',
-  description: 'Área restrita: revisão dos quizzes enviados para a lista pública.',
-  alternates: { canonical: '/admin' },
-  openGraph: { title: 'Moderação', description: 'Área restrita do QuizMaster.', url: '/admin' },
+  ...pageMeta('Moderação', 'Área restrita: revisão dos quizzes enviados para a lista pública.', '/admin'),
   robots: { index: false, follow: false },
 };
 export const dynamic = 'force-dynamic';
