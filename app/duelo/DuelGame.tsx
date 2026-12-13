@@ -3,17 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { QuestionView } from '@/components/quiz/QuestionView';
 import { ResultSheet } from '@/components/quiz/ResultSheet';
+import { Rolling } from '@/components/quiz/Rolling';
 import { useAccount } from '@/lib/client/account';
-import {
-  BOT_PROFILES,
-  botMove,
-  duelOutcome,
-  ROUND_MS,
-  roundPoints,
-  type BotMove,
-  type Difficulty,
-} from '@/lib/game/bot';
+import { BOT_PROFILES, botMove, duelOutcome, roundLimit, roundPoints, type BotMove, type Difficulty } from '@/lib/game/bot';
 import type { Question } from '@/lib/questions/types';
+import { RobotFace, type Mood } from './RobotFace';
 import s from './duel.module.css';
 
 interface RoundResult {
@@ -29,25 +23,19 @@ interface Props {
   difficulty: Difficulty;
   label: string;
   notice: string | null;
+  /** The cover is still closed: the first round waits. */
+  waiting: boolean;
+  onAgain: () => void;
   onExit: () => void;
 }
 
-const seconds = (ms: number) =>
-  (ms / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+const seconds = (ms: number) => (ms / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
-export function DuelGame({
-  questions,
-  difficulty,
-  label,
-  notice,
-  onExit,
-}: Props) {
+export function DuelGame({ questions, difficulty, label, notice, waiting, onAgain, onExit }: Props) {
   const { record, user } = useAccount();
   const bot = BOT_PROFILES[difficulty];
   // Every bot move is decided before the first round, so it never reacts to the player.
-  const [moves] = useState(() =>
-    questions.map(q => botMove(q, difficulty, Math.random))
-  );
+  const [moves] = useState(() => questions.map(q => botMove(q, difficulty, Math.random, roundLimit(q))));
   const [round, setRound] = useState(0);
   const [results, setResults] = useState<RoundResult[]>([]);
   const [elapsed, setElapsed] = useState(0);
@@ -55,68 +43,52 @@ export function DuelGame({
   const roundStart = useRef(0);
   const saved = useRef(false);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, []);
-
   const q = questions[round];
+  const limit = roundLimit(q);
   const current = results[round];
   const revealed = !!current;
 
   useEffect(() => {
-    if (revealed || done) return;
+    if (revealed || done || waiting) return;
+    window.scrollTo({ top: 0 });
     roundStart.current = performance.now();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- new round resets its clock
     setElapsed(0);
-    const id = window.setInterval(
-      () => setElapsed(performance.now() - roundStart.current),
-      100
-    );
+    const id = window.setInterval(() => setElapsed(performance.now() - roundStart.current), 100);
     return () => window.clearInterval(id);
-  }, [round, revealed, done]);
+  }, [round, revealed, done, waiting]);
 
   const lock = useCallback(
     (choice: number | null) => {
-      if (results[round]) return;
-      const timeMs =
-        choice === null
-          ? ROUND_MS
-          : Math.min(ROUND_MS, performance.now() - roundStart.current);
+      if (results[round] || waiting) return;
+      const timeMs = choice === null ? limit : Math.min(limit, performance.now() - roundStart.current);
       const m = moves[round];
       setResults(r => [
         ...r,
         {
           choice,
           timeMs,
-          points: roundPoints(choice === questions[round].correct, timeMs),
+          points: roundPoints(choice === questions[round].correct, timeMs, limit),
           bot: m,
-          botPoints: roundPoints(m.correct, m.timeMs),
+          botPoints: roundPoints(m.correct, m.timeMs, limit),
         },
       ]);
     },
-    [moves, questions, results, round]
+    [limit, moves, questions, results, round, waiting]
   );
 
   useEffect(() => {
-    if (!revealed && !done && elapsed >= ROUND_MS) lock(null);
-  }, [elapsed, revealed, done, lock]);
+    if (!revealed && !done && elapsed >= limit) lock(null);
+  }, [elapsed, limit, revealed, done, lock]);
 
-  const totals = useMemo(
-    () =>
-      results.reduce(
-        (t, r) => ({ you: t.you + r.points, bot: t.bot + r.botPoints }),
-        { you: 0, bot: 0 }
-      ),
-    [results]
-  );
+  const totals = useMemo(() => results.reduce((t, r) => ({ you: t.you + r.points, bot: t.bot + r.botPoints }), { you: 0, bot: 0 }), [results]);
 
   const finish = useCallback(() => {
     setDone(true);
+    window.scrollTo({ top: 0 });
     if (saved.current) return;
     saved.current = true;
-    const correct = results.filter(
-      (r, i) => r.choice === questions[i].correct
-    ).length;
+    const correct = results.filter((r, i) => r.choice === questions[i].correct).length;
     void record({
       mode: 'duelo',
       label: `Duelo contra ${bot.name} (${bot.label}), ${label}`,
@@ -127,10 +99,11 @@ export function DuelGame({
     });
   }, [bot.label, bot.name, label, questions, record, results, totals]);
 
-  const next = useCallback(
-    () => (round === questions.length - 1 ? finish() : setRound(r => r + 1)),
-    [finish, questions.length, round]
-  );
+  const next = useCallback(() => {
+    if (round === questions.length - 1) return finish();
+    setElapsed(0);
+    setRound(r => r + 1);
+  }, [finish, questions.length, round]);
 
   useEffect(() => {
     if (!revealed || done) return;
@@ -143,177 +116,89 @@ export function DuelGame({
 
   if (done) {
     const outcome = duelOutcome(totals.you, totals.bot);
-    const correct = results.filter(
-      (r, i) => r.choice === questions[i].correct
-    ).length;
     return (
       <ResultSheet
-        title={
-          outcome === 'win'
-            ? `Você venceu ${bot.name}.`
-            : outcome === 'loss'
-              ? `${bot.name} levou essa.`
-              : 'Empate.'
-        }
-        correct={correct}
+        title={outcome === 'win' ? `Você venceu ${bot.name}!` : outcome === 'loss' ? `${bot.name} levou essa.` : 'Deu empate.'}
+        questions={questions}
+        answers={results.map(r => r.choice)}
         total={questions.length}
         saved={user ? 'account' : 'local'}
         actions={
-          <button className='btn btn-pen' onClick={onExit}>
-            Novo duelo
-          </button>
+          <>
+            <button className='btn' onClick={onAgain}>
+              Revanche
+            </button>
+            <button className='btn btn-ghost' onClick={onExit}>
+              Trocar de robô
+            </button>
+          </>
         }
       >
-        <p style={{ marginTop: 18, fontSize: 20 }}>
-          Placar final: <strong>você {totals.you}</strong> x{' '}
-          <strong>
-            {bot.name} {totals.bot}
-          </strong>
-          . {bot.name} acertou {results.filter(r => r.bot.correct).length} de{' '}
-          {questions.length}.
+        <p className={s.final}>
+          <span>Você</span>
+          <strong>{totals.you}</strong>
+          <strong>{totals.bot}</strong>
+          <span>
+            {bot.name}, com {results.filter(r => r.bot.correct).length} de {questions.length}
+          </span>
         </p>
       </ResultSheet>
     );
   }
 
   const botAnswered = revealed || elapsed >= moves[round].timeMs;
-  const hit = revealed && current.choice === q.correct;
-  const dots = (who: 'you' | 'bot') =>
-    questions.map((item, i) => {
-      const r = results[i];
-      const ok = r
-        ? who === 'you'
-          ? r.choice === item.correct
-          : r.bot.correct
-        : null;
-      return (
-        <span
-          key={item.id}
-          className={s.dot}
-          data-r={ok === null ? undefined : ok ? 'hit' : 'miss'}
-        />
-      );
-    });
+  const mood: Mood = revealed ? (current.bot.correct ? 'acertou' : 'errou') : botAnswered ? 'marcou' : 'pensa';
+  const left = revealed ? 1 - current.timeMs / limit : Math.max(0, 1 - elapsed / limit);
+  const secondsLeft = Math.max(0, Math.ceil((limit - elapsed) / 1000));
 
   return (
     <div>
       {notice && <p className='notice'>{notice}</p>}
       <div className={s.sticky}>
-      <div className={s.board} aria-label='Placar'>
-        <div className={s.side}>
-          <span className={s.name}>Você</span>
-          <strong
-            key={`y${totals.you}`}
-            className={`${s.points} ${totals.you ? s.bump : ''}`}
-          >
-            {totals.you}
-          </strong>
-          <span className={s.dots} aria-hidden='true'>
-            {dots('you')}
-          </span>
+        <div className={s.board}>
+          <div className={s.side}>
+            <span>Você</span>
+            <strong className={s.points}>
+              <Rolling value={totals.you} />
+            </strong>
+          </div>
+          <div className={s.clock} role='timer' aria-live='off'>
+            {revealed ? '' : `${secondsLeft} s`}
+          </div>
+          <div className={`${s.side} ${s.them}`}>
+            <strong className={s.points}>
+              <Rolling value={totals.bot} />
+            </strong>
+            <span>{bot.name}</span>
+            <span className={s.face} data-mood={mood}>
+              <RobotFace who={difficulty} mood={mood} size={50} />
+            </span>
+          </div>
         </div>
-        <div className={s.vs} aria-hidden='true'>
-          x
-        </div>
-        <div className={s.side}>
-          <span className={s.name}>
-            {bot.name}, robô {bot.label.toLowerCase()}
-          </span>
-          <strong
-            key={`b${totals.bot}`}
-            className={`${s.points} ${totals.bot ? s.bump : ''}`}
-          >
-            {totals.bot}
-          </strong>
-          <span className={s.dots} aria-hidden='true'>
-            {dots('bot')}
-          </span>
+        {/* The time left is a pencil being used up. */}
+        <div className={s.track} aria-hidden='true'>
+          <span className={s.pencil} style={{ transform: `translateX(${(left - 1) * 100}%)` }} />
         </div>
       </div>
       <p className='sr-only' aria-live='polite'>
-        {revealed
-          ? `Rodada ${round + 1}: você ${current.points} pontos, ${bot.name} ${current.botPoints}. Placar ${totals.you} a ${totals.bot}.`
-          : ''}
+        {revealed ? `Rodada ${round + 1}: você fez ${current.points} pontos, ${bot.name} ${current.botPoints}. Placar ${totals.you} a ${totals.bot}.` : ''}
       </p>
 
-      <div className={s.timer} aria-hidden='true'>
-        <span
-          style={{
-            transform: `scaleX(${revealed ? 1 - current.timeMs / ROUND_MS : Math.max(0, 1 - elapsed / ROUND_MS)})`,
-          }}
-        />
-      </div>
-      <div className={s.status}>
-        <span>
-          Rodada {round + 1} de {questions.length}
-          {!revealed && (
-            <>, {Math.max(0, Math.ceil((ROUND_MS - elapsed) / 1000))} s</>
-          )}
-        </span>
-        {botAnswered ? (
-          <span className={s.botDone}>{bot.name} já marcou a resposta</span>
-        ) : (
-          <span className={s.thinking}>{bot.name} está pensando</span>
-        )}
-      </div>
-      </div>
-
-      <div
-        key={round}
-        className={`sheet ${s.round} ${revealed && !hit ? s.miss : ''}`}
-      >
+      <div key={round} className='sheet'>
+        <QuestionView question={q} index={round} total={questions.length} selected={current?.choice ?? null} reveal={revealed} onSelect={lock} />
         {revealed && (
-          <span
-            className={`${s.float} ${hit ? '' : s.floatMiss}`}
-            aria-hidden='true'
-          >
-            {hit
-              ? `+${current.points}`
-              : current.choice === null
-                ? 'tempo!'
-                : '+0'}
-          </span>
-        )}
-        <QuestionView
-          question={q}
-          index={round}
-          total={questions.length}
-          selected={current?.choice ?? null}
-          reveal={revealed}
-          onSelect={lock}
-        />
-        {revealed && (
-          <>
-            <div className={s.reveal}>
-              <div>
-                <strong>Você:</strong>{' '}
-                {current.choice === null
-                  ? 'não respondeu a tempo'
-                  : `${q.alternatives[current.choice].letter} em ${seconds(current.timeMs)} s`}
-                , {current.points} pontos
-              </div>
-              <div>
-                <strong>{bot.name}:</strong>{' '}
-                {q.alternatives[current.bot.choice].letter} em{' '}
-                {seconds(current.bot.timeMs)} s,{' '}
-                {current.bot.correct ? 'acertou' : 'errou'}, {current.botPoints}{' '}
-                pontos
-              </div>
-            </div>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'flex-end',
-                marginTop: 20,
-              }}
-            >
-              <button className='btn btn-pen' onClick={next} autoFocus>
-                {round === questions.length - 1
-                  ? 'Ver o placar final'
-                  : 'Próxima rodada'}
-              </button>
-            </div>
-          </>
+          <div className={s.after}>
+            <p>
+              <strong>Você</strong> {current.choice === null ? 'deixou o tempo acabar' : `marcou ${q.alternatives[current.choice].letter} em ${seconds(current.timeMs)} s`}:{' '}
+              {current.points} pontos.
+            </p>
+            <p>
+              <strong>{bot.name}</strong> marcou {q.alternatives[current.bot.choice].letter} em {seconds(current.bot.timeMs)} s: {current.botPoints} pontos.
+            </p>
+            <button className='btn' onClick={next} autoFocus>
+              {round === questions.length - 1 ? 'Ver a correção' : 'Próxima rodada'}
+            </button>
+          </div>
         )}
       </div>
     </div>

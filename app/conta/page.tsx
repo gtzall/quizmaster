@@ -9,7 +9,7 @@ export const metadata = { ...pageMeta('Sua conta', 'Histórico, acerto por área
 export default async function ContaPage() {
   const user = await currentUser();
   return (
-    <Booklet wide>
+    <Booklet>
       <BookletHead
         title={user ? 'Boletim' : 'Seu progresso'}
         fields={[

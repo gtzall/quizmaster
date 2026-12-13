@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { ViewTransition, type ReactNode } from 'react';
+import { Bubble } from '@/components/quiz/Bubble';
 
 export interface BookletField {
   label: string;
@@ -6,24 +7,36 @@ export interface BookletField {
   full?: boolean;
 }
 
-/** The cover strip of an exam booklet: a title and ruled form fields. */
-export function BookletHead({ title, fields }: { title: ReactNode; fields: BookletField[] }) {
+/**
+ * The cover strip of a booklet page: a big title and ruled form fields. `letter`
+ * is the alternative picked on the home page; its bubble travels here.
+ */
+export function BookletHead({ title, letter, long = false, fields = [] }: { title: ReactNode; letter?: string; long?: boolean; fields?: BookletField[] }) {
   return (
     <header className='booklet-head'>
-      <h1>{title}</h1>
-      <dl className='booklet-fields'>
-        {fields.map(f => (
-          <div key={f.label} className={f.full ? 'full' : undefined}>
-            <dt>{f.label}</dt>
-            <dd>{f.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className='booklet-title'>
+        {letter && (
+          <ViewTransition name={`modo-${letter}`} share='modo' default='none'>
+            <Bubble letter={letter} on size='clamp(44px, 7.4vw, 108px)' />
+          </ViewTransition>
+        )}
+        <h1 className={long ? 'long' : undefined}>{title}</h1>
+      </div>
+      {fields.length > 0 && (
+        <dl className='booklet-fields'>
+          {fields.map(f => (
+            <div key={f.label} className={f.full ? 'full' : undefined}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </header>
   );
 }
 
-/** Page frame: a narrow booklet column (or wide for exams and lists). */
-export function Booklet({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
-  return <div className={`booklet${wide ? ' booklet-wide' : ''}`}>{children}</div>;
+/** Page frame of the booklet. */
+export function Booklet({ children }: { children: ReactNode }) {
+  return <div className='booklet'>{children}</div>;
 }

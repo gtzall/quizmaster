@@ -1,26 +1,35 @@
 .bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px 20px;
   flex-wrap: wrap;
   margin-bottom: 14px;
+  font-weight: 600;
 }
 
+/* One bubble per question, filled as they are answered. */
 .progress {
-  flex: 1;
-  min-width: 140px;
-  height: 6px;
-  background: var(--paper-deep);
-  border-radius: 3px;
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-left: auto;
 }
 
 .progress span {
-  display: block;
-  height: 100%;
-  background: var(--pen);
-  transition: width 0.4s var(--ease-out);
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.progress span[data-on='true'] {
+  background: var(--ink);
+}
+
+.progress span[data-now='true'] {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .nav {
@@ -28,42 +37,11 @@
   gap: 12px;
   flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px dashed var(--paper-edge);
+  margin-top: 28px;
 }
 
 .nav > div {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-.review {
-  list-style: none;
-  padding: 0;
-  margin: 26px 0 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
-}
-
-.review li {
-  border: 1px solid var(--paper-edge);
-  background: rgba(255, 255, 255, 0.6);
-  padding: 8px 10px;
-  font-size: 14px;
-  border-radius: 3px;
-}
-
-.review .ok {
-  border-left: 4px solid var(--pen);
-}
-
-.review .bad {
-  border-left: 4px solid var(--red);
-}
-
-.review .blank {
-  border-left: 4px solid var(--paper-edge);
 }

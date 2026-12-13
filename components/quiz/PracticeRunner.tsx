@@ -86,30 +86,19 @@ export function PracticeRunner({ questions, mode, label, notice, study = false, 
     return (
       <ResultSheet
         title={r.correct === r.total ? 'Gabaritou.' : r.correct >= r.total * 0.7 ? 'Mandou bem.' : 'Bora revisar.'}
-        correct={r.correct}
+        questions={questions}
+        answers={answers}
         total={study ? answered || r.total : r.total}
         durationMs={duration}
         byArea={r.byArea}
         saved={answered > 0 ? (user ? 'account' : 'local') : null}
         actions={
           <>
-            {onAgain && <button className='btn btn-pen' onClick={onAgain}>Mais 10 questões</button>}
+            {onAgain && <button className='btn' onClick={onAgain}>Mais 10 questões</button>}
             <button className='btn btn-ghost' onClick={onExit}>Mudar a escolha</button>
           </>
         }
-      >
-        <ol className={s.review} aria-label='Resumo por questão'>
-          {questions.map((item, i) => {
-            const a = answers[i];
-            const state = a === null ? s.blank : a === item.correct ? s.ok : s.bad;
-            return (
-              <li key={item.id} className={state}>
-                Questão {i + 1}: {a === null ? 'em branco' : a === item.correct ? 'certa' : `marcou ${item.alternatives[a].letter}, era ${item.alternatives[item.correct].letter}`}
-              </li>
-            );
-          })}
-        </ol>
-      </ResultSheet>
+      />
     );
   }
 
@@ -119,10 +108,12 @@ export function PracticeRunner({ questions, mode, label, notice, study = false, 
       <div className={s.bar}>
         <span>{label}</span>
         <div className={s.progress} role='progressbar' aria-label='Progresso' aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index + 1}>
-          <span style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
+          {questions.map((item, i) => (
+            <span key={item.id} data-on={answers[i] !== null} data-now={i === index} />
+          ))}
         </div>
       </div>
-      <div className='sheet' ref={sheetRef} tabIndex={-1} style={{ scrollMarginTop: 90 }}>
+      <div className='sheet' ref={sheetRef} tabIndex={-1} style={{ scrollMarginTop: 80 }}>
         <QuestionView
           key={q.id}
           question={q}
@@ -147,7 +138,7 @@ export function PracticeRunner({ questions, mode, label, notice, study = false, 
           </div>
           <div>
             {(revealed[index] || study) && (
-              <button className='btn btn-pen' onClick={next}>
+              <button className='btn' onClick={next}>
                 {last ? 'Ver resultado' : study && !revealed[index] ? 'Pular' : 'Próxima'}
               </button>
             )}

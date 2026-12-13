@@ -12,10 +12,12 @@ interface Props {
   questions: Question[];
   label: string;
   notice?: string | null;
+  /** The cover is still closed: the clock waits. */
+  waiting?: boolean;
   onExit: () => void;
 }
 
-export function ExamRunner({ questions, label, notice, onExit }: Props) {
+export function ExamRunner({ questions, label, notice, waiting = false, onExit }: Props) {
   const { record, user } = useAccount();
   const total = examDurationSeconds(questions);
   const [index, setIndex] = useState(0);
@@ -42,6 +44,7 @@ export function ExamRunner({ questions, label, notice, onExit }: Props) {
   );
 
   useEffect(() => {
+    if (waiting) return;
     window.scrollTo({ top: 0 });
     startedAt.current = Date.now();
     const id = window.setInterval(() => {
@@ -49,7 +52,7 @@ export function ExamRunner({ questions, label, notice, onExit }: Props) {
       setLeft(Math.max(0, remaining));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [total]);
+  }, [total, waiting]);
 
   useEffect(() => {
     if (left === 0 && !finished) finish(true);
@@ -79,19 +82,20 @@ export function ExamRunner({ questions, label, notice, onExit }: Props) {
     return (
       <ResultSheet
         title={finished.timeout ? 'O tempo acabou.' : 'Prova entregue.'}
-        correct={r.correct}
+        questions={questions}
+        answers={answers}
         total={r.total}
         durationMs={finished.ms}
         byArea={r.byArea}
         saved={user ? 'account' : 'local'}
         actions={
-          <button className='btn btn-pen' onClick={onExit}>
+          <button className='btn' onClick={onExit}>
             Fazer outra prova
           </button>
         }
       >
         <div className={s.review}>
-          <h3 style={{ fontSize: 26, marginTop: 10 }}>Correção questão por questão</h3>
+          <h3>Ver cada questão</h3>
           {questions.map((q, i) => {
             const a = answers[i];
             const status = a === null ? 'em branco' : a === q.correct ? 'certa' : 'errada';
@@ -113,21 +117,21 @@ export function ExamRunner({ questions, label, notice, onExit }: Props) {
   const q = questions[index];
 
   return (
-    <div ref={topRef} style={{ scrollMarginTop: 90 }}>
+    <div ref={topRef} style={{ scrollMarginTop: 80 }}>
       {notice && <p className='notice'>{notice}</p>}
       <div className={s.layout}>
         <div className='sheet'>
           <QuestionView key={q.id} question={q} index={index} total={questions.length} selected={answers[index]} reveal={false} onSelect={choose} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
+          <div className={s.turn}>
             <button className='btn btn-ghost' disabled={index === 0} onClick={() => go(index - 1)}>
               Anterior
             </button>
             {index < questions.length - 1 ? (
-              <button className='btn btn-pen' onClick={() => go(index + 1)}>
+              <button className='btn' onClick={() => go(index + 1)}>
                 Próxima
               </button>
             ) : (
-              <button className='btn btn-pen' onClick={() => setConfirming(true)}>
+              <button className='btn' onClick={() => setConfirming(true)}>
                 Entregar prova
               </button>
             )}
@@ -160,7 +164,7 @@ export function ExamRunner({ questions, label, notice, onExit }: Props) {
           {confirming ? (
             <div className={s.confirm} role='alertdialog' aria-labelledby='confirm-text'>
               <p id='confirm-text'>{blank ? `Ainda tem ${blank} em branco. Entregar mesmo assim?` : 'Tudo marcado. Entregar a prova?'}</p>
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div>
                 <button className='btn btn-small' onClick={() => finish(false)} autoFocus>
                   Entregar
                 </button>

@@ -3,11 +3,10 @@ import Link from 'next/link';
 export function Footer() {
   return (
     <footer className='site-footer wrap'>
-      <hr className='perforation' />
       <div className='footer-row'>
         <p>
-          QuizMaster, TCC de Gustavo Almeida. Questões do ENEM: INEP, pela API aberta <a href='https://enem.dev' rel='noopener'>enem.dev</a>.
-          Conhecimentos gerais: <a href='https://opentdb.com' rel='noopener'>Open Trivia DB</a>, em inglês.
+          QuizMaster, TCC de Gustavo Almeida. Questões do ENEM: INEP, pela API aberta <a href='https://enem.dev'>enem.dev</a>. Conhecimentos gerais:{' '}
+          <a href='https://opentdb.com'>Open Trivia DB</a>, em inglês.
         </p>
         <nav aria-label='Rodapé'>
           <ul>

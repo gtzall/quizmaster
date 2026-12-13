@@ -1,88 +1,184 @@
-.top {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
-  align-items: center;
+.sheet {
+  overflow: hidden;
 }
 
-.title {
-  font-size: clamp(34px, 5vw, 56px);
+.top {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(0, 1.5fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
 }
+
+/* The teacher's side: everything in red pen. -------------------------------- */
 
 .grade {
   position: relative;
-  font-family: var(--font-hand);
+  display: inline-flex;
+  align-items: baseline;
+  margin: 10px 0 0 14px;
+  padding: 0.1em 0.22em 0;
+  font: clamp(120px, 17vw, 236px) / 0.8 var(--font-hand);
   color: var(--red);
-  font-size: clamp(72px, 12vw, 132px);
-  line-height: 0.8;
-  padding: 18px 26px 10px;
-  transform: rotate(-6deg);
+  transform: rotate(-5deg);
   white-space: nowrap;
 }
 
 .grade small {
-  font-size: 0.5em;
+  font-size: 0.42em;
 }
 
-.areas {
-  list-style: none;
-  padding: 0;
-  margin: 28px 0 0;
-  display: grid;
-  gap: 14px;
+.title {
+  font: 400 clamp(46px, 5.2vw, 72px) / 0.85 var(--font-hand);
+  letter-spacing: 0;
+  color: var(--red);
+  margin: 26px 0 22px;
+  transform: rotate(-2deg);
+  transform-origin: 0 100%;
+  clip-path: inset(-20% 100% -20% 0);
 }
 
-.area {
-  display: grid;
-  grid-template-columns: minmax(150px, 220px) 1fr auto;
-  gap: 14px;
-  align-items: center;
-}
-
-.bar {
-  height: 18px;
-  background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 28px);
-  border-bottom: 1.5px solid var(--graphite);
-  position: relative;
-}
-
-.fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--hl);
-  opacity: 0.85;
-  transform-origin: left;
-  animation: grow 0.9s var(--ease-out) both;
-  border-radius: 2px 6px 3px 2px;
-}
-
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
+/* Written from left to right once the last question is marked. */
+.title[data-over='true'] {
+  clip-path: inset(-20% -5% -20% 0);
+  transition: clip-path 0.8s 0.5s linear;
 }
 
 .meta {
-  margin-top: 22px;
-  color: var(--graphite-soft);
+  max-width: 36ch;
 }
 
 .actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 26px;
+  margin-top: 22px;
 }
 
-@media (max-width: 600px) {
+/* The answer card ------------------------------------------------------------ */
+
+.card {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 206px;
+  column-gap: 36px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  break-inside: avoid;
+  border-bottom: 1px solid var(--hair);
+}
+
+.num {
+  width: 26px;
+  font-weight: 600;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+}
+
+.mark {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin-left: 5px;
+}
+
+.red {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: write 0.26s var(--ease-pen) forwards;
+}
+
+.red path {
+  stroke-dasharray: inherit;
+  stroke-dashoffset: inherit;
+}
+
+@keyframes write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tick {
+  inset: -4px -2px;
+  width: 30px;
+  height: 30px;
+  stroke-width: 2.8;
+}
+
+.ring {
+  inset: -6px;
+  width: 33px;
+  height: 33px;
+  stroke-width: 3;
+}
+
+/* Areas ------------------------------------------------------------------------ */
+
+.areas {
+  list-style: none;
+  padding: 0;
+  margin: clamp(28px, 4vw, 54px) 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+.area {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) 1fr 70px;
+  gap: 4px 18px;
+  align-items: center;
+  min-height: 50px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.area strong {
+  text-align: right;
+}
+
+.bar {
+  height: 20px;
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--cor);
+  border-right: 1.5px solid var(--ink);
+  transform-origin: left;
+  transition: transform 0.9s 0.2s var(--ease-out);
+}
+
+@media (max-width: 760px) {
   .top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .grade {
-    justify-self: start;
+    font-size: 150px;
+  }
+  .card {
+    columns: auto;
   }
   .area {
     grid-template-columns: 1fr auto;
+    padding: 10px 0;
   }
   .bar {
     grid-column: 1 / -1;

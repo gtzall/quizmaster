@@ -1,13 +1,21 @@
+'use client';
+
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { reducedMotion } from '@/lib/client/cor';
 import { formatClock, percent } from '@/lib/game/scoring';
-import { AREA_LABEL, type Area } from '@/lib/questions/types';
+import { AREA_LABEL, type Area, type Question } from '@/lib/questions/types';
+import { GradedCard } from './GradedCard';
 import { PenCircle } from './PenMarks';
+import { Rolling } from './Rolling';
 import s from './result.module.css';
 
 interface Props {
+  /** What the teacher writes next to the grade. */
   title: string;
-  correct: number;
+  questions: Question[];
+  answers: (number | null)[];
+  /** Questions that count for the grade. Study mode leaves out the blank ones. */
   total: number;
   durationMs?: number;
   byArea?: Partial<Record<Area, { correct: number; total: number }>>;
@@ -16,35 +24,66 @@ interface Props {
   actions: ReactNode;
 }
 
-export function ResultSheet({ title, correct, total, durationMs, byArea, saved, children, actions }: Props) {
+/** Marks one row after another, faster on long exams, never over three seconds. */
+function useCorrection(n: number) {
+  const [marked, setMarked] = useState(0);
+  useEffect(() => {
+    if (marked >= n) return;
+    const wait = reducedMotion() ? 0 : marked === 0 ? 600 : Math.min(230, 2600 / n);
+    const id = window.setTimeout(() => setMarked(m => (reducedMotion() ? n : m + 1)), wait);
+    return () => window.clearTimeout(id);
+  }, [marked, n]);
+  return { marked, finish: () => setMarked(n) };
+}
+
+export function ResultSheet({ title, questions, answers, total, durationMs, byArea, saved, children, actions }: Props) {
+  const { marked, finish } = useCorrection(questions.length);
+  const isRight = (q: Question, i: number) => answers[i] === q.correct;
+  const correct = questions.filter(isRight).length;
+  const soFar = questions.slice(0, marked).filter(isRight).length;
+  const over = marked >= questions.length;
   const areas = Object.entries(byArea ?? {}) as [Area, { correct: number; total: number }][];
+
   return (
-    <section className='sheet' aria-labelledby='result-title'>
+    <section className={`sheet ${s.sheet}`} aria-labelledby='result-title' onClick={over ? undefined : finish}>
       <div className={s.top}>
-        <div>
-          <h2 id='result-title' className={s.title}>{title}</h2>
-          <p className={s.meta}>
-            {correct} de {total} certas ({percent(correct, total)}%)
-            {durationMs !== undefined && <> em {formatClock(durationMs / 1000)}</>}.
+        <div className={s.teacher}>
+          <p className={s.grade}>
+            <Rolling value={soFar} />
+            <small aria-hidden='true'>/{total}</small>
+            <span className='sr-only'>
+              {correct} de {total} certas
+            </span>
+            {over && <PenCircle />}
           </p>
+          <h2 id='result-title' className={s.title} data-over={over}>
+            {title}
+          </h2>
+          <p className={s.meta}>
+            {percent(correct, total)}% de acerto{durationMs !== undefined && <> em {formatClock(durationMs / 1000)}</>}.
+            {saved === 'account' && ' Guardado no seu histórico.'}
+            {saved === 'local' && (
+              <>
+                {' '}
+                Guardado só neste navegador. <Link href='/cadastro'>Crie uma conta</Link> para levar junto.
+              </>
+            )}
+          </p>
+          <div className={s.actions}>{actions}</div>
         </div>
-        <p className={s.grade} aria-hidden='true'>
-          {correct}
-          <small>/{total}</small>
-          <PenCircle color='var(--red)' />
-        </p>
+        <GradedCard questions={questions} answers={answers} marked={marked} />
       </div>
 
-      {areas.length > 0 && (
+      {areas.length > 1 && (
         <ul className={s.areas} aria-label='Resultado por área'>
           {areas.map(([area, v]) => (
             <li key={area} className={s.area}>
               <span>{AREA_LABEL[area]}</span>
               <span className={s.bar} aria-hidden='true'>
-                <span className={s.fill} style={{ width: `${percent(v.correct, v.total)}%` }} />
+                <span style={{ transform: `scaleX(${over ? v.correct / v.total : 0})` }} />
               </span>
               <strong>
-                {v.correct}/{v.total}
+                {v.correct} de {v.total}
               </strong>
             </li>
           ))}
@@ -52,14 +91,6 @@ export function ResultSheet({ title, correct, total, durationMs, byArea, saved, 
       )}
 
       {children}
-
-      {saved === 'account' && <p className={s.meta}>Resultado salvo no seu histórico.</p>}
-      {saved === 'local' && (
-        <p className={s.meta}>
-          Resultado salvo neste navegador. <Link href='/cadastro'>Crie uma conta</Link> para guardar o histórico em qualquer lugar.
-        </p>
-      )}
-      <div className={s.actions}>{actions}</div>
     </section>
   );
 }

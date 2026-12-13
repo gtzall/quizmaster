@@ -1,0 +1,185 @@
+/* Cover: the colour's own name, cropped by the first question. ------------- */
+
+.giant {
+  display: block;
+  width: 100%;
+  height: clamp(96px, 19.5vw, 330px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  font: 700 clamp(122px, 28.6vw, 560px) / 0.86 var(--font-display);
+  letter-spacing: -0.065em;
+  text-indent: -0.035em;
+  overflow: hidden;
+}
+
+.giant:focus-visible {
+  outline-offset: -6px;
+}
+
+.printed {
+  border-top: 2px solid var(--ink);
+}
+
+.what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 40px;
+  justify-content: space-between;
+  margin: 0;
+  padding: 9px 0;
+  font-weight: 600;
+}
+
+/* Question 1: how do you want to study ---------------------------------------- */
+
+.ask {
+  font-size: clamp(30px, 3.5vw, 52px);
+  letter-spacing: -0.03em;
+  padding: clamp(16px, 2.2vw, 30px) 0 clamp(14px, 1.8vw, 24px);
+}
+
+.modes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 2px solid var(--ink);
+}
+
+.mode {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 clamp(14px, 2.4vw, 36px);
+  min-height: 84px;
+  padding: 10px 0;
+  border-top: 2px solid var(--ink);
+  text-decoration: none;
+}
+
+.modeBubble {
+  --b: 56px;
+}
+
+.modeTitle {
+  font: 700 clamp(27px, 3.9vw, 58px) / 0.95 var(--font-display);
+  letter-spacing: -0.04em;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.modeDetail {
+  font-size: 16px;
+  line-height: 1.45;
+  max-width: 46ch;
+}
+
+@media (hover: hover) {
+  .mode:hover .modeTitle {
+    transform: translateX(14px);
+  }
+  /* The pen touches the bubble before it commits. */
+  .mode:hover .modeBubble:not([data-on='true']) :global(.scribble) {
+    opacity: 1;
+    stroke-dashoffset: 0.82;
+    transition: stroke-dashoffset 0.4s var(--ease-pen);
+  }
+}
+
+.keys {
+  margin: 12px 0 0;
+}
+
+/* Question 2: the white page sticks out of the left edge. ----------------- */
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 80px);
+  margin-top: clamp(72px, 11vw, 170px);
+}
+
+.page {
+  background: var(--page);
+  padding: clamp(24px, 4vw, 60px) clamp(18px, 5vw, 80px) clamp(30px, 5vw, 70px) max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+}
+
+.aside {
+  padding-right: var(--gutter);
+  max-width: 400px;
+}
+
+/* Back cover: the small print, as rows of a form. ------------------------- */
+
+.back {
+  margin: clamp(64px, 9vw, 140px) auto 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 4px clamp(20px, 4vw, 60px);
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--ink);
+}
+
+.row dt {
+  font: 700 clamp(21px, 2vw, 28px) / 1.05 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.row dd {
+  margin: 0;
+  max-width: 68ch;
+}
+
+@media (max-width: 760px) {
+  .ask {
+    font-size: 31px;
+  }
+  .mode {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 14px;
+    padding: 13px 0 14px;
+  }
+  .modeBubble {
+    --b: 46px;
+    grid-row: span 2;
+    align-self: start;
+  }
+  .modeTitle {
+    font-size: 28px;
+  }
+  .modeDetail {
+    font-size: 15px;
+  }
+  .what span + span {
+    display: none;
+  }
+  .inside {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 64px;
+  }
+  .page {
+    margin-right: var(--gutter);
+  }
+  .aside {
+    padding-inline: var(--gutter);
+    max-width: none;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A keyboard hint means nothing on a phone. */
+@media (hover: none), (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+}

@@ -8,16 +8,8 @@ export const metadata = pageMeta('Prova ENEM', 'Simulado com questões reais do 
 export default async function ProvaPage() {
   const years = await fetchEnemYears();
   return (
-    <Booklet wide>
-      <BookletHead
-        title='Prova ENEM'
-        fields={[
-          { label: 'Provas', value: `${years[years.length - 1]} a ${years[0]}` },
-          { label: 'Tempo', value: 'no ritmo do exame' },
-          { label: 'Resultado', value: 'por área, depois de entregar' },
-          { label: 'Instrução', value: 'Questões reais, relógio correndo e cartão-resposta. A correção só aparece quando você entrega.', full: true },
-        ]}
-      />
+    <Booklet>
+      <BookletHead letter='A' title='Prova' fields={[{ label: 'Instrução', value: 'Questões reais, relógio correndo e cartão-resposta. A correção só aparece quando você entrega.', full: true }]} />
       <ProvaClient years={years} />
     </Booklet>
   );

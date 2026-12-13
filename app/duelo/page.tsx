@@ -7,14 +7,7 @@ export const metadata = pageMeta('Duelo contra o robô', 'Dez rodadas contra um 
 export default function DueloPage() {
   return (
     <Booklet>
-      <BookletHead
-        title='Duelo contra o robô'
-        fields={[
-          { label: 'Rodadas', value: '10, de 20 segundos' },
-          { label: 'Adversário', value: 'Rabisco, Grafite ou Nanquim' },
-          { label: 'Instrução', value: 'Mesma questão, mesmo relógio. Quanto mais fácil o robô, mais ele erra e mais demora.', full: true },
-        ]}
-      />
+      <BookletHead letter='D' title='Duelo' fields={[{ label: 'Instrução', value: 'Mesma questão, mesmo relógio. Quanto mais fácil o robô, mais ele erra e mais demora.', full: true }]} />
       <DueloClient />
     </Booklet>
   );

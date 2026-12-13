@@ -3,16 +3,19 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useAccount } from '@/lib/client/account';
 
 const LINKS = [
-  { href: '/prova', label: 'Prova ENEM' },
-  { href: '/treino', label: 'Treino rápido' },
-  { href: '/estudo', label: 'Modo estudo' },
+  { href: '/prova', label: 'Prova' },
+  { href: '/treino', label: 'Treino' },
+  { href: '/estudo', label: 'Estudo' },
   { href: '/duelo', label: 'Duelo' },
   { href: '/quizzes', label: 'Quizzes' },
 ];
 
-export function HeaderNav({ userName }: { userName: string | null }) {
+export function HeaderNav() {
+  // Read in the browser, so every page can be prerendered and prefetched.
+  const { user, ready } = useAccount();
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(path);
@@ -48,8 +51,13 @@ export function HeaderNav({ userName }: { userName: string | null }) {
             {l.label}
           </Link>
         ))}
-        <Link href={userName ? '/conta' : '/entrar'} className='nav-account' aria-current={current(userName ? '/conta' : '/entrar')}>
-          {userName ? `Sua conta` : 'Entrar'}
+        <Link
+          href={user ? '/conta' : '/entrar'}
+          className='nav-account'
+          style={{ visibility: ready ? undefined : 'hidden' }}
+          aria-current={current(user ? '/conta' : '/entrar')}
+        >
+          {user ? 'Sua conta' : 'Entrar'}
         </Link>
       </nav>
     </>

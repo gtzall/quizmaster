@@ -7,14 +7,7 @@ export const metadata = pageMeta('Treino rápido', 'Dez questões do ENEM com co
 export default function TreinoPage() {
   return (
     <Booklet>
-      <BookletHead
-        title='Treino rápido'
-        fields={[
-          { label: 'Questões', value: '10' },
-          { label: 'Correção', value: 'na hora, questão por questão' },
-          { label: 'Instrução', value: 'Bom para os quinze minutos antes da aula. Marque e veja se acertou.', full: true },
-        ]}
-      />
+      <BookletHead letter='B' title='Treino' fields={[{ label: 'Instrução', value: 'Bom para os quinze minutos antes da aula. Marque e veja se acertou.', full: true }]} />
       <TreinoClient />
     </Booklet>
   );

@@ -26,8 +26,8 @@ function useScreenLength() {
   return ref;
 }
 
-/** Hand-drawn loop in blue pen, drawn once when mounted. Fills its parent. */
-export function PenCircle({ color = 'var(--pen)' }: { color?: string }) {
+/** The teacher's loop in red pen, drawn once when mounted. Fills its parent. */
+export function PenCircle({ color = 'var(--red)' }: { color?: string }) {
   const ref = useScreenLength();
   return (
     <svg className='pen-mark' viewBox='0 0 100 40' preserveAspectRatio='none' aria-hidden='true'>

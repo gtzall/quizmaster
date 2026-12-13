@@ -9,14 +9,7 @@ export default async function EstudoPage() {
   const years = await fetchEnemYears();
   return (
     <Booklet>
-      <BookletHead
-        title='Modo estudo'
-        fields={[
-          { label: 'Tempo', value: 'sem relógio' },
-          { label: 'Gabarito', value: 'quando você quiser ver' },
-          { label: 'Instrução', value: 'Abra uma prova, tente, confira a resposta e a fonte. Volte e avance à vontade.', full: true },
-        ]}
-      />
+      <BookletHead letter='C' title='Estudo' fields={[{ label: 'Instrução', value: 'Abra uma prova, tente, confira a resposta e a fonte. Volte e avance à vontade.', full: true }]} />
       <EstudoClient years={years} />
     </Booklet>
   );
