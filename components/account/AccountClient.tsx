@@ -46,7 +46,7 @@ export function AccountClient() {
     return (
       <div className='sheet' role='alert'>
         <p>Não conseguimos carregar seu histórico agora.</p>
-        <button className='btn' onClick={() => router.refresh()}>
+        <button className='btn' onClick={() => window.location.reload()}>
           Tentar de novo
         </button>
       </div>
@@ -66,56 +66,59 @@ export function AccountClient() {
         </div>
       )}
 
-      <div className={s.tiles}>
-        <div className={s.tile}>
-          <strong>{stats.questions}</strong> questões respondidas
-        </div>
-        <div className={s.tile}>
-          <strong>{percent(stats.correct, stats.questions)}%</strong> de acerto
-        </div>
-        <div className={s.tile}>
-          <strong>{stats.attempts}</strong> sessões
-        </div>
-        <div className={s.tile}>
-          <strong>
-            {stats.duels.win}
-            <span className='muted' style={{ fontSize: '0.5em' }}>
-              {' '}
-              x {stats.duels.loss}
-            </span>
-          </strong>
-          duelos ganhos e perdidos
-        </div>
-      </div>
-
       {attempts.length === 0 ? (
         <div className='sheet'>
-          <h2 className={s.h2}>Nada por aqui ainda.</h2>
-          <p>Faça um treino de dez questões e o resultado aparece aqui.</p>
-          <Link className='btn btn-pen' href='/treino'>
+          <h2 className={s.h2}>Nenhuma prova corrigida ainda.</h2>
+          <p>Faça um treino de dez questões e a nota aparece aqui.</p>
+          <Link className='btn' href='/treino'>
             Começar um treino
           </Link>
         </div>
       ) : (
-        <div className={s.cols}>
+        <div className={`sheet ${s.cols}`}>
           <section aria-labelledby='por-area'>
             <h2 id='por-area' className={s.h2}>
-              Acerto por área
+              Notas
             </h2>
-            {areas.length === 0 && <p className='muted'>Responda questões do ENEM para ver por área.</p>}
-            {areas.map(([area, v]) => (
-              <div key={area} className={s.area}>
-                <span>{AREA_LABEL[area]}</span>
-                <strong>{percent(v.correct, v.total)}%</strong>
-                <span className={s.bar} aria-hidden='true'>
-                  <span style={{ width: `${percent(v.correct, v.total)}%` }} />
-                </span>
-              </div>
-            ))}
+            <table className={s.report}>
+              <thead>
+                <tr>
+                  <th scope='col'>Área</th>
+                  <th scope='col'>Certas</th>
+                  <th scope='col'>Acerto</th>
+                </tr>
+              </thead>
+              <tbody>
+                {areas.map(([area, v]) => (
+                  <tr key={area}>
+                    <th scope='row'>{AREA_LABEL[area]}</th>
+                    <td>
+                      {v.correct} de {v.total}
+                    </td>
+                    <td className={s.grade}>{percent(v.correct, v.total)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope='row'>Tudo, em {stats.attempts === 1 ? 'uma sessão' : `${stats.attempts} sessões`}</th>
+                  <td>
+                    {stats.correct} de {stats.questions}
+                  </td>
+                  <td className={s.grade}>{percent(stats.correct, stats.questions)}%</td>
+                </tr>
+              </tfoot>
+            </table>
+            {stats.duels.win + stats.duels.loss + stats.duels.draw > 0 && (
+              <p style={{ marginTop: 22 }}>
+                Duelos: {stats.duels.win} {stats.duels.win === 1 ? 'vitória' : 'vitórias'}, {stats.duels.loss} {stats.duels.loss === 1 ? 'derrota' : 'derrotas'}
+                {stats.duels.draw > 0 && ` e ${stats.duels.draw} ${stats.duels.draw === 1 ? 'empate' : 'empates'}`}.
+              </p>
+            )}
           </section>
           <section aria-labelledby='historico'>
             <h2 id='historico' className={s.h2}>
-              Histórico
+              Últimas sessões
             </h2>
             <ul className={s.history}>
               {attempts.slice(0, 30).map(a => (

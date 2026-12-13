@@ -18,7 +18,7 @@ function Red({ d, box, className }: { d: string; box: string; className: string 
 /** The student's answer card. Rows before `marked` already have the teacher's red marks. */
 export function GradedCard({ questions, answers, marked }: { questions: Question[]; answers: (number | null)[]; marked: number }) {
   return (
-    <ol className={s.card} aria-label='Cartão-resposta corrigido'>
+    <ol className={s.card} style={{ '--cell': questions.length > 20 ? '21px' : '28px' } as React.CSSProperties} aria-label='Cartão-resposta corrigido'>
       {questions.map((q, i) => {
         const a = answers[i] ?? null;
         const right = a === q.correct;
@@ -33,7 +33,7 @@ export function GradedCard({ questions, answers, marked }: { questions: Question
             </span>
             {q.alternatives.map((alt, j) => (
               <span key={alt.letter} className={s.cell} aria-hidden='true'>
-                <Bubble letter={alt.letter} on={a === j} size='21px' />
+                <Bubble letter={alt.letter} on={a === j} size='var(--cell)' />
                 {done && !right && j === q.correct && <Red d={RING} box='0 0 40 40' className={s.ring} />}
               </span>
             ))}

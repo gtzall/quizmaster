@@ -8,6 +8,8 @@ import s from './booklet.module.css';
 
 const BEAT = 170;
 const MIN_BEATS = 5;
+/** Same length as the keyframes "open" in booklet.module.css. */
+const OPEN_MS = 820;
 
 interface Props {
   info: CoverInfo;
@@ -42,7 +44,10 @@ export function Opening({ info, from, ready, onDone }: Props) {
   }, [from]);
 
   useEffect(() => {
-    if (open) return;
+    if (open) {
+      const id = window.setTimeout(onDone, OPEN_MS);
+      return () => window.clearTimeout(id);
+    }
     const enough = hurry || beat >= MIN_BEATS;
     const id = window.setTimeout(() => {
       if (ready && enough && top === deal.target) {
@@ -51,7 +56,7 @@ export function Opening({ info, from, ready, onDone }: Props) {
       } else setBeat(b => b + 1);
     }, BEAT);
     return () => window.clearTimeout(id);
-  }, [beat, deal.target, hurry, open, ready, top]);
+  }, [beat, deal.target, hurry, onDone, open, ready, top]);
 
   useEffect(() => {
     const skip = () => (open ? onDone() : setHurry(true));
@@ -65,7 +70,7 @@ export function Opening({ info, from, ready, onDone }: Props) {
         {pile.map((cor, i) => {
           const depth = (i - (beat % pile.length) + pile.length) % pile.length;
           return (
-            <div key={cor} className={s.card} data-depth={depth} data-open={open && depth === 0} onAnimationEnd={open && depth === 0 ? onDone : undefined}>
+            <div key={cor} className={s.card} data-depth={depth} data-open={open && depth === 0}>
               <CoverFace info={info} cor={cor} />
             </div>
           );

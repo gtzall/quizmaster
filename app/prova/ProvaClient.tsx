@@ -49,7 +49,7 @@ export function ProvaClient({ years }: { years: number[] }) {
         <>
           <Chips name='year' legend='Ano' min={88} options={yearOptions(years)} value={year} onChange={setYear} />
           <Chips name='area' legend='Área' options={AREA_OPTIONS} value={area} onChange={setArea} />
-          <Chips name='count' legend='Questões' options={COUNTS} value={count} onChange={setCount} />
+          <Chips name='count' legend='Questões' min={252} options={COUNTS} value={count} onChange={setCount} />
           <p style={{ maxWidth: '62ch' }}>
             O tempo segue o da prova de verdade: 3 min 20 s por questão em Natureza e Matemática, 3 minutos em Linguagens e Humanas, já descontada a
             hora da redação.

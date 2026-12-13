@@ -45,7 +45,7 @@ export function ResultSheet({ title, questions, answers, total, durationMs, byAr
   const areas = Object.entries(byArea ?? {}) as [Area, { correct: number; total: number }][];
 
   return (
-    <section className={`sheet ${s.sheet}`} aria-labelledby='result-title' onClick={over ? undefined : finish}>
+    <section className={`sheet ${s.sheet}`} data-over={over} aria-labelledby='result-title' onClick={over ? undefined : finish}>
       <div className={s.top}>
         <div className={s.teacher}>
           <p className={s.grade}>
@@ -56,7 +56,7 @@ export function ResultSheet({ title, questions, answers, total, durationMs, byAr
             </span>
             {over && <PenCircle />}
           </p>
-          <h2 id='result-title' className={s.title} data-over={over}>
+          <h2 id='result-title' className={s.title}>
             {title}
           </h2>
           <p className={s.meta}>

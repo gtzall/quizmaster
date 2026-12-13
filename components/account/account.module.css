@@ -1,93 +1,93 @@
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 2px solid var(--graphite);
-  border-bottom: 1px solid var(--paper-edge);
-  margin-bottom: 36px;
+/* The report card: one printed table, then the history. ---------------------- */
+
+.report {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.tile {
-  padding: 18px 16px 18px 0;
+.report th,
+.report td {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+  font-weight: 400;
+  vertical-align: baseline;
 }
 
-.tile + .tile {
-  padding-left: 16px;
-  border-left: 1px solid var(--paper-edge);
+.report td {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 18px;
 }
 
-.tile strong {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1;
+.report thead th {
+  font-weight: 600;
+  border-bottom: 2px solid var(--ink);
+}
+
+.report thead th + th {
+  text-align: right;
+  padding-left: 18px;
+}
+
+.report tfoot th,
+.report tfoot td {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+.grade {
+  font: 700 clamp(30px, 3vw, 42px) / 1 var(--font-display);
+  letter-spacing: -0.04em;
 }
 
 .cols {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 100px);
   align-items: start;
 }
 
 .h2 {
-  font-size: 30px;
+  font-size: clamp(28px, 3vw, 40px);
   margin-bottom: 14px;
-}
-
-.area {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 12px;
-  margin-bottom: 14px;
-}
-
-.bar {
-  grid-column: 1 / -1;
-  height: 12px;
-  background: var(--paper-deep);
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  background: var(--hl);
 }
 
 .history {
   list-style: none;
   padding: 0;
   margin: 0;
+  border-top: 2px solid var(--ink);
 }
 
 .history li {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 2px 12px;
+  gap: 2px 16px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--hair);
+}
+
+.history strong {
+  font: 700 23px/1.2 var(--font-display);
 }
 
 .history small {
-  color: var(--graphite-soft);
+  color: var(--ink-soft);
+  font-size: 14.5px;
 }
 
 .actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 24px 0 8px;
+  margin: 26px 0 0;
 }
 
 @media (max-width: 820px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .tile:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
   .cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

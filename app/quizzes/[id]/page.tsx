@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { DeleteQuiz } from '@/components/quizzes/DeleteQuiz';
 import { QuizPlay } from '@/components/quizzes/QuizPlay';
 import { ShareBox } from '@/components/quizzes/ShareBox';
+import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { currentUser, isAdmin } from '@/lib/server/auth';
 import { canView, getQuiz, quizToQuestions } from '@/lib/server/quizzes';
 import { SITE_URL } from '@/lib/site';
@@ -34,15 +35,20 @@ export default async function QuizPage({ params }: Props) {
   if (!data) notFound();
   const { quiz, owner } = data;
   return (
-    <div className='wrap'>
-      <header className='page-head'>
-        <h1>{quiz.title}</h1>
-        <p>
-          {quiz.subject}, {quiz.questions.length} questões, por {quiz.ownerName}.{quiz.description && ` ${quiz.description}`}
-        </p>
-      </header>
-      {owner && (
-        <div className='sheet' style={{ marginBottom: 28 }}>
+    <Booklet>
+      <BookletHead
+        long
+        title={quiz.title}
+        fields={[
+          { label: 'Matéria', value: quiz.subject },
+          { label: 'Questões', value: quiz.questions.length },
+          { label: 'Autor', value: quiz.ownerName },
+          ...(quiz.description ? [{ label: 'Sobre', value: quiz.description, full: true }] : []),
+        ]}
+      />
+      <QuizPlay questions={quizToQuestions(quiz)} title={quiz.title} subject={quiz.subject}>
+      {owner ? (
+        <div className='sheet'>
           {quiz.visibility === 'private' ? (
             <p>Este quiz está privado: só você consegue abrir. Para compartilhar, edite e escolha &quot;Quem tiver o link&quot;.</p>
           ) : (
@@ -62,8 +68,8 @@ export default async function QuizPage({ params }: Props) {
             <DeleteQuiz id={quiz.id} title={quiz.title} />
           </div>
         </div>
-      )}
-      <QuizPlay questions={quizToQuestions(quiz)} title={quiz.title} />
-    </div>
+      ) : undefined}
+      </QuizPlay>
+    </Booklet>
   );
 }

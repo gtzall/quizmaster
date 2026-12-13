@@ -1,5 +1,5 @@
 .question {
-  border-top: 2px solid var(--graphite);
+  border-top: 2px solid var(--ink);
   padding: 18px 0 8px;
   margin-top: 10px;
 }
@@ -13,7 +13,7 @@
 }
 
 .qhead h3 {
-  font-size: 24px;
+  font-size: 30px;
 }
 
 .alt {
@@ -27,7 +27,7 @@
 .alt input[type='radio'] {
   width: 22px;
   height: 22px;
-  accent-color: var(--pen);
+  accent-color: var(--ink);
 }
 
 .vis {
@@ -45,7 +45,7 @@
 
 .vis input {
   margin-top: 5px;
-  accent-color: var(--pen);
+  accent-color: var(--ink);
 }
 
 .footer {
@@ -56,7 +56,7 @@
   flex-wrap: wrap;
   align-items: center;
   padding: 14px 0;
-  background: #fbf8f0;
-  border-top: 1px solid var(--paper-edge);
+  background: var(--page);
+  border-top: 1px solid var(--ink);
   margin-top: 18px;
 }

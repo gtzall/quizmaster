@@ -86,14 +86,14 @@
 .points {
   font: 700 clamp(42px, 5.4vw, 74px) / 1 var(--font-display);
   letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .clock {
   min-width: 64px;
   text-align: center;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .face {

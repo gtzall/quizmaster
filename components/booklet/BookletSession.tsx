@@ -71,8 +71,8 @@ export function BookletSession({ info, setup, action, onStart, run, ready, error
   }
   if (error) return <ErrorState message={error} onRetry={onRetry} onBack={onBack} />;
   return (
-    <div ref={pageRef} tabIndex={-1} className={s.page}>
-      {closed && !reducedMotion() && <Opening key={run} info={info} from={from} ready={ready} onDone={done} />}
+    <div ref={pageRef} tabIndex={-1} className={s.page} data-running>
+      {closed && !reducedMotion() && <Opening key={`capa-${run}`} info={info} from={from} ready={ready} onDone={done} />}
       {ready ? children(closed) : <QuestionSkeleton />}
     </div>
   );

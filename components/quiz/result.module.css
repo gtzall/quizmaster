@@ -38,13 +38,24 @@
 }
 
 /* Written from left to right once the last question is marked. */
-.title[data-over='true'] {
+.sheet[data-over='true'] .title {
   clip-path: inset(-20% -5% -20% 0);
   transition: clip-path 0.8s 0.5s linear;
 }
 
 .meta {
   max-width: 36ch;
+}
+
+/* Nothing gives the result away before the pen gets there. */
+.meta,
+.area strong {
+  transition: opacity 0.4s 0.3s;
+}
+
+.sheet[data-over='false'] .meta,
+.sheet[data-over='false'] .area strong {
+  opacity: 0;
 }
 
 .actions {
@@ -60,7 +71,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  columns: 206px;
+  columns: calc(var(--cell, 21px) * 5 + 101px);
   column-gap: 36px;
 }
 
@@ -68,7 +79,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  height: 38px;
+  height: calc(var(--cell, 21px) + 17px);
   break-inside: avoid;
   border-bottom: 1px solid var(--hair);
 }
@@ -124,8 +135,8 @@
 
 .ring {
   inset: -6px;
-  width: 33px;
-  height: 33px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
   stroke-width: 3;
 }
 

@@ -87,7 +87,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
       </fieldset>
 
       {questions.map((q, i) => (
-        <fieldset key={i} className={s.question} style={{ border: 0, borderTop: '2px solid var(--graphite)', paddingInline: 0 }}>
+        <fieldset key={i} className={s.question} style={{ border: 0, borderTop: '2px solid var(--ink)', paddingInline: 0 }}>
           <div className={s.qhead}>
             <h3>Questão {i + 1}</h3>
             {questions.length > 3 && (
@@ -143,7 +143,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
             Adicionar questão
           </button>
         )}
-        <button className='btn btn-pen' disabled={busy}>
+        <button className='btn' disabled={busy}>
           {busy ? 'Salvando' : 'Salvar quiz'}
         </button>
         {error && (

@@ -1,15 +1,17 @@
 'use client';
 
+import { Booklet } from '@/components/site/Booklet';
+
 export default function Error({ reset }: { error: Error; reset: () => void }) {
   return (
-    <div className='wrap'>
-      <header className='page-head' role='alert'>
-        <h1>Algo saiu do lugar.</h1>
-        <p>Um erro inesperado aconteceu. Tente de novo; se continuar, volte mais tarde.</p>
-        <button className='btn btn-pen' onClick={reset} style={{ marginTop: 20 }}>
+    <Booklet>
+      <div className='sheet' role='alert' style={{ marginTop: 'clamp(24px, 5vw, 72px)' }}>
+        <h1 style={{ fontSize: 'clamp(40px, 7vw, 104px)' }}>Deu um borrão aqui.</h1>
+        <p style={{ margin: '20px 0 24px', maxWidth: '54ch' }}>Esta página falhou ao abrir. Tente de novo. Se continuar, volte daqui a pouco.</p>
+        <button className='btn' onClick={reset}>
           Tentar de novo
         </button>
-      </header>
-    </div>
+      </div>
+    </Booklet>
   );
 }

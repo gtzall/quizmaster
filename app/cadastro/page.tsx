@@ -9,6 +9,7 @@ export default function CadastroPage() {
     <Booklet>
       <BookletHead
         title='Criar conta'
+        long
         fields={[{ label: 'Instrução', value: 'Nome, e-mail e senha. O que você respondeu sem conta neste navegador vem junto.', full: true }]}
       />
       <AuthForm kind='signup' />

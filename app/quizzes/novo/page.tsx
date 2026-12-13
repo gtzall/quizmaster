@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { QuizEditor } from '@/components/quizzes/QuizEditor';
+import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { currentUser } from '@/lib/server/auth';
 import { pageMeta } from '@/lib/site';
 
@@ -8,12 +9,9 @@ export const metadata = { ...pageMeta('Criar quiz', 'Monte seu próprio quiz e c
 export default async function NovoQuizPage() {
   if (!(await currentUser())) redirect('/entrar');
   return (
-    <div className='wrap'>
-      <header className='page-head'>
-        <h1>Criar quiz</h1>
-        <p>De 3 a 40 questões, de 2 a 5 alternativas cada. Começa privado; você escolhe quem pode abrir.</p>
-      </header>
+    <Booklet>
+      <BookletHead long title='Criar um quiz' fields={[{ label: 'Instrução', value: 'De 3 a 40 questões, com 2 a 5 alternativas cada. Começa privado, e você escolhe quem pode abrir.', full: true }]} />
       <QuizEditor />
-    </div>
+    </Booklet>
   );
 }

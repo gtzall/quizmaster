@@ -1,3 +1,29 @@
+.question {
+  container-type: inline-size;
+}
+
+/* Wide paper is printed in two columns with a rule between, like the exam.
+   The alternatives stay in sight while a long text scrolls. */
+@container (min-width: 860px) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+  .reading {
+    padding-right: clamp(24px, 3.4vw, 52px);
+    border-right: 1px solid var(--ink);
+  }
+  .answers {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--head) + 18px);
+    padding-left: clamp(24px, 3.4vw, 52px);
+  }
+  .answers .option:first-child {
+    margin-top: -6px;
+  }
+}
+
 .head {
   display: flex;
   flex-wrap: wrap;

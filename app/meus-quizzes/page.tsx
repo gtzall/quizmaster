@@ -2,26 +2,25 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { DeleteQuiz } from '@/components/quizzes/DeleteQuiz';
 import { QuizList } from '@/components/quizzes/QuizList';
+import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { currentUser } from '@/lib/server/auth';
 import { listByOwner, summarise } from '@/lib/server/quizzes';
 
-export const metadata = { title: 'Meus quizzes', robots: { index: false } };
+export const metadata = { title: 'Meus quizzes', description: 'Os quizzes que você criou.', alternates: { canonical: '/meus-quizzes' }, robots: { index: false } };
 
 export default async function MeusQuizzesPage() {
   const user = await currentUser();
   if (!user) redirect('/entrar');
   const quizzes = (await listByOwner(user.id)).map(summarise);
   return (
-    <div className='wrap'>
-      <header className='page-head'>
-        <h1>Meus quizzes</h1>
-        <Link className='btn btn-pen' href='/quizzes/novo' style={{ marginTop: 18 }}>
-          Criar um quiz
-        </Link>
-      </header>
+    <Booklet>
+      <BookletHead long title='Meus quizzes' />
+      <Link className='btn' href='/quizzes/novo' style={{ margin: '0 0 30px' }}>
+        Criar um quiz
+      </Link>
       {quizzes.length === 0 ? (
         <div className='sheet'>
-          <h2 style={{ fontSize: 30, marginBottom: 10 }}>Você ainda não criou nenhum.</h2>
+          <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 44px)', marginBottom: 12 }}>Você ainda não criou nenhum.</h2>
           <p>Um quiz pode ter de 3 a 40 questões. Ele começa privado.</p>
         </div>
       ) : (
@@ -38,6 +37,6 @@ export default async function MeusQuizzesPage() {
           )}
         />
       )}
-    </div>
+    </Booklet>
   );
 }

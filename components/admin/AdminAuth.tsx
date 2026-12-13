@@ -58,7 +58,7 @@ export function AdminAuth({ mode }: { mode: 'setup' | 'login' }) {
         />
         {mode === 'setup' && <span className='hint'>Pelo menos 12 caracteres.</span>}
       </div>
-      <button className='btn btn-pen' disabled={busy}>
+      <button className='btn' disabled={busy}>
         {mode === 'setup' ? 'Criar administrador' : 'Entrar como administrador'}
       </button>
     </form>

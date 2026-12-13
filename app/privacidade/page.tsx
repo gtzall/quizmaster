@@ -1,3 +1,4 @@
+import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { pageMeta } from '@/lib/site';
 import s from '../legal.module.css';
 
@@ -5,11 +6,8 @@ export const metadata = pageMeta('Privacidade', 'Quais dados o QuizMaster guarda
 
 export default function PrivacidadePage() {
   return (
-    <div className='wrap'>
-      <header className='page-head'>
-        <h1>Privacidade</h1>
-        <p>Versão de dezembro de 2026. Escrita para ser lida, sem juridiquês.</p>
-      </header>
+    <Booklet>
+      <BookletHead long title='Privacidade' fields={[{ label: 'Versão', value: 'dezembro de 2026', full: true }]} />
       <article className={`sheet ${s.doc}`}>
         <h2>O que guardamos</h2>
         <ul>
@@ -33,6 +31,6 @@ export default function PrivacidadePage() {
           GitHub (github.com/gtzall/quizmaster), abrindo uma issue sem expor dados pessoais; o autor combina o restante em privado.
         </p>
       </article>
-    </div>
+    </Booklet>
   );
 }

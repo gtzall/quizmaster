@@ -1,3 +1,4 @@
+import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { pageMeta } from '@/lib/site';
 import s from '../legal.module.css';
 
@@ -5,11 +6,8 @@ export const metadata = pageMeta('Termos de uso', 'As regras para usar o QuizMas
 
 export default function TermosPage() {
   return (
-    <div className='wrap'>
-      <header className='page-head'>
-        <h1>Termos de uso</h1>
-        <p>Versão de dezembro de 2026.</p>
-      </header>
+    <Booklet>
+      <BookletHead long title='Termos de uso' fields={[{ label: 'Versão', value: 'dezembro de 2026', full: true }]} />
       <article className={`sheet ${s.doc}`}>
         <h2>O que é o QuizMaster</h2>
         <p>
@@ -32,6 +30,6 @@ export default function TermosPage() {
         <h2>Sem garantia</h2>
         <p>O site é oferecido como está, para estudo. Pode ficar fora do ar ou mudar sem aviso.</p>
       </article>
-    </div>
+    </Booklet>
   );
 }

@@ -70,7 +70,7 @@ export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
           </span>
         )}
       </div>
-      <button className='btn btn-pen' disabled={busy} style={{ width: '100%' }}>
+      <button className='btn' disabled={busy} style={{ width: '100%' }}>
         {busy ? 'Um momento' : kind === 'login' ? 'Entrar' : 'Criar conta'}
       </button>
       <p style={{ marginTop: 18 }}>

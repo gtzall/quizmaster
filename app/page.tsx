@@ -23,7 +23,7 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <div className='on-cor'>
+    <>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <GiantCor />
       <div className={s.printed}>
@@ -77,6 +77,6 @@ export default function Home() {
           </div>
         </dl>
       </section>
-    </div>
+    </>
   );
 }

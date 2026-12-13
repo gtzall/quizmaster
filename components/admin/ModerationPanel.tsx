@@ -26,7 +26,7 @@ function Row({ quiz, actions }: { quiz: QuizRecord; actions: Action[] }) {
   }
 
   return (
-    <li style={{ padding: '18px 0', borderBottom: '1px solid var(--paper-edge)' }}>
+    <li style={{ padding: '18px 0', borderBottom: '1px solid var(--hair)' }}>
       <details>
         <summary style={{ cursor: 'pointer' }}>
           <strong style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 500 }}>{quiz.title}</strong>{' '}
@@ -83,7 +83,7 @@ function Row({ quiz, actions }: { quiz: QuizRecord; actions: Action[] }) {
 export function ModerationPanel({ pending, approved }: { pending: QuizRecord[]; approved: QuizRecord[] }) {
   const router = useRouter();
   return (
-    <>
+    <div className='sheet'>
       <section aria-labelledby='fila' style={{ marginBottom: 48 }}>
         <h2 id='fila' style={{ fontSize: 34, marginBottom: 12 }}>
           Fila de moderação ({pending.length})
@@ -91,7 +91,7 @@ export function ModerationPanel({ pending, approved }: { pending: QuizRecord[]; 
         {pending.length === 0 ? (
           <p className='muted'>Nada esperando revisão.</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, borderTop: '2px solid var(--graphite)' }}>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, borderTop: '2px solid var(--ink)' }}>
             {pending.map(q => (
               <Row key={q.id} quiz={q} actions={['approve', 'reject', 'remove']} />
             ))}
@@ -105,7 +105,7 @@ export function ModerationPanel({ pending, approved }: { pending: QuizRecord[]; 
         {approved.length === 0 ? (
           <p className='muted'>Nenhum quiz aprovado ainda.</p>
         ) : (
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, borderTop: '2px solid var(--graphite)' }}>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, borderTop: '2px solid var(--ink)' }}>
             {approved.map(q => (
               <Row key={q.id} quiz={q} actions={['reject', 'remove']} />
             ))}
@@ -122,6 +122,6 @@ export function ModerationPanel({ pending, approved }: { pending: QuizRecord[]; 
       >
         Sair do admin
       </button>
-    </>
+    </div>
   );
 }

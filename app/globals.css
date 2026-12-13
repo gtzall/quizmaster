@@ -18,7 +18,7 @@
   --ease-turn: cubic-bezier(0.7, 0, 0.2, 1);
   --ease-pen: cubic-bezier(0.5, 0, 0.3, 1);
   --gutter: clamp(16px, 4vw, 56px);
-  --max: 1320px;
+  --max: 1520px;
   --head: 60px;
 }
 
@@ -74,6 +74,7 @@ body {
   font-size: 16.5px;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
 }
 
 main {
@@ -159,12 +160,6 @@ img {
 
 .muted {
   color: var(--ink-soft);
-}
-
-/* Quiet text on the colour itself needs full ink to stay readable. */
-.on-cor .muted,
-.booklet > .muted {
-  color: var(--ink);
 }
 
 /* Header ---------------------------------------------------------------- */
@@ -294,6 +289,7 @@ img {
     margin-left: auto;
   }
   .site-header .menu-toggle {
+    order: 1;
     display: inline-flex;
   }
   .nav {
@@ -378,7 +374,7 @@ img {
 
 @media (hover: hover) {
   .btn:hover {
-    background: var(--cor);
+    background: var(--page);
     color: var(--ink);
   }
   .btn-danger:hover {
@@ -387,10 +383,10 @@ img {
   }
 }
 
-/* On the colour, a button turning into the colour would vanish. */
+/* On white paper it takes the colour; on the colour it takes the white. */
 @media (hover: hover) {
-  .on-cor .btn:hover {
-    background: var(--page);
+  .sheet .btn:not(.btn-danger):hover {
+    background: var(--cor);
   }
 }
 
@@ -475,6 +471,27 @@ img {
 
 .booklet-fields .full {
   grid-column: 1 / -1;
+}
+
+/* With a booklet open, the title steps back and the question comes first. */
+body:has([data-running]) .booklet-head {
+  padding-block: 14px 12px;
+}
+
+body:has([data-running]) .booklet-title {
+  margin: 0;
+}
+
+body:has([data-running]) .booklet-title .bubble {
+  --b: 38px !important;
+}
+
+body:has([data-running]) .booklet-head h1 {
+  font-size: 34px;
+}
+
+body:has([data-running]) .booklet-fields {
+  display: none;
 }
 
 /* Answer bubble ------------------------------------------------------------ */

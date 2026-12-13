@@ -18,9 +18,10 @@ interface Props {
   study?: boolean;
   onExit: () => void;
   onAgain?: () => void;
+  againLabel?: string;
 }
 
-export function PracticeRunner({ questions, mode, label, notice, study = false, onExit, onAgain }: Props) {
+export function PracticeRunner({ questions, mode, label, notice, study = false, onExit, onAgain, againLabel = 'Mais 10 questões' }: Props) {
   const { record, user } = useAccount();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
@@ -94,7 +95,7 @@ export function PracticeRunner({ questions, mode, label, notice, study = false, 
         saved={answered > 0 ? (user ? 'account' : 'local') : null}
         actions={
           <>
-            {onAgain && <button className='btn' onClick={onAgain}>Mais 10 questões</button>}
+            {onAgain && <button className='btn' onClick={onAgain}>{againLabel}</button>}
             <button className='btn btn-ghost' onClick={onExit}>Mudar a escolha</button>
           </>
         }

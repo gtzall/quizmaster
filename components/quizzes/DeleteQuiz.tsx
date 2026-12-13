@@ -23,6 +23,8 @@ export function DeleteQuiz({ id, title }: { id: string; title: string }) {
         onClick={async () => {
           const res = await fetch(`/api/quizzes/${id}`, { method: 'DELETE' }).catch(() => null);
           if (!res?.ok) return setError('Não deu para apagar.');
+          // The quiz page itself is gone now, so always land on the list.
+          router.replace('/meus-quizzes');
           router.refresh();
         }}
       >
