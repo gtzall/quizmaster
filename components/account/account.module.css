@@ -38,7 +38,7 @@
   font-weight: 600;
 }
 
-.grade {
+.report .grade {
   font: 700 clamp(30px, 3vw, 42px) / 1 var(--font-display);
   letter-spacing: -0.04em;
 }

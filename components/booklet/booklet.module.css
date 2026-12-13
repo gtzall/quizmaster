@@ -194,32 +194,37 @@
   font-weight: 600;
 }
 
+/* On a phone the small cover and the button stay at hand at the bottom. */
 @media (max-width: 860px) {
   .table {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
+    gap: 10px;
   }
   .side {
-    position: static;
-    grid-template-columns: 132px minmax(0, 1fr);
-    align-items: end;
+    top: auto;
+    bottom: 0;
+    z-index: 4;
+    grid-template-columns: 66px minmax(0, 1fr);
+    align-items: center;
     gap: 22px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom));
+    background: var(--cor);
     border-top: 2px solid var(--ink);
-    padding-top: 24px;
+  }
+  .side .face {
+    padding: 8px 7px;
   }
   .side .title {
-    font-size: 38px;
-    margin-top: 8px;
+    font-size: 21px;
+    margin: 6px -8px 0 0;
   }
   .side .brand {
-    font-size: 12px;
-    padding-bottom: 5px;
+    font-size: 8.5px;
+    padding-bottom: 3px;
+    border-bottom-width: 1px;
   }
   .side .lines {
-    font-size: 10.5px;
-    line-height: 1.2;
-  }
-  .side .lines li {
-    padding: 3px 0;
+    display: none;
   }
 }

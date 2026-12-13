@@ -324,6 +324,22 @@ img {
   }
 }
 
+/* 320 px phones: everything in the bar gets a little closer. */
+@media (max-width: 365px) {
+  .site-header .bar {
+    gap: 6px;
+  }
+  .logo {
+    font-size: 21px;
+  }
+  .cores label {
+    width: 24px;
+  }
+  .site-header .menu-toggle {
+    padding-inline: 9px;
+  }
+}
+
 /* Buttons ---------------------------------------------------------------- */
 
 .btn {
@@ -366,8 +382,13 @@ img {
   font-size: 14.5px;
 }
 
+/* Red only reads well on white paper. */
 .btn-danger {
   background: transparent;
+  color: var(--ink);
+}
+
+.sheet .btn-danger {
   color: var(--red);
   border-color: var(--red);
 }
@@ -377,7 +398,8 @@ img {
     background: var(--page);
     color: var(--ink);
   }
-  .btn-danger:hover {
+  .btn.btn-danger:hover {
+    border-color: var(--red);
     background: var(--red);
     color: var(--page);
   }
@@ -601,8 +623,11 @@ body:has([data-running]) .booklet-fields {
   box-shadow: 0 3px 0 0 var(--ink);
 }
 
-.form-error {
+.sheet .form-error {
   color: var(--red);
+}
+
+.form-error {
   font-weight: 600;
   margin: 0 0 14px;
 }
