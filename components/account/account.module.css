@@ -40,6 +40,7 @@
 
 .report .grade {
   font: 700 clamp(30px, 3vw, 42px) / 1 var(--font-display);
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.04em;
 }
 
@@ -72,6 +73,7 @@
 
 .history strong {
   font: 700 23px/1.2 var(--font-display);
+  font-variant-numeric: lining-nums;
 }
 
 .history small {

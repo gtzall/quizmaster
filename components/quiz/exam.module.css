@@ -59,6 +59,7 @@
   aspect-ratio: 1;
   background: transparent;
   font: 600 14px/1 var(--font-body);
+  font-variant-numeric: lining-nums;
   color: var(--ink);
   cursor: pointer;
   padding: 0;
@@ -68,6 +69,7 @@
   background: var(--ink);
   color: var(--page);
   font: 700 17px/1 var(--font-display);
+  font-variant-numeric: lining-nums;
 }
 
 .cell[aria-current='true'] {

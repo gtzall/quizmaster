@@ -13,6 +13,7 @@
   white-space: nowrap;
   cursor: pointer;
   font: 700 clamp(122px, 28.6vw, 560px) / 0.86 var(--font-display);
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.065em;
   text-indent: -0.035em;
   overflow: hidden;
@@ -68,6 +69,7 @@
 
 .modeTitle {
   font: 700 clamp(27px, 3.9vw, 58px) / 0.95 var(--font-display);
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.04em;
   transition: transform 0.3s var(--ease-out);
 }
@@ -130,6 +132,7 @@
 
 .row dt {
   font: 700 clamp(21px, 2vw, 28px) / 1.05 var(--font-display);
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.02em;
 }
 

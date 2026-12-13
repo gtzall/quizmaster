@@ -18,6 +18,7 @@
   margin: 10px 0 0 14px;
   padding: 0.1em 0.22em 0;
   font: clamp(120px, 17vw, 236px) / 0.8 var(--font-hand);
+  font-variant-numeric: lining-nums;
   color: var(--red);
   transform: rotate(-5deg);
   white-space: nowrap;
@@ -29,6 +30,7 @@
 
 .title {
   font: 400 clamp(46px, 5.2vw, 72px) / 0.85 var(--font-hand);
+  font-variant-numeric: lining-nums;
   letter-spacing: 0;
   color: var(--red);
   margin: 26px 0 22px;

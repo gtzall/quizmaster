@@ -102,6 +102,7 @@
   border: 0;
   color: var(--ink);
   font: 17px/1.5 var(--font-body);
+  font-variant-numeric: lining-nums;
   cursor: pointer;
 }
 
@@ -148,6 +149,7 @@
   display: inline-block;
   margin-left: 14px;
   font: 30px/0.8 var(--font-hand);
+  font-variant-numeric: lining-nums;
   color: var(--red);
   transform: rotate(-4deg) translateY(3px);
 }
@@ -166,6 +168,7 @@
 .explain strong {
   display: block;
   font: 700 22px/1.1 var(--font-display);
+  font-variant-numeric: lining-nums;
   margin-bottom: 6px;
 }
 

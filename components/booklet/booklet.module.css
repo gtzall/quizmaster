@@ -36,6 +36,7 @@
 
 .brand {
   font: 700 17px/1 var(--font-display);
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.02em;
   padding-bottom: 10px;
   border-bottom: 2px solid var(--ink);
@@ -43,6 +44,7 @@
 
 .title {
   font: 700 clamp(56px, 6.4vw, 92px) / 0.84 var(--font-display);
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.05em;
   margin: 14px -20px auto 0;
   overflow-wrap: normal;

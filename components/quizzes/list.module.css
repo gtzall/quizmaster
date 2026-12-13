@@ -16,6 +16,7 @@
 
 .title {
   font: 700 clamp(27px, 3.4vw, 48px) / 1 var(--font-display);
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.035em;
   text-decoration: none;
   overflow-wrap: anywhere;

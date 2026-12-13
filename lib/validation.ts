@@ -113,5 +113,8 @@ export function firstIssue(error: z.ZodError): string {
       parts.push(`Questão ${Number(issue.path[++i]) + 1}`);
     } else if (typeof p === 'string' && FIELD[p]) parts.push(FIELD[p]);
   }
-  return parts.length ? `${parts.join(', ')}: ${issue.message}` : issue.message;
+  let message = issue.message;
+  if (issue.code === 'too_small' && issue.origin === 'string') message = issue.minimum === 1 ? 'preencha este campo' : `use pelo menos ${issue.minimum} caracteres`;
+  if (issue.code === 'too_big' && issue.origin === 'string') message = `use no máximo ${issue.maximum} caracteres`;
+  return parts.length ? `${parts.join(', ')}: ${message}` : message;
 }
