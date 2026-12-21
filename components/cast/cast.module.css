@@ -1,0 +1,150 @@
+/* A pose is a set of transforms; a new state only moves the targets, so every
+   part blends from wherever it is now. Eyes lead, the body follows, arms drag. */
+
+.svg {
+  display: block;
+  flex: none;
+  overflow: visible;
+  --settle: cubic-bezier(0.32, 1.5, 0.5, 1);
+}
+
+.line {
+  fill: none;
+  stroke: #121211;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.look,
+.swap,
+.body,
+.torso,
+.hips,
+.leg,
+.arm,
+.fore,
+.part {
+  transition-property: transform, opacity;
+  transition-timing-function: var(--settle);
+}
+
+.look {
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swap {
+  transition-duration: 90ms;
+  transition-timing-function: linear;
+}
+
+.body,
+.hips,
+.leg {
+  transition-duration: 300ms;
+}
+
+.torso {
+  transition-duration: 330ms;
+}
+
+.arm {
+  transition-duration: 320ms;
+  transition-delay: 30ms;
+}
+
+.fore {
+  transition-duration: 330ms;
+  transition-delay: 60ms;
+}
+
+.part {
+  transition-duration: 330ms;
+  transition-delay: 70ms;
+}
+
+/* Two states are about time passing, so they are the only ones that repeat. */
+.svg[data-state='asleep'] .breath {
+  animation: breath 3.4s ease-in-out infinite;
+}
+
+.svg[data-state='waiting'] .tap {
+  animation: tap 1.7s ease-in-out 0.5s infinite;
+}
+
+@keyframes breath {
+  50% {
+    transform: scale(1.012, 1.03);
+  }
+}
+
+@keyframes tap {
+  0%,
+  44%,
+  72%,
+  100% {
+    transform: none;
+  }
+  58%,
+  86% {
+    transform: rotate(-16deg);
+  }
+}
+
+.small .line {
+  stroke-width: 7;
+}
+
+.small .fine {
+  display: none;
+}
+
+/* Die-cut sticker: the same drawing three times, two of them all outline. */
+.edge * {
+  fill: #121211;
+  stroke: #121211;
+  stroke-width: 34;
+  stroke-linejoin: round;
+}
+
+/* The sticker sits on the page: a hard, flat shadow, as in print. */
+.drop {
+  translate: 2.5px 4px;
+  opacity: 0.26;
+}
+
+.drop * {
+  fill: #121211;
+  stroke: #121211;
+  stroke-width: 22;
+  stroke-linejoin: round;
+}
+
+.stitch * {
+  fill: none;
+  stroke: #121211;
+  stroke-width: 28;
+  stroke-linejoin: round;
+  stroke-linecap: butt;
+  stroke-dasharray: 9 7;
+}
+
+.cut * {
+  fill: #fefefd;
+  stroke: #fefefd;
+  stroke-width: 22;
+  stroke-linejoin: round;
+}
+
+.locked {
+  filter: grayscale(1) contrast(0.45) brightness(1.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg *,
+  .svg[data-state] .breath,
+  .svg[data-state] .tap {
+    transition: none;
+    animation: none;
+  }
+}
