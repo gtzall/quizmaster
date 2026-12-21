@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/client/account';
 import { examDurationSeconds, formatClock, scoreExam } from '@/lib/game/scoring';
+import { messageOf } from '@/lib/client/api';
+import { useRound, type Outcome } from '@/lib/client/useRound';
 import type { Question } from '@/lib/questions/types';
 import { QuestionView } from './QuestionView';
 import { ResultSheet } from './ResultSheet';
@@ -10,6 +12,7 @@ import s from './exam.module.css';
 
 interface Props {
   questions: Question[];
+  ticket: string;
   label: string;
   notice?: string | null;
   /** The cover is still closed: the clock waits. */
@@ -17,14 +20,17 @@ interface Props {
   onExit: () => void;
 }
 
-export function ExamRunner({ questions, label, notice, waiting = false, onExit }: Props) {
+export function ExamRunner({ questions: served, ticket, label, notice, waiting = false, onExit }: Props) {
   const { record, user } = useAccount();
+  const { questions, hand } = useRound(served, ticket);
   const total = examDurationSeconds(questions);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const [left, setLeft] = useState(total);
   const [confirming, setConfirming] = useState(false);
-  const [finished, setFinished] = useState<{ ms: number; timeout: boolean } | null>(null);
+  const [finished, setFinished] = useState<{ ms: number; timeout: boolean; outcome: Outcome } | null>(null);
+  /** Handed in and waiting for the correction. `error` keeps the answers and offers another try. */
+  const [handing, setHanding] = useState<{ ms: number; timeout: boolean; error?: string } | null>(null);
   const startedAt = useRef(0);
   const answersRef = useRef(answers);
   useEffect(() => {
@@ -33,14 +39,22 @@ export function ExamRunner({ questions, label, notice, waiting = false, onExit }
   const topRef = useRef<HTMLDivElement>(null);
 
   const finish = useCallback(
-    (timeout: boolean) => {
+    async (timeout: boolean) => {
       const ms = Math.min(Date.now() - startedAt.current, total * 1000);
-      const r = scoreExam(questions, answersRef.current);
-      setFinished({ ms, timeout });
-      void record({ mode: 'prova', label, total: r.total, correct: r.correct, durationMs: ms, byArea: r.byArea });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setHanding({ ms, timeout });
+      try {
+        const outcome = await hand(answersRef.current);
+        if (!outcome?.keys) throw new Error('A correção não chegou. Tente de novo.');
+        const keys = outcome.keys;
+        const r = scoreExam(served.map((q, i) => ({ ...q, correct: keys[i].correct })), answersRef.current);
+        setFinished({ ms, timeout, outcome });
+        void record({ mode: 'prova', label, total: r.total, correct: r.correct, durationMs: ms, byArea: r.byArea });
+        window.scrollTo({ top: 0 });
+      } catch (e) {
+        setHanding({ ms, timeout, error: messageOf(e) });
+      }
     },
-    [label, questions, record, total]
+    [hand, label, record, served, total]
   );
 
   useEffect(() => {
@@ -55,8 +69,9 @@ export function ExamRunner({ questions, label, notice, waiting = false, onExit }
   }, [total, waiting]);
 
   useEffect(() => {
-    if (left === 0 && !finished) finish(true);
-  }, [left, finished, finish]);
+     
+    if (left === 0 && !handing) void finish(true);
+  }, [left, handing, finish]);
 
   const go = useCallback((to: number) => {
     setIndex(to);
@@ -65,7 +80,7 @@ export function ExamRunner({ questions, label, notice, waiting = false, onExit }
   }, []);
 
   useEffect(() => {
-    if (finished) return;
+    if (handing) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === 'ArrowRight' && index < questions.length - 1) go(index + 1);
@@ -73,7 +88,7 @@ export function ExamRunner({ questions, label, notice, waiting = false, onExit }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [finished, go, index, questions.length]);
+  }, [handing, go, index, questions.length]);
 
   const choose = useCallback((c: number) => setAnswers(a => a.map((v, i) => (i === index ? c : v))), [index]);
 
@@ -88,6 +103,8 @@ export function ExamRunner({ questions, label, notice, waiting = false, onExit }
         durationMs={finished.ms}
         byArea={r.byArea}
         saved={user ? 'account' : 'local'}
+        outcome={finished.outcome}
+        ticket={ticket}
         actions={
           <button className='btn' onClick={onExit}>
             Fazer outra prova
@@ -110,6 +127,22 @@ export function ExamRunner({ questions, label, notice, waiting = false, onExit }
           })}
         </div>
       </ResultSheet>
+    );
+  }
+
+  if (handing) {
+    return (
+      <div className='sheet' role='status'>
+        <h2 className={s.handing}>{handing.error ? 'A prova ainda está com você.' : 'Corrigindo a sua prova.'}</h2>
+        {handing.error && (
+          <>
+            <p>{handing.error} Suas respostas continuam aqui.</p>
+            <button className='btn' onClick={() => void finish(handing.timeout)}>
+              Entregar de novo
+            </button>
+          </>
+        )}
+      </div>
     );
   }
 
@@ -165,7 +198,7 @@ export function ExamRunner({ questions, label, notice, waiting = false, onExit }
             <div className={s.confirm} role='alertdialog' aria-labelledby='confirm-text'>
               <p id='confirm-text'>{blank ? `Ainda tem ${blank} em branco. Entregar mesmo assim?` : 'Tudo marcado. Entregar a prova?'}</p>
               <div>
-                <button className='btn btn-small' onClick={() => finish(false)} autoFocus>
+                <button className='btn btn-small' onClick={() => void finish(false)} autoFocus>
                   Entregar
                 </button>
                 <button className='btn btn-ghost btn-small' onClick={() => setConfirming(false)}>

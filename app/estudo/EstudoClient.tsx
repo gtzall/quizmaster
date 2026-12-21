@@ -32,7 +32,7 @@ export function EstudoClient({ years }: { years: number[] }) {
       info={{ title: year, lines: [areaLabel, `${count} questões`, 'Sem relógio'] }}
       action='Abrir o caderno'
       onStart={() => {
-        setQuery({ source: 'enem', year: Number(year), area, count: Number(count) });
+        setQuery({ source: 'enem', mode: 'estudo', year: Number(year), area, count: Number(count) });
         setRun(1);
       }}
       run={run}
@@ -48,7 +48,7 @@ export function EstudoClient({ years }: { years: number[] }) {
         </>
       }
     >
-      {() => state.status === 'ready' && <PracticeRunner study questions={state.questions} notice={state.notice} mode='estudo' label={`ENEM ${year}, ${areaLabel}`} onExit={back} />}
+      {() => state.status === 'ready' && <PracticeRunner study questions={state.questions} ticket={state.ticket} notice={state.notice} mode='estudo' label={`ENEM ${year}, ${areaLabel}`} onExit={back} />}
     </BookletSession>
   );
 }

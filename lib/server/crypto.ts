@@ -1,6 +1,7 @@
 import {
   createCipheriv,
   createDecipheriv,
+  createHash,
   createHmac,
   hkdfSync,
   randomBytes,
@@ -26,7 +27,7 @@ function rootSecret(): string {
 }
 
 const keyCache = new Map<string, Buffer>();
-export function deriveKey(purpose: 'store' | 'session'): Buffer {
+export function deriveKey(purpose: 'store' | 'session' | 'round'): Buffer {
   const secret = rootSecret();
   const id = `${purpose}:${secret}`;
   let key = keyCache.get(id);
@@ -132,6 +133,16 @@ export function verifySession(
   } catch {
     return null;
   }
+}
+
+/** Short proof that the server said `text`. */
+export const stamp = (text: string) =>
+  createHmac('sha256', deriveKey('round')).update(text).digest('base64url').slice(0, 27);
+
+/** Compares two strings of any length without telling how much of them matched. */
+export function sameSecret(a: string, b: string): boolean {
+  const digest = (s: string) => createHash('sha256').update(s).digest();
+  return timingSafeEqual(digest(a), digest(b));
 }
 
 export function newId(bytes = 12): string {

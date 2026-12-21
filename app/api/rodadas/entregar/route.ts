@@ -1,0 +1,43 @@
+import { currentUser } from '@/lib/server/auth';
+import { comparison, getChallenge, passFor, reply } from '@/lib/server/challenges';
+import { provenAnswers } from '@/lib/server/finish';
+import { fail, json, readBody } from '@/lib/server/http';
+import { clientIp, overLimit } from '@/lib/server/limits';
+import { countRound, ownView } from '@/lib/server/players';
+import { proofOf, scoreRound } from '@/lib/server/rounds';
+import { CAST_IDS } from '@/components/caststub/types';
+import { finishSchema } from '@/lib/validation';
+
+/** Ends a round: the server scores it, counts the points and gives the badges. */
+export async function POST(req: Request) {
+  if (overLimit(`finish:${clientIp(req)}`, 600, 3600_000)) return fail('Muitas rodadas seguidas. Espere um pouco.', 429);
+  const body = await readBody(req, finishSchema);
+  if (!body.ok) return body.res;
+  const proven = await provenAnswers(body.data);
+  if (!proven) return fail('Essa rodada venceu. Comece outra.', 410);
+  const { round, answers } = proven;
+  const { facts, hits, maxHits } = scoreRound(round, answers);
+  const user = await currentUser();
+  const mine = !!user && user.id === round.uid;
+  const result = {
+    correct: facts.correct,
+    total: facts.total,
+    // Not for a round of an account that is signed out: its points are still open.
+    proof: mine || !round.uid ? proofOf(round, answers) : null,
+    // The exam gets its key now; the other modes already have it.
+    keys: round.mode === 'prova' ? round.qs.map(q => ({ correct: q.c, explanation: q.x ?? null })) : undefined,
+  };
+
+  if (round.mode === 'desafio') {
+    const c = await getChallenge(round.desafio!);
+    if (!c) return json({ ...result, challenge: null });
+    const look = (CAST_IDS as readonly string[]).includes(body.data.look) ? body.data.look : 'borracha';
+    // A challenge gives no points: someone already saw these answers.
+    const state = await reply(c, round, answers, look);
+    return json({ ...result, challenge: { code: c.code, pass: passFor(c.code), full: state === 'full', me: round.id, comparison: await comparison(c, mine ? user.id : null, round.id) } });
+  }
+
+  if (!mine) return json({ ...result, score: null });
+  const counted = await countRound(user.id, round.id, facts, hits, maxHits);
+  return json({ ...result, score: { gained: counted.gained, before: counted.before, badges: counted.badges, counted: counted.counted, me: ownView(counted.player) } });
+}

@@ -21,7 +21,7 @@ export function TreinoClient() {
 
   const start = () => {
     setRun(r => r + 1);
-    setQuery(subject === 'opentdb' ? { source: 'opentdb', count: 10 } : { source: 'enem', year: 'any', area: subject, count: 10 });
+    setQuery(subject === 'opentdb' ? { source: 'opentdb', mode: 'treino', count: 10 } : { source: 'enem', mode: 'treino', year: 'any', area: subject, count: 10 });
     retry();
   };
   const back = () => {
@@ -51,7 +51,7 @@ export function TreinoClient() {
         </>
       }
     >
-      {() => state.status === 'ready' && <PracticeRunner key={run} questions={state.questions} notice={state.notice} mode='treino' label={label} onExit={back} onAgain={start} />}
+      {() => state.status === 'ready' && <PracticeRunner key={run} questions={state.questions} ticket={state.ticket} notice={state.notice} mode='treino' label={label} onExit={back} onAgain={start} />}
     </BookletSession>
   );
 }

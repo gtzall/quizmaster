@@ -22,6 +22,8 @@ export const adminSchema = z.object({
     .toLowerCase()
     .regex(/^[a-z0-9._-]{3,32}$/),
   password: z.string().min(12).max(200),
+  /** ADMIN_SETUP_CODE, asked for once. */
+  code: z.string().max(200).default(''),
 });
 
 export const quizQuestionSchema = z
@@ -118,3 +120,35 @@ export function firstIssue(error: z.ZodError): string {
   if (issue.code === 'too_big' && issue.origin === 'string') message = `use no máximo ${issue.maximum} caracteres`;
   return parts.length ? `${parts.join(', ')}: ${message}` : message;
 }
+
+const ticket = z.string().min(20).max(60_000);
+const choice = z.number().int().min(0).max(9).nullable();
+
+export const checkSchema = z.object({ ticket, index: z.number().int().min(0).max(89), choice, timeMs: z.number().min(0).max(86_400_000).default(0) });
+
+/** What a browser may say about a finished round. There is no field for a score. */
+export const finishSchema = z.object({
+  ticket,
+  receipts: z.array(z.string().max(80)).max(90).default([]),
+  /** Only read for an exam, which is corrected at the end. */
+  answers: z.array(choice).max(90).default([]),
+  look: z.string().max(20).default('borracha'),
+});
+export type FinishInput = z.infer<typeof finishSchema>;
+
+export const challengeSchema = z.object({ ticket, proof: z.string().max(140), look: z.string().max(20).default('borracha') });
+
+export const profileSchema = z.object({
+  nick: z.string().max(40).optional(),
+  look: z.string().max(20).optional(),
+  worn: z.string().max(40).nullable().optional(),
+  open: z.boolean().optional(),
+});
+
+export const newClassSchema = z.object({ name: z.number().int().min(0).max(50) });
+export const classActionSchema = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('join') }),
+  z.object({ action: z.literal('leave') }),
+  z.object({ action: z.literal('remove'), nick: z.string().max(40) }),
+]);
+export const reactionSchema = z.object({ reply: z.string().regex(/^[A-Za-z0-9_-]{16}$/), reaction: z.number().int().min(0).max(3) });

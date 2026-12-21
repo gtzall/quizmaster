@@ -37,7 +37,7 @@ export function ProvaClient({ years }: { years: number[] }) {
       info={{ title: year, lines: [areaLabel, `${count} questões`, `${minutes} minutos`] }}
       action='Abrir o caderno'
       onStart={() => {
-        setQuery({ source: 'enem', year: Number(year), area, count: Number(count) });
+        setQuery({ source: 'enem', mode: 'prova', year: Number(year), area, count: Number(count) });
         setRun(1);
       }}
       run={run}
@@ -57,7 +57,7 @@ export function ProvaClient({ years }: { years: number[] }) {
         </>
       }
     >
-      {closed => state.status === 'ready' && <ExamRunner questions={state.questions} notice={state.notice} label={`ENEM ${year}, ${areaLabel}`} waiting={closed} onExit={back} />}
+      {closed => state.status === 'ready' && <ExamRunner questions={state.questions} ticket={state.ticket} notice={state.notice} label={`ENEM ${year}, ${areaLabel}`} waiting={closed} onExit={back} />}
     </BookletSession>
   );
 }

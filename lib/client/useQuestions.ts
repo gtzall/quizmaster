@@ -1,25 +1,25 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import type { Difficulty } from '../game/bot';
 import type { Question } from '../questions/types';
 
+type Mode = 'prova' | 'treino' | 'estudo' | 'duelo';
+
 export type QuestionQuery =
-  | { source: 'enem'; year: number | 'any'; area: string; count: number }
-  | { source: 'duelo'; area: string; count: number }
-  | { source: 'opentdb' | 'local'; count: number };
+  | { source: 'enem'; mode: Mode; year: number | 'any'; area: string; count: number }
+  | { source: 'duelo'; mode: 'duelo'; robo: Difficulty; area: string; count: number }
+  | { source: 'opentdb'; mode: Mode; robo?: Difficulty; count: number }
+  | { source: 'desafio'; code: string };
 
 type State =
   | { status: 'idle' }
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'ready'; questions: Question[]; notice: string | null };
+  | { status: 'ready'; questions: Question[]; ticket: string; robotMs?: number[]; notice: string | null };
 
-export function toSearch(q: QuestionQuery): string {
-  const p = new URLSearchParams({ source: q.source, count: String(q.count) });
-  if (q.source === 'enem') p.set('year', String(q.year));
-  if ('area' in q) p.set('area', q.area);
-  return p.toString();
-}
+export const toSearch = (q: QuestionQuery): string =>
+  new URLSearchParams(Object.entries(q).flatMap(([k, v]) => (v === undefined ? [] : [[k, String(v)]]))).toString();
 
 /** Loads a question set from /api/questions when `query` is set. */
 export function useQuestions(query: QuestionQuery | null) {
@@ -34,10 +34,10 @@ export function useQuestions(query: QuestionQuery | null) {
     setState({ status: 'loading' });
     fetch(`/api/questions?${key}`, { signal: ctrl.signal })
       .then(async r => {
-        const data = (await r.json()) as { questions?: Question[]; notice?: string | null; error?: string };
-        if (!r.ok || !data.questions) throw new Error(data.error ?? 'Falha ao carregar');
+        const data = (await r.json()) as { questions?: Question[]; ticket?: string; robotMs?: number[]; notice?: string | null; error?: string };
+        if (!r.ok || !data.questions || !data.ticket) throw new Error(data.error ?? 'Falha ao carregar');
         if (data.questions.length === 0) throw new Error('Nenhuma questão encontrada para essa escolha.');
-        setState({ status: 'ready', questions: data.questions, notice: data.notice ?? null });
+        setState({ status: 'ready', questions: data.questions, ticket: data.ticket, robotMs: data.robotMs, notice: data.notice ?? null });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;

@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
 /** "Criar administrador" while no admin exists, otherwise the admin login. */
-export function AdminAuth({ mode }: { mode: 'setup' | 'login' }) {
+export function AdminAuth({ mode, code = false }: { mode: 'setup' | 'login'; code?: boolean }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -17,7 +17,7 @@ export function AdminAuth({ mode }: { mode: 'setup' | 'login' }) {
     const res = await fetch(mode === 'setup' ? '/api/admin/setup' : '/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: String(form.get('username')), password: String(form.get('password')) }),
+      body: JSON.stringify({ username: String(form.get('username')), password: String(form.get('password')), ...(code ? { code: String(form.get('code')) } : {}) }),
     }).catch(() => null);
     if (!res?.ok) {
       const data = res ? ((await res.json()) as { error?: string }) : null;
@@ -58,6 +58,13 @@ export function AdminAuth({ mode }: { mode: 'setup' | 'login' }) {
         />
         {mode === 'setup' && <span className='hint'>Pelo menos 12 caracteres.</span>}
       </div>
+      {code && (
+        <div className='field'>
+          <label htmlFor='code'>Código de instalação</label>
+          <input className='input' id='code' name='code' type='password' autoComplete='off' required maxLength={200} />
+          <span className='hint'>É o valor da variável ADMIN_SETUP_CODE no servidor.</span>
+        </div>
+      )}
       <button className='btn' disabled={busy}>
         {mode === 'setup' ? 'Criar administrador' : 'Entrar como administrador'}
       </button>

@@ -16,6 +16,8 @@ interface Props {
   reveal: boolean;
   onSelect: (choice: number) => void;
   disabled?: boolean;
+  /** The alternative under the pointer or the focus, for whoever is watching. */
+  onPoint?: (choice: number | null) => void;
   /** Listen to keys 1 to 5 and A to E. */
   keyboard?: boolean;
   headingLevel?: 'h2' | 'h3';
@@ -41,6 +43,7 @@ export function QuestionView({
   reveal,
   onSelect,
   disabled = false,
+  onPoint,
   keyboard = true,
   headingLevel = 'h2',
 }: Props) {
@@ -106,6 +109,9 @@ export function QuestionView({
                     aria-pressed={selected === i}
                     disabled={locked}
                     onClick={() => onSelect(i)}
+                    onPointerEnter={onPoint && (() => onPoint(i))}
+                    onPointerLeave={onPoint && (() => onPoint(null))}
+                    onFocus={onPoint && (() => onPoint(i))}
                   >
                     <span className={s.spot}>
                       <Bubble letter={alt.letter} on={selected === i} />

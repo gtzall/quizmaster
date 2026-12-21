@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
+import type { Outcome } from '@/lib/client/useRound';
 import { reducedMotion } from '@/lib/client/cor';
 import { formatClock, percent } from '@/lib/game/scoring';
 import { AREA_LABEL, type Area, type Question } from '@/lib/questions/types';
 import { GradedCard } from './GradedCard';
 import { PenCircle } from './PenMarks';
 import { Rolling } from './Rolling';
+import { RoundAfter } from './RoundAfter';
 import s from './result.module.css';
 
 interface Props {
@@ -22,6 +24,10 @@ interface Props {
   saved: 'account' | 'local' | null;
   children?: ReactNode;
   actions: ReactNode;
+  /** What the server said about the round. */
+  outcome?: Outcome | 'waiting' | 'failed' | null;
+  onRetry?: () => void;
+  ticket?: string | null;
 }
 
 /** Marks one row after another, faster on long exams, never over three seconds. */
@@ -36,7 +42,7 @@ function useCorrection(n: number) {
   return { marked, finish: () => setMarked(n) };
 }
 
-export function ResultSheet({ title, questions, answers, total, durationMs, byArea, saved, children, actions }: Props) {
+export function ResultSheet({ title, questions, answers, total, durationMs, byArea, saved, children, actions, outcome, onRetry, ticket }: Props) {
   const { marked, finish } = useCorrection(questions.length);
   const isRight = (q: Question, i: number) => answers[i] === q.correct;
   const correct = questions.filter(isRight).length;
@@ -91,6 +97,7 @@ export function ResultSheet({ title, questions, answers, total, durationMs, byAr
       )}
 
       {children}
+      <RoundAfter over={over} outcome={outcome ?? null} onRetry={onRetry} ticket={ticket ?? null} />
     </section>
   );
 }

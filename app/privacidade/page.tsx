@@ -13,7 +13,23 @@ export default function PrivacidadePage() {
         <ul>
           <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), seus resultados e os quizzes que você criar.</li>
           <li>Sem conta: os resultados ficam só no armazenamento local do seu navegador. Nada vai para o servidor.</li>
+          <li>Na competição, se você entrar: apelido, personagem, figurinhas, pontos por dia e em quais turmas está.</li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
+        </ul>
+        <h2>O que os outros veem no ranking</h2>
+        <p>
+          Você só aparece no ranking público se ligar essa opção na sua conta. Aí qualquer visitante vê o seu <strong>apelido</strong>, o personagem, a
+          figurinha que ele usa, a posição e os pontos da semana, do mês e do ano. Nome, e-mail, escola, histórico e respostas não aparecem. Desligou,
+          você sai na hora.
+        </p>
+        <ul>
+          <li>Numa turma, quem está nela vê esses mesmos dados, mesmo que você não esteja no ranking público. Dá para sair quando quiser.</li>
+          <li>
+            Num desafio, quem termina vê as suas respostas naquelas questões e o seu apelido, se tiver um. O link vale por 60 dias e a imagem que aparece
+            na conversa não traz apelido nem nota.
+          </li>
+          <li>Ninguém manda mensagem para ninguém aqui: só existem reações prontas. O apelido passa por um filtro.</li>
+          <li>Os robôs do ranking são do site e aparecem marcados como robôs.</li>
         </ul>
         <h2>Onde e como</h2>
         <p>

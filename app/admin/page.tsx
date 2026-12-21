@@ -17,7 +17,15 @@ export default async function AdminPage() {
     return (
       <Booklet>
         <BookletHead long title={exists ? 'Moderação' : 'Criar administrador'} />
-        <AdminAuth mode={exists ? 'login' : 'setup'} />
+        {!exists && !process.env.ADMIN_SETUP_CODE && process.env.NODE_ENV === 'production' ? (
+          <div className='sheet'>
+            <p style={{ margin: 0 }}>
+              A criação está fechada. Defina a variável <strong>ADMIN_SETUP_CODE</strong> no servidor e volte aqui com o código.
+            </p>
+          </div>
+        ) : (
+          <AdminAuth mode={exists ? 'login' : 'setup'} code={!exists && !!process.env.ADMIN_SETUP_CODE} />
+        )}
       </Booklet>
     );
   }

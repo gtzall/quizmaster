@@ -29,7 +29,7 @@ export function DueloClient() {
 
   const start = () => {
     setRun(r => r + 1);
-    setQuery(subject === 'opentdb' ? { source: 'opentdb', count: ROUNDS } : { source: 'duelo', area: subject, count: ROUNDS });
+    setQuery(subject === 'opentdb' ? { source: 'opentdb', mode: 'duelo', robo: difficulty, count: ROUNDS } : { source: 'duelo', mode: 'duelo', robo: difficulty, area: subject, count: ROUNDS });
     retry();
   };
   const back = () => {
@@ -88,7 +88,7 @@ export function DueloClient() {
     >
       {closed =>
         state.status === 'ready' && (
-          <DuelGame key={run} questions={state.questions} difficulty={difficulty} label={label} notice={state.notice} waiting={closed} onAgain={start} onExit={back} />
+          <DuelGame key={run} questions={state.questions} ticket={state.ticket} robotMs={state.robotMs ?? []} difficulty={difficulty} label={label} notice={state.notice} waiting={closed} onAgain={start} onExit={back} />
         )
       }
     </BookletSession>
