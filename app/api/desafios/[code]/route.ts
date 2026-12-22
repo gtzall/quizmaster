@@ -23,5 +23,5 @@ export async function POST(req: Request, { params }: Ctx) {
   if (!body.ok) return body.res;
   const c = await getChallenge((await params).code);
   if (!c || !passOk(c.code, req.headers.get('x-passe'))) return fail('Termine o desafio primeiro.', 403);
-  return (await react(c.code, body.data.reply, body.data.reaction)) ? json({ ok: true }) : fail('Não achamos a sua resposta.', 404);
+  return (await react(c.code, body.data.reply, body.data.reaction, (await currentUser())?.id ?? null)) ? json({ ok: true }) : fail('Não achamos a sua resposta.', 404);
 }

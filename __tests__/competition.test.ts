@@ -124,15 +124,42 @@ describe('points come from answers the server checked', () => {
     expect((await hand({ ticket: r.ticket, answers })).score).toBeNull();
     await startSession(ana.id, 'user');
     expect((await hand({ ticket: r.ticket, answers })).score?.gained).toBe(0);
-    const facts: RoundFacts = { mode: 'treino', total: 1, answered: 1, correct: 1, byArea: {} };
-    const hit = [{ id: 'x1', area: 'matematica', right: true }];
+    const facts: RoundFacts = { mode: 'treino', total: 1, answered: 1, correct: 1, run: 1, inTime: false, hour: 12, byArea: {} };
+    const hit = [{ id: 'x1', area: 'matematica' as const, right: true }];
     expect((await countRound(ana.id, 'r1', facts, hit, 9)).gained).toBe(10);
     expect((await countRound(ana.id, 'r2', facts, hit, 9)).gained).toBe(0);
   });
 
+  it('gives a visitor round to the account made at the end, and to that one only', async () => {
+    jar.clear();
+    const r = await open('treino');
+    const receipts = await Promise.all(r.questions.map(async (q, i) => (await answer(r.ticket, i, key(q))).receipt));
+    later(5);
+    expect((await hand({ ticket: r.ticket, receipts })).score).toBeNull();
+    await startSession((await person('Cola Um')).id, 'user');
+    expect((await hand({ ticket: r.ticket, receipts })).score?.gained).toBe(50);
+    await startSession((await person('Cola Dois')).id, 'user');
+    expect((await hand({ ticket: r.ticket, receipts })).score).toBeNull();
+  });
+
+  it('keeps the notebook of mistakes private and brings it back when due', async () => {
+    const u = await person('Cola Tres');
+    await startSession(u.id, 'user');
+    const r = await open('treino', 3);
+    const receipts = await Promise.all(r.questions.map(async (q, i) => (await answer(r.ticket, i, (key(q) + 1) % 5)).receipt));
+    await hand({ ticket: r.ticket, receipts });
+    const slips = (await getPlayer(u.id)).slips!;
+    expect(Object.keys(slips).sort()).toEqual(r.questions.map(q => q.id).sort());
+    expect(JSON.stringify(await ranking(await getPlayer(u.id)))).not.toMatch(/slips|local-/);
+    const ask = () => getQuestions(new Request('http://localhost/api/questions?source=revisao&count=10'));
+    expect((await ask()).status).toBe(404);
+    later(24 * 60);
+    expect(((await (await ask()).json()) as { questions: Question[] }).questions).toHaveLength(3);
+  });
+
   it('loses nothing when two rounds end together', async () => {
     const u = await person('Giz Tres');
-    const facts: RoundFacts = { mode: 'treino', total: 1, answered: 1, correct: 1, byArea: {} };
+    const facts: RoundFacts = { mode: 'treino', total: 1, answered: 1, correct: 1, run: 1, inTime: false, hour: 12, byArea: {} };
     await Promise.all(Array.from({ length: 12 }, (_, i) => countRound(u.id, `p${i}`, facts, [{ id: `q${i}`, area: 'geral', right: true }], 9)));
     expect((await getPlayer(u.id)).hits).toBe(12);
     await Promise.all(Array.from({ length: 10 }, () => updateJSON<{ n: number }>('contador/x.json', c => ({ n: (c?.n ?? 0) + 1 }))));
@@ -181,9 +208,11 @@ describe('profile', () => {
     await person('Lápis Bom');
     expect(await saveProfile(u, { nick: 'lapis bom' })).toMatch(/já é de alguém/);
     expect(await saveProfile(u, { open: true })).toMatch(/apelido/);
-    expect(await saveProfile(u, { nick: 'Estojo', worn: 'gabarito' })).toMatch(/ganhou/);
+    expect(await saveProfile(u, { nick: 'Estojo', worn: 'dez-seguidas' })).toMatch(/ganhou/);
+    // "in" finds these on every object; a worn badge that does not exist would break the page for everyone.
+    for (const worn of ['constructor', 'toString', '__proto__']) expect(await saveProfile(u, { nick: 'Estojo', worn })).toMatch(/ganhou/);
     expect(await saveProfile(u, { nick: 'Pessoa Teste' })).toMatch(/nome completo/);
-    for (const bad of ['p0rn0', 'C4r4lh0', 'nanquim', 'a@b.com', 'ab', 'Bia 119999', 'M e r d a x', '<b>oi</b>']) expect(nickProblem(bad)).not.toBeNull();
+    for (const bad of ['p0rn0', 'C4r4lh0', 'nanquim', 'a@b.com', 'ab', 'Bia 119999', 'M e r d a x', '<b>oi</b>', 'cᴀralho', 'øøø', 'Аna']) expect(nickProblem(bad)).not.toBeNull();
     for (const good of ['Computador', 'Aviador', 'Escuro 7', 'João', 'Pessoa', 'Disputa']) expect(nickProblem(good, { name: 'Pessoa Teste', email: 'x@y.z' })).toBeNull();
     for (let i = 0; i < 300; i++) expect(nickProblem(suggestNick())).toBeNull();
   });
@@ -247,7 +276,7 @@ describe('challenges', () => {
     expect(done.challenge.comparison.replies[0]).toMatchObject({ you: true, answers: questions.map(q => q.correct) });
     expect(JSON.stringify(done)).not.toContain(ana.id);
     expect((await reactTo(post({ reply: done.challenge.me, reaction: 2 }, { 'x-passe': done.challenge.pass }), ctx)).status).toBe(200);
-    expect((await getPlayer(ana.id)).badges).toHaveProperty('chamou-a-turma');
+    expect((await getPlayer(ana.id)).badges).toHaveProperty('turma-junta');
 
     await startSession(ana.id, 'user');
     const seen = (await (await seeChallenge(new Request('http://localhost'), ctx)).json()) as { comparison: { replies: { id: string | null; reaction: number }[] } };
@@ -257,24 +286,28 @@ describe('challenges', () => {
 });
 
 describe('badges', () => {
-  const base = { days: { '2026-12-21': 10 }, today: '2026-12-21', hits: 5, weak: [], areasThisWeek: [] };
-  const round = (r: Partial<RoundFacts>): RoundFacts => ({ mode: 'treino', total: 10, answered: 10, correct: 5, byArea: {}, ...r });
+  const base = { days: { '2026-12-21': 10 }, today: '2026-12-21', mended: 0, weak: [], areasThisWeek: [] };
+  const round = (r: Partial<RoundFacts>): RoundFacts => ({ mode: 'treino', total: 10, answered: 10, correct: 5, run: 3, inTime: false, hour: 12, byArea: {}, ...r });
   it('follow their rules', () => {
     expect(earned({ ...base, round: round({}) })).toEqual([]);
     expect(earned({ ...base, round: round({ mode: 'prova' }) })).toEqual(['primeira-prova']);
-    expect(earned({ ...base, round: round({ correct: 10 }) })).toEqual(['gabarito']);
+    expect(earned({ ...base, round: round({ mode: 'prova', answered: 9 }) })).toEqual([]);
+    expect(earned({ ...base, round: round({ mode: 'prova', total: 45, answered: 45, inTime: true }) })).toEqual(['primeira-prova', 'no-tempo']);
+    expect(earned({ ...base, round: round({ run: 10 }) })).toEqual(['dez-seguidas']);
+    expect(earned({ ...base, mended: 10, round: round({}) })).toEqual(['leu-a-explicacao']);
+    expect(earned({ ...base, round: round({ hour: 6 }) })).toEqual(['antes-da-aula']);
+    expect(earned({ ...base, round: round({ hour: 2 }) })).toEqual([]);
     expect(earned({ ...base, round: round({ mode: 'duelo', robot: { who: 'dificil', correct: 4 } }) })).toEqual(['venceu-nanquim']);
     expect(earned({ ...base, round: round({ mode: 'duelo', robot: { who: 'dificil', correct: 5 } }) })).toEqual([]);
     expect(earned({ ...base, weak: ['matematica'], round: round({ byArea: { matematica: { correct: 3, total: 4 } } }) })).toEqual(['virada']);
-    expect(earned({ ...base, days: { '2026-12-10': 0, '2026-12-21': 0 }, round: round({}) })).toEqual(['volta-por-cima']);
   });
   it('are given once', async () => {
     const u = await person();
-    const facts = round({ correct: 10 });
-    expect((await countRound(u.id, 'b1', facts, [], 9)).badges).toEqual(['gabarito']);
+    const facts = round({ run: 10 });
+    expect((await countRound(u.id, 'b1', facts, [], 9)).badges).toEqual(['dez-seguidas']);
     expect((await countRound(u.id, 'b2', facts, [], 9)).badges).toEqual([]);
     await changePlayer(u.id, p => ({ ...p, rounds: [] }));
-    expect(Object.keys((await getPlayer(u.id)).badges)).toEqual(['gabarito']);
+    expect(Object.keys((await getPlayer(u.id)).badges)).toEqual(['dez-seguidas']);
   });
 });
 

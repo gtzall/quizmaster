@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/estudo', label: 'Estudo' },
   { href: '/duelo', label: 'Duelo' },
   { href: '/quizzes', label: 'Quizzes' },
+  { href: '/ranking', label: 'Ranking' },
 ];
 
 export function HeaderNav() {

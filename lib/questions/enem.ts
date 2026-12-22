@@ -1,4 +1,4 @@
-import { AREA_LABEL, isEnemArea, type Question } from './types';
+import { AREA_LABEL, isEnemArea, type EnemArea, type Question } from './types';
 
 const API = 'https://api.enem.dev/v1';
 const TIMEOUT_MS = 8000;
@@ -46,6 +46,20 @@ export function safeImageUrl(v: unknown): string | null {
 }
 
 /**
+ * The area by where the question sits in the booklet. The API files about 130
+ * questions under another area; the order of the exam never lies.
+ */
+export function areaByPlace(year: number, index: number): EnemArea {
+  const order: EnemArea[] =
+    year >= 2017
+      ? ['linguagens', 'ciencias-humanas', 'ciencias-natureza', 'matematica']
+      : year === 2009
+        ? ['ciencias-natureza', 'ciencias-humanas', 'linguagens', 'matematica']
+        : ['ciencias-humanas', 'ciencias-natureza', 'linguagens', 'matematica'];
+  return order[Math.min(3, Math.floor((index - 1) / 45))];
+}
+
+/**
  * Turns one api.enem.dev question into our Question, or null when it is not
  * playable (annulled, missing answer, the Spanish variant, broken options).
  */
@@ -89,7 +103,7 @@ export function normaliseEnem(raw: RawEnemQuestion): Question | null {
   const prompt = str(raw.alternativesIntroduction);
   if (!context && !prompt) return null;
 
-  const area = discipline;
+  const area = areaByPlace(year, index);
   const langNote = language === 'ingles' ? ' (Inglês)' : '';
   return {
     id: `enem-${year}-${index}${language ? `-${language}` : ''}`,
@@ -133,7 +147,8 @@ export async function fetchEnemYears(): Promise<number[]> {
 
 /** Whole exam of one year, cached for a day by the Next data cache. */
 export async function fetchEnemYear(year: number): Promise<Question[]> {
-  const out: Question[] = [];
+  // Its pages overlap: questions 50, 100 and 150 come twice.
+  const out = new Map<string, Question>();
   // The API pages at most 50 per call; an exam has 185 entries.
   for (let offset = 0; offset < 250; offset += 50) {
     const data = (await getJSON(
@@ -144,9 +159,9 @@ export async function fetchEnemYear(year: number): Promise<Question[]> {
       : [];
     for (const raw of list) {
       const q = normaliseEnem(raw);
-      if (q) out.push(q);
+      if (q) out.set(q.id, q);
     }
     if (data.metadata?.hasMore !== true) break;
   }
-  return out;
+  return [...out.values()];
 }

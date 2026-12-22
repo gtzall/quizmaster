@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { CAST_IDS, type CastId } from '@/components/caststub/types';
+import { CAST_IDS, type CastId } from '@/components/cast/types';
 
 const KEY = 'qm.personagem';
 const EVENT = 'qm:personagem';

@@ -4,8 +4,8 @@ import { provenAnswers } from '@/lib/server/finish';
 import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
 import { countRound, ownView } from '@/lib/server/players';
-import { proofOf, scoreRound } from '@/lib/server/rounds';
-import { CAST_IDS } from '@/components/caststub/types';
+import { ownerOf, proofOf, scoreRound } from '@/lib/server/rounds';
+import { CAST_IDS } from '@/components/cast/types';
 import { finishSchema } from '@/lib/validation';
 
 /** Ends a round: the server scores it, counts the points and gives the badges. */
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const { round, answers } = proven;
   const { facts, hits, maxHits } = scoreRound(round, answers);
   const user = await currentUser();
-  const mine = !!user && user.id === round.uid;
+  const mine = !!user && user.id === (await ownerOf(round, user.id));
   const result = {
     correct: facts.correct,
     total: facts.total,
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     const look = (CAST_IDS as readonly string[]).includes(body.data.look) ? body.data.look : 'borracha';
     // A challenge gives no points: someone already saw these answers.
     const state = await reply(c, round, answers, look);
-    return json({ ...result, challenge: { code: c.code, pass: passFor(c.code), full: state === 'full', me: round.id, comparison: await comparison(c, mine ? user.id : null, round.id) } });
+    return json({ ...result, challenge: { code: c.code, pass: passFor(c.code), full: state === 'full', me: round.uid ?? round.id, comparison: await comparison(c, mine ? user.id : null, round.uid ?? round.id) } });
   }
 
   if (!mine) return json({ ...result, score: null });

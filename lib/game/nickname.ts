@@ -2,7 +2,9 @@
 
 export const NICK_MIN = 3;
 export const NICK_MAX = 16;
-const SHAPE = /^\p{Script=Latin}[\p{Script=Latin}\d]*(?: [\p{Script=Latin}\d]+){0,2}$/u;
+// Checked without accents. Small capitals, ø and the like are out: they look like
+// other letters and would slip through the filter and the uniqueness key.
+const SHAPE = /^[a-z][a-z\d]*(?: [a-z\d]+){0,2}$/i;
 
 const LEET: Record<string, string> = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '9': 'g' };
 
@@ -28,7 +30,7 @@ const RESERVED = ['admin', 'administrador', 'moderador', 'moderacao', 'quizmaste
 export function nickProblem(raw: string, account?: { name: string; email: string }): string | null {
   const nick = raw.trim();
   if (nick.length < NICK_MIN || nick.length > NICK_MAX) return `Use de ${NICK_MIN} a ${NICK_MAX} caracteres.`;
-  if (!SHAPE.test(nick)) return 'Use só letras e números, começando por uma letra. Até três palavras.';
+  if (!SHAPE.test(nick.normalize('NFD').replace(/\p{M}/gu, ''))) return 'Use só letras e números, começando por uma letra. Até três palavras.';
   if ((nick.match(/\d/g) ?? []).length > 3) return 'No máximo três números. Telefone e data de nascimento não entram aqui.';
   const p = plain(nick);
   const words = nick.split(' ').map(plain);

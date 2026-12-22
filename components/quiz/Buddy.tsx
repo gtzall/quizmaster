@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Character, type CharacterState, type Look } from '@/components/caststub';
+import { Character, type CharacterState, type Look } from '@/components/cast';
 import { useLook } from '@/lib/client/look';
 import s from './runner.module.css';
 

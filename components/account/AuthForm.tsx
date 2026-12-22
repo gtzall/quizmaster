@@ -2,8 +2,13 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type MouseEvent } from 'react';
 import { useAccount, type SessionUser } from '@/lib/client/account';
+
+/** Login and signup link to each other without losing where the person came from. */
+function keepBack(e: MouseEvent<HTMLAnchorElement>) {
+  if (window.location.search) e.currentTarget.search = window.location.search;
+}
 
 export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
   const router = useRouter();
@@ -26,7 +31,10 @@ export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
       const data = (await res.json()) as { user?: SessionUser; error?: string };
       if (!res.ok || !data.user) throw new Error(data.error ?? 'Algo deu errado.');
       const merged = await signedIn(data.user);
-      router.push(merged ? `/conta?importados=${merged}` : '/conta');
+      const back = new URLSearchParams(window.location.search).get('volta');
+      // Only a path of this site, never "//other.site".
+      const safe = back && /^\/[a-z0-9/-]*$/i.test(back) && !back.startsWith('//') ? back : null;
+      router.push(safe ?? (merged ? `/conta?importados=${merged}` : '/conta'));
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Algo deu errado.');
@@ -76,11 +84,11 @@ export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
       <p style={{ marginTop: 18 }}>
         {kind === 'login' ? (
           <>
-            Ainda não tem conta? <Link href='/cadastro'>Criar agora</Link>
+            Ainda não tem conta? <Link href='/cadastro' onClick={keepBack}>Criar agora</Link>
           </>
         ) : (
           <>
-            Já tem conta? <Link href='/entrar'>Entrar</Link>
+            Já tem conta? <Link href='/entrar' onClick={keepBack}>Entrar</Link>
           </>
         )}
       </p>

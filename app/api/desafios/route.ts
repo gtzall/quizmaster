@@ -1,4 +1,4 @@
-import { CAST_IDS } from '@/components/caststub/types';
+import { CAST_IDS } from '@/components/cast/types';
 import { currentUser } from '@/lib/server/auth';
 import { createChallenge, passFor } from '@/lib/server/challenges';
 import { fail, json, readBody } from '@/lib/server/http';

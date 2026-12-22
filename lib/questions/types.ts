@@ -41,6 +41,8 @@ export interface Question {
   /** Index into alternatives. */
   correct: number;
   explanation: string | null;
+  /** Topic id from topics.ts, filled in when a round opens. */
+  topic?: string;
 }
 
 export function isEnemArea(value: string): value is EnemArea {

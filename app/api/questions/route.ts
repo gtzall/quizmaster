@@ -1,7 +1,11 @@
 import { BOT_PROFILES } from '@/lib/game/bot';
+import { dueNow, SLIP_ID } from '@/lib/game/review';
+import { dayOf } from '@/lib/game/ranking';
+import { topicById } from '@/lib/questions/topics';
 import { currentUser } from '@/lib/server/auth';
 import { getChallenge } from '@/lib/server/challenges';
 import { fail, json } from '@/lib/server/http';
+import { getPlayer } from '@/lib/server/players';
 import { loadQuestions, type SourceRequest } from '@/lib/server/questions';
 import { isDifficulty, isRoundMode, openRound } from '@/lib/server/rounds';
 import { AREA_LABEL, isEnemArea } from '@/lib/questions/types';
@@ -27,6 +31,16 @@ export async function GET(req: Request) {
   let request: SourceRequest;
   if (source === 'opentdb' || source === 'local') {
     request = { source, count };
+  } else if (source === 'assunto') {
+    const topic = topicById(p.get('topic') ?? undefined);
+    if (!topic) return fail('Assunto inválido.', 400);
+    request = { source, topic, count };
+  } else if (source === 'revisao') {
+    // Without a list, the account's own notebook says what is due today.
+    const asked = p.get('ids')?.split(',').filter(id => SLIP_ID.test(id)).slice(0, 20);
+    const ids = asked ?? (uid ? dueNow((await getPlayer(uid)).slips ?? {}, dayOf(Date.now())) : []);
+    if (!ids.length) return fail('Nada para revisar agora.', 404);
+    request = { source, ids, count };
   } else if (source === 'duelo') {
     const area = p.get('area') ?? 'todas';
     if (area !== 'todas' && !isEnemArea(area)) return fail('Área inválida.', 400);
@@ -48,6 +62,7 @@ export async function GET(req: Request) {
   const label = robot
     ? `Duelo contra ${BOT_PROFILES[robot].name}, ${area}`
     : `${mode === 'prova' ? 'Prova' : mode === 'estudo' ? 'Estudo' : 'Treino'}${request.source === 'enem' ? ' do ENEM' : ''}${request.source === 'enem' && request.year !== 'any' ? ` ${request.year}` : ''}, ${area}`;
+  const named = request.source === 'revisao' ? 'Revisão das erradas' : request.source === 'assunto' ? `Treino, ${request.topic.label}` : label;
   const set = await loadQuestions(request);
-  return json({ ...openRound({ uid, mode, label, questions: set.questions, robot }), notice: set.notice });
+  return json({ ...openRound({ uid, mode, label: named, questions: set.questions, robot }), notice: set.notice });
 }

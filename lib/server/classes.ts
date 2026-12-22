@@ -84,6 +84,7 @@ export async function leaveClass(userId: string, c: ClassRecord): Promise<void> 
 /** Owner only. The mark stays, so the same link does not bring the person back. */
 export async function removeMember(ownerId: string, c: ClassRecord, nick: string): Promise<boolean> {
   if (c.ownerId !== ownerId) return false;
+  if (!nickKey(nick)) return false;
   const target = (await getJSON<{ userId: string }>(`apelidos/${nickKey(nick)}.json`))?.userId;
   if (!target || target === ownerId || !(await getPlayer(target)).classes.includes(c.code)) return false;
   await putJSON(memberKey(c.code, target), { removed: true } satisfies Member);

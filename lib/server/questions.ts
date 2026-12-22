@@ -1,7 +1,9 @@
-import { duelQuestions } from '../questions/duel';
+import { DUEL_POOL, duelQuestions } from '../questions/duel';
 import { fetchEnemYear, KNOWN_YEARS } from '../questions/enem';
 import { LOCAL_QUESTIONS } from '../questions/local';
 import { sample, sampleEvenly } from '../questions/sample';
+import type { Topic } from '../questions/topics';
+import { topicOf } from '../questions/topicOf';
 import { fetchTriviaPool } from '../questions/trivia';
 import { ENEM_AREAS, type EnemArea, type Question } from '../questions/types';
 
@@ -12,6 +14,8 @@ export type SourceRequest =
       area: EnemArea | 'todas';
       count: number;
     }
+  | { source: 'assunto'; topic: Topic; count: number }
+  | { source: 'revisao'; ids: string[]; count: number }
   | { source: 'duelo'; area: EnemArea | 'todas'; count: number }
   | { source: 'opentdb'; count: number }
   | { source: 'local'; count: number };
@@ -37,10 +41,36 @@ function fallback(
   return { questions: sample(pool, count), notice: why };
 }
 
+/** Finds questions again by id, in the order asked. The ones that cannot be found are left out. */
+export async function questionsById(ids: readonly string[]): Promise<Question[]> {
+  const byId = new Map<string, Question>([...LOCAL_QUESTIONS, ...DUEL_POOL].map(q => [q.id, q]));
+  const years = new Set(ids.filter(id => !byId.has(id) && id.startsWith('enem-')).map(id => Number(id.split('-')[1])));
+  const exams = await Promise.all([...years].filter(y => KNOWN_YEARS.includes(y)).map(y => fetchEnemYear(y).catch(() => [])));
+  for (const q of exams.flat()) if (!byId.has(q.id)) byId.set(q.id, q);
+  return ids.map(id => byId.get(id)).filter((q): q is Question => !!q);
+}
+
+/** Questions on one topic, from a few exams. Filled up with the same area when they run out. */
+async function topicQuestions(topic: Topic, count: number): Promise<Question[]> {
+  const exams = await Promise.all(sample(KNOWN_YEARS, 5).map(y => fetchEnemYear(y).catch(() => [])));
+  const area = [...exams.flat(), ...LOCAL_QUESTIONS].filter(q => q.area === topic.area);
+  const on = sample(area.filter(q => topicOf(q)?.id === topic.id), count);
+  const taken = new Set(on.map(q => q.id));
+  return [...on, ...sample(area.filter(q => !taken.has(q.id)), count - on.length)];
+}
+
 export async function loadQuestions(req: SourceRequest): Promise<QuestionSet> {
   const count = Math.max(1, Math.min(90, Math.floor(req.count)));
   if (req.source === 'local')
     return { questions: sample(LOCAL_QUESTIONS, count), notice: null };
+
+  if (req.source === 'revisao') return { questions: (await questionsById(req.ids)).slice(0, count), notice: null };
+
+  if (req.source === 'assunto') {
+    const questions = await topicQuestions(req.topic, count);
+    const on = questions.filter(q => topicOf(q)?.id === req.topic.id).length;
+    return { questions, notice: on < questions.length ? `Achamos ${on} sobre este assunto. As outras são da mesma área.` : null };
+  }
 
   if (req.source === 'duelo')
     return { questions: duelQuestions(req.area, count), notice: null };

@@ -152,3 +152,15 @@ export const classActionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('remove'), nick: z.string().max(40) }),
 ]);
 export const reactionSchema = z.object({ reply: z.string().regex(/^[A-Za-z0-9_-]{16}$/), reaction: z.number().int().min(0).max(3) });
+
+const slip = z.object({
+  area: z.enum(['linguagens', 'ciencias-humanas', 'ciencias-natureza', 'matematica', 'geral']),
+  topic: z.string().max(30).optional(),
+  due: z.iso.date(),
+  step: z.number().int().min(0).max(2),
+  why: z.number().int().min(0).max(3).optional(),
+});
+export const notebookSchema = z.union([
+  z.object({ id: z.string().max(40), why: z.number().int().min(0).max(3) }),
+  z.object({ slips: z.record(z.string().max(40), slip).refine(s => Object.keys(s).length <= 300) }),
+]);

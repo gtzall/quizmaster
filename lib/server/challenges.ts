@@ -1,10 +1,8 @@
-import { DUEL_POOL } from '../questions/duel';
-import { fetchEnemYear } from '../questions/enem';
-import { LOCAL_QUESTIONS } from '../questions/local';
 import type { Question } from '../questions/types';
 import { newCode, readCode } from './classes';
 import { sameSecret, stamp } from './crypto';
 import { getPlayer, giveBadge } from './players';
+import { questionsById } from './questions';
 import type { Round } from './rounds';
 import { getJSON, list, putJSON, updateJSON } from './store';
 
@@ -24,7 +22,7 @@ export interface Challenge {
 }
 
 export interface Reply extends Face {
-  /** Round id: one reply per round, whoever sends it. */
+  /** One reply per account, or per round for a visitor. */
   id: string;
   userId: string | null;
   answers: (number | null)[];
@@ -52,11 +50,8 @@ export async function getChallenge(raw: string): Promise<Challenge | null> {
  * otherwise a challenge would carry any message to another student.
  */
 async function questionsOf(round: Round): Promise<Question[] | null> {
-  const byId = new Map<string, Question>([...LOCAL_QUESTIONS, ...DUEL_POOL].map(q => [q.id, q]));
-  const years = new Set(round.qs.filter(q => !byId.has(q.id) && q.id.startsWith('enem-')).map(q => Number(q.id.split('-')[1])));
-  for (const y of years) for (const q of await fetchEnemYear(y).catch(() => [])) if (!byId.has(q.id)) byId.set(q.id, q);
-  const found = round.qs.map(q => byId.get(q.id));
-  return found.every((q, i): q is Question => !!q && q.correct === round.qs[i].c) ? (found as Question[]) : null;
+  const found = await questionsById(round.qs.map(q => q.id));
+  return found.length === round.qs.length && found.every((q, i) => q.correct === round.qs[i].c) ? found : null;
 }
 
 async function faceOf(userId: string | null, look: string): Promise<Face> {
@@ -84,14 +79,16 @@ export async function reply(c: Challenge, round: Round, answers: (number | null)
   // The first round of the person who sent it is already in the challenge.
   if (round.uid && round.uid === c.by.userId) return 'ok';
   if ((await list(replyPrefix(c.code))).length >= MAX_REPLIES) return 'full';
-  const r: Reply = { id: round.id, userId: round.uid, ...(await faceOf(round.uid, look)), answers, at: new Date().toISOString() };
-  const first = await putJSON(`${replyPrefix(c.code)}${round.id}.json`, r, { createOnly: true, ttlDays: TTL_DAYS });
-  if (first && c.by.userId) await giveBadge(c.by.userId, 'chamou-a-turma');
+  const id = round.uid ?? round.id;
+  const r: Reply = { id, userId: round.uid, ...(await faceOf(round.uid, look)), answers, at: new Date().toISOString() };
+  const first = await putJSON(`${replyPrefix(c.code)}${id}.json`, r, { createOnly: true, ttlDays: TTL_DAYS });
+  if (first && c.by.userId) await giveBadge(c.by.userId, 'turma-junta');
   return 'ok';
 }
 
-export async function react(code: string, replyId: string, reaction: number): Promise<boolean> {
-  return (await updateJSON<Reply>(`${replyPrefix(code)}${replyId}.json`, r => (r ? { ...r, reaction } : null), { ttlDays: TTL_DAYS })) !== null;
+/** A reply sent from an account only takes a reaction from that account. */
+export async function react(code: string, replyId: string, reaction: number, me: string | null): Promise<boolean> {
+  return (await updateJSON<Reply>(`${replyPrefix(code)}${replyId}.json`, r => (r && (!r.userId || r.userId === me) ? { ...r, reaction } : null), { ttlDays: TTL_DAYS })) !== null;
 }
 
 /** Everyone's answers side by side. Only for who finished it, or who sent it. */

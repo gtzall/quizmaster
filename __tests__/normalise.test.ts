@@ -28,7 +28,7 @@ describe('normaliseEnem', () => {
 
   it('keeps English and drops the Spanish variant', () => {
     expect(normaliseEnem({ ...raw, discipline: 'linguagens', language: 'espanhol' })).toBeNull();
-    expect(normaliseEnem({ ...raw, discipline: 'linguagens', language: 'ingles' })!.sourceLabel).toBe('ENEM 2022, Linguagens (Inglês)');
+    expect(normaliseEnem({ ...raw, index: 3, discipline: 'linguagens', language: 'ingles' })!.sourceLabel).toBe('ENEM 2022, Linguagens (Inglês)');
   });
 
   it('rejects questions without a valid answer or area', () => {

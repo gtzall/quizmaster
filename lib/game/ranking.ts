@@ -1,3 +1,5 @@
+import type { BadgeId } from '@/components/cast/data';
+import type { CharacterId } from '@/components/cast/types';
 import type { Area } from '../questions/types';
 import { BOT_PROFILES, DIFFICULTIES, type Difficulty } from './bot';
 
@@ -22,6 +24,9 @@ export type Days = Record<string, number>;
 
 const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' });
 export const dayOf = (at: Date | number) => calendar.format(at);
+
+const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' });
+export const hourOf = (at: Date | number) => Number(clock.format(at));
 
 export const shiftDay = (day: string, by: number) => new Date(Date.parse(`${day}T12:00:00Z`) + by * 86_400_000).toISOString().slice(0, 10);
 
@@ -51,8 +56,8 @@ export interface Runner {
   /** Nickname, unique. The only name anyone else ever sees. */
   nick: string;
   /** Character id from the cast. */
-  look: string;
-  worn: string | null;
+  look: CharacterId;
+  worn: BadgeId | null;
   points: Record<Period, number>;
   robot?: true;
   you?: true;
@@ -74,7 +79,7 @@ export function robotRunners(today: string): Runner[] {
       const days = Math.max(0, Math.round((Date.parse(today) - Date.parse(from)) / 86_400_000) + 1);
       return Math.round(days * ROBOT_QUESTIONS_PER_DAY * BOT_PROFILES[d].accuracy) * POINTS_PER_HIT;
     };
-    return { nick: BOT_PROFILES[d].name, look: BOT_PROFILES[d].name.toLowerCase(), worn: null, robot: true, points: { semana: points('semana'), mes: points('mes'), ano: points('ano') } };
+    return { nick: BOT_PROFILES[d].name, look: BOT_PROFILES[d].name.toLowerCase() as CharacterId, worn: null, robot: true, points: { semana: points('semana'), mes: points('mes'), ano: points('ano') } };
   });
 }
 
@@ -102,6 +107,12 @@ export interface RoundFacts {
   total: number;
   answered: number;
   correct: number;
+  /** Longest line of right answers in it. */
+  run: number;
+  /** Handed in before the exam clock ran out. */
+  inTime: boolean;
+  /** Hour of the day in São Paulo when it ended. */
+  hour: number;
   byArea: Partial<Record<Area, { correct: number; total: number }>>;
   /** Right answers of the robot, in a duel. */
   robot?: { who: Difficulty; correct: number };

@@ -11,6 +11,8 @@ export function Footer() {
         <nav aria-label='Rodapé'>
           <ul>
             <li><Link href='/quizzes'>Quizzes da turma</Link></li>
+            <li><Link href='/ranking'>Ranking</Link></li>
+            <li><Link href='/turma'>Turmas</Link></li>
             <li><Link href='/conta'>Sua conta</Link></li>
             <li><Link href='/privacidade'>Privacidade</Link></li>
             <li><Link href='/termos'>Termos de uso</Link></li>
