@@ -61,8 +61,8 @@ const SCENES: Record<BadgeId, Scene> = {
     at: [100, 186, 0.9],
     pose: {
       hands: [
-        { x: -50, y: -28 },
-        { x: 52, y: -28 },
+        { x: -66, y: -25 },
+        { x: 68, y: -31 },
       ],
       feet: [{ x: -16 }, { x: 18 }],
       lean: 0,
@@ -73,7 +73,7 @@ const SCENES: Record<BadgeId, Scene> = {
       <g transform='translate(1 -28) rotate(-3)'>
         <Shape d='M-76-15C-40-11 40-19 77-14L76 14C40 10-40 19-77 14Z' fill={PAPER} line={4.5} />
         {[0, 1, 2, 3, 4, 5, 6].map(i => (
-          <circle key={i} cx={-60 + i * 20} cy={i % 2 ? -0.5 : 0.5} r='7' fill={INK} />
+          <circle key={i} cx={-46.5 + i * 15.5} cy='0' r='6' fill={INK} />
         ))}
       </g>
     ),
@@ -98,7 +98,7 @@ const SCENES: Record<BadgeId, Scene> = {
   'venceu-nanquim': {
     who: 'giz',
     state: 'winner',
-    at: [102, 110, 0.98],
+    at: [100, 102, 0.92],
     pose: {
       hands: [
         { x: -40, y: -52, shape: 'open' },
@@ -113,16 +113,17 @@ const SCENES: Record<BadgeId, Scene> = {
         who='nanquim'
         state='wrong'
         shut={shut}
-        at='translate(70 32) rotate(-90) scale(.88)'
+        at='translate(0 88) scale(.76)'
         pose={{
           hands: [
-            { x: -40, y: -8, shape: 'open' },
-            { x: 40, y: -86, shape: 'open' },
+            { x: -46, y: -4, shape: 'open' },
+            { x: 48, y: -4, shape: 'open' },
           ],
-          feet: [{ x: -10 }, { x: 20, y: -8 }],
-          y: 0,
           lean: 0,
-          lid: 0.35,
+          sx: 1.08,
+          look: [0, -0.9],
+          lid: 0.2,
+          parts: { antenna: 'scale(1.25, .32)' },
         }}
       />
     ),
@@ -234,7 +235,7 @@ const SCENES: Record<BadgeId, Scene> = {
         <Shape d='M-22-21H20L17 17C17 20 14 21 11 21H-13C-17 21-19 19-19 16Z' fill='#e23f2e' line={4.5}>
           <path d='M-30-24H30V-13H-30Z' fill={PAPER} />
         </Shape>
-        <Line d='M-10-30C-15-36-5-40-10-47M6-30C1-36 11-40 6-47' w={4} />
+        <Line d='M36-26C31-32 41-36 36-43M50-22C45-28 55-32 50-39' w={4} />
       </g>
     ),
   },

@@ -21,7 +21,7 @@ export function Elenco({ view }: { view: string }) {
   if (view === 'mini')
     return CORES.map(cor => (
       <div key={cor} data-cor={cor} style={{ background: 'var(--cor)', padding: 12, width: 'max-content' }}>
-        {[24, 40].map(size => (
+        {[24, 48].map(size => (
           <div key={size} style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
             {ALL.map(c => CHARACTER_STATES.map(st => <Character key={c.id + st} id={c.id} state={st} size={size} />))}
           </div>

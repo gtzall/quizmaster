@@ -5,7 +5,7 @@ import { INK, Line, PAPER, Shape } from './rig';
 export const regua = makeSpec(
   {
     shoulder: { x: 20, y: -58 },
-    arm: [27, 26],
+    arm: [32, 30],
     leg: 23,
     hip: 9,
     limb: 6,
@@ -18,7 +18,7 @@ export const regua = makeSpec(
     mouth: { x: 1, y: -80, w: 7 },
     lidColour: '#d79a3f',
     brow: { dy: 6, w: 10, weight: 5 },
-    badge: { x: -2, y: -30, r: 13 },
+    badge: { x: -2, y: -30, r: 16 },
     crop: { x: 0, y: -122, r: 58 },
     body: () => (
       <>
@@ -51,7 +51,7 @@ export const regua = makeSpec(
     right: {
       hands: [
         { x: -21, y: -28 },
-        { x: 42, y: -76, shape: 'thumb' },
+        { x: 48, y: -86, shape: 'thumb', turn: 90 },
       ],
       feet: [{ x: -11 }, { x: 13 }],
       lean: 0,
@@ -63,20 +63,33 @@ export const regua = makeSpec(
       skew: -17,
       lean: 6,
       hands: [
-        { x: -14, y: -8, bend: -1, shape: 'open' },
-        { x: 26, y: -8, bend: -1, shape: 'open' },
+        { x: -34, y: -4, shape: 'open' },
+        { x: 40, y: 0, shape: 'open' },
       ],
     },
-    waiting: { lean: 0, x: 0 },
+    // Reads the time on a watch it does not own.
+    waiting: {
+      hands: [
+        { x: -21, y: -28 },
+        { x: -6, y: -62 },
+      ],
+      lean: 0,
+      x: 0,
+      look: [-0.1, 0.9],
+      lid: 0.4,
+    },
     asleep: {
       root: { x: 84, y: -25, rot: -90 },
       hands: [
-        { x: -23, y: -7 },
-        { x: 23, y: -7 },
+        { x: -6, y: -52, bend: -1 },
+        { x: 6, y: -44 },
       ],
-      feet: [{ x: -11 }, { x: 11 }],
+      feet: [
+        { x: -11, pitch: 75 },
+        { x: 11, pitch: 35 },
+      ],
       x: 0,
-      y: 0,
+      y: -2,
       lean: 0,
       sx: 1,
       sy: 1,
@@ -84,7 +97,7 @@ export const regua = makeSpec(
     winner: {
       hands: [
         { x: -21, y: -28 },
-        { x: 42, y: -90 },
+        { x: 54, y: -96 },
       ],
       lean: 0,
       feet: [{ x: -13 }, { x: 13 }],
@@ -95,22 +108,22 @@ export const regua = makeSpec(
 /* Cola: soft, round, gets attached. */
 export const cola = makeSpec(
   {
-    shoulder: { x: 43, y: -52 },
-    arm: [21, 21],
+    shoulder: { x: 45, y: -46 },
+    arm: [28, 26],
     leg: 24,
     hip: 20,
     limb: 8.5,
     foot: 1.05,
     hand: 1.05,
     eyes: [
-      { x: -17, y: -66, rx: 15.5, ry: 18 },
-      { x: 18, y: -66, rx: 15.5, ry: 18 },
+      { x: -19, y: -65, rx: 15.5, ry: 17, pupil: 0.66 },
+      { x: 20, y: -65, rx: 15.5, ry: 17, pupil: 0.66 },
     ],
     mouth: { x: 1, y: -37, w: 8 },
     lidColour: '#d9e4e4',
     brow: { dy: 6, w: 8, weight: 4.5 },
-    badge: { x: 30, y: -13, r: 14 },
-    crop: { x: 0, y: -88, r: 70 },
+    badge: { x: 30, y: -13, r: 18 },
+    crop: { x: 0, y: -94, r: 76 },
     back: part =>
       part(
         'nozzle',
@@ -138,8 +151,8 @@ export const cola = makeSpec(
           'drip',
           part(
             'drip',
-            [0, -140],
-            <Shape d='M-6-141C-3-147 5-147 8-141 11-131 12-121 9-114 6-108-1-109-1-116-1-124-3-131-6-141Z' fill={PAPER} line={4} />
+            [41, -128],
+            <Shape d='M42-125C47-127 49-122 48-115 47-106 57-101 56-90 55-79 39-79 38-90 37-101 44-106 43-115Z' fill={PAPER} line={4} />
           )
         )}
         {extra(
@@ -159,8 +172,8 @@ export const cola = makeSpec(
   {
     idle: {
       hands: [
-        { x: -14, y: -22 },
-        { x: 16, y: -22 },
+        { x: -11, y: -17 },
+        { x: 12, y: -17 },
       ],
       lean: 0,
       x: 0,
@@ -172,25 +185,31 @@ export const cola = makeSpec(
     // A hug, open for whoever is near.
     right: {
       hands: [
-        { x: -78, y: -76, shape: 'open' },
-        { x: 78, y: -76, shape: 'open' },
+        { x: -84, y: -78, shape: 'open', turn: 130 },
+        { x: 84, y: -78, shape: 'open', turn: 130 },
       ],
       parts: { nozzle: 'translateY(-4px) scale(1.05, 1.14)' },
       sx: 0.95,
       sy: 1.07,
     },
     wrong: {
-      parts: { nozzle: 'rotate(26deg)', drip: 'translate(12px, 10px) rotate(8deg) scaleY(1.5)' },
+      parts: { nozzle: 'rotate(58deg)', drip: 'scale(1)' },
       show: ['drip'],
       sx: 1.1,
       sy: 0.9,
     },
-    waiting: { parts: { nozzle: 'rotate(-6deg)' } },
-    asleep: { show: ['bubble'], parts: { bubble: 'scale(1)' }, lean: 0 },
+    waiting: {
+      hands: [
+        { x: 18, y: -20 },
+        { x: -17, y: -14 },
+      ],
+      parts: { nozzle: 'rotate(-6deg)' },
+    },
+    asleep: { show: ['bubble'], parts: { bubble: 'scale(1)' }, lean: 0, spread: 12 },
     winner: {
       hands: [
-        { x: -70, y: -82, shape: 'open' },
-        { x: 56, y: -88 },
+        { x: -82, y: -84, shape: 'open' },
+        { x: 72, y: -84 },
       ],
       parts: { nozzle: 'translateY(-4px) scale(1.05, 1.14)' },
     },
@@ -200,8 +219,8 @@ export const cola = makeSpec(
 /* Marca-texto: loud, broad, and says everything with the cap. */
 export const marcaTexto = makeSpec(
   {
-    shoulder: { x: 38, y: -42 },
-    arm: [22, 21],
+    shoulder: { x: 38, y: -36 },
+    arm: [28, 26],
     leg: 26,
     hip: 19,
     limb: 8.5,
@@ -214,12 +233,12 @@ export const marcaTexto = makeSpec(
     mouth: { x: 1, y: -28, w: 9 },
     lidColour: '#a9cc18',
     brow: null,
-    badge: { x: 22, y: -14, r: 13 },
-    crop: { x: 0, y: -90, r: 68 },
+    badge: { x: 22, y: -14, r: 16 },
+    crop: { x: 0, y: -96, r: 74 },
     ground: () => <path d='M-74-4L66-7 78 5-68 9Z' fill='#d3f531' />,
     back: () => (
       <>
-        <Shape d='M-13-92L-12-108 13-119 13-92Z' fill='#b6db1c' />
+        <Shape d='M-13-92L-12-103 13-113 13-92Z' fill='#b6db1c' />
         <Shape d='M-24-76L-21-95C-20-98-19-99-16-99L16-99C19-99 20-98 21-95L24-76Z' fill='#3a3b3d' />
       </>
     ),
@@ -248,8 +267,8 @@ export const marcaTexto = makeSpec(
     thinking: {
       parts: { cap: 'translate(5px, -1px) rotate(13deg)' },
       hands: [
-        { x: 8, y: -16 },
-        { x: 10, y: -13 },
+        { x: 8, y: -12 },
+        { x: 10, y: -15 },
       ],
     },
     // Hats off.
@@ -257,17 +276,24 @@ export const marcaTexto = makeSpec(
       parts: { cap: 'translate(28px, -36px) rotate(24deg)' },
       hands: [
         { x: -44, y: -22 },
-        { x: 64, y: -74 },
+        { x: 62, y: -84 },
       ],
     },
     wrong: { parts: { cap: 'translateY(17px) rotate(-7deg)' }, lid: 0.3 },
-    waiting: { parts: { cap: 'translateY(9px)' }, lid: 0.35 },
-    asleep: { parts: { cap: 'translate(4px, 26px) rotate(6deg)' }, lean: 5 },
+    waiting: {
+      hands: [
+        { x: 17, y: -14 },
+        { x: -16, y: -9 },
+      ],
+      parts: { cap: 'translateY(9px)' },
+      lid: 0.35,
+    },
+    asleep: { parts: { cap: 'translate(2px, 14px) rotate(5deg)' }, lean: 5, spread: 10 },
     winner: {
       parts: { cap: 'translate(-30px, -34px) rotate(-26deg)' },
       hands: [
-        { x: -62, y: -74 },
-        { x: 58, y: -74 },
+        { x: -66, y: -78 },
+        { x: 68, y: -72 },
       ],
     },
   }
@@ -276,21 +302,21 @@ export const marcaTexto = makeSpec(
 /* Giz: the little one from the blackboard, half used and all nerves. */
 export const giz = makeSpec(
   {
-    shoulder: { x: 24, y: -28 },
-    arm: [17, 17],
+    shoulder: { x: 25, y: -26 },
+    arm: [22, 21],
     leg: 19,
     hip: 11,
     limb: 7,
     foot: 0.9,
     hand: 0.9,
     eyes: [
-      { x: -14, y: -46, rx: 15.5, ry: 19 },
-      { x: 16, y: -45, rx: 15.5, ry: 19 },
+      { x: -14, y: -46, rx: 15.5, ry: 19, pupil: 0.44 },
+      { x: 16, y: -45, rx: 15.5, ry: 19, pupil: 0.44 },
     ],
     mouth: { x: 1, y: -17, w: 6 },
     lidColour: '#9ccbe8',
     brow: { dy: 5, w: 7, weight: 4.5 },
-    badge: { x: 0, y: -9, r: 12 },
+    badge: { x: 0, y: -9, r: 15 },
     crop: { x: 1, y: -54, r: 52 },
     ground: extra => (
       <>
@@ -307,11 +333,11 @@ export const giz = makeSpec(
     ),
   },
   {
-    // Holds its own hands and hopes.
+    // Waves, not sure anyone is waving back.
     idle: {
       hands: [
-        { x: -3, y: -8 },
-        { x: 5, y: -8 },
+        { x: -31, y: 6 },
+        { x: 57, y: -36, shape: 'open', turn: 155 },
       ],
       feet: [{ x: -10 }, { x: 12 }],
       lean: 0,
@@ -323,15 +349,15 @@ export const giz = makeSpec(
     },
     thinking: {
       hands: [
-        { x: -4, y: -8 },
-        { x: 8, y: -7 },
+        { x: -27, y: -4 },
+        { x: 27, y: -20 },
       ],
     },
     right: {
       root: { y: -16 },
       hands: [
-        { x: -43, y: -54, shape: 'open' },
-        { x: 45, y: -54, shape: 'open' },
+        { x: -46, y: -62, shape: 'open' },
+        { x: 48, y: -62, shape: 'open' },
       ],
       feet: [
         { x: -20, y: -4, pitch: -30 },
@@ -343,31 +369,33 @@ export const giz = makeSpec(
     },
     wrong: {
       hands: [
-        { x: -29, y: -56, shape: 'open' },
-        { x: 31, y: -56, shape: 'open' },
+        { x: -36, y: -64, shape: 'open', turn: 215 },
+        { x: 38, y: -64, shape: 'open', turn: 215 },
       ],
       show: ['piece'],
       lid: 0.12,
       lean: -4,
     },
-    waiting: { lid: 0.2, brow: [-1, -10] },
-    asleep: {
-      root: { x: 48, y: -30, rot: -90 },
+    waiting: {
       hands: [
-        { x: -30, y: -2 },
-        { x: 14, y: -12 },
+        { x: -26, y: -4 },
+        { x: 32, y: 4 },
       ],
-      feet: [{ x: -12 }, { x: 11 }],
-      x: 0,
-      y: 0,
-      lean: 0,
-      sx: 1,
-      sy: 1,
+      lid: 0.2,
+      brow: [-1, -10],
+    },
+    asleep: {
+      hands: [
+        { x: -6, y: -5 },
+        { x: 8, y: -4 },
+      ],
+      lean: 13,
+      spread: 4,
     },
     winner: {
       hands: [
-        { x: -40, y: -52, shape: 'open' },
-        { x: 38, y: -56 },
+        { x: -46, y: -58, shape: 'open' },
+        { x: 58, y: -48 },
       ],
       mouth: 'open',
     },

@@ -5,7 +5,7 @@ import { INK, Line, PAPER, Shape } from './rig';
 export const rabisco = makeSpec(
   {
     shoulder: { x: 28, y: -34 },
-    arm: [21, 21],
+    arm: [28, 26],
     leg: 25,
     hip: 14,
     limb: 6,
@@ -18,7 +18,7 @@ export const rabisco = makeSpec(
     mouth: { x: 2, y: -53, w: 10 },
     lidColour: '#e3e3de',
     brow: { dy: 6, w: 9, weight: 4 },
-    badge: { x: 2, y: -18, r: 13 },
+    badge: { x: 2, y: -18, r: 16 },
     crop: { x: 0, y: -100, r: 66 },
     back: part =>
       part(
@@ -46,16 +46,30 @@ export const rabisco = makeSpec(
     thinking: { parts: { antenna: 'rotate(-20deg)' }, lid: 0 },
     right: {
       hands: [
-        { x: -57, y: -62, shape: 'open' },
-        { x: 60, y: -62, shape: 'open' },
+        { x: -72, y: -70, shape: 'open' },
+        { x: 74, y: -70, shape: 'open' },
       ],
       parts: { antenna: 'scaleY(1.25)' },
       lean: 9,
     },
     wrong: { parts: { antenna: 'rotate(74deg)' }, lean: 10 },
     waiting: { parts: { antenna: 'rotate(14deg)' } },
-    asleep: { parts: { antenna: 'rotate(50deg)' }, lean: -8 },
-    winner: { parts: { antenna: 'scaleY(1.25)' } },
+    asleep: {
+      hands: [
+        { x: -7, y: -13 },
+        { x: 9, y: -10 },
+      ],
+      parts: { antenna: 'rotate(50deg)' },
+      lean: -8,
+      spread: 6,
+    },
+    winner: {
+      hands: [
+        { x: -28, y: -10 },
+        { x: 74, y: -60 },
+      ],
+      parts: { antenna: 'scaleY(1.25)' },
+    },
   }
 );
 
@@ -63,7 +77,7 @@ export const rabisco = makeSpec(
 export const grafite = makeSpec(
   {
     shoulder: { x: 30, y: -36 },
-    arm: [22, 22],
+    arm: [28, 26],
     leg: 24,
     hip: 16,
     limb: 8,
@@ -76,7 +90,7 @@ export const grafite = makeSpec(
     mouth: { x: 0, y: -53, w: 9 },
     lidColour: '#6d7378',
     brow: null,
-    badge: { x: 0, y: -19, r: 14 },
+    badge: { x: 0, y: -19, r: 18 },
     crop: { x: 0, y: -98, r: 66 },
     back: part =>
       part(
@@ -108,8 +122,8 @@ export const grafite = makeSpec(
       lean: 0,
       x: 0,
       hands: [
-        { x: -36, y: 6 },
-        { x: 36, y: 6 },
+        { x: -43, y: -4 },
+        { x: 43, y: -4 },
       ],
       lid: 0.28,
       look: [0.8, 0],
@@ -119,7 +133,7 @@ export const grafite = makeSpec(
     right: {
       hands: [
         { x: -31, y: -14 },
-        { x: 62, y: -52, shape: 'thumb' },
+        { x: 72, y: -58, shape: 'thumb', turn: 90 },
       ],
       feet: [{ x: -18 }, { x: 18 }],
       lean: 0,
@@ -127,8 +141,14 @@ export const grafite = makeSpec(
       mouth: 'side',
     },
     wrong: { parts: { antenna: 'rotate(28deg) translateY(8px)' } },
-    asleep: { parts: { antenna: 'translateY(16px)' }, lean: 0 },
-    winner: { parts: { antenna: 'translateY(-6px)' } },
+    asleep: { parts: { antenna: 'translateY(16px)' }, lean: 0, spread: 8 },
+    winner: {
+      hands: [
+        { x: -31, y: -12 },
+        { x: 78, y: -58 },
+      ],
+      parts: { antenna: 'translateY(-6px)' },
+    },
   }
 );
 
@@ -136,7 +156,7 @@ export const grafite = makeSpec(
 export const nanquim = makeSpec(
   {
     shoulder: { x: 34, y: -40 },
-    arm: [24, 24],
+    arm: [29, 28],
     leg: 29,
     hip: 12,
     limb: 7.5,
@@ -151,7 +171,7 @@ export const nanquim = makeSpec(
     lidColour: '#121211',
     faceLine: PAPER,
     brow: null,
-    badge: { x: 0, y: -28, r: 13 },
+    badge: { x: 42, y: -92, r: 17 },
     crop: { x: 0, y: -98, r: 68 },
     back: part =>
       part(
@@ -184,8 +204,8 @@ export const nanquim = makeSpec(
         { x: 14, y: -26 },
         { x: -12, y: -20 },
       ],
-      lid: 0.42,
-      tilt: 12,
+      lid: 0.3,
+      tilt: 11,
       look: [-0.9, 0.1],
       mouth: 'flat',
     },
@@ -193,7 +213,7 @@ export const nanquim = makeSpec(
     right: {
       hands: [
         { x: -34, y: -14 },
-        { x: 58, y: -72, shape: 'point' },
+        { x: 68, y: -84, shape: 'point' },
       ],
       feet: [{ x: -14 }, { x: 16 }],
       lean: 0,
@@ -204,7 +224,16 @@ export const nanquim = makeSpec(
     },
     wrong: { parts: { antenna: 'rotate(9deg) scaleY(.8)' }, lid: 0.3, tilt: -16 },
     waiting: { lid: 0.5, tilt: 8 },
-    asleep: { lean: 0, parts: { antenna: 'scaleY(.7)' } },
-    winner: { low: 0.4, lid: 0.15, tilt: 10, lean: 0 },
+    asleep: { lean: 0, spread: 8, parts: { antenna: 'scaleY(.7)' } },
+    winner: {
+      hands: [
+        { x: -36, y: -14 },
+        { x: 78, y: -62 },
+      ],
+      low: 0.4,
+      lid: 0.15,
+      tilt: 10,
+      lean: 0,
+    },
   }
 );

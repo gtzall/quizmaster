@@ -5,21 +5,21 @@ import { INK, Line, Shape } from './rig';
    corner. It has seen every mistake there is and thinks nothing of yours. */
 export const borracha = makeSpec(
   {
-    shoulder: { x: 55, y: -46 },
-    arm: [21, 21],
+    shoulder: { x: 56, y: -40 },
+    arm: [27, 25],
     leg: 26,
     hip: 27,
     limb: 9,
     foot: 1.15,
     hand: 1.1,
     eyes: [
-      { x: -4, y: -53, rx: 15.5, ry: 18 },
-      { x: 29, y: -52, rx: 15.5, ry: 18 },
+      { x: -4, y: -57, rx: 15.5, ry: 18 },
+      { x: 28, y: -56, rx: 15.5, ry: 18 },
     ],
-    mouth: { x: 14, y: -23, w: 9 },
+    mouth: { x: 13, y: -29, w: 9 },
     lidColour: '#c93a25',
     brow: null,
-    badge: { x: -40, y: -26, r: 17 },
+    badge: { x: -40, y: -26, r: 21 },
     crop: { x: 3, y: -68, r: 66 },
     ground: extra => (
       <>
@@ -52,8 +52,8 @@ export const borracha = makeSpec(
     // Shrugs: a mistake is only work.
     wrong: {
       hands: [
-        { x: -76, y: -58, shape: 'open' },
-        { x: 78, y: -58, shape: 'open' },
+        { x: -88, y: -58, shape: 'open', turn: 125 },
+        { x: 90, y: -58, shape: 'open', turn: 125 },
       ],
       y: 4,
       lean: -4,
@@ -66,11 +66,18 @@ export const borracha = makeSpec(
       show: ['crumbs'],
     },
     right: { show: ['crumbs'] },
-    asleep: { lean: 0, sx: 1.05, sy: 0.93 },
+    waiting: {
+      hands: [
+        { x: -58, y: -14 },
+        { x: 57, y: -14 },
+      ],
+      lean: -3,
+    },
+    asleep: { lean: 0, sx: 1.05, sy: 0.93, spread: 14 },
     winner: {
       hands: [
         { x: -56, y: -22 },
-        { x: 58, y: -82 },
+        { x: 72, y: -84 },
       ],
     },
   }
@@ -80,22 +87,22 @@ export const borracha = makeSpec(
    the hairdo, and they come from the green pencil next door. */
 export const apontador = makeSpec(
   {
-    shoulder: { x: 41, y: -40 },
-    arm: [22, 21],
+    shoulder: { x: 40, y: -36 },
+    arm: [27, 25],
     leg: 27,
     hip: 22,
     limb: 8.5,
     foot: 1.05,
     hand: 1.05,
     eyes: [
-      { x: -17, y: -43, rx: 15, ry: 16 },
-      { x: 17, y: -43, rx: 15, ry: 16 },
+      { x: -17, y: -47, rx: 15, ry: 16, pupil: 0.42 },
+      { x: 17, y: -47, rx: 15, ry: 16, pupil: 0.42 },
     ],
-    mouth: { x: 1, y: -17, w: 9 },
+    mouth: { x: 1, y: -24, w: 9 },
     lidColour: '#d96a12',
     brow: null,
-    badge: { x: 32, y: -14, r: 15 },
-    crop: { x: 0, y: -84, r: 68 },
+    badge: { x: 32, y: -14, r: 19 },
+    crop: { x: 1, y: -87, r: 75 },
     back: part =>
       part(
         'curl',
@@ -132,8 +139,8 @@ export const apontador = makeSpec(
     // Arms crossed before anyone asked.
     idle: {
       hands: [
-        { x: 16, y: -23 },
-        { x: -15, y: -19 },
+        { x: 17, y: -13 },
+        { x: -16, y: -8 },
       ],
       feet: [{ x: -26 }, { x: 26 }],
       lean: 0,
@@ -145,8 +152,8 @@ export const apontador = makeSpec(
     thinking: { parts: { curl: 'rotate(-14deg)', blade: 'rotate(-4deg)' } },
     right: {
       hands: [
-        { x: -58, y: -62 },
-        { x: 60, y: -62 },
+        { x: -62, y: -76 },
+        { x: 64, y: -76 },
       ],
       parts: { curl: 'scale(1.1, 1.22)', blade: 'translateY(-5px) rotate(-3deg)' },
     },
@@ -160,11 +167,11 @@ export const apontador = makeSpec(
       lid: 0.25,
       mouth: 'side',
     },
-    asleep: { parts: { curl: 'rotate(12deg) scale(1, .8)', blade: 'translateY(4px)' } },
+    asleep: { spread: 10, parts: { curl: 'rotate(12deg) scale(1, .8)', blade: 'translateY(4px)' } },
     winner: {
       hands: [
-        { x: -58, y: -62 },
-        { x: 54, y: -76 },
+        { x: -60, y: -72 },
+        { x: 66, y: -72 },
       ],
       parts: { curl: 'scale(1.12, 1.24)', blade: 'translateY(-5px)' },
     },
@@ -175,7 +182,7 @@ export const apontador = makeSpec(
 export const lapis = makeSpec(
   {
     shoulder: { x: 25, y: -40 },
-    arm: [24, 23],
+    arm: [31, 29],
     leg: 30,
     hip: 12,
     limb: 7,
@@ -187,8 +194,8 @@ export const lapis = makeSpec(
     ],
     mouth: { x: 2, y: -44, w: 8 },
     lidColour: '#0f6341',
-    brow: { dy: 9, w: 8, weight: 4.5 },
-    badge: { x: 0, y: -21, r: 14 },
+    brow: null,
+    badge: { x: 0, y: -21, r: 18 },
     crop: { x: 0, y: -105, r: 64 },
     body: part => (
       <>
@@ -215,30 +222,42 @@ export const lapis = makeSpec(
     thinking: {
       hands: [
         { x: 8, y: -14 },
-        { x: 15, y: -30, shape: 'point' },
+        { x: 13, y: -31, shape: 'point' },
       ],
       lean: -8,
     },
     right: {
       hands: [
         { x: -27, y: -18 },
-        { x: 44, y: -80, shape: 'point' },
+        { x: 52, y: -88, shape: 'point' },
       ],
       lean: 5,
     },
     // The point, of all things.
     wrong: { parts: { tip: 'translate(17px, 6px) rotate(118deg)' }, lean: 9 },
-    waiting: { lean: -9, x: 2, feet: [{ x: -4 }, { x: 24 }] },
+    // Leans on nothing at all, ankles crossed.
+    waiting: {
+      hands: [
+        { x: -60, y: -46 },
+        { x: 25, y: -18 },
+      ],
+      lean: -13,
+      x: 4,
+      feet: [{ x: 16 }, { x: 34 }],
+    },
     // Falls over like any pencil on a desk.
     asleep: {
       root: { x: 88, y: -29, rot: -90 },
       hands: [
-        { x: -28, y: 3 },
-        { x: 16, y: -22 },
+        { x: -6, y: -30, bend: -1 },
+        { x: 8, y: -22 },
       ],
-      feet: [{ x: -13 }, { x: 13 }],
+      feet: [
+        { x: -13, pitch: 75 },
+        { x: 13, pitch: 35 },
+      ],
       x: 0,
-      y: 0,
+      y: -2,
       lean: 0,
       sx: 1,
       sy: 1,
@@ -246,7 +265,7 @@ export const lapis = makeSpec(
     winner: {
       hands: [
         { x: -25, y: -18 },
-        { x: 47, y: -70 },
+        { x: 60, y: -82 },
       ],
       lean: -7,
     },
@@ -266,7 +285,7 @@ function Wire({ d }: { d: string }) {
 export const clipe = makeSpec(
   {
     shoulder: { x: 30, y: -40 },
-    arm: [23, 22],
+    arm: [29, 27],
     leg: 28,
     hip: 13,
     limb: 7.5,
@@ -276,10 +295,10 @@ export const clipe = makeSpec(
       { x: -17, y: -86, rx: 17, ry: 19 },
       { x: 18, y: -84, rx: 14, ry: 16 },
     ],
-    mouth: { x: 1, y: -52, w: 8 },
+    mouth: { x: -7, y: -37, w: 8 },
     lidColour: '#5e45b4',
     brow: null,
-    badge: { x: -6, y: -24, r: 14 },
+    badge: { x: -6, y: -24, r: 18 },
     crop: { x: 0, y: -98, r: 76 },
     body: part => (
       <>
@@ -294,17 +313,32 @@ export const clipe = makeSpec(
     thinking: { skew: -7, lean: -3, parts: { tail: 'rotate(-28deg)' } },
     right: {
       hands: [
-        { x: -52, y: -72 },
-        { x: 54, y: -74 },
+        { x: -58, y: -82 },
+        { x: 60, y: -66 },
       ],
-      parts: { tail: 'rotate(-96deg)' },
+      parts: { tail: 'rotate(-172deg) scaleY(.7)' },
       sy: 1.08,
       sx: 0.94,
     },
     // Bent out of shape, as happens to all of them.
-    wrong: { parts: { tail: 'rotate(-150deg) scaleY(.9)' }, skew: 12, lean: 6 },
+    wrong: { parts: { tail: 'rotate(-66deg)' }, skew: 12, lean: 6 },
     waiting: { skew: 5 },
-    asleep: { lean: 14, skew: 8, parts: { tail: 'rotate(-20deg)' } },
-    winner: { parts: { tail: 'rotate(-40deg)' } },
+    asleep: {
+      hands: [
+        { x: -7, y: -13 },
+        { x: 9, y: -10 },
+      ],
+      lean: 14,
+      skew: 8,
+      spread: 6,
+      parts: { tail: 'rotate(-20deg)' },
+    },
+    winner: {
+      hands: [
+        { x: -31, y: -14 },
+        { x: 62, y: -78 },
+      ],
+      parts: { tail: 'rotate(-172deg) scaleY(.7)' },
+    },
   }
 );

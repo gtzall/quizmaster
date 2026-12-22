@@ -212,7 +212,9 @@ export interface FigureProps {
 }
 
 /** Every character on the same bones, standing on 0,0 with y going down. */
-export function Figure({ spec, state, pose = spec.poses[state], look, portrait = false, worn, shadow = false, prop, jolt }: FigureProps) {
+export function Figure({ spec, state, pose: full = spec.poses[state], look, portrait = false, worn, shadow = false, prop, jolt }: FigureProps) {
+  // A portrait stays in its frame: no jumping, sitting down or lying flat.
+  const pose = portrait ? { ...full, root: {}, x: 0, y: 0 } : full;
   const gaze = look ?? pose.look;
   const part: PartFn = (name, [x, y], children, key) => (
     <g key={key ?? name} transform={`translate(${x} ${y})`}>
@@ -231,7 +233,7 @@ export function Figure({ spec, state, pose = spec.poses[state], look, portrait =
   return (
     <>
       {shadow && !portrait && (
-        <g className={s.body} style={css(`${move((root.x ?? 0) * 0.35 + (pose.x ?? 0) * 0.5, 4)} scale(${round((root.rot ? 1.6 : 1) * (1 + lift / 60))}, 1)`)}>
+        <g className={s.body} style={css(`${move((pose.x ?? 0) * 0.5, 4)} scale(${round((root.rot ? 1.8 : 1) * (1 + lift / 60))}, 1)`)}>
           <ellipse rx={spec.shoulder.x + 18} ry='5' fill={INK} opacity='.2' />
         </g>
       )}

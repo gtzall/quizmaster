@@ -91,6 +91,10 @@
   }
 }
 
+.small {
+  overflow: hidden;
+}
+
 .small .line {
   stroke-width: 7;
 }

@@ -14,7 +14,7 @@ function buildPoses({ shoulder: { x: X, y: Y }, arm, leg, hip, mouth }: Frame, o
     idle: {
       hands: [
         { x: -X + 1, y: Y + R * 0.5 },
-        { x: X + 7, y: Y + R * 0.93 },
+        { x: X + 8, y: Math.min(Y + R * 0.93, 2) },
       ],
       feet: [{ x: -hip - 3 }, { x: hip + 3 }],
       x: -2,
@@ -50,16 +50,16 @@ function buildPoses({ shoulder: { x: X, y: Y }, arm, leg, hip, mouth }: Frame, o
       lean: 7,
       sx: 0.97,
       sy: 1.04,
-      low: 0.5,
-      look: [0.5, -0.5],
+      low: 0.34,
+      look: [0.75, -0.6],
       brow: [-5, -4],
       mouth: 'smile',
     },
     // Everything hangs.
     wrong: {
       hands: [
-        { x: -X * 0.8, y: Y + R * 0.98, bend: -1, shape: 'open' },
-        { x: X * 0.8 + 6, y: Y + R * 0.98, bend: -1, shape: 'open' },
+        { x: -X * 0.8, y: Math.min(Y + R * 0.98, leg * 0.5), bend: -1, shape: 'open' },
+        { x: X * 0.8 + 6, y: Math.min(Y + R * 0.98, leg * 0.5), bend: -1, shape: 'open' },
       ],
       feet: [{ x: -hip + 2 }, { x: hip - 2 }],
       y: leg * 0.2,
@@ -75,8 +75,8 @@ function buildPoses({ shoulder: { x: X, y: Y }, arm, leg, hip, mouth }: Frame, o
     // Arms crossed, one foot tapping, eyes on the clock.
     waiting: {
       hands: [
-        { x: X * 0.45, y: Y + R * 0.34 },
-        { x: -X * 0.4, y: Y + R * 0.42 },
+        { x: X * 0.45, y: Y + R * 0.4 },
+        { x: -X * 0.4, y: Y + R * 0.5 },
       ],
       feet: [{ x: -hip - 2 }, { x: hip + 10 }],
       x: -4,
@@ -98,6 +98,7 @@ function buildPoses({ shoulder: { x: X, y: Y }, arm, leg, hip, mouth }: Frame, o
       ],
       y: leg - 5,
       lean: 7,
+      spread: 5,
       sx: 1.03,
       sy: 0.96,
       lid: 1,
@@ -116,8 +117,9 @@ function buildPoses({ shoulder: { x: X, y: Y }, arm, leg, hip, mouth }: Frame, o
       y: 2,
       lean: -5,
       sy: 1.03,
-      low: 0.62,
-      look: [0.8, -0.5],
+      lid: 0.12,
+      low: 0.32,
+      look: [1, -0.4],
       brow: [-6, -6],
       mouth: 'smile',
     },
