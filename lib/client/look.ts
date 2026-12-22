@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { DEFAULT_LOOK, isCast, type CastId } from '@/components/cast/types';
+import { CAST_IDS, DEFAULT_LOOK, isCast, type CastId } from '@/components/cast/types';
 
 const KEY = 'qm.personagem';
 const EVENT = 'qm:personagem';
@@ -27,6 +27,17 @@ export function setLook(look: CastId) {
     // Storage blocked: it lasts for this visit.
   }
   window.dispatchEvent(new Event(EVENT));
+}
+
+/** Someone who never chose and meets their own double becomes somebody else, so two players never look the same by accident. */
+export function avoidLook(taken: string) {
+  try {
+    if (localStorage.getItem(KEY) || read() !== taken) return;
+  } catch {
+    return;
+  }
+  const free = CAST_IDS.filter(id => id !== taken);
+  setLook(free[Math.floor(Math.random() * free.length)]);
 }
 
 const subscribe = (cb: () => void) => {

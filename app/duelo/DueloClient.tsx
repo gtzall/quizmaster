@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import { Character, colourOf } from '@/components/cast';
-import { FromAddress, Host, Setup } from '@/components/quiz/Setup';
+import { FromAddress, Go, Host } from '@/components/quiz/Setup';
 import { Choices } from '@/components/ui/Segmented';
+import { paint } from '@/lib/client/cast';
+import { useLook } from '@/lib/client/look';
 import { useSession } from '@/lib/client/useSession';
 import { BASE_POINTS, BOT_PROFILES, DIFFICULTIES, MAX_SPEED_BONUS, ROUNDS, type Difficulty } from '@/lib/game/bot';
 import { AREA_LABEL } from '@/lib/questions/types';
@@ -22,6 +24,7 @@ export function DueloClient() {
   const [subject, setSubject] = useState('todas');
   const { session, waiting, open, play, retry, leave } = useSession('duelo');
   const bot = BOT_PROFILES[level];
+  const look = useLook();
   const start = (who: Difficulty = level) =>
     open(
       subject === 'opentdb' ? { source: 'opentdb', mode: 'duelo', robo: who, count: ROUNDS } : { source: 'duelo', mode: 'duelo', robo: who, area: subject, count: ROUNDS },
@@ -43,18 +46,21 @@ export function DueloClient() {
       <Host
         {...{ session, retry, leave }}
         setup={
-          <Setup
-            title='Duelo'
-            lead='Mesma questão e mesmo relógio para os dois. Os três são robôs do site.'
-            who={bot.look}
-            state='waiting'
-            chosen={bot.name}
-            facts={[`acerta umas ${Math.round(bot.accuracy * 10)} em cada 10`, `${ROUNDS} rodadas`]}
-            action={`Enfrentar ${bot.name}`}
-            onStart={() => start()}
-            waiting={waiting}
-            onResume={play}
-          >
+          <div className='wrap page'>
+            <header className='head'>
+              <h1>Duelo</h1>
+              <p>Mesma questão e mesmo relógio para os dois. Os três são robôs do site.</p>
+            </header>
+            <section className={s.ring}>
+              <div className={s.corner} style={paint(look)}>
+                <Character id={look} size='100%' state='waiting' look={{ x: 0.9, y: 0 }} />
+              </div>
+              <div className={s.corner} style={paint(bot.look)} data-theirs>
+                <Character key={bot.look} id={bot.look} size='100%' state='waiting' look={{ x: -0.9, y: 0 }} />
+              </div>
+              <Go chosen={`Você contra ${bot.name}`} facts={[`ele acerta umas ${Math.round(bot.accuracy * 10)} em cada 10`, `${ROUNDS} rodadas`]} action={`Enfrentar ${bot.name}`} onStart={() => start()} waiting={waiting} onResume={play} />
+            </section>
+            <div className={s.choices}>
             <fieldset className={s.rivals}>
               <legend>Contra quem?</legend>
               {DIFFICULTIES.map(d => {
@@ -75,7 +81,8 @@ export function DueloClient() {
             <p className='muted' style={{ maxWidth: '58ch' }}>
               Cada acerto vale {BASE_POINTS} pontos, mais até {MAX_SPEED_BONUS} pela rapidez. O robô decide as respostas antes do duelo: ele não vê o que você marca.
             </p>
-          </Setup>
+            </div>
+          </div>
         }
       >
         {(round, run) => <DuelGame key={run} initial={round} difficulty={rivalOf(round.label)} onAgain={() => start(rivalOf(round.label))} onExit={leave} />}

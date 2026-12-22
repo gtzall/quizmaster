@@ -111,6 +111,7 @@
   color: var(--mut);
   font-size: 15px;
   font-weight: 600;
+  white-space: nowrap;
 }
 @media (hover: hover) {
   .toggle:hover {

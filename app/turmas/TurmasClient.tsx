@@ -62,7 +62,8 @@ export function TurmasClient({ me, classes }: { me: OwnView | null; classes: { c
             </Link>
           )}
           <form onSubmit={enter} className={s.code}>
-            <input className='input' name='codigo' aria-label='Link ou código da turma' placeholder='Tem um código? Cole aqui' autoComplete='off' required onChange={() => setBad(false)} aria-invalid={bad} />
+            <label htmlFor='codigo'>Tem o link ou o código?</label>
+            <input className='input' id='codigo' name='codigo' placeholder='Cole aqui' autoComplete='off' required onChange={() => setBad(false)} aria-invalid={bad} />
             <button className='btn soft'>Entrar</button>
           </form>
           {bad && (

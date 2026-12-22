@@ -1,0 +1,90 @@
+/* The clock is the picture: he looks over the minutes you will have. */
+.room {
+  display: grid;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.time {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px 10px 0;
+}
+.who {
+  width: clamp(130px, 38vw, 190px);
+  margin: 0 0 -14px -14px;
+  line-height: 0;
+}
+.time p {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  margin-bottom: 16px;
+  font: 800 clamp(96px, 29vw, 170px) / 1 var(--display);
+  letter-spacing: -0.06em;
+  /* A white cut around the figures, like the edge of the class. */
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);
+}
+.time p :global(.roll) {
+  margin: -0.08em 0 -0.12em;
+  /* The last figure is a hair wider than its box. */
+  padding-right: 0.06em;
+}
+.time small {
+  margin-top: 8px;
+  font: 700 17px/1.2 var(--text);
+  letter-spacing: 0;
+}
+.room > :last-child {
+  width: auto;
+  margin: 0 10px 10px;
+}
+.choices {
+  display: grid;
+  gap: 24px;
+  margin-top: 26px;
+}
+@media (min-width: 900px) {
+  .room {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: end;
+    height: clamp(300px, 46svh, 420px);
+    margin-top: 40px;
+    /* His hair goes over the top; nothing goes under. */
+    clip-path: inset(-90px 0 0 round 0 0 38px 38px);
+  }
+  .time {
+    height: 100%;
+    justify-content: flex-end;
+    padding: 0 0 34px 44px;
+  }
+  .who {
+    position: absolute;
+    left: clamp(300px, 27vw, 380px);
+    bottom: 0;
+    width: min(330px, 46svh);
+    margin: 0;
+  }
+  .time p {
+    margin: 0;
+    font-size: clamp(190px, 21vw, 290px);
+    filter: none;
+  }
+  .time p[data-long='true'] {
+    font-size: clamp(150px, 16.5vw, 230px);
+  }
+  .time p :global(.roll) {
+    margin: -0.12em 0;
+    filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff);
+  }
+  .room > :last-child {
+    margin: 0 14px 14px 0;
+  }
+  .choices {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 60px;
+    margin-top: 34px;
+  }
+}

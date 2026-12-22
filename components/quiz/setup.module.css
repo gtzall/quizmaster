@@ -27,7 +27,7 @@
 .go {
   position: relative;
   display: grid;
-  gap: 10px;
+  gap: 16px;
   width: calc(100% - 20px);
   margin-bottom: 10px;
   padding: 24px 20px 20px;
@@ -41,8 +41,12 @@
   text-wrap: balance;
 }
 .facts {
-  margin-bottom: 8px;
+  margin-top: 8px;
   color: var(--mut);
+}
+.buttons {
+  display: grid;
+  gap: 10px;
 }
 .choices {
   display: grid;

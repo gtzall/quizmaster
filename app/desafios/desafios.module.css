@@ -1,6 +1,7 @@
 .grid,
 .side {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-content: start;
 }
@@ -38,14 +39,21 @@
 }
 .friend {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding-bottom: 10px;
 }
 .paper {
   margin-bottom: 0;
 }
 .code {
-  display: flex;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 8px;
+  margin-top: 6px;
+}
+.code label {
+  grid-column: 1 / -1;
+  font-weight: 700;
 }
 .code input {
   min-width: 0;

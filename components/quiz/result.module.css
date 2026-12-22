@@ -63,12 +63,13 @@
 .dots {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin: 12px 0;
 }
 .dots li {
   position: relative;
-  flex: 1 0 24px;
+  /* Ten fit in a line on the smallest phone. */
+  flex: 1 0 20px;
   max-width: 64px;
   height: 16px;
   border-radius: 8px;

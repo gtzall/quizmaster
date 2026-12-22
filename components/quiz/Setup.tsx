@@ -9,11 +9,7 @@ import type { useSession } from '@/lib/client/useSession';
 import s from './setup.module.css';
 import { ErrorState, QuestionSkeleton } from './States';
 
-interface Props {
-  title: string;
-  lead: string;
-  who: CharacterId;
-  state?: CharacterState;
+interface GoProps {
   /** The choice so far, big, next to the button. */
   chosen: string;
   facts: string[];
@@ -21,12 +17,39 @@ interface Props {
   onStart: () => void;
   waiting: SavedRound | null;
   onResume: (r: SavedRound) => void;
+}
+interface Props extends GoProps {
+  title: string;
+  lead: string;
+  who: CharacterId;
+  state?: CharacterState;
   children?: ReactNode;
-  after?: ReactNode;
+}
+
+/** What is about to start and the button for it. A round left halfway comes first. */
+export function Go({ chosen, facts, action, onStart, waiting, onResume }: GoProps) {
+  return (
+    <div className={s.go}>
+      <div>
+        <p className={s.chosen}>{waiting ? 'Você parou no meio.' : chosen}</p>
+        <p className={s.facts}>{waiting ? `${waiting.label}: ${waiting.answers.filter(a => a !== null).length} de ${waiting.questions.length} respondidas.` : facts.join(', ')}</p>
+      </div>
+      <div className={s.buttons}>
+        {waiting && (
+          <button className='btn wide' onClick={() => onResume(waiting)}>
+            Continuar
+          </button>
+        )}
+        <button className={waiting ? 'btn soft wide' : 'btn wide'} onClick={onStart}>
+          {waiting ? 'Largar essa e começar outra' : action}
+        </button>
+      </div>
+    </div>
+  );
 }
 
 /** The choices on one side, and on the other who is waiting with the button. */
-export function Setup({ title, lead, who, state = 'idle', chosen, facts, action, onStart, waiting, onResume, children, after }: Props) {
+export function Setup({ title, lead, who, state = 'idle', children, ...go }: Props) {
   return (
     <div className='wrap page'>
       <div className={s.setup} style={paint(who)}>
@@ -38,34 +61,10 @@ export function Setup({ title, lead, who, state = 'idle', chosen, facts, action,
           <div className={s.who}>
             <Character id={who} state={state} size='100%' follow />
           </div>
-          <div className={s.go}>
-            {waiting ? (
-              <>
-                <p className={s.chosen}>Você parou no meio.</p>
-                <p className={s.facts}>
-                  {waiting.label}: {waiting.answers.filter(a => a !== null).length} de {waiting.questions.length} respondidas.
-                </p>
-                <button className='btn wide' onClick={() => onResume(waiting)}>
-                  Continuar
-                </button>
-                <button className='btn soft wide' onClick={onStart}>
-                  Largar essa e começar outra
-                </button>
-              </>
-            ) : (
-              <>
-                <p className={s.chosen}>{chosen}</p>
-                <p className={s.facts}>{facts.join(', ')}</p>
-                <button className='btn wide' onClick={onStart}>
-                  {action}
-                </button>
-              </>
-            )}
-          </div>
+          <Go {...go} />
         </div>
         {children && <div className={s.choices}>{children}</div>}
       </div>
-      {after}
     </div>
   );
 }

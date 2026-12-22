@@ -1,16 +1,26 @@
 'use client';
 
 import { useState } from 'react';
+import { Character, type CharacterId } from '@/components/cast';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
-import { FromAddress, Host, Setup } from '@/components/quiz/Setup';
+import { FromAddress, Go, Host } from '@/components/quiz/Setup';
 import { Choices } from '@/components/ui/Segmented';
+import { paint } from '@/lib/client/cast';
 import { nextFirst, tookFirst } from '@/lib/client/firsts';
 import { useSession, type QuestionQuery } from '@/lib/client/useSession';
-import { AREA_OPTIONS } from '@/lib/questions/options';
 import { TOPICS, topicById } from '@/lib/questions/topics';
-import { isEnemArea } from '@/lib/questions/types';
+import { AREA_LABEL, isEnemArea } from '@/lib/questions/types';
+import s from './treino.module.css';
 
-const SUBJECTS = [...AREA_OPTIONS, { value: 'opentdb', label: 'Conhecimentos gerais', note: 'em inglês' }];
+/** Each area is somebody of the class. */
+const SUBJECTS: { value: string; label: string; short: string; who: CharacterId; note?: string }[] = [
+  { value: 'todas', label: 'Todas as áreas', short: 'Todas', who: 'skatista' },
+  { value: 'linguagens', label: AREA_LABEL.linguagens, short: 'Linguagens', who: 'estilosa' },
+  { value: 'ciencias-humanas', label: AREA_LABEL['ciencias-humanas'], short: 'Humanas', who: 'gotica' },
+  { value: 'ciencias-natureza', label: AREA_LABEL['ciencias-natureza'], short: 'Natureza', who: 'pombo' },
+  { value: 'matematica', label: AREA_LABEL.matematica, short: 'Matemática', who: 'nerd' },
+  { value: 'opentdb', label: 'Conhecimentos gerais', short: 'Gerais', who: 'descolado', note: 'em inglês' },
+];
 const COUNT = 10;
 
 export function TreinoClient() {
@@ -51,29 +61,39 @@ export function TreinoClient() {
       <Host
         {...{ session, retry, leave }}
         setup={
-          <Setup
-            title='Treino'
-            lead='Dez questões, e a correção sai na hora. Cabe nos quinze minutos antes da aula.'
-            who='skatista'
-            chosen={label}
-            facts={[`${COUNT} questões`, area === 'opentdb' ? 'Open Trivia DB' : 'provas de 2009 a 2023']}
-            action='Começar'
-            onStart={() => start(area, topic)}
-            waiting={waiting}
-            onResume={play}
-          >
-            <Choices
-              name='area'
-              legend='Área'
-              options={SUBJECTS}
-              value={area}
-              onChange={v => {
-                setArea(v);
-                setTopic('tudo');
-              }}
-            />
+          <div className='wrap page'>
+            <header className='head'>
+              <h1>Treino</h1>
+              <p>Dez questões, e a correção sai na hora. Cabe nos quinze minutos antes da aula.</p>
+            </header>
+            <fieldset className={s.team}>
+              <legend className='sr-only'>Área</legend>
+              {SUBJECTS.map(o => (
+                <label key={o.value} data-on={area === o.value} style={paint(o.who)}>
+                  <input
+                    type='radio'
+                    name='area'
+                    checked={area === o.value}
+                    onChange={() => {
+                      setArea(o.value);
+                      setTopic('tudo');
+                    }}
+                  />
+                  <span className={s.who}>
+                    <Character id={o.who} size='100%' follow state={area === o.value ? 'right' : 'idle'} />
+                  </span>
+                  <span className={s.name}>
+                    {o.short}
+                    {o.note && <small>{o.note}</small>}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <div className={s.bar}>
+              <Go chosen={label} facts={[`${COUNT} questões`, area === 'opentdb' ? 'Open Trivia DB, em inglês' : 'provas de 2009 a 2023']} action='Começar' onStart={() => start(area, topic)} waiting={waiting} onResume={play} />
+            </div>
             {isEnemArea(area) && <Choices name='assunto' legend='Assunto' options={[{ value: 'tudo', label: 'Um pouco de tudo' }, ...TOPICS.filter(t => t.area === area).map(t => ({ value: t.id, label: t.label }))]} value={topic} onChange={setTopic} />}
-          </Setup>
+          </div>
         }
       >
         {(round, run) => <PracticeRunner key={run} initial={round} onExit={leave} exitLabel='Escolher outro treino' onAgain={() => start(area, topic)} />}

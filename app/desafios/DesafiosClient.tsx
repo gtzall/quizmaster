@@ -71,7 +71,8 @@ export function DesafiosClient() {
             Responder as minhas dez
           </Link>
           <form onSubmit={enter} className={s.code}>
-            <input className='input' name='link' aria-label='Link ou código do desafio' placeholder='Recebeu um link? Cole aqui' autoComplete='off' required onChange={() => setBad(false)} aria-invalid={bad} />
+            <label htmlFor='link'>Recebeu um link?</label>
+            <input className='input' id='link' name='link' placeholder='Cole aqui' autoComplete='off' required onChange={() => setBad(false)} aria-invalid={bad} />
             <button className='btn soft'>Abrir</button>
           </form>
           {bad && (

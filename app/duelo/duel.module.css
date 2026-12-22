@@ -50,3 +50,106 @@
   font-size: 14px;
   font-weight: 400;
 }
+
+/* Two corners cut on a slant, and the bell between them. */
+.ring {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.corner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  height: 182px;
+  margin-top: -14px;
+  padding: 0 14px;
+  line-height: 0;
+}
+.corner::before {
+  content: '';
+  position: absolute;
+  inset: 36px -13px 0 0;
+  border-radius: 38px 0 0 0;
+  background: color-mix(in oklab, var(--c), #fff 25%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+}
+.corner[data-theirs]::before {
+  inset: 36px 0 0 -13px;
+  border-radius: 0 38px 0 0;
+  clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
+}
+.corner > * {
+  position: relative;
+  max-width: 158px;
+}
+.ring > :last-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: -22px 0 0;
+  box-shadow: var(--shade);
+}
+.choices {
+  display: grid;
+  gap: 26px;
+  margin-top: 26px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .corner[data-theirs] > * {
+    animation: enter 560ms var(--spring);
+  }
+}
+@keyframes enter {
+  from {
+    transform: translateX(46%) rotate(6deg);
+  }
+}
+@media (min-width: 900px) {
+  .ring {
+    margin-top: 24px;
+    clip-path: inset(-90px -30px 0 round 0 0 38px 38px);
+  }
+  .corner {
+    height: clamp(280px, 46svh, 400px);
+    padding: 0 200px 0 0;
+  }
+  .corner[data-theirs] {
+    padding: 0 0 0 200px;
+  }
+  .corner::before {
+    inset: 60px -40px 0 0;
+    border-radius: 38px 0 0 38px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 80px) 100%, 0 100%);
+  }
+  .corner[data-theirs]::before {
+    inset: 60px 0 0 -40px;
+    border-radius: 0 38px 38px 0;
+    clip-path: polygon(80px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .corner > * {
+    max-width: min(340px, 42svh);
+  }
+  .ring > :last-child {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: end;
+    justify-self: center;
+    z-index: 1;
+    width: 390px;
+    margin: 0 0 14px;
+  }
+  .corner {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .corner[data-theirs] {
+    grid-column: 2;
+  }
+  .choices {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 60px;
+  }
+  .choices > p {
+    grid-column: 1 / -1;
+  }
+}

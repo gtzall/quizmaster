@@ -1,0 +1,143 @@
+/* The class in a row, one per area. Whoever is chosen takes the room of two. */
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.team label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  height: 116px;
+  border-radius: 26px;
+  background: color-mix(in oklab, var(--c), var(--seg) 82%);
+  cursor: pointer;
+  transition: background-color 200ms, transform 160ms var(--ease), flex-grow 520ms var(--settle);
+}
+.team label:active {
+  transform: scale(0.97);
+}
+.team label[data-on='true'] {
+  background: color-mix(in oklab, var(--c), #fff 18%);
+}
+.team label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.team input {
+  position: absolute;
+  opacity: 0;
+}
+.who {
+  width: 92px;
+  margin-bottom: -22px;
+  line-height: 0;
+  transition: transform 420ms var(--spring);
+}
+.name {
+  position: relative;
+  width: calc(100% - 10px);
+  margin-bottom: 5px;
+  padding: 6px 2px 7px;
+  border-radius: 21px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.team label[data-on='true'] .name {
+  background: var(--ink);
+  color: #fff;
+}
+.name small {
+  display: none;
+  font-size: 14px;
+  font-weight: 400;
+}
+.bar {
+  margin: 12px -10px 26px;
+}
+.bar > * {
+  margin: 0 10px;
+  box-shadow: var(--shade);
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .team label {
+    height: 210px;
+    border-radius: 34px;
+  }
+  .who {
+    width: 158px;
+  }
+  .name {
+    padding: 10px 2px 11px;
+    border-radius: 28px;
+    font-size: 17px;
+  }
+}
+@media (min-width: 900px) {
+  .team {
+    display: flex;
+    gap: 10px;
+  }
+  .team label {
+    flex: 1 1 0;
+    min-width: 0;
+    height: clamp(230px, 34svh, 330px);
+    border-radius: 34px;
+  }
+  .team label[data-on='true'] {
+    flex-grow: 2.1;
+  }
+  .who {
+    --w: min(15vw, 22svh, 190px);
+    width: var(--w);
+    margin-bottom: -26px;
+    transform: scale(0.86);
+    transform-origin: 50% 100%;
+  }
+  .team label[data-on='true'] .who {
+    transform: scale(1.3);
+  }
+  .name {
+    width: calc(100% - 16px);
+    margin-bottom: 8px;
+    padding: 11px 4px 12px;
+    border-radius: 26px;
+    font-size: 17px;
+  }
+  .bar {
+    margin: 14px 0 34px;
+  }
+  .bar > * {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    width: 100%;
+    margin: 0;
+    padding: 20px 20px 20px 30px;
+    border-radius: 34px;
+    text-align: left;
+  }
+  .bar > * > :last-child {
+    flex: 0 0 min(300px, 44%);
+  }
+}
+@media (hover: hover) {
+  .team label:hover .who {
+    transform: translateY(-5%);
+  }
+}
+@media (hover: hover) and (min-width: 900px) {
+  .team label:not([data-on='true']):hover .who {
+    transform: scale(0.94);
+  }
+  .team label[data-on='true']:hover .who {
+    transform: scale(1.3);
+  }
+}

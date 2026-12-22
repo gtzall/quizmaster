@@ -7,7 +7,7 @@ import { knownChallenges, rememberChallenge, type KnownChallenge } from '@/compo
 import { Host } from '@/components/quiz/Setup';
 import { Versus } from '@/components/quiz/Versus';
 import { api, messageOf } from '@/lib/client/api';
-import { useLook } from '@/lib/client/look';
+import { avoidLook, useLook } from '@/lib/client/look';
 import { dropRound } from '@/lib/client/saved';
 import type { Outcome } from '@/lib/client/useRound';
 import { useSession } from '@/lib/client/useSession';
@@ -30,6 +30,10 @@ export function ChallengeClient({ code, label, count, by, sender }: Props) {
   const [data, setData] = useState<Comparison | null>(null);
   const [ended, setEnded] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!sender) avoidLook(by.look);
+  }, [by.look, sender]);
 
   const load = useCallback(
     async (k: KnownChallenge | null) => {
