@@ -2,16 +2,11 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Character } from '@/components/cast';
 import { useAccount, type SessionUser } from '@/lib/client/account';
 import { useLook } from '@/lib/client/look';
 import s from './auth.module.css';
-
-/** Login and signup link to each other without losing where the person came from. */
-function keepBack(e: MouseEvent<HTMLAnchorElement>) {
-  if (window.location.search) e.currentTarget.search = window.location.search;
-}
 
 export function AuthForm({ kind, title, lead }: { kind: 'login' | 'signup'; title: string; lead: string }) {
   const router = useRouter();
@@ -19,6 +14,10 @@ export function AuthForm({ kind, title, lead }: { kind: 'login' | 'signup'; titl
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const look = useLook();
+  /** Login and signup link to each other without losing where the person came from. */
+  const [search, setSearch] = useState('');
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after mount
+  useEffect(() => setSearch(window.location.search), []);
   /** Nobody looks while the password is being typed. */
   const [secret, setSecret] = useState(false);
 
@@ -39,7 +38,7 @@ export function AuthForm({ kind, title, lead }: { kind: 'login' | 'signup'; titl
       const merged = await signedIn(data.user);
       const back = new URLSearchParams(window.location.search).get('volta');
       // Only a path of this site, never "//other.site".
-      const safe = back && /^\/[a-z0-9/-]*$/i.test(back) && !back.startsWith('//') ? back : null;
+      const safe = back && /^\/[a-z0-9_/-]*$/i.test(back) && !back.startsWith('//') ? back : null;
       router.push(safe ?? (merged ? `/conta?importados=${merged}` : '/conta'));
       router.refresh();
     } catch (err) {
@@ -98,11 +97,11 @@ export function AuthForm({ kind, title, lead }: { kind: 'login' | 'signup'; titl
       <p style={{ marginTop: 18 }}>
         {kind === 'login' ? (
           <>
-            Ainda não tem conta? <Link href='/cadastro' onClick={keepBack}>Criar agora</Link>
+            Ainda não tem conta? <Link href={`/cadastro${search}`}>Criar agora</Link>
           </>
         ) : (
           <>
-            Já tem conta? <Link href='/entrar' onClick={keepBack}>Entrar</Link>
+            Já tem conta? <Link href={`/entrar${search}`}>Entrar</Link>
           </>
         )}
       </p>

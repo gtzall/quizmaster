@@ -10,7 +10,7 @@ export const metadata = { title: 'Meus quizzes', description: 'Os quizzes que vo
 
 export default async function MeusQuizzesPage() {
   const user = await currentUser();
-  if (!user) redirect('/entrar');
+  if (!user) redirect('/entrar?volta=/meus-quizzes');
   const quizzes = (await listByOwner(user.id)).map(summarise);
   return (
     <Page title='Meus quizzes' lead='Começam particulares. Você escolhe quem abre.'>

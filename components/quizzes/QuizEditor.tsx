@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Choices } from '@/components/ui/Segmented';
@@ -17,7 +18,12 @@ const VIS: { value: Visibility; label: string; hint: string }[] = [
   { value: 'public', label: 'Lista pública', hint: 'Abre pelo link e entra na lista depois que a moderação aprovar.' },
 ];
 
-const DRAFT = 'qm.rascunho.v1';
+/** The draft of this tab wins over the shared one, so two tabs do not mix their quizzes. */
+const readDraft = (key: string): (QuizInput & { from?: string }) | null => JSON.parse(sessionStorage.getItem(key) ?? localStorage.getItem(key) ?? 'null');
+const putDraft = (key: string, draft: string | null) => {
+  for (const s of [sessionStorage, localStorage]) if (draft === null) s.removeItem(key);
+  else s.setItem(key, draft);
+};
 
 export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }) {
   const router = useRouter();
@@ -30,17 +36,23 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
   );
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [back, setBack] = useState(false);
+  const [out, setOut] = useState(false);
+  const key = id ? `qm.rascunho.${id}` : 'qm.rascunho.v1';
+  /** What the quiz was when it opened. A draft of an older version is not brought back over a newer one. */
+  const [from] = useState(() => JSON.stringify(initial ?? null));
 
-  // Writing a quiz takes a while: a new one is kept here until it is saved.
+  // Writing a quiz takes a while: it is kept here until it is saved.
   const read = useRef(false);
+  const first = useRef(JSON.stringify({ title, subject, description, visibility, questions }));
   useEffect(() => {
-    if (id) return;
     if (!read.current) {
       read.current = true;
       try {
-        const d = JSON.parse(localStorage.getItem(DRAFT) ?? 'null') as QuizInput | null;
-        if (!d || !Array.isArray(d.questions) || !d.questions.length) return;
+        const d = readDraft(key);
+        if (!d || !Array.isArray(d.questions) || !d.questions.length || (id && d.from !== from)) return;
         // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after mount
+        setBack(true);
         setTitle(d.title);
         setSubject(d.subject);
         setDescription(d.description);
@@ -52,11 +64,13 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
       return;
     }
     try {
-      if (title || subject || questions.some(q => q.prompt)) localStorage.setItem(DRAFT, JSON.stringify({ title, subject, description, visibility, questions }));
+      const now = { title, subject, description, visibility, questions };
+      if (JSON.stringify(now) === first.current) putDraft(key, null);
+      else putDraft(key, JSON.stringify({ ...now, from }));
     } catch {
       // Storage blocked: the page itself still works.
     }
-  }, [description, id, questions, subject, title, visibility]);
+  }, [description, from, id, key, questions, subject, title, visibility]);
 
   const update = (i: number, patch: Partial<Draft>) => setQuestions(qs => qs.map((q, j) => (j === i ? { ...q, ...patch } : q)));
 
@@ -82,22 +96,37 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
     }).catch(() => null);
     const data = res ? ((await res.json()) as { quiz?: { id: string }; error?: string }) : null;
     if (!res?.ok || !data?.quiz) {
+      setOut(res?.status === 401);
       setError(data?.error ?? 'Não deu para salvar. Confira a conexão.');
       setBusy(false);
       return;
     }
-    if (!id)
-      try {
-        localStorage.removeItem(DRAFT);
-      } catch {
-        // Nothing was kept.
-      }
+    try {
+      putDraft(key, null);
+    } catch {
+      // Nothing was kept.
+    }
     router.push(`/quizzes/${data.quiz.id}`);
     router.refresh();
   }
 
   return (
     <form className={s.form} onSubmit={submit}>
+      {back && (
+        <p className='note'>
+          Trouxemos de volta o que você não tinha salvado.{' '}
+          <button
+            type='button'
+            className='link'
+            onClick={() => {
+              putDraft(key, null);
+              window.location.reload();
+            }}
+          >
+            Descartar
+          </button>
+        </p>
+      )}
       <section className='card'>
       <div className='field'>
         <label htmlFor='title'>Título</label>
@@ -180,7 +209,10 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
         </button>
         {error && (
           <p className='error' role='alert'>
-            {error}
+            {error}{' '}
+            {out && (
+              <Link href={`/entrar?volta=${id ? `/quizzes/${id}/editar` : '/quizzes/novo'}`}>Entrar e voltar para cá, sem perder nada</Link>
+            )}
           </p>
         )}
       </div>

@@ -57,6 +57,18 @@ function each(run: (s: Storage) => void) {
 export const saveRound = (r: SavedRound) => each(s => s.setItem(PREFIX + r.slot, JSON.stringify(r)));
 export const dropRound = (slot: string) => each(s => s.removeItem(PREFIX + slot));
 
+/** Finished rounds the server has not counted yet: the connection dropped, or there was no account. This tab's own is left for the page that shows it. */
+export function readUnsent(): SavedRound[] {
+  try {
+    return Object.keys(localStorage)
+      .filter(k => k.startsWith(PREFIX) && !sessionStorage.getItem(k))
+      .map(k => parse(localStorage.getItem(k)))
+      .filter((r): r is SavedRound => !!r && r.done && !!r.ticket && r.mode !== 'desafio');
+  } catch {
+    return [];
+  }
+}
+
 /** The round this tab was in the middle of. */
 export function readHere(slot: string): SavedRound | null {
   try {

@@ -15,7 +15,7 @@ const COUNT = 10;
 export function TreinoClient() {
   const [area, setArea] = useState('todas');
   const [topic, setTopic] = useState('tudo');
-  const { session, waiting, open, play, retry, leave } = useSession('treino');
+  const { session, waiting, open, play, hold, retry, leave } = useSession('treino');
   const subject = topicById(topic);
   const label = subject?.label ?? SUBJECTS.find(o => o.value === area)?.label ?? '';
 
@@ -39,7 +39,7 @@ export function TreinoClient() {
             setArea(t.area);
             setTopic(t.id);
           }
-          start(t?.area ?? 'todas', t?.id ?? 'tudo');
+          if (!hold()) start(t?.area ?? 'todas', t?.id ?? 'tudo');
           return true;
         }}
       />

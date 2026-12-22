@@ -40,6 +40,8 @@ export function useSession(slot: string, resume = true) {
   const last = useRef<(() => void) | null>(null);
   const runs = useRef(0);
   const asked = useRef<AbortController | null>(null);
+  /** The address already said what to do, so nothing resumes by itself. */
+  const told = useRef(false);
 
   const play = useCallback((round: SavedRound) => {
     asked.current?.abort();
@@ -49,7 +51,7 @@ export function useSession(slot: string, resume = true) {
   }, []);
 
   useEffect(() => {
-    if (!resume) return;
+    if (!resume || told.current) return;
     const here = readHere(slot);
     if (here) setSession({ status: 'playing', run: ++runs.current, round: here });
     else setWaiting(readWaiting().find(r => r.slot === slot) ?? null);
@@ -59,6 +61,7 @@ export function useSession(slot: string, resume = true) {
 
   const open = useCallback(
     (query: QuestionQuery, mode: SavedRound['mode'], label: string) => {
+      told.current = true;
       const go = async () => {
         asked.current?.abort();
         const ctrl = (asked.current = new AbortController());
@@ -92,6 +95,17 @@ export function useSession(slot: string, resume = true) {
     [play, slot]
   );
 
+  /** Before starting from the address: a round left halfway is offered instead of thrown away. False when there is none. */
+  const hold = useCallback(() => {
+    const here = readHere(slot);
+    const half = here && !here.done && here.answers.some(a => a !== null) ? here : readWaiting().find(r => r.slot === slot);
+    if (!half) return false;
+    told.current = true;
+    setWaiting(half);
+    setSession({ status: 'setup' });
+    return true;
+  }, [slot]);
+
   const retry = useCallback(() => last.current?.(), []);
   /** Back to the choices. The round is thrown away only when it is over. */
   const leave = useCallback(
@@ -110,5 +124,5 @@ export function useSession(slot: string, resume = true) {
     [slot]
   );
 
-  return { session, waiting, open, play, retry, leave };
+  return { session, waiting, open, play, hold, retry, leave };
 }

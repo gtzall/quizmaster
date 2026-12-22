@@ -7,6 +7,8 @@ import type { OwnView } from '../server/players';
 import { api } from './api';
 import { setLook } from './look';
 import { handOver } from './notebook';
+import { dropRound, readUnsent } from './saved';
+import type { Outcome } from './useRound';
 
 export interface SessionUser {
   id: string;
@@ -56,6 +58,21 @@ async function postAttempts(attempts: Attempt[]): Promise<boolean> {
   return res.ok;
 }
 
+/** What only this browser knows goes to the account. Runs at sign-in, and on each visit in case the connection had dropped. */
+async function bringAlong(): Promise<number> {
+  await handOver().catch(() => undefined);
+  for (const { slot, ticket, receipts, answers, mode } of readUnsent())
+    await api<Outcome>('/api/rodadas/entregar', { body: { ticket, receipts, answers: mode === 'prova' ? answers : undefined } }).then(
+      // No score: the round is of someone else who uses this browser.
+      o => o.score && dropRound(slot),
+      () => undefined
+    );
+  const local = readLocalHistory();
+  if (!local.length || !(await postAttempts(local).catch(() => false))) return 0;
+  writeLocalHistory([]);
+  return local.length;
+}
+
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [ready, setReady] = useState(false);
@@ -63,7 +80,10 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     fetch('/api/auth/me')
       .then(r => r.json() as Promise<{ user: SessionUser | null }>)
-      .then(d => setUser(d.user))
+      .then(d => {
+        setUser(d.user);
+        if (d.user) void bringAlong();
+      })
       .catch(() => setUser(null))
       .finally(() => setReady(true));
   }, []);
@@ -79,15 +99,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
 
   const signedIn = useCallback<AccountState['signedIn']>(async u => {
     setUser(u);
-    await handOver().catch(() => undefined);
     // The character chosen in the account comes along.
     await api<{ me: OwnView }>('/api/perfil').then(d => d.me.nick && setLook(d.me.look), () => undefined);
-    const local = readLocalHistory();
-    if (local.length && (await postAttempts(local).catch(() => false))) {
-      writeLocalHistory([]);
-      return local.length;
-    }
-    return 0;
+    return bringAlong();
   }, []);
 
   const signOut = useCallback(async () => {

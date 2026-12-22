@@ -2,14 +2,14 @@ import { notFound, redirect } from 'next/navigation';
 import { QuizEditor } from '@/components/quizzes/QuizEditor';
 import { Page } from '@/components/site/Page';
 import { currentUser } from '@/lib/server/auth';
-import { getQuiz } from '@/lib/server/quizzes';
+import { getQuiz, isQuizId } from '@/lib/server/quizzes';
 
 export const metadata = { title: 'Editar quiz', description: 'Mude as questões, a explicação e quem pode abrir o seu quiz.', alternates: { canonical: null }, robots: { index: false } };
 
 export default async function EditarQuizPage({ params }: { params: Promise<{ id: string }> }) {
-  const user = await currentUser();
-  if (!user) redirect('/entrar');
-  const quiz = await getQuiz((await params).id);
+  const [user, { id }] = await Promise.all([currentUser(), params]);
+  if (!user) redirect(isQuizId(id) ? `/entrar?volta=/quizzes/${id}/editar` : '/entrar');
+  const quiz = await getQuiz(id);
   if (!quiz || quiz.ownerId !== user.id) notFound();
   const { title, subject, description, visibility, questions } = quiz;
   return (

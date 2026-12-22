@@ -92,14 +92,14 @@ export function ChallengeClient({ code, label, count, by, sender }: Props) {
               </p>
             )}
             <div className='stack'>
-              <button className='btn wide' onClick={() => open({ source: 'desafio', code }, 'desafio', `Desafio de ${by.nick ?? 'um amigo'}`)}>
-                Aceitar o desafio
-              </button>
               {waiting && (
-                <button className='btn soft wide' onClick={() => play(waiting)}>
+                <button className='btn wide' onClick={() => play(waiting)}>
                   Continuar de onde parei
                 </button>
               )}
+              <button className={waiting ? 'btn soft wide' : 'btn wide'} onClick={() => open({ source: 'desafio', code }, 'desafio', `Desafio de ${by.nick ?? 'um amigo'}`)}>
+                {waiting ? 'Começar do zero' : 'Aceitar o desafio'}
+              </button>
             </div>
           </section>
         </div>

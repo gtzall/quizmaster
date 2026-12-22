@@ -39,15 +39,27 @@ export function Setup({ title, lead, who, state = 'idle', chosen, facts, action,
             <Character id={who} state={state} size='100%' follow />
           </div>
           <div className={s.go}>
-            <p className={s.chosen}>{chosen}</p>
-            <p className={s.facts}>{facts.join(', ')}</p>
-            <button className='btn wide' onClick={onStart}>
-              {action}
-            </button>
-            {waiting && (
-              <button className='btn soft wide' onClick={() => onResume(waiting)}>
-                Continuar da questão {Math.min(waiting.questions.length, waiting.answers.filter(a => a !== null).length + 1)}
-              </button>
+            {waiting ? (
+              <>
+                <p className={s.chosen}>Você parou no meio.</p>
+                <p className={s.facts}>
+                  {waiting.label}: {waiting.answers.filter(a => a !== null).length} de {waiting.questions.length} respondidas.
+                </p>
+                <button className='btn wide' onClick={() => onResume(waiting)}>
+                  Continuar
+                </button>
+                <button className='btn soft wide' onClick={onStart}>
+                  Largar essa e começar outra
+                </button>
+              </>
+            ) : (
+              <>
+                <p className={s.chosen}>{chosen}</p>
+                <p className={s.facts}>{facts.join(', ')}</p>
+                <button className='btn wide' onClick={onStart}>
+                  {action}
+                </button>
+              </>
             )}
           </div>
         </div>
