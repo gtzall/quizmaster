@@ -6,7 +6,7 @@
   --big: 1.17;
   --at: 0;
   position: relative;
-  height: calc(var(--tall) * 1.02 + var(--w) * 1.5);
+  height: calc(var(--tall) * 1.02 + var(--w) * 1.75);
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
   user-select: none;

@@ -31,7 +31,7 @@ export function Compare({ code, data, known, sender, onReload }: { code: string;
   const both = reply ? questions.flatMap((q, i) => (by.answers[i] !== q.correct && reply.answers[i] !== q.correct ? [i + 1] : [])) : [];
   const gap = Math.abs(A - B);
   const winner = A > B ? nameA : nameB;
-  const title = !reply ? 'Falta alguém responder.' : gap === 0 ? 'Empate.' : `${winner} ${winner === 'Você' ? 'ganhou' : 'ganhou'} por ${gap === 1 ? 'uma questão' : `${gap} questões`}.`;
+  const title = !reply ? 'Falta alguém responder.' : gap === 0 ? 'Empate.' : `${winner} ganhou por ${gap === 1 ? 'uma questão' : `${gap} questões`}.`;
   const say = !reply
     ? 'Mande o link. Quando a resposta chegar, ela aparece aqui.'
     : both.length === 0
@@ -40,7 +40,7 @@ export function Compare({ code, data, known, sender, onReload }: { code: string;
         ? `Os dois erraram a ${both[0]}.`
         : `Os dois erraram a ${both.slice(0, -1).join(', a ')} e a ${both.at(-1)}.`;
 
-  const mood = (won: boolean): Side['state'] => (!reply ? 'waiting' : gap === 0 ? 'right' : won ? 'winner' : 'wrong');
+  const mood = (won: boolean): Side['state'] => (!reply ? 'waiting' : gap === 0 ? (A ? 'right' : 'wrong') : won ? 'winner' : 'wrong');
   const sideA: Side = { look: toCharacter(by.look), name: nameA, you: sender, score: A, state: mood(A > B) };
   const sideB: Side = { look: toCharacter(reply?.look ?? 'caramelo'), name: reply ? nameB : 'Quem será?', you: reply?.you, score: reply ? B : null, state: reply ? mood(B > A) : 'asleep' };
   // Whoever is looking comes first.

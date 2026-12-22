@@ -27,8 +27,8 @@
 }
 .leader {
   position: absolute;
-  right: 16px;
-  top: 22px;
+  right: 14px;
+  top: 14px;
   z-index: 3;
   display: flex;
   align-items: center;

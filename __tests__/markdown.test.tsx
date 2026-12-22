@@ -9,6 +9,9 @@ describe('Markdown', () => {
       '<div><p><strong>A linguagem dos <em>blogs</em></strong></p><p>na <em>web</em> e snake_case</p></div>'
     );
   });
+  it('drops the escapes around brackets', () => {
+    expect(html('onde a\n\\[vida passou.')).toBe('<div><p>onde a<br/>[vida passou.</p></div>');
+  });
   it('only renders images from enem.dev and escapes HTML', () => {
     const out = html('![x](https://enem.dev/a.png)\n\n![y](https://evil.com/a.png) <script>alert(1)</script>');
     expect(out).toContain('<img src="https://enem.dev/a.png"');

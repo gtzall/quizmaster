@@ -5,6 +5,8 @@
   margin-inline: auto;
   padding: 0 20px;
   outline: 0;
+  /* The turn of a page comes from the side. */
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
 }
@@ -262,6 +264,18 @@
   }
 }
 
+.keys {
+  display: none;
+  margin-top: 16px;
+  color: var(--mut);
+  font-size: 15px;
+}
+@media (min-width: 1000px) and (hover: hover) {
+  .keys {
+    display: block;
+  }
+}
+
 /* Exam */
 .clock {
   min-width: 82px;
@@ -282,6 +296,10 @@
   margin: auto -20px 0;
   padding: 24px 20px calc(18px + env(safe-area-inset-bottom));
   background: linear-gradient(#eeeff400, #eeeff4 38%);
+}
+.turn > * {
+  padding-inline: 18px;
+  white-space: nowrap;
 }
 .turn > :last-child {
   flex: 1;

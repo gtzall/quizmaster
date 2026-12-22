@@ -14,7 +14,8 @@ function inline(text: string, key: string): ReactNode[] {
     }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={k}>{inline(part.slice(2, -2), k)}</strong>;
     if (/^(\*[^*]+\*|_[^_]+_)$/.test(part)) return <em key={k}>{part.slice(1, -1)}</em>;
-    const lines = part.split('\n');
+    // The API escapes brackets and stars that belong to the text.
+    const lines = part.replace(/\\([[\]()*_#.!-])/g, '$1').split('\n');
     return (
       <Fragment key={k}>
         {lines.map((l, j) => (
@@ -29,7 +30,7 @@ function inline(text: string, key: string): ReactNode[] {
 }
 
 /** The line that says where a text came from: "SILVA, A. Livro. São Paulo..." or "Disponível em". */
-const SOURCE = /^(Disponível em|Fonte:|[A-ZÀ-Ý][A-ZÀ-Ý' -]{2,},\s)/;
+const SOURCE = /^(Disponível em|Fonte:|[A-ZÀ-Ý][A-ZÀ-Ý.;' -]{2,}[,.]\s)/;
 
 /**
  * Renders the small Markdown subset used by the ENEM API (paragraphs, bold,

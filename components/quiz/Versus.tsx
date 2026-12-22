@@ -26,7 +26,7 @@ export function Versus({ sides, small = false }: { sides: [Side, Side]; small?: 
             {p.name}
             {p.robot && <small> robô</small>}
           </span>
-          <b>
+          <b data-digits={String(p.score ?? '').length}>
             {p.score === null ? '' : <Rolling value={p.score} />}
             {p.score !== null && <span className='sr-only'>{p.score}</span>}
           </b>

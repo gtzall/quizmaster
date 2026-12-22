@@ -7,6 +7,7 @@ import { isLong, Options, Reading } from '@/components/quiz/QuestionView';
 import { Result } from '@/components/quiz/Result';
 import s from '@/components/quiz/runner.module.css';
 import { Versus } from '@/components/quiz/Versus';
+import { useAnswersInSight } from '@/components/quiz/useAnswersInSight';
 import { useFocusMode } from '@/components/site/Shell';
 import { useAccount } from '@/lib/client/account';
 import { messageOf } from '@/lib/client/api';
@@ -32,11 +33,13 @@ export function DuelGame({ initial, difficulty, onAgain, onExit }: { initial: Sa
   const [problem, setProblem] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const started = useRef(0);
+  const stage = useRef<HTMLDivElement>(null);
   useFocusMode(!round.done);
 
   const q = questions[index];
   const limit = roundLimit(q);
   const shown = revealed[index];
+  useAnswersInSight(stage, shown && !round.done, index);
   const robotMs = round.robotMs?.[index] ?? limit;
 
   useEffect(() => {
@@ -138,7 +141,7 @@ export function DuelGame({ initial, difficulty, onAgain, onExit }: { initial: Sa
   const left = shown ? 1 - now.timeMs / limit : Math.max(0, 1 - (held?.timeMs ?? elapsed) / limit);
 
   return (
-    <div className={s.stage} style={paint(look)} data-long={isLong(q)}>
+    <div className={s.stage} style={paint(look)} data-long={isLong(q)} ref={stage}>
       <h1 className='sr-only'>{round.label}</h1>
       <div className={s.bar}>
         <button className={s.quit} onClick={() => onExit(false)}>

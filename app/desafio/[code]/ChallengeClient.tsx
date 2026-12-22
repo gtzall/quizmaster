@@ -8,6 +8,7 @@ import { Host } from '@/components/quiz/Setup';
 import { Versus } from '@/components/quiz/Versus';
 import { api, messageOf } from '@/lib/client/api';
 import { useLook } from '@/lib/client/look';
+import { dropRound } from '@/lib/client/saved';
 import type { Outcome } from '@/lib/client/useRound';
 import { useSession } from '@/lib/client/useSession';
 import type { Comparison } from '@/lib/server/challenges';
@@ -27,6 +28,7 @@ export function ChallengeClient({ code, label, count, by, sender }: Props) {
   const { session, waiting, open, play, retry, leave } = useSession(`desafio-${code}`);
   const [known, setKnown] = useState<KnownChallenge | null>(null);
   const [data, setData] = useState<Comparison | null>(null);
+  const [ended, setEnded] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
   const load = useCallback(
@@ -56,13 +58,14 @@ export function ChallengeClient({ code, label, count, by, sender }: Props) {
       rememberChallenge(k);
       setKnown(k);
       setData(o.challenge.comparison);
+      setEnded(true);
+      dropRound(`desafio-${code}`);
     },
     [code]
   );
 
   const name = by.nick ?? 'Um amigo';
-  const over = session.status === 'playing' && session.round.done;
-  if (data && (session.status === 'setup' || over)) return <Compare code={code} data={data} known={known} sender={sender || !!known?.mine} onReload={() => void load(known)} />;
+  if (data && (session.status === 'setup' || ended)) return <Compare code={code} data={data} known={known} sender={sender || !!known?.mine} onReload={() => void load(known)} />;
 
   return (
     <Host

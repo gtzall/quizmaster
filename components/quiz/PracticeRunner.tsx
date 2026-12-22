@@ -7,8 +7,8 @@ import { useAccount } from '@/lib/client/account';
 import { messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
-import { calm } from '@/lib/client/motion';
 import type { SavedRound } from '@/lib/client/saved';
+import { useAnswersInSight } from './useAnswersInSight';
 import { useRound, type Outcome } from '@/lib/client/useRound';
 import { Feedback } from './Feedback';
 import { isLong, Options, Reading } from './QuestionView';
@@ -98,18 +98,7 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
     return () => window.removeEventListener('keydown', onKey);
   }, [next, round.done, shown]);
 
-  // The answers stay in sight above the sheet that just came up.
-  useEffect(() => {
-    if (!shown || round.done) return;
-    const sheet = top.current?.querySelector<HTMLElement>('[data-sheet]');
-    const marks = [...(top.current?.querySelectorAll<HTMLElement>('[data-is="right"], [data-is="wrong"]') ?? [])];
-    if (!sheet || !marks.length) return;
-    // Every option if they fit above it, at least the marked ones if not.
-    const list = marks[0].closest('ol')!.getBoundingClientRect();
-    const floor = innerHeight - sheet.offsetHeight - 12;
-    const bottom = list.height < floor - 12 ? list.bottom : Math.max(...marks.map(m => m.getBoundingClientRect().bottom));
-    if (bottom > floor) window.scrollBy({ top: bottom - floor, behavior: calm() ? 'instant' : 'smooth' });
-  }, [index, round.done, shown]);
+  useAnswersInSight(top, shown && !round.done, index);
 
   /** Right answers in a row up to here. */
   const run = useMemo(() => {
@@ -148,6 +137,7 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
         <Reading question={q} index={index} />
         <div className={s.side}>
           <Options question={q} selected={shown ? answers[index] : held} reveal={shown} disabled={busy} onSelect={choose} onPoint={setPointed} />
+          {!shown && <p className={s.keys}>Pelo teclado: A a {q.alternatives.at(-1)?.letter} para marcar, Enter para seguir.</p>}
           {problem && (
             <p className={`error ${s.problem}`} role='alert'>
               {problem} Marque de novo.
