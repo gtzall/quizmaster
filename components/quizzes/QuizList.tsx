@@ -21,7 +21,7 @@ export function QuizList({ quizzes, owner = false, actions }: { quizzes: QuizSum
           </Link>
           <div className={s.about}>
             <span>
-              {q.subject}, {q.count} questões{owner ? `, ${VIS[q.visibility]}${STATUS[q.status] ? `, ${STATUS[q.status]}` : ''}` : `, por ${q.ownerName}`}
+              {q.subject}, {q.count} questões{owner ? `, ${VIS[q.visibility]}${STATUS[q.status] ? `, ${STATUS[q.status]}` : ''}` : q.by ? `, por ${q.by}` : ''}
             </span>
             {q.description && <span>{q.description}</span>}
             {actions && <span className={s.actions}>{actions(q)}</span>}

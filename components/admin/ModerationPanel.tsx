@@ -31,7 +31,7 @@ function Row({ quiz, actions }: { quiz: QuizRecord; actions: Action[] }) {
         <summary style={{ cursor: 'pointer' }}>
           <strong style={{ fontFamily: 'var(--display)', fontSize: 23 }}>{quiz.title}</strong>{' '}
           <span className='muted'>
-            {quiz.subject}, {quiz.questions.length} questões, por {quiz.ownerName}
+            {quiz.subject}, {quiz.questions.length} questões, {quiz.by ? `por ${quiz.by}` : 'de alguém sem apelido'}
           </span>
         </summary>
         <ol style={{ marginTop: 12, paddingLeft: 22, listStyle: 'decimal' }}>

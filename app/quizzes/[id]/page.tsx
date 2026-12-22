@@ -34,7 +34,7 @@ export default async function QuizPage({ params }: Props) {
   if (!data) notFound();
   const { quiz, owner } = data;
   return (
-    <QuizPlay id={quiz.id} questions={quizToQuestions(quiz)} title={quiz.title} lead={`${quiz.description ? `${quiz.description.replace(/[.!?]?$/, '.')} ` : ''}Feito por ${quiz.ownerName}.`} subject={quiz.subject}>
+    <QuizPlay id={quiz.id} questions={quizToQuestions(quiz)} title={quiz.title} lead={`${quiz.description ? `${quiz.description.replace(/[.!?]?$/, '.')} ` : ''}${quiz.by ? `Feito por ${quiz.by}.` : 'Feito por quem estuda aqui.'}`} subject={quiz.subject}>
       {owner ? (
         <div className='card stack'>
           <h2>Este quiz é seu</h2>

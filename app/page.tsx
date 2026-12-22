@@ -60,7 +60,7 @@ export default function Home() {
           <div>
             <dt>No ranking, só apelido</dt>
             <dd>
-              Você escolhe se aparece. Nome e e-mail nunca saem, e ninguém manda mensagem para ninguém. <Link href='/privacidade'>Como guardamos seus dados</Link>
+              Você escolhe se aparece. Os outros nunca veem seu nome nem seu e-mail, e ninguém manda mensagem para ninguém. <Link href='/privacidade'>Como guardamos seus dados</Link>
             </dd>
           </div>
           <div>

@@ -1,5 +1,6 @@
 import { currentUser, isAdmin } from '@/lib/server/auth';
 import { fail, json, readBody } from '@/lib/server/http';
+import { getPlayer } from '@/lib/server/players';
 import { canView, deleteQuiz, getQuiz, saveQuiz } from '@/lib/server/quizzes';
 import { quizInputSchema } from '@/lib/validation';
 
@@ -21,7 +22,7 @@ export async function PUT(req: Request, { params }: Ctx) {
   if (!quiz || quiz.ownerId !== user.id) return fail('Quiz não encontrado.', 404);
   const body = await readBody(req, quizInputSchema);
   if (!body.ok) return body.res;
-  const saved = await saveQuiz(body.data, { id: user.id, name: user.name }, quiz);
+  const saved = await saveQuiz(body.data, { id: user.id, nick: (await getPlayer(user.id)).nick }, quiz);
   return json({ quiz: saved });
 }
 

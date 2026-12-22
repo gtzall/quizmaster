@@ -6,6 +6,7 @@ jest.mock('next/headers', () => ({
     delete: (k: string) => void jar.delete(k),
   }),
 }));
+jest.mock('next/cache', () => ({ unstable_cache: (f: () => unknown) => f, revalidateTag: () => undefined }));
 
 import { mkdtempSync, readFileSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,7 +18,7 @@ import { clientIp, loginOk, takeTurn } from '@/lib/server/limits';
 import { POST as login } from '@/app/api/auth/login/route';
 import { POST as adminLogin } from '@/app/api/admin/login/route';
 import { GET as readQuiz } from '@/app/api/quizzes/[id]/route';
-import { canView, saveQuiz, getQuiz, listApproved, listPending, setStatus } from '@/lib/server/quizzes';
+import { canView, saveQuiz, getQuiz, listApproved, listPending, setStatus, signQuizzes } from '@/lib/server/quizzes';
 
 let dir: string;
 beforeAll(() => {
@@ -158,10 +159,10 @@ describe('quizzes', () => {
     questions: [0, 1, 2].map(i => ({ prompt: `Quanto é ${i} + 1?`, alternatives: ['1', '2', '3'], correct: i, explanation: '' })),
   };
   it('is private by default and needs moderation to be listed', async () => {
-    const q = await saveQuiz(input, { id: 'owner1', name: 'Ana' });
+    const q = await saveQuiz(input, { id: 'owner1', nick: 'Ana' });
     expect(canView(q, { userId: 'someone', admin: false })).toBe(false);
     expect(canView(q, { userId: 'owner1', admin: false })).toBe(true);
-    const pub = await saveQuiz({ ...input, visibility: 'public' }, { id: 'owner1', name: 'Ana' }, q);
+    const pub = await saveQuiz({ ...input, visibility: 'public' }, { id: 'owner1', nick: 'Ana' }, q);
     expect(pub.status).toBe('pending');
     expect((await listPending()).map(x => x.id)).toContain(q.id);
     expect(await listApproved()).toHaveLength(0);
@@ -169,11 +170,23 @@ describe('quizzes', () => {
     expect((await listApproved()).map(x => x.id)).toEqual([q.id]);
     expect((await getQuiz(q.id))!.status).toBe('approved');
     // Editing sends it back to the queue.
-    await saveQuiz({ ...input, visibility: 'public', title: 'Novo título' }, { id: 'owner1', name: 'Ana' }, (await getQuiz(q.id))!);
+    await saveQuiz({ ...input, visibility: 'public', title: 'Novo título' }, { id: 'owner1', nick: 'Ana' }, (await getQuiz(q.id))!);
     expect(await listApproved()).toHaveLength(0);
   });
+  it('swaps the account name of an old record for the nickname, in the answer and in the store', async () => {
+    const q = await saveQuiz({ ...input, visibility: 'link' }, { id: 'owner3', nick: null });
+    await putJSON(`quizzes/${q.id}.json`, { ...q, by: undefined, ownerName: 'Marina Souza' });
+    await putJSON('jogadores/owner3.json', { userId: 'owner3', nick: 'Coruja', look: 'nerd' });
+    const res = await readQuiz(new Request('http://localhost'), { params: Promise.resolve({ id: q.id }) });
+    const text = await res.text();
+    expect(text).toContain('Coruja');
+    expect(text).not.toMatch(/Marina|owner3/);
+    expect(JSON.stringify(await getJSON(`quizzes/${q.id}.json`))).not.toContain('Marina');
+    await signQuizzes('owner3', 'Cometa');
+    expect((await getQuiz(q.id))?.by).toBe('Cometa');
+  });
   it('closes a rejected quiz to strangers until it is approved', async () => {
-    const owner = { id: 'owner2', name: 'Davi' };
+    const owner = { id: 'owner2', nick: 'Davi' };
     const q = await setStatus(await saveQuiz({ ...input, visibility: 'public' }, owner), 'rejected');
     const stranger = { userId: 'someone', admin: false };
     expect(canView(q, stranger)).toBe(false);

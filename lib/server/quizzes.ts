@@ -1,14 +1,16 @@
 import { LETTERS, type Question } from '../questions/types';
 import type { QuizInput, Visibility } from '../validation';
 import { newId } from './crypto';
-import { del, getJSON, list, putJSON } from './store';
+import { getPlayer } from './players';
+import { del, getJSON, list, putJSON, updateJSON } from './store';
 
 export type ModerationStatus = 'none' | 'pending' | 'approved' | 'rejected';
 
 export interface QuizRecord extends QuizInput {
   id: string;
   ownerId: string;
-  ownerName: string;
+  /** Nickname of whoever made it, or null. Never the account name. */
+  by: string | null;
   status: ModerationStatus;
   /** Set by a rejection and cleared only by an approval, so editing cannot bring it back. */
   blocked?: boolean;
@@ -23,7 +25,7 @@ export interface QuizSummary {
   description: string;
   visibility: Visibility;
   status: ModerationStatus;
-  ownerName: string;
+  by: string | null;
   count: number;
   updatedAt: string;
 }
@@ -48,13 +50,25 @@ export const summarise = (q: QuizRecord): QuizSummary => ({
   description: q.description,
   visibility: q.visibility,
   status: q.status,
-  ownerName: q.ownerName,
+  by: q.by,
   count: q.questions.length,
   updatedAt: q.updatedAt,
 });
 
+/** Records made before kept the account name. It is replaced by the nickname, in the store too. */
+async function withoutName(old: QuizRecord & { ownerName?: string }): Promise<QuizRecord | null> {
+  const { nick } = await getPlayer(old.ownerId);
+  const clean = (q: QuizRecord & { ownerName?: string }): QuizRecord => {
+    const next = { ...q, by: nick };
+    delete next.ownerName;
+    return next;
+  };
+  return updateJSON<QuizRecord>(quizKey(old.id), q => q && clean(q)).catch(() => clean(old));
+}
+
 export async function getQuiz(id: string): Promise<QuizRecord | null> {
-  return isQuizId(id) ? getJSON<QuizRecord>(quizKey(id)) : null;
+  const q = isQuizId(id) ? await getJSON<QuizRecord & { ownerName?: string }>(quizKey(id)) : null;
+  return q && 'ownerName' in q ? withoutName(q) : q;
 }
 
 /** Owner and admin always; others when it is shared and moderation has not turned it down. */
@@ -75,7 +89,7 @@ async function syncModeration(q: QuizRecord): Promise<void> {
 
 export async function saveQuiz(
   input: QuizInput,
-  owner: { id: string; name: string },
+  owner: { id: string; nick: string | null },
   existing?: QuizRecord
 ): Promise<QuizRecord> {
   const now = new Date().toISOString();
@@ -86,7 +100,7 @@ export async function saveQuiz(
     ...input,
     id: existing?.id ?? newId(12),
     ownerId: owner.id,
-    ownerName: owner.name,
+    by: owner.nick,
     status,
     blocked: existing?.blocked || existing?.status === 'rejected',
     createdAt: existing?.createdAt ?? now,
@@ -96,6 +110,11 @@ export async function saveQuiz(
   await putJSON(ownerKey(owner.id, record.id), {});
   await syncModeration(record);
   return record;
+}
+
+/** A new nickname reaches the quizzes already made, so an old one does not stay around. */
+export async function signQuizzes(ownerId: string, nick: string | null): Promise<void> {
+  for (const q of await listByOwner(ownerId)) if (q.by !== nick) await updateJSON<QuizRecord>(quizKey(q.id), old => old && { ...old, by: nick });
 }
 
 export async function deleteQuiz(q: QuizRecord): Promise<void> {
@@ -139,7 +158,7 @@ export function quizToQuestions(q: QuizRecord): Question[] {
   return q.questions.map((item, i) => ({
     id: `user-${q.id}-${i}`,
     source: 'user',
-    sourceLabel: `Quiz de ${q.ownerName}, ${q.subject}`,
+    sourceLabel: q.by ? `Quiz de ${q.by}, ${q.subject}` : `Quiz de ${q.subject}`,
     year: null,
     area: 'geral',
     lang: 'pt',

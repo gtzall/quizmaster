@@ -38,7 +38,7 @@ export default function PrivacidadePage() {
         <h2>Com quem compartilhamos</h2>
         <p>
           Com ninguém para fins comerciais. As questões são buscadas pelo servidor nas APIs enem.dev e Open Trivia DB; essas consultas não levam
-          dados seus. Um quiz que você marcar como público mostra o seu nome como autor.
+          dados seus. Um quiz que você marcar como público mostra só o seu apelido, se você tiver um.
         </p>
         <h2>Seus direitos (LGPD)</h2>
         <p>

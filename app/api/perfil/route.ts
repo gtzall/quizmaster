@@ -3,6 +3,7 @@ import { classesOf } from '@/lib/server/classes';
 import { fail, json, readBody } from '@/lib/server/http';
 import { overLimit } from '@/lib/server/limits';
 import { getPlayer, ownView, saveProfile } from '@/lib/server/players';
+import { signQuizzes } from '@/lib/server/quizzes';
 import { profileSchema } from '@/lib/validation';
 
 export async function GET() {
@@ -19,5 +20,7 @@ export async function PUT(req: Request) {
   const body = await readBody(req, profileSchema);
   if (!body.ok) return body.res;
   const saved = await saveProfile(user, body.data);
-  return typeof saved === 'string' ? fail(saved, 422) : json({ me: ownView(saved) });
+  if (typeof saved === 'string') return fail(saved, 422);
+  if (body.data.nick !== undefined) await signQuizzes(user.id, saved.nick);
+  return json({ me: ownView(saved) });
 }
