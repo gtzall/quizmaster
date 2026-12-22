@@ -3,18 +3,24 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent, type MouseEvent } from 'react';
+import { Character } from '@/components/cast';
 import { useAccount, type SessionUser } from '@/lib/client/account';
+import { useLook } from '@/lib/client/look';
+import s from './auth.module.css';
 
 /** Login and signup link to each other without losing where the person came from. */
 function keepBack(e: MouseEvent<HTMLAnchorElement>) {
   if (window.location.search) e.currentTarget.search = window.location.search;
 }
 
-export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
+export function AuthForm({ kind, title, lead }: { kind: 'login' | 'signup'; title: string; lead: string }) {
   const router = useRouter();
   const { signedIn } = useAccount();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const look = useLook();
+  /** Nobody looks while the password is being typed. */
+  const [secret, setSecret] = useState(false);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,9 +49,15 @@ export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
   }
 
   return (
-    <form className='sheet' style={{ maxWidth: 520 }} onSubmit={submit} noValidate={false}>
+    <div className={s.page}>
+    <div className={s.who}>
+      <Character id={look} size='100%' follow={!secret} state={error ? 'wrong' : secret ? 'asleep' : 'idle'} />
+    </div>
+    <form className={s.paper} onSubmit={submit}>
+      <h1>{title}</h1>
+      <p className={`muted ${s.lead}`}>{lead}</p>
       {error && (
-        <p className='form-error' role='alert'>
+        <p className='error' style={{ marginBottom: 16 }} role='alert'>
           {error}
         </p>
       )}
@@ -70,6 +82,8 @@ export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
           required
           minLength={kind === 'signup' ? 8 : 1}
           maxLength={200}
+          onFocus={() => setSecret(true)}
+          onBlur={() => setSecret(false)}
           aria-describedby={kind === 'signup' ? 'pw-hint' : undefined}
         />
         {kind === 'signup' && (
@@ -78,7 +92,7 @@ export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
           </span>
         )}
       </div>
-      <button className='btn' disabled={busy} style={{ width: '100%' }}>
+      <button className='btn wide' disabled={busy}>
         {busy ? 'Um momento' : kind === 'login' ? 'Entrar' : 'Criar conta'}
       </button>
       <p style={{ marginTop: 18 }}>
@@ -92,9 +106,7 @@ export function AuthForm({ kind }: { kind: 'login' | 'signup' }) {
           </>
         )}
       </p>
-      <p className='muted' style={{ fontSize: 14, marginBottom: 0 }}>
-        O que você já respondeu sem conta neste navegador entra no seu histórico.
-      </p>
     </form>
+    </div>
   );
 }

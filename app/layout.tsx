@@ -1,22 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Lexend, Nanum_Pen_Script, Zilla_Slab } from 'next/font/google';
+import { Figtree, Gabarito } from 'next/font/google';
 import { Footer } from '@/components/site/Footer';
-import { Header } from '@/components/site/Header';
+import { TabBar, TopBar } from '@/components/site/Shell';
 import { AccountProvider } from '@/lib/client/account';
-import { COR_SCRIPT } from '@/lib/cor';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-// Slab serif of a printed exam booklet.
-const display = Zilla_Slab({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--f-display', display: 'swap' });
-// Lexend was designed for reading fluency, which suits long exam texts.
-const body = Lexend({ subsets: ['latin'], variable: '--f-body', display: 'swap' });
-// Handwriting only for the teacher's marks.
-const hand = Nanum_Pen_Script({ subsets: ['latin'], weight: '400', variable: '--f-hand', display: 'swap' });
+const display = Gabarito({ subsets: ['latin'], weight: 'variable', variable: '--f-display', display: 'swap' });
+const text = Figtree({ subsets: ['latin'], weight: 'variable', variable: '--f-text', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'QuizMaster: estude com a prova do ENEM de verdade', template: '%s | QuizMaster' },
+  title: { default: 'QuizMaster: estudar para o ENEM é melhor com a turma', template: '%s | QuizMaster' },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   openGraph: { type: 'website', locale: 'pt_BR', siteName: SITE_NAME, url: SITE_URL },
@@ -24,25 +19,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ffcb05',
+  themeColor: '#fbfbfd',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='pt-BR' data-cor='amarelo' className={`${display.variable} ${body.variable} ${hand.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: COR_SCRIPT }} />
-      </head>
+    <html lang='pt-BR' className={`${display.variable} ${text.variable}`}>
       <body>
         <a href='#conteudo' className='skip'>
           Pular para o conteúdo
         </a>
         <AccountProvider>
-          <Header />
+          <TopBar />
           <main id='conteudo'>{children}</main>
           <Footer />
+          <TabBar />
         </AccountProvider>
       </body>
     </html>

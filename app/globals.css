@@ -1,56 +1,29 @@
-/* QuizMaster: the coloured exam booklet. The page is the booklet colour, the
-   ink is black, questions are white paper, and only the teacher writes in red. */
-
 :root {
-  --cor: #ffcb05;
-  --cor-deep: #e3b100;
-  --ink: #121211;
-  --ink-soft: #55554f;
-  --page: #fefefd;
-  --hair: #cfcfc9;
-  --red: #c5141b;
-
-  --font-display: var(--f-display), 'Rockwell', 'Times New Roman', serif;
-  --font-body: var(--f-body), system-ui, sans-serif;
-  --font-hand: var(--f-hand), 'Comic Sans MS', cursive;
-
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-turn: cubic-bezier(0.7, 0, 0.2, 1);
-  --ease-pen: cubic-bezier(0.5, 0, 0.3, 1);
-  /* A stiff spring that passes the mark once and settles. */
-  --spring: linear(0, 0.035 2.1%, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.05 21%, 1.093 25%, 1.095 28%, 1.07 33%, 1.025 40%, 0.99 48%, 0.985 54%, 0.998 68%, 1.002 80%, 1);
-  --gutter: clamp(16px, 4vw, 56px);
-  --max: 1520px;
-  --head: 60px;
-}
-
-[data-cor='amarelo'] {
-  --cor: #ffcb05;
-  --cor-deep: #e3b100;
-}
-[data-cor='azul'] {
-  --cor: #56b4ee;
-  --cor-deep: #3599d6;
-}
-[data-cor='cinza'] {
-  --cor: #b9bdc0;
-  --cor-deep: #9da2a6;
-}
-[data-cor='verde'] {
-  --cor: #5fc46c;
-  --cor-deep: #44a952;
-}
-
-/* Colour names live in the markup once each; CSS shows the one in use, so the
-   server can render the page without knowing the colour. */
-[data-so] {
-  display: none;
-}
-html[data-cor='amarelo'] [data-so='amarelo'],
-html[data-cor='azul'] [data-so='azul'],
-html[data-cor='cinza'] [data-so='cinza'],
-html[data-cor='verde'] [data-so='verde'] {
-  display: inline;
+  --ink: #17131c;
+  --mut: #676471;
+  --ground: #f3f4f8;
+  --ground-top: #fbfbfd;
+  --ground-end: #e9ebf2;
+  --card: #fff;
+  --seg: #e9eaef;
+  --line: #e3e4eb;
+  --go: #2fc76a;
+  --go-ink: #06250f;
+  --go-deep: #17833f;
+  --no: #ff5a46;
+  --no-soft: #ffd9d2;
+  --no-ink: #8d2413;
+  --shade: 0 2px 10px #1b143012;
+  --lift: 0 -6px 30px #1b143014;
+  --float: 0 6px 24px #1b143018;
+  --display: var(--f-display), system-ui, sans-serif;
+  --text: var(--f-text), system-ui, sans-serif;
+  /* Things with weight. Panels use the second one, which does not overshoot. */
+  --spring: linear(0, 0.073, 0.24, 0.441, 0.636, 0.801, 0.926, 1.01, 1.059, 1.081, 1.083, 1.073, 1.057, 1.04, 1.025, 1.012, 1.003, 0.997, 0.994, 0.993, 0.993, 0.994, 0.996, 0.997, 1);
+  --settle: linear(0, 0.063, 0.199, 0.356, 0.504, 0.632, 0.736, 0.816, 0.876, 0.919, 0.949, 0.969, 0.983, 0.991, 0.996, 0.999, 1.001, 1.001, 1.002, 1.001, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --edge: clamp(16px, 4vw, 40px);
+  --tab: 0px;
 }
 
 *,
@@ -58,793 +31,346 @@ html[data-cor='verde'] [data-so='verde'] {
 *::after {
   box-sizing: border-box;
 }
-
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--head) + 16px);
-  background: var(--cor);
+  scrollbar-color: #b9b8c4 transparent;
+  scroll-padding: 24px 0 calc(var(--tab) + 24px);
 }
-
 body {
   margin: 0;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--cor);
+  background: linear-gradient(var(--ground-top), var(--ground-end)) fixed;
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16.5px;
-  line-height: 1.6;
-  text-rendering: optimizeLegibility;
-  font-variant-numeric: lining-nums;
+  font: 400 17px/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
 }
-
 main {
   flex: 1;
+  width: 100%;
 }
-
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
   margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-wrap: balance;
 }
-
 p {
+  margin: 0;
   text-wrap: pretty;
-  margin: 0 0 1em;
 }
-
 a {
   color: inherit;
-  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
-
-a:hover {
-  text-decoration-thickness: 3px;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
-
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+}
 img {
   max-width: 100%;
   height: auto;
 }
-
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
 ::selection {
-  background: var(--ink);
-  color: var(--cor);
+  background: #17131c;
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid #17131c;
+  outline-offset: 3px;
 }
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
-
 .skip {
-  position: absolute;
-  left: 12px;
-  top: -60px;
+  position: fixed;
+  left: 16px;
+  top: -80px;
   z-index: 50;
+  padding: 14px 20px;
+  border-radius: 20px;
   background: var(--ink);
-  color: var(--page);
-  padding: 10px 14px;
+  color: #fff;
+  font-weight: 700;
 }
-
 .skip:focus {
-  top: 12px;
+  top: 16px;
 }
 
 .wrap {
   width: 100%;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--edge);
 }
-
-.hand {
-  font-family: var(--font-hand);
-  font-weight: 400;
-  letter-spacing: 0;
+.narrow {
+  max-width: 720px;
 }
-
-.muted {
-  color: var(--ink-soft);
+.page {
+  padding-block: clamp(28px, 5vw, 56px) clamp(48px, 7vw, 96px);
 }
-
-/* Header ---------------------------------------------------------------- */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--cor);
-  border-bottom: 2px solid var(--ink);
-}
-
-.site-header .bar {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  height: var(--head);
-  padding: 0 var(--gutter);
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 1px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 25px;
-  text-decoration: none;
-  letter-spacing: -0.03em;
-}
-
-.logo-q {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 1.3em;
-  height: 1.3em;
-}
-
-.logo-q svg {
-  position: absolute;
-  inset: -8%;
-  width: 116%;
-  height: 116%;
-  overflow: visible;
-}
-
-.nav {
-  display: flex;
-  margin-left: auto;
-  align-items: center;
-}
-
-.nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  text-decoration: none;
-  padding: 0 12px;
-  font-size: 15px;
-}
-
-.nav a:hover,
-.nav a[aria-current='page'] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
-}
-
-.nav .nav-account {
-  font-weight: 600;
-}
-
-.site-header .menu-toggle {
-  display: none;
-}
-
-/* Four little covers: the colour of the booklet in hand. */
-.cores {
-  display: flex;
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
-
-.cores label {
-  position: relative;
+.head {
   display: grid;
-  place-items: center;
-  width: 28px;
-  height: 40px;
-  cursor: pointer;
+  gap: 8px;
+  margin-bottom: clamp(20px, 3vw, 36px);
 }
-
-.cores input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
+.head h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
-
-.cores span {
-  width: 16px;
-  height: 22px;
-  background: var(--cor);
-  border: 1.5px solid var(--ink);
-  transition: transform 0.2s var(--ease-out);
+.head p {
+  max-width: 56ch;
+  color: var(--mut);
+  font-size: clamp(16px, 1.4vw, 19px);
 }
-
-.cores input:checked + span {
-  transform: translateY(-4px) scale(1.2);
+.muted {
+  color: var(--mut);
 }
-
-.cores input:focus-visible + span {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-@media (max-width: 940px) {
-  .site-header .bar {
-    gap: 10px;
-  }
-  .site-header .cores {
-    margin-left: auto;
-  }
-  .site-header .menu-toggle {
-    order: 1;
-    display: inline-flex;
-  }
-  .nav {
-    position: absolute;
-    inset: 100% 0 auto 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0 var(--gutter) 20px;
-    background: var(--cor);
-    border-bottom: 2px solid var(--ink);
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-    transition:
-      clip-path 0.28s var(--ease-out),
-      visibility 0.28s;
-  }
-  .nav[data-open='true'] {
-    clip-path: inset(0);
-    visibility: visible;
-  }
-  .nav a {
-    font: 700 26px/1 var(--font-display);
-    font-variant-numeric: lining-nums;
-    min-height: 56px;
-    padding: 0;
-    border-top: 1px solid var(--ink);
-  }
-  .nav a:first-child {
-    border-top: 0;
-  }
-  .nav .nav-account {
-    font-weight: 700;
-  }
-}
-
-/* 320 px phones: everything in the bar gets a little closer. */
-@media (max-width: 365px) {
-  .site-header .bar {
-    gap: 6px;
-  }
-  .logo {
-    font-size: 21px;
-  }
-  .cores label {
-    width: 24px;
-  }
-  .site-header .menu-toggle {
-    padding-inline: 9px;
-  }
-}
-
-/* Buttons ---------------------------------------------------------------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 10px 22px;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 28px;
   background: var(--ink);
-  color: var(--page);
-  font: 600 16px/1.2 var(--font-body);
-  font-variant-numeric: lining-nums;
+  color: #fff;
+  font: 700 17px/1.15 var(--text);
+  text-align: center;
   text-decoration: none;
-  cursor: pointer;
-  transition:
-    transform 0.14s var(--ease-out),
-    background 0.14s,
-    color 0.14s;
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease), background-color 150ms;
 }
-
 .btn:active {
   transform: scale(0.96);
 }
-
-.btn[disabled] {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.btn-ghost {
-  background: transparent;
+.btn.soft {
+  background: var(--seg);
   color: var(--ink);
 }
-
-.btn-small {
-  min-height: 40px;
-  padding: 6px 14px;
-  font-size: 14.5px;
+.btn.small {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 23px;
+  font-size: 16px;
 }
-
-/* Red only reads well on white paper. */
-.btn-danger {
-  background: transparent;
-  color: var(--ink);
+.btn.danger {
+  background: var(--no-soft);
+  color: var(--no-ink);
 }
-
-.sheet .btn-danger {
-  color: var(--red);
-  border-color: var(--red);
+.btn.wide {
+  display: flex;
+  width: 100%;
 }
-
+.btn:disabled {
+  opacity: 0.55;
+}
 @media (hover: hover) {
   .btn:hover {
-    background: var(--page);
-    color: var(--ink);
+    background: #332d3d;
   }
-  .btn.btn-danger:hover {
-    border-color: var(--red);
-    background: var(--red);
-    color: var(--page);
+  .btn.soft:hover {
+    background: #dddee6;
   }
-}
-
-/* On white paper it takes the colour; on the colour it takes the white. */
-@media (hover: hover) {
-  .sheet .btn:not(.btn-danger):hover {
-    background: var(--cor);
+  .btn.danger:hover {
+    background: #ffc8be;
   }
 }
-
-.link-btn {
-  background: none;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.stack {
+  display: grid;
+  gap: 10px;
+}
+.link {
+  min-height: 24px;
+  padding: 0;
   border: 0;
-  padding: 8px 0;
-  color: inherit;
-  font: inherit;
-  font-variant-numeric: lining-nums;
+  background: none;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }
 
-/* The white page inside the booklet --------------------------------------- */
-
-.sheet {
-  position: relative;
-  background: var(--page);
-  padding: clamp(20px, 4vw, 52px) clamp(18px, 4.4vw, 60px) clamp(26px, 4.4vw, 56px);
+.card {
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shade);
 }
-
-.sheet:focus {
-  outline: none;
+.card h2 {
+  font-size: clamp(23px, 2.2vw, 28px);
 }
-
-/* Booklet page: a title printed on the cover and ruled form fields. ------- */
-
-.booklet {
-  width: 100%;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+.card h2 + p {
+  margin-top: 8px;
 }
-
-.booklet-head {
-  padding: clamp(20px, 3.4vw, 44px) 0 clamp(18px, 2.4vw, 30px);
-}
-
-.booklet-title {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2vw, 28px);
-  margin-bottom: clamp(14px, 2vw, 26px);
-}
-
-.booklet-head h1 {
-  font-size: clamp(46px, 9.4vw, 136px);
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
-}
-
-.booklet-head h1.long {
-  font-size: clamp(34px, 5.6vw, 80px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.booklet-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  margin: 0;
-  border-top: 2px solid var(--ink);
-}
-
-.booklet-fields div {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  padding: 9px 20px 9px 0;
-  border-bottom: 1px solid var(--ink);
-}
-
-.booklet-fields dt {
-  font-weight: 600;
-}
-
-.booklet-fields dd {
-  margin: 0;
-}
-
-.booklet-fields .full {
-  grid-column: 1 / -1;
-}
-
-/* With a booklet open, the title steps back and the question comes first. */
-body:has([data-running]) .booklet-head {
-  padding-block: 14px 12px;
-}
-
-body:has([data-running]) .booklet-title {
-  margin: 0;
-}
-
-body:has([data-running]) .booklet-title .bubble {
-  --b: 38px !important;
-}
-
-body:has([data-running]) .booklet-head h1 {
-  font-size: 34px;
-}
-
-body:has([data-running]) .booklet-fields {
-  display: none;
-}
-
-/* Answer bubble ------------------------------------------------------------ */
-
-.bubble {
-  position: relative;
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: var(--b, 34px);
-  height: var(--b, 34px);
-  border: max(1.5px, calc(var(--b, 34px) * 0.045)) solid currentColor;
-  border-radius: 50%;
-  font: 700 calc(var(--b, 34px) * 0.5) / 1 var(--font-display);
-  font-variant-numeric: lining-nums;
-}
-
-/* Black pen going back and forth until the bubble is full. */
-.scribble {
-  position: absolute;
-  inset: -7%;
-  width: 114%;
-  height: 114%;
-  overflow: visible;
-  pointer-events: none;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 6.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  transition:
-    stroke-dashoffset 0.16s var(--ease-out),
-    opacity 0.01s 0.15s;
-}
-
-[data-on='true'] > .scribble {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  transition:
-    stroke-dashoffset 0.36s var(--ease-pen),
-    opacity 0.01s;
-}
-
-.bubble > .letter {
-  position: relative;
-  z-index: 1;
-  transition: color 0.1s;
-}
-
-.bubble[data-on='true'] > .letter {
-  color: var(--page);
-  transition: color 0.12s 0.18s;
-}
-
-/* Forms --------------------------------------------------------------------- */
 
 .field {
   display: grid;
-  gap: 6px;
-  margin-bottom: 22px;
+  gap: 7px;
+  margin-bottom: 18px;
 }
-
 .field label,
-.field legend {
-  font-weight: 600;
+.label {
+  font-weight: 700;
 }
-
-.field .hint {
-  font-size: 14.5px;
-  color: var(--ink-soft);
-}
-
-.input,
-.select,
-.textarea {
+.input {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 0;
-  border: 0;
-  border-bottom: 2px solid var(--ink);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font: 18px/1.4 var(--font-body);
-  font-variant-numeric: lining-nums;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: var(--seg);
+  transition: background-color 150ms, border-color 150ms;
 }
-
-.input::placeholder {
-  color: #6f6f69;
-}
-
-.textarea {
-  min-height: 96px;
+textarea.input {
+  min-height: 104px;
   resize: vertical;
-  background-image: linear-gradient(transparent 31px, var(--hair) 31px);
-  background-size: 100% 32px;
-  background-attachment: local;
-  line-height: 32px;
-  padding-top: 0;
 }
-
-.input:focus,
-.select:focus,
-.textarea:focus {
-  outline: none;
-  box-shadow: 0 3px 0 0 var(--ink);
+.input::placeholder {
+  color: var(--mut);
 }
-
-.sheet .form-error {
-  color: var(--red);
+.input:focus {
+  outline: 0;
+  border-color: var(--ink);
+  background: #fff;
 }
-
-.form-error {
-  font-weight: 600;
-  margin: 0 0 14px;
+.input:user-invalid {
+  border-color: var(--no);
 }
-
-.notice {
-  border-block: 2px solid var(--ink);
-  padding: 12px 0;
-  margin: 0 0 20px;
+.hint {
+  color: var(--mut);
+  font-size: 15px;
 }
-
-/* Radio groups drawn as the bubbles of an answer card. */
-.chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--chip, 200px), 1fr));
-}
-
-.chip {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  cursor: pointer;
-  font-size: 16.5px;
-}
-
-.chip input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: pointer;
-}
-
-.chip .bubble {
-  --b: 22px;
-  background: transparent;
-}
-
-.chip input:checked ~ .chip-text {
+.error {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--no-soft);
+  color: var(--no-ink);
   font-weight: 600;
 }
-
-.chip input:focus-visible ~ .bubble {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+.note {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--seg);
 }
-
-@media (hover: hover) {
-  .chip:hover .chip-text {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+.card .note {
+  background: var(--ground);
 }
-
-/* Skeletons ----------------------------------------------------------------- */
+.tag {
+  display: inline-block;
+  padding: 1px 9px 2px;
+  border-radius: 10px;
+  background: var(--seg);
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: 0.1em;
+}
 
 .skel {
-  background: #e7e7e2;
-  animation: skel 1.1s ease-in-out infinite alternate;
+  border-radius: 20px;
+  background: #e2e3ea;
 }
-
+@media (prefers-reduced-motion: no-preference) {
+  .skel {
+    animation: skel 900ms ease-in-out infinite alternate;
+  }
+}
 @keyframes skel {
   to {
     opacity: 0.45;
   }
 }
 
-/* Footer: the small print on the back of the booklet ------------------------ */
-
-.site-footer {
-  margin-top: clamp(56px, 9vw, 130px);
-  padding-bottom: 26px;
-  font-size: 15px;
-}
-
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 40px;
-  align-items: flex-start;
-  justify-content: space-between;
-  border-top: 2px solid var(--ink);
-  padding-top: 16px;
-}
-
-.footer-row ul {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 22px;
-  margin: 0;
-  padding: 0;
-}
-
-.footer-row li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-
-.footer-row p {
-  margin: 4px 0 0;
-  max-width: 58ch;
-}
-
-/* Red pen ------------------------------------------------------------------- */
-
-.pen-mark {
-  position: absolute;
-  inset: -8px -12px;
-  width: calc(100% + 24px);
-  height: calc(100% + 16px);
-  overflow: visible;
-  pointer-events: none;
-  fill: none;
-}
-
-.pen-mark path {
-  stroke-width: 3px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  /* --len is the on-screen length, measured in PenMarks.tsx. */
-  stroke-dasharray: var(--len, 4000);
-  stroke-dashoffset: var(--len, 4000);
-  animation: pen-draw 0.62s var(--ease-pen) forwards;
-}
-
-.pen-strike path {
-  animation-duration: 0.28s;
-}
-
-@keyframes pen-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Rolling digits ------------------------------------------------------------ */
-
+/* Digits that roll to their new value. */
 .roll {
   display: inline-flex;
-  line-height: 1;
-}
-
-.roll-digit {
-  display: inline-block;
-  height: 1em;
   overflow: hidden;
-  clip-path: inset(-0.02em -0.2em);
+  height: 1em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
-
-.roll-digit > span {
-  display: block;
-  transition: transform 0.45s var(--ease-out);
-}
-
-.roll-digit i {
+.roll i {
   display: block;
   height: 1em;
   font-style: normal;
 }
-
-/* Transitions between pages ------------------------------------------------- */
-
-::view-transition {
-  pointer-events: none;
+.roll > span > span {
+  display: block;
+  transition: transform 520ms var(--ease);
 }
 
-::view-transition-group(.modo) {
-  animation-duration: 0.5s;
-  animation-timing-function: var(--ease-out);
-}
-
-/* Changing booklet: the new colour is turned over the old one. */
-html[data-trocando]::view-transition-old(root) {
-  animation: none;
-}
-
-html[data-trocando]::view-transition-new(root) {
-  animation: turn 0.6s var(--ease-turn) both;
-  mix-blend-mode: normal;
-}
-
-@keyframes turn {
-  from {
-    clip-path: polygon(100% 0, 100% 0, 112% 100%, 112% 100%);
+@media (max-width: 899px) {
+  :root {
+    --tab: calc(98px + env(safe-area-inset-bottom));
   }
-  to {
-    clip-path: polygon(-12% 0, 100% 0, 112% 100%, 0 100%);
-  }
+}
+html[data-focus] {
+  --tab: 0px;
+}
+html[data-focus] :is(.shell-top, .shell-tabs, .shell-foot) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
+    animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+}
+@media print {
+  .shell-top,
+  .shell-tabs,
+  .shell-foot {
+    display: none;
   }
 }

@@ -1,154 +1,214 @@
-/* A pose is a set of transforms; a new state only moves the targets, so every
-   part blends from wherever it is now. Eyes lead, the body follows, arms drag. */
-
-.svg {
-  display: block;
+/* A bust: 240 by 260 units. Every pose is a set of transitions, so any state can
+   turn into any other halfway through. */
+.c {
+  --turn: 0deg;
+  --hy: 0%;
+  --hx: 0%;
+  --by: 0%;
+  --bs: 1;
+  --shut: 0;
+  --lash: 1;
+  --lash-y: 0px;
+  --brow-y: 0px;
+  --brow-r: 0deg;
+  --ear: 0deg;
+  position: relative;
+  display: inline-block;
   flex: none;
+  aspect-ratio: 240 / 260;
+  line-height: 0;
+  vertical-align: top;
+  transform-origin: 50% 100%;
+}
+.c svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  --settle: cubic-bezier(0.32, 1.5, 0.5, 1);
+  pointer-events: none;
+}
+.head {
+  transform: translate(var(--hx), var(--hy)) rotate(var(--turn));
+  transform-origin: 50% 64%;
+  transition: transform 560ms var(--spring);
+}
+.body {
+  transform: translateY(var(--by)) scaleY(var(--bs));
+  transform-origin: 50% 100%;
+  transition: transform 620ms var(--spring) 30ms;
 }
 
-.line {
-  fill: none;
-  stroke: #121211;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+.c [data-p='iris'] {
+  transform: translate(calc((var(--lx, var(--rest)) - var(--rest)) * var(--w)), calc(var(--ly, 0) * var(--h)));
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.c [data-p='lid'] {
+  transform: translateY(calc((var(--shut) - 1) * var(--lid)));
+  transition: transform 90ms ease-in;
+}
+.c [data-p='lash'] {
+  transform: translateY(var(--lash-y)) scaleY(var(--lash));
+  transition: transform 90ms ease-in, opacity 60ms;
+}
+.c [data-bare] {
+  opacity: 0;
+}
+.c [data-p='brow'] {
+  transform: translateY(var(--brow-y)) rotate(var(--brow-r));
+  transition: transform 420ms var(--spring);
+}
+.c [data-p='brow'][data-side='1'] {
+  transform: translateY(var(--brow-y)) rotate(calc(var(--brow-r) * -1));
+}
+.c [data-p='ear'] {
+  transform: rotate(var(--ear));
+  transition: transform 640ms var(--spring) 60ms;
+}
+.c [data-p='ear'][data-side='1'] {
+  transform: rotate(calc(var(--ear) * -1));
+}
+.c [data-p='hat'],
+.c [data-p='hair'],
+.c [data-p='earring'] {
+  transition: transform 700ms var(--spring) 70ms;
+}
+.c [data-p='jaw'],
+.c [data-p='beak'],
+.c [data-p='glasses'],
+.c [data-p='glint'] {
+  transition: transform 460ms var(--spring);
+}
+.c [data-p='glint'] {
+  transform: translateX(calc(var(--lx, 0) * 5px));
+}
+.c [data-p='mouth'] {
+  opacity: 0;
+  transform: scale(0.7, 0.4);
+  transition: transform 260ms var(--spring), opacity 70ms;
+}
+.c:is(:not([data-state]), [data-state='idle'], [data-state='waiting'], [data-state='thinking']) [data-m='rest'],
+.c:is([data-state='right'], [data-state='winner']) [data-m='happy'],
+.c[data-state='wrong'] [data-m='sad'],
+.c[data-state='asleep'] [data-m='oh'] {
+  opacity: 1;
+  transform: none;
 }
 
-.look,
-.swap,
-.body,
-.torso,
-.hips,
-.leg,
-.arm,
-.fore,
-.part {
-  transition-property: transform, opacity;
-  transition-timing-function: var(--settle);
+/* Shut eyes: the lash line falls to the bottom and turns into a smile of its own. */
+.c:is([data-blink], [data-state='asleep']) {
+  --shut: 1;
+  --lash: -0.5;
+  --lash-y: 5px;
+}
+.c:is([data-blink], [data-state='asleep'], [data-state='winner']) [data-bare] {
+  opacity: 1;
 }
 
-.look {
-  transition-duration: 160ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+.c[data-state='thinking'] {
+  --turn: -4deg;
+  --hy: -0.6%;
+  --brow-y: -3px;
+}
+.c[data-state='thinking'] [data-p='brow'][data-side='1'] {
+  transform: translateY(-7px) rotate(-5deg);
+}
+.c[data-state='waiting'] {
+  --turn: 2deg;
+}
+.c[data-state='right'] {
+  --turn: 4deg;
+  --hy: -3%;
+  --by: -1%;
+  --brow-y: -7px;
+  --ear: -8deg;
+}
+.c[data-state='wrong'] {
+  --turn: -6deg;
+  --hy: 2.4%;
+  --hx: -0.8%;
+  --by: 1.4%;
+  --bs: 0.985;
+  --brow-y: -2px;
+  --brow-r: -13deg;
+  --ear: 14deg;
+}
+.c[data-state='winner'] {
+  --turn: -5deg;
+  --hy: -4%;
+  --by: -1.4%;
+  --brow-y: -9px;
+  --shut: 1;
+  --lash: 0.85;
+  --lash-y: 5px;
+  --ear: -12deg;
+}
+.c[data-state='asleep'] {
+  --turn: 8deg;
+  --hy: 3.6%;
+  --by: 1.6%;
+  --bs: 0.98;
+  --brow-y: 3px;
+  --ear: 12deg;
+}
+.c[data-state='right'] [data-p='hat'] {
+  transform: translateY(-5px) rotate(-3deg);
+}
+.c[data-state='winner'] [data-p='hat'] {
+  transform: translateY(-9px) rotate(6deg);
+}
+.c[data-state='wrong'] [data-p='hat'] {
+  transform: translateY(5px) rotate(3deg);
+}
+.c:is([data-state='right'], [data-state='winner']) [data-p='hair'] {
+  transform: rotate(8deg);
+}
+.c[data-state='wrong'] [data-p='hair'] {
+  transform: rotate(-10deg);
+}
+.c:is([data-state='right'], [data-state='winner']) [data-p='jaw'] {
+  transform: translateY(9px);
+}
+.c:is([data-state='right'], [data-state='winner']) [data-p='beak'] {
+  transform: translateY(-3px);
+}
+/* She lowers the shades to look at the answer. */
+.c:is([data-state='right'], [data-state='wrong'], [data-state='thinking']) [data-shades] {
+  transform: translateY(19px);
+}
+.c[data-state='wrong'] [data-p='glasses']:not([data-shades]) {
+  transform: translateY(4px) rotate(5deg);
 }
 
-.swap {
-  transition-duration: 90ms;
-  transition-timing-function: linear;
+@media (prefers-reduced-motion: no-preference) {
+  .c[data-state='asleep'] .body {
+    animation: breathe 3.6s ease-in-out infinite alternate;
+  }
 }
-
-.body,
-.hips,
-.leg {
-  transition-duration: 300ms;
-}
-
-.torso {
-  transition-duration: 330ms;
-}
-
-.arm {
-  transition-duration: 320ms;
-  transition-delay: 30ms;
-}
-
-.fore {
-  transition-duration: 330ms;
-  transition-delay: 60ms;
-}
-
-.part {
-  transition-duration: 330ms;
-  transition-delay: 70ms;
-}
-
-/* Two states are about time passing, so they are the only ones that repeat. */
-.svg[data-state='asleep'] .breath {
-  animation: breath 3.4s ease-in-out infinite;
-}
-
-.svg[data-state='waiting'] .tap {
-  animation: tap 1.7s ease-in-out 0.5s infinite;
-}
-
-@keyframes breath {
-  50% {
-    transform: scale(1.012, 1.03);
+@keyframes breathe {
+  to {
+    transform: translateY(0.4%) scaleY(1);
   }
 }
 
-@keyframes tap {
-  0%,
-  44%,
-  72%,
-  100% {
-    transform: none;
-  }
-  58%,
-  86% {
-    transform: rotate(-16deg);
-  }
+.badge {
+  display: inline-block;
+  flex: none;
+  aspect-ratio: 1;
+  line-height: 0;
 }
-
-.small {
-  overflow: hidden;
+.patch {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-
-.small .line {
-  stroke-width: 7;
+.badge[data-locked='true'] {
+  filter: grayscale(1) contrast(0.55) brightness(1.42);
 }
-
-.small .fine {
-  display: none;
-}
-
-/* Die-cut sticker: the same drawing three times, two of them all outline. */
-.edge * {
-  fill: #121211;
-  stroke: #121211;
-  stroke-width: 34;
-  stroke-linejoin: round;
-}
-
-/* The sticker sits on the page: a hard, flat shadow, as in print. */
-.drop {
-  translate: 2.5px 4px;
-  opacity: 0.26;
-}
-
-.drop * {
-  fill: #121211;
-  stroke: #121211;
-  stroke-width: 22;
-  stroke-linejoin: round;
-}
-
-.stitch * {
-  fill: none;
-  stroke: #121211;
-  stroke-width: 28;
-  stroke-linejoin: round;
-  stroke-linecap: butt;
-  stroke-dasharray: 9 7;
-}
-
-.cut * {
-  fill: #fefefd;
-  stroke: #fefefd;
-  stroke-width: 22;
-  stroke-linejoin: round;
-}
-
-.locked {
-  filter: grayscale(1) contrast(0.45) brightness(1.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .svg *,
-  .svg[data-state] .breath,
-  .svg[data-state] .tap {
-    transition: none;
-    animation: none;
-  }
+.worn {
+  position: absolute;
+  right: 9%;
+  bottom: 3%;
+  width: 27%;
+  aspect-ratio: 1;
 }

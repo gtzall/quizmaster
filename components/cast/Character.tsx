@@ -1,96 +1,107 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { WornBadge } from './Badge';
+import { memo, useEffect, useId, useRef, type CSSProperties } from 'react';
+import { BadgeArt } from './Badge';
 import type { BadgeId } from './data';
-import { Figure, GROUND } from './rig';
-import { SPECS } from './specs';
-import type { CharacterId, CharacterState, Look } from './types';
+import { watch } from './gaze';
+import { artOf, DRAWINGS } from './art';
+import { kit } from './kit';
+import { toCharacter, type CharacterId, type CharacterState, type Look } from './types';
 import s from './cast.module.css';
 
-const LOOKS = { left: [-1, 0.05], right: [1, 0.05], up: [0, -1], down: [0, 1], center: [0, 0] } as const;
+const BOX = '0 0 240 260';
+/** Below this the face is too small to act: one flat drawing, no layers. */
+const STILL_UNDER = 48;
 
-const clamp = (n: number) => Math.min(1, Math.max(-1, Number.isFinite(n) ? n : 0));
-const toVector = (look: Look): [number, number] => (typeof look === 'string' ? [...LOOKS[look]] : [clamp(look.x), clamp(look.y)]);
+/** The white die-cut edge and the soft shadow, made from the silhouette. */
+const cutFilter = (id: string, merge: boolean) =>
+  `<filter id="${id}" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feComponentTransfer result="a"><feFuncA type="linear" slope="14" intercept="-.6"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="a" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="5" stdDeviation="5" flood-color="#1b1430" flood-opacity=".2" result="s"/>${merge ? '<feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>' : ''}</filter>`;
 
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** The squash of each arrival, from the feet up. The first frame is always where the body is now. */
-const JOLT: Record<CharacterState, string[]> = {
-  idle: ['scale(1.03, .96)'],
-  thinking: ['scale(1.03, .96)'],
-  waiting: ['scale(1.03, .96)'],
-  right: ['scale(1.14, .82)', 'translateY(-13px) scale(.93, 1.1)', 'scale(1.05, .95)'],
-  winner: ['scale(1.16, .78)', 'translateY(-15px) scale(.91, 1.13)', 'scale(1.06, .94)'],
-  wrong: ['scale(.96, 1.05)', 'scale(1.1, .87)'],
-  asleep: ['scale(.97, 1.04)', 'scale(1.08, .9)'],
-};
-
-/** Below this many pixels only the body and the face are drawn, larger. */
-const PORTRAIT_UNDER = 56;
+const safe = (id: string) => `c${id.replace(/[^a-z0-9]/gi, '')}`;
 
 export interface CharacterProps {
   id: CharacterId;
   state?: CharacterState;
-  /** Points the eyes at something. Without it, each state looks where it wants to. */
+  /** Width in px, or any CSS length. */
+  size?: number | string;
   look?: Look;
-  /** Side of the square, in pixels. */
-  size?: number;
-  /** A badge glued on the body. */
-  worn?: BadgeId;
-  /** Gives the drawing a name for screen readers. Without it, the drawing is decoration. */
+  /** Eyes on the pointer. */
+  follow?: boolean;
+  worn?: BadgeId | null;
+  /** Read out by screen readers. Without it the drawing is decoration. */
   label?: string;
+  still?: boolean;
   className?: string;
 }
 
-/** Someone from the class, or one of the three robots. Feet on the bottom edge, 187 parts out of 200. */
-export function Character({ id, state = 'idle', look, size = 120, worn, label, className = '' }: CharacterProps) {
-  const spec = SPECS[id];
-  const portrait = size < PORTRAIT_UNDER;
-  const jolt = useRef<SVGGElement>(null);
-  const previous = useRef(state);
+/**
+ * One bust. Four layers: the edge of the head, the edge of the shoulders, the
+ * shoulders and the head, so a movement is two layers the compositor slides,
+ * and the costly edge is painted once.
+ */
+export const Character = memo(function Character({ id: asked, state = 'idle', size = 120, look, follow = false, worn, label, still, className = '' }: CharacterProps) {
+  // The ranking cache can hold a character that is gone.
+  const id = toCharacter(asked);
+  const uid = safe(useId());
+  const ref = useRef<HTMLSpanElement>(null);
+  const flat = still ?? (typeof size === 'number' && size < STILL_UNDER);
+  const draw = DRAWINGS[id];
 
-  // An interrupted squash starts again from the shape it had, never from zero.
-  useLayoutEffect(() => {
-    const el = jolt.current;
-    if (previous.current === state || !el) return;
-    previous.current = state;
-    if (calm()) return;
-    const from = getComputedStyle(el).transform;
-    for (const running of el.getAnimations()) running.cancel();
-    el.animate([{ transform: from }, ...JOLT[state].map(transform => ({ transform })), { transform: 'none' }], { duration: 380, easing: 'ease-out' });
+  useEffect(() => (flat ? undefined : watch(ref.current!, follow)), [flat, follow]);
+
+  const first = useRef(state);
+  useEffect(() => {
+    if (first.current === state) return;
+    first.current = state;
+    react(ref.current!, state);
   }, [state]);
 
-  // A blink now and then. Timers, so nothing runs between one and the next.
-  useEffect(() => {
-    if (portrait || state === 'asleep') return;
-    let timer = 0;
-    const blink = () => {
-      if (!document.hidden && !calm()) {
-        for (const eye of jolt.current?.querySelectorAll('[data-blink]') ?? []) eye.animate([{ transform: 'none' }, { transform: 'scaleY(.08)' }, { transform: 'none' }], { duration: 150, easing: 'ease-in-out' });
-      }
-      timer = window.setTimeout(blink, 2600 + Math.random() * 4200);
-    };
-    timer = window.setTimeout(blink, 1200 + Math.random() * 3000);
-    return () => clearTimeout(timer);
-  }, [portrait, state]);
+  const style = { width: size, ...(look ? { '--lx': look.x, '--ly': look.y } : {}) } as CSSProperties;
+  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
 
-  const { crop } = spec;
-  const zoom = 100 / crop.r;
-  const place = portrait ? `translate(${100 - crop.x * zoom} ${100 - crop.y * zoom}) scale(${zoom})` : `translate(${GROUND.x} ${GROUND.y})`;
+  if (flat)
+    return (
+      <span className={`${s.c} ${className}`} style={style} {...a11y}>
+        <svg viewBox={BOX} dangerouslySetInnerHTML={{ __html: `${cutFilter(`${uid}f`, true)}<g filter="url(#${uid}f)">${artOf(id, uid)}</g>` }} />
+      </span>
+    );
+
+  const edge = draw(kit(`${uid}e`, true));
+  const art = draw(kit(uid, false));
   return (
-    <svg
-      viewBox='0 0 200 200'
-      width={size}
-      height={size}
-      className={`${s.svg} ${portrait ? s.small : ''} ${className}`}
-      data-character={id}
-      data-state={state}
-      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
-    >
-      <g transform={place}>
-        <Figure spec={spec} state={state} look={look && toVector(look)} portrait={portrait} worn={worn && !portrait && <WornBadge id={worn} />} shadow jolt={jolt} />
-      </g>
-    </svg>
+    <span ref={ref} className={`${s.c} ${className}`} style={style} data-state={state} data-who={id} {...a11y}>
+      <svg viewBox={BOX} className={s.head} dangerouslySetInnerHTML={{ __html: `${cutFilter(`${uid}h`, false)}<g filter="url(#${uid}h)">${edge.head}</g>` }} />
+      <svg viewBox={BOX} className={s.body} dangerouslySetInnerHTML={{ __html: `${cutFilter(`${uid}b`, false)}<g filter="url(#${uid}b)">${edge.body}</g>` }} />
+      <svg viewBox={BOX} className={s.body} dangerouslySetInnerHTML={{ __html: art.body }} />
+      <svg viewBox={BOX} className={s.head} dangerouslySetInnerHTML={{ __html: art.head }} />
+      {worn && (
+        <span className={s.worn}>
+          <BadgeArt id={worn} />
+        </span>
+      )}
+    </span>
   );
+});
+
+/** The jolt of a new state, on top of the pose it is blending into. A second one replaces the first. */
+function react(el: HTMLElement, state: CharacterState) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const a of el.getAnimations()) if (a.id === 'jolt') a.cancel();
+  const hop = (h: number): Keyframe[] => [
+    { transform: 'none', easing: 'cubic-bezier(.4,0,.6,1)' },
+    { transform: 'translateY(2.5%) scale(1.05,.94)', offset: 0.18, easing: 'cubic-bezier(.2,.7,.3,1)' },
+    { transform: `translateY(-${h}%) scale(.96,1.05)`, offset: 0.46, easing: 'cubic-bezier(.6,0,.8,.4)' },
+    { transform: 'translateY(0) scale(1.04,.95)', offset: 0.7, easing: 'ease-out' },
+    { transform: 'none' },
+  ];
+  const moves: Partial<Record<CharacterState, [Keyframe[], KeyframeAnimationOptions]>> = {
+    right: [hop(11), { duration: 520 }],
+    winner: [hop(17), { duration: 620, iterations: 2 }],
+    wrong: [
+      [{ transform: 'none' }, { transform: 'translateX(-3.5%) rotate(-1.5deg)' }, { transform: 'translateX(3%) rotate(1.2deg)' }, { transform: 'translateX(-1.5%)' }, { transform: 'none' }],
+      { duration: 380, easing: 'ease-out' },
+    ],
+  };
+  const m = moves[state];
+  if (m) el.animate(m[0], { id: 'jolt', ...m[1] });
 }

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { DeleteQuiz } from '@/components/quizzes/DeleteQuiz';
 import { QuizList } from '@/components/quizzes/QuizList';
-import { Booklet, BookletHead } from '@/components/site/Booklet';
+import { Page } from '@/components/site/Page';
 import { currentUser } from '@/lib/server/auth';
 import { listByOwner, summarise } from '@/lib/server/quizzes';
 
@@ -13,14 +13,13 @@ export default async function MeusQuizzesPage() {
   if (!user) redirect('/entrar');
   const quizzes = (await listByOwner(user.id)).map(summarise);
   return (
-    <Booklet>
-      <BookletHead long title='Meus quizzes' />
-      <Link className='btn' href='/quizzes/novo' style={{ margin: '0 0 30px' }}>
+    <Page title='Meus quizzes' lead='Começam particulares. Você escolhe quem abre.'>
+      <Link className='btn' href='/quizzes/novo' style={{ marginBottom: 24 }}>
         Criar um quiz
       </Link>
       {quizzes.length === 0 ? (
-        <div className='sheet'>
-          <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 44px)', marginBottom: 12 }}>Você ainda não criou nenhum.</h2>
+        <div className='card'>
+          <h2>Você ainda não criou nenhum.</h2>
           <p>Um quiz pode ter de 3 a 40 questões. Ele começa privado.</p>
         </div>
       ) : (
@@ -29,7 +28,7 @@ export default async function MeusQuizzesPage() {
           owner
           actions={q => (
             <>
-              <Link className='btn btn-small' href={`/quizzes/${q.id}/editar`}>
+              <Link className='btn soft small' href={`/quizzes/${q.id}/editar`}>
                 Editar
               </Link>
               <DeleteQuiz id={q.id} title={q.title} />
@@ -37,6 +36,6 @@ export default async function MeusQuizzesPage() {
           )}
         />
       )}
-    </Booklet>
+    </Page>
   );
 }

@@ -3,6 +3,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { mergeHistory } from '../game/stats';
 import type { Attempt } from '../validation';
+import type { OwnView } from '../server/players';
+import { api } from './api';
+import { setLook } from './look';
+import { handOver } from './notebook';
 
 export interface SessionUser {
   id: string;
@@ -75,6 +79,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
 
   const signedIn = useCallback<AccountState['signedIn']>(async u => {
     setUser(u);
+    await handOver().catch(() => undefined);
+    // The character chosen in the account comes along.
+    await api<{ me: OwnView }>('/api/perfil').then(d => d.me.nick && setLook(d.me.look), () => undefined);
     const local = readLocalHistory();
     if (local.length && (await postAttempts(local).catch(() => false))) {
       writeLocalHistory([]);

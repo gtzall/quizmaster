@@ -5,7 +5,7 @@ import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
 import { countRound, ownView } from '@/lib/server/players';
 import { ownerOf, proofOf, scoreRound } from '@/lib/server/rounds';
-import { CAST_IDS } from '@/components/cast/types';
+import { toCast } from '@/components/cast/types';
 import { finishSchema } from '@/lib/validation';
 
 /** Ends a round: the server scores it, counts the points and gives the badges. */
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   if (round.mode === 'desafio') {
     const c = await getChallenge(round.desafio!);
     if (!c) return json({ ...result, challenge: null });
-    const look = (CAST_IDS as readonly string[]).includes(body.data.look) ? body.data.look : 'borracha';
+    const look = toCast(body.data.look);
     // A challenge gives no points: someone already saw these answers.
     const state = await reply(c, round, answers, look);
     return json({ ...result, challenge: { code: c.code, pass: passFor(c.code), full: state === 'full', me: round.uid ?? round.id, comparison: await comparison(c, mine ? user.id : null, round.uid ?? round.id) } });

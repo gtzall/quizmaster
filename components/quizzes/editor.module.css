@@ -1,64 +1,61 @@
-.question {
-  border-top: 2px solid var(--ink);
-  padding: 18px 0 8px;
-  margin-top: 10px;
+.form {
+  display: grid;
+  gap: 16px;
 }
-
 .qhead {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.qhead h3 {
-  font-size: 30px;
-}
-
-.alt {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.alt input[type='radio'] {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--ink);
-}
-
-.vis {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.vis label {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 10px;
-  align-items: start;
-}
-
-.vis input {
-  width: 22px;
-  height: 22px;
-  margin-top: 2px;
-  accent-color: var(--ink);
-}
-
-.footer {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  gap: 12px;
   flex-wrap: wrap;
   align-items: center;
-  padding: 14px 0;
-  background: var(--page);
-  border-top: 1px solid var(--ink);
-  margin-top: 18px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  margin-bottom: 14px;
+}
+.alt {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.alt input[type='radio'] {
+  width: 28px;
+  height: 28px;
+  margin: 0 8px;
+  accent-color: var(--go-deep);
+}
+.minus {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 600;
+}
+.footer {
+  position: sticky;
+  bottom: calc(var(--tab) + 8px);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 38px;
+  background: var(--card);
+  box-shadow: var(--float);
+}
+.footer > button {
+  flex: 1 0 auto;
+}
+.footer > p {
+  flex: 1 0 100%;
+  order: -1;
+}
+@media (hover: hover) {
+  .minus:hover {
+    background: var(--seg);
+    color: var(--ink);
+  }
 }

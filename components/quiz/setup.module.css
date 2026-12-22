@@ -1,0 +1,74 @@
+.setup {
+  display: grid;
+  gap: 20px;
+}
+.setup > :global(.head) {
+  margin-bottom: 0;
+}
+.panel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 84px 0 0;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.who {
+  position: relative;
+  width: 184px;
+  margin-bottom: -14px;
+  line-height: 0;
+}
+.go {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: calc(100% - 20px);
+  margin-bottom: 10px;
+  padding: 24px 20px 20px;
+  border-radius: 28px;
+  background: var(--card);
+  text-align: center;
+}
+.chosen {
+  font: 800 34px/1.05 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.facts {
+  margin-bottom: 8px;
+  color: var(--mut);
+}
+.choices {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .setup {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: auto 1fr;
+    gap: 36px 72px;
+  }
+  .panel {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+  .who {
+    width: 290px;
+  }
+  .panel::before {
+    inset: 130px 0 0;
+  }
+  .choices {
+    align-content: start;
+    gap: 32px;
+  }
+}

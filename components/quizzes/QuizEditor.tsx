@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Choices } from '@/components/ui/Segmented';
 import { LETTERS } from '@/lib/questions/types';
 import { firstIssue, quizInputSchema, type QuizInput, type Visibility } from '@/lib/validation';
 import s from './editor.module.css';
@@ -16,6 +17,8 @@ const VIS: { value: Visibility; label: string; hint: string }[] = [
   { value: 'public', label: 'Lista pública', hint: 'Abre pelo link e entra na lista depois que a moderação aprovar.' },
 ];
 
+const DRAFT = 'qm.rascunho.v1';
+
 export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }) {
   const router = useRouter();
   const [title, setTitle] = useState(initial?.title ?? '');
@@ -27,6 +30,33 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
   );
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Writing a quiz takes a while: a new one is kept here until it is saved.
+  const read = useRef(false);
+  useEffect(() => {
+    if (id) return;
+    if (!read.current) {
+      read.current = true;
+      try {
+        const d = JSON.parse(localStorage.getItem(DRAFT) ?? 'null') as QuizInput | null;
+        if (!d || !Array.isArray(d.questions) || !d.questions.length) return;
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after mount
+        setTitle(d.title);
+        setSubject(d.subject);
+        setDescription(d.description);
+        setVisibility(d.visibility);
+        setQuestions(d.questions.map(q => ({ ...q, explanation: q.explanation ?? '' })));
+      } catch {
+        // An unreadable draft is no draft.
+      }
+      return;
+    }
+    try {
+      if (title || subject || questions.some(q => q.prompt)) localStorage.setItem(DRAFT, JSON.stringify({ title, subject, description, visibility, questions }));
+    } catch {
+      // Storage blocked: the page itself still works.
+    }
+  }, [description, id, questions, subject, title, visibility]);
 
   const update = (i: number, patch: Partial<Draft>) => setQuestions(qs => qs.map((q, j) => (j === i ? { ...q, ...patch } : q)));
 
@@ -56,12 +86,19 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
       setBusy(false);
       return;
     }
+    if (!id)
+      try {
+        localStorage.removeItem(DRAFT);
+      } catch {
+        // Nothing was kept.
+      }
     router.push(`/quizzes/${data.quiz.id}`);
     router.refresh();
   }
 
   return (
-    <form className='sheet' onSubmit={submit}>
+    <form className={s.form} onSubmit={submit}>
+      <section className='card'>
       <div className='field'>
         <label htmlFor='title'>Título</label>
         <input className='input' id='title' value={title} onChange={e => setTitle(e.target.value)} required minLength={3} maxLength={90} />
@@ -72,35 +109,29 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
       </div>
       <div className='field'>
         <label htmlFor='description'>Descrição (opcional)</label>
-        <textarea className='textarea' id='description' value={description} onChange={e => setDescription(e.target.value)} maxLength={300} />
+        <textarea className='input' id='description' value={description} onChange={e => setDescription(e.target.value)} maxLength={300} />
       </div>
-      <fieldset className={s.vis} style={{ border: 0, padding: 0 }}>
-        <legend style={{ fontWeight: 700, marginBottom: 8 }}>Quem pode abrir</legend>
-        {VIS.map(v => (
-          <label key={v.value}>
-            <input type='radio' name='visibility' checked={visibility === v.value} onChange={() => setVisibility(v.value)} />
-            <span>
-              <strong>{v.label}.</strong> <span className='muted'>{v.hint}</span>
-            </span>
-          </label>
-        ))}
-      </fieldset>
+      <Choices name='visibility' legend='Quem pode abrir' options={VIS.map(v => ({ value: v.value, label: v.label }))} value={visibility} onChange={setVisibility} />
+      <p className='hint' style={{ marginTop: 10 }}>
+        {VIS.find(v => v.value === visibility)!.hint}
+      </p>
+      </section>
 
       {questions.map((q, i) => (
-        <fieldset key={i} className={s.question} style={{ border: 0, borderTop: '2px solid var(--ink)', paddingInline: 0 }}>
+        <fieldset key={i} className='card' aria-label={`Questão ${i + 1}`}>
           <div className={s.qhead}>
-            <h3>Questão {i + 1}</h3>
+            <h2>Questão {i + 1}</h2>
             {questions.length > 3 && (
-              <button type='button' className='btn btn-danger btn-small' onClick={() => setQuestions(qs => qs.filter((_, j) => j !== i))}>
+              <button type='button' className='btn danger small' onClick={() => setQuestions(qs => qs.filter((_, j) => j !== i))}>
                 Remover questão
               </button>
             )}
           </div>
           <div className='field'>
             <label htmlFor={`p${i}`}>Enunciado</label>
-            <textarea className='textarea' id={`p${i}`} value={q.prompt} onChange={e => update(i, { prompt: e.target.value })} maxLength={600} required />
+            <textarea className='input' id={`p${i}`} value={q.prompt} onChange={e => update(i, { prompt: e.target.value })} maxLength={600} required />
           </div>
-          <p style={{ fontWeight: 700, margin: '0 0 8px' }}>Alternativas (marque a certa)</p>
+          <p className='label' style={{ marginBottom: 8 }}>Alternativas (marque a certa)</p>
           {q.alternatives.map((a, j) => (
             <div key={j} className={s.alt}>
               <input type='radio' name={`c${i}`} checked={q.correct === j} onChange={() => update(i, { correct: j })} aria-label={`Alternativa ${LETTERS[j]} é a certa`} />
@@ -115,10 +146,11 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
               {q.alternatives.length > 2 ? (
                 <button
                   type='button'
-                  className='link-btn'
+                  className={s.minus}
+                  aria-label={`Tirar a alternativa ${LETTERS[j]}`}
                   onClick={() => update(i, { alternatives: q.alternatives.filter((_, k) => k !== j), correct: q.correct === j ? 0 : q.correct > j ? q.correct - 1 : q.correct })}
                 >
-                  tirar
+                  Tirar
                 </button>
               ) : (
                 <span />
@@ -126,20 +158,20 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
             </div>
           ))}
           {q.alternatives.length < 5 && (
-            <button type='button' className='link-btn' onClick={() => update(i, { alternatives: [...q.alternatives, ''] })}>
+            <button type='button' className='btn soft small' onClick={() => update(i, { alternatives: [...q.alternatives, ''] })}>
               Adicionar alternativa
             </button>
           )}
-          <div className='field' style={{ marginTop: 14 }}>
+          <div className='field' style={{ margin: '18px 0 0' }}>
             <label htmlFor={`e${i}`}>Explicação da resposta (opcional)</label>
-            <textarea className='textarea' id={`e${i}`} value={q.explanation} onChange={e => update(i, { explanation: e.target.value })} maxLength={600} />
+            <textarea className='input' id={`e${i}`} value={q.explanation} onChange={e => update(i, { explanation: e.target.value })} maxLength={600} />
           </div>
         </fieldset>
       ))}
 
       <div className={s.footer}>
         {questions.length < 40 && (
-          <button type='button' className='btn btn-ghost' onClick={() => setQuestions(qs => [...qs, emptyQuestion()])}>
+          <button type='button' className='btn soft' onClick={() => setQuestions(qs => [...qs, emptyQuestion()])}>
             Adicionar questão
           </button>
         )}
@@ -147,7 +179,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
           {busy ? 'Salvando' : 'Salvar quiz'}
         </button>
         {error && (
-          <p className='form-error' role='alert' style={{ margin: 0 }}>
+          <p className='error' role='alert'>
             {error}
           </p>
         )}

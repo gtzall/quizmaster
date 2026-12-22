@@ -1,57 +1,78 @@
 'use client';
 
 import { useState } from 'react';
-import { BookletSession } from '@/components/booklet/BookletSession';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
-import { Chips } from '@/components/setup/Chips';
-import { useQuestions, type QuestionQuery } from '@/lib/client/useQuestions';
+import { FromAddress, Host, Setup } from '@/components/quiz/Setup';
+import { Choices } from '@/components/ui/Segmented';
+import { useSession, type QuestionQuery } from '@/lib/client/useSession';
 import { AREA_OPTIONS } from '@/lib/questions/options';
+import { TOPICS, topicById } from '@/lib/questions/topics';
+import { isEnemArea } from '@/lib/questions/types';
 
-const SUBJECTS = [
-  ...AREA_OPTIONS.map(o => ({ ...o, label: o.value === 'todas' ? 'ENEM, todas as áreas' : o.label })),
-  { value: 'opentdb', label: 'Conhecimentos gerais (em inglês)' },
-];
+const SUBJECTS = [...AREA_OPTIONS, { value: 'opentdb', label: 'Conhecimentos gerais', note: 'em inglês' }];
+const COUNT = 10;
 
 export function TreinoClient() {
-  const [subject, setSubject] = useState('todas');
-  const [query, setQuery] = useState<QuestionQuery | null>(null);
-  const [run, setRun] = useState(0);
-  const { state, retry } = useQuestions(query);
-  const label = SUBJECTS.find(s => s.value === subject)?.label ?? 'Treino';
+  const [area, setArea] = useState('todas');
+  const [topic, setTopic] = useState('tudo');
+  const { session, waiting, open, play, retry, leave } = useSession('treino');
+  const subject = topicById(topic);
+  const label = subject?.label ?? SUBJECTS.find(o => o.value === area)?.label ?? '';
 
-  const start = () => {
-    setRun(r => r + 1);
-    setQuery(subject === 'opentdb' ? { source: 'opentdb', mode: 'treino', count: 10 } : { source: 'enem', mode: 'treino', year: 'any', area: subject, count: 10 });
-    retry();
-  };
-  const back = () => {
-    setQuery(null);
-    setRun(0);
+  const start = (area: string, topicId: string) => {
+    const t = topicById(topicId);
+    const query: QuestionQuery = t
+      ? { source: 'assunto', mode: 'treino', topic: t.id, count: COUNT }
+      : area === 'opentdb'
+        ? { source: 'opentdb', mode: 'treino', count: COUNT }
+        : { source: 'enem', mode: 'treino', year: 'any', area, count: COUNT };
+    open(query, 'treino', `Treino, ${(t?.label ?? SUBJECTS.find(o => o.value === area)?.label ?? '').toLowerCase()}`);
   };
 
   return (
-    <BookletSession
-      info={{ title: 'Treino', lines: [label, '10 questões', 'Correção na hora'] }}
-      action='Abrir o caderno'
-      onStart={start}
-      run={run}
-      ready={state.status === 'ready'}
-      error={state.status === 'error' ? state.message : null}
-      onRetry={retry}
-      onBack={back}
-      setup={
-        <>
-          <Chips name='subject' legend='O que você quer treinar?' min={270} options={SUBJECTS} value={subject} onChange={setSubject} />
-          <p style={{ maxWidth: '62ch' }}>
-            {subject === 'opentdb'
-              ? 'Dez questões do Open Trivia DB, escritas em inglês.'
-              : 'Dez questões de um ano sorteado do ENEM. O ano aparece em cada uma.'}{' '}
-            Você marca e a correção sai na hora, com explicação quando a fonte tiver uma.
-          </p>
-        </>
-      }
-    >
-      {() => state.status === 'ready' && <PracticeRunner key={run} questions={state.questions} ticket={state.ticket} notice={state.notice} mode='treino' label={label} onExit={back} onAgain={start} />}
-    </BookletSession>
+    <>
+      <FromAddress
+        onAsk={p => {
+          const t = topicById(p.get('assunto') ?? undefined);
+          if (!t && !p.has('ja')) return false;
+          if (t) {
+            setArea(t.area);
+            setTopic(t.id);
+          }
+          start(t?.area ?? 'todas', t?.id ?? 'tudo');
+          return true;
+        }}
+      />
+      <Host
+        {...{ session, retry, leave }}
+        setup={
+          <Setup
+            title='Treino'
+            lead='Dez questões, e a correção sai na hora. Cabe nos quinze minutos antes da aula.'
+            who='skatista'
+            chosen={label}
+            facts={[`${COUNT} questões`, area === 'opentdb' ? 'Open Trivia DB' : 'provas de 2009 a 2023']}
+            action='Começar'
+            onStart={() => start(area, topic)}
+            waiting={waiting}
+            onResume={play}
+          >
+            <Choices
+              name='area'
+              legend='Área'
+              options={SUBJECTS}
+              value={area}
+              onChange={v => {
+                setArea(v);
+                setTopic('tudo');
+              }}
+            />
+            {isEnemArea(area) && <Choices name='assunto' legend='Assunto' options={[{ value: 'tudo', label: 'Um pouco de tudo' }, ...TOPICS.filter(t => t.area === area).map(t => ({ value: t.id, label: t.label }))]} value={topic} onChange={setTopic} />}
+          </Setup>
+        }
+      >
+        {(round, run) => <PracticeRunner key={run} initial={round} onExit={leave} exitLabel='Escolher outro treino' onAgain={() => start(area, topic)} />}
+      </Host>
+    </>
   );
 }

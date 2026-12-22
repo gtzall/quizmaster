@@ -1,3 +1,4 @@
+import type { RobotId } from '@/components/cast/types';
 import type { Question } from '../questions/types';
 import type { Rng } from '../questions/sample';
 
@@ -5,6 +6,7 @@ export const DIFFICULTIES = ['facil', 'medio', 'dificil'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
 export interface BotProfile {
+  look: RobotId;
   name: string;
   label: string;
   /** Chance of answering correctly. */
@@ -16,21 +18,24 @@ export interface BotProfile {
 
 export const BOT_PROFILES: Record<Difficulty, BotProfile> = {
   facil: {
-    name: 'Rabisco',
+    name: 'Tilt',
+    look: 'tilt',
     label: 'Fácil',
     accuracy: 0.45,
     minMs: 9000,
     maxMs: 16000,
   },
   medio: {
-    name: 'Grafite',
+    name: 'Chip',
+    look: 'chip',
     label: 'Médio',
     accuracy: 0.65,
     minMs: 6000,
     maxMs: 12000,
   },
   dificil: {
-    name: 'Nanquim',
+    name: 'Titã',
+    look: 'tita',
     label: 'Difícil',
     accuracy: 0.85,
     minMs: 3500,

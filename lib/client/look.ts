@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { CAST_IDS, type CastId } from '@/components/cast/types';
+import { DEFAULT_LOOK, isCast, type CastId } from '@/components/cast/types';
 
 const KEY = 'qm.personagem';
 const EVENT = 'qm:personagem';
@@ -10,10 +10,10 @@ let current: CastId | null = null;
 function read(): CastId {
   if (current) return current;
   try {
-    const saved = localStorage.getItem(KEY) as CastId;
-    current = CAST_IDS.includes(saved) ? saved : 'borracha';
+    const saved = localStorage.getItem(KEY);
+    current = isCast(saved) ? saved : DEFAULT_LOOK;
   } catch {
-    current = 'borracha';
+    current = DEFAULT_LOOK;
   }
   return current;
 }
@@ -33,5 +33,5 @@ const subscribe = (cb: () => void) => {
   window.addEventListener(EVENT, cb);
   return () => window.removeEventListener(EVENT, cb);
 };
-export const useLook = () => useSyncExternalStore(subscribe, read, () => 'borracha' as CastId);
+export const useLook = () => useSyncExternalStore(subscribe, read, () => DEFAULT_LOOK);
 export const getLook = read;

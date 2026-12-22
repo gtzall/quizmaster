@@ -7,7 +7,7 @@ export function Rolling({ value }: { value: number }) {
     <span className='roll' aria-hidden='true'>
       {digits.map((d, i) => (
         // Keyed from the right, so the units stay the units when a ten appears.
-        <span key={digits.length - i} className='roll-digit'>
+        <span key={digits.length - i}>
           <span style={{ transform: `translateY(${-d}em)` }}>
             {DIGITS.map(n => (
               <i key={n}>{n}</i>

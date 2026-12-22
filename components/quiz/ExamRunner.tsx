@@ -1,218 +1,181 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Character } from '@/components/cast';
+import { Lost } from '@/components/site/Lost';
+import { useFocusMode } from '@/components/site/Shell';
+import { Sheet } from '@/components/ui/Sheet';
 import { useAccount } from '@/lib/client/account';
-import { examDurationSeconds, formatClock, scoreExam } from '@/lib/game/scoring';
 import { messageOf } from '@/lib/client/api';
+import { paint } from '@/lib/client/cast';
+import { useLook } from '@/lib/client/look';
+import type { SavedRound } from '@/lib/client/saved';
 import { useRound, type Outcome } from '@/lib/client/useRound';
-import type { Question } from '@/lib/questions/types';
-import { QuestionView } from './QuestionView';
-import { ResultSheet } from './ResultSheet';
-import s from './exam.module.css';
+import { examDurationSeconds, formatClock } from '@/lib/game/scoring';
+import { isLong, isTyping, Options, Reading } from './QuestionView';
+import { Result } from './Result';
+import s from './runner.module.css';
 
-interface Props {
-  questions: Question[];
-  ticket: string;
-  label: string;
-  notice?: string | null;
-  /** The cover is still closed: the clock waits. */
-  waiting?: boolean;
-  onExit: () => void;
-}
-
-export function ExamRunner({ questions: served, ticket, label, notice, waiting = false, onExit }: Props) {
-  const { record, user } = useAccount();
-  const { questions, hand } = useRound(served, ticket);
+/** The exam: one clock, free navigation, and the correction only at the end. */
+export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (drop: boolean) => void }) {
+  const { user } = useAccount();
+  const look = useLook();
+  const { round, change, hand } = useRound(initial);
+  const { questions, answers, index } = round;
   const total = examDurationSeconds(questions);
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
+  // Counted from when it opened, so a refresh does not stop the clock.
+  const since = useCallback(() => total - Math.floor((Date.now() - round.at) / 1000), [round.at, total]);
   const [left, setLeft] = useState(total);
-  const [confirming, setConfirming] = useState(false);
-  const [finished, setFinished] = useState<{ ms: number; timeout: boolean; outcome: Outcome } | null>(null);
-  /** Handed in and waiting for the correction. `error` keeps the answers and offers another try. */
-  const [handing, setHanding] = useState<{ ms: number; timeout: boolean; error?: string } | null>(null);
-  const startedAt = useRef(0);
-  const answersRef = useRef(answers);
-  useEffect(() => {
-    answersRef.current = answers;
-  }, [answers]);
-  const topRef = useRef<HTMLDivElement>(null);
+  const [folha, setFolha] = useState(false);
+  const [handing, setHanding] = useState<'no' | 'yes' | { error: string }>('no');
+  const outcome = useRef<Outcome | null>(null);
+  const graded = round.done && round.revealed.every(Boolean);
+  useFocusMode(!graded);
 
-  const finish = useCallback(
-    async (timeout: boolean) => {
-      const ms = Math.min(Date.now() - startedAt.current, total * 1000);
-      setHanding({ ms, timeout });
-      try {
-        const outcome = await hand(answersRef.current);
-        if (!outcome?.keys) throw new Error('A correção não chegou. Tente de novo.');
-        const keys = outcome.keys;
-        const r = scoreExam(served.map((q, i) => ({ ...q, correct: keys[i].correct })), answersRef.current);
-        setFinished({ ms, timeout, outcome });
-        void record({ mode: 'prova', label, total: r.total, correct: r.correct, durationMs: ms, byArea: r.byArea });
-        window.scrollTo({ top: 0 });
-      } catch (e) {
-        setHanding({ ms, timeout, error: messageOf(e) });
-      }
+  const finish = useCallback(async () => {
+    setFolha(false);
+    setHanding('yes');
+    change(r => ({ ...r, done: true, ms: r.ms ?? Math.min(Date.now() - r.at, total * 1000) }));
+    try {
+      outcome.current = await hand();
+      if (!outcome.current?.keys) throw new Error('A correção não chegou. Tente de novo.');
+      setHanding('no');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch (e) {
+      setHanding({ error: messageOf(e) });
+    }
+  }, [change, hand, total]);
+
+  useEffect(() => {
+    if (round.done) return;
+    const tick = () => {
+      const now = Math.max(0, since());
+      setLeft(now);
+      if (now === 0) void finish();
+    };
+    const first = window.setTimeout(tick);
+    const id = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+    };
+  }, [finish, round.done, since]);
+
+  const go = useCallback(
+    (to: number) => {
+      change(r => ({ ...r, index: to }));
+      setFolha(false);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     },
-    [hand, label, record, served, total]
+    [change]
   );
+  const choose = useCallback((c: number) => change(r => ({ ...r, answers: r.answers.map((v, i) => (i === r.index ? c : v)) })), [change]);
 
   useEffect(() => {
-    if (waiting) return;
-    window.scrollTo({ top: 0 });
-    startedAt.current = Date.now();
-    const id = window.setInterval(() => {
-      const remaining = total - Math.floor((Date.now() - startedAt.current) / 1000);
-      setLeft(Math.max(0, remaining));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [total, waiting]);
-
-  useEffect(() => {
-     
-    if (left === 0 && !handing) void finish(true);
-  }, [left, handing, finish]);
-
-  const go = useCallback((to: number) => {
-    setIndex(to);
-    setConfirming(false);
-    topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
-
-  useEffect(() => {
-    if (handing) return;
+    if (round.done) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (isTyping(e.target) || document.querySelector('dialog[open]')) return;
       if (e.key === 'ArrowRight' && index < questions.length - 1) go(index + 1);
       if (e.key === 'ArrowLeft' && index > 0) go(index - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [handing, go, index, questions.length]);
+  }, [go, index, questions.length, round.done]);
 
-  const choose = useCallback((c: number) => setAnswers(a => a.map((v, i) => (i === index ? c : v))), [index]);
-
-  if (finished) {
-    const r = scoreExam(questions, answers);
+  if (graded) {
+    // Handing in twice is safe: the server counts a round once and gives the same answer.
+    return <Result round={round} change={change} hand={async () => outcome.current ?? hand()} account={!!user} onExit={() => onExit(true)} exitLabel='Fazer outra prova' />;
+  }
+  if (round.done)
     return (
-      <ResultSheet
-        title={finished.timeout ? 'O tempo acabou.' : 'Prova entregue.'}
-        questions={questions}
-        answers={answers}
-        total={r.total}
-        durationMs={finished.ms}
-        byArea={r.byArea}
-        saved={user ? 'account' : 'local'}
-        outcome={finished.outcome}
-        ticket={ticket}
+      <Lost
+        who={look}
+        state={typeof handing === 'object' ? 'wrong' : 'thinking'}
+        title={typeof handing === 'object' ? 'A prova ainda está com você.' : handing === 'yes' ? 'Corrigindo a sua prova.' : 'Falta entregar.'}
         actions={
-          <button className='btn' onClick={onExit}>
-            Fazer outra prova
-          </button>
+          handing !== 'yes' && (
+            <button className='btn' onClick={() => void finish()}>
+              Entregar {typeof handing === 'object' ? 'de novo' : 'agora'}
+            </button>
+          )
         }
       >
-        <div className={s.review}>
-          <h3>Ver cada questão</h3>
-          {questions.map((q, i) => {
-            const a = answers[i];
-            const status = a === null ? 'em branco' : a === q.correct ? 'certa' : 'errada';
-            return (
-              <details key={q.id}>
-                <summary>
-                  Questão {i + 1} <span>{status}, {q.sourceLabel}</span>
-                </summary>
-                <QuestionView question={q} index={i} total={questions.length} selected={a} reveal onSelect={() => undefined} keyboard={false} headingLevel='h3' />
-              </details>
-            );
-          })}
-        </div>
-      </ResultSheet>
+        {typeof handing === 'object' ? `${handing.error} ` : ''}Suas respostas estão guardadas neste navegador.
+      </Lost>
     );
-  }
 
-  if (handing) {
-    return (
-      <div className='sheet' role='status'>
-        <h2 className={s.handing}>{handing.error ? 'A prova ainda está com você.' : 'Corrigindo a sua prova.'}</h2>
-        {handing.error && (
-          <>
-            <p>{handing.error} Suas respostas continuam aqui.</p>
-            <button className='btn' onClick={() => void finish(handing.timeout)}>
-              Entregar de novo
-            </button>
-          </>
-        )}
-      </div>
-    );
-  }
-
-  const blank = answers.filter(a => a === null).length;
   const q = questions[index];
+  const marked = answers.filter(a => a !== null).length;
+  const blank = questions.length - marked;
 
   return (
-    <div ref={topRef} style={{ scrollMarginTop: 80 }}>
-      {notice && <p className='notice'>{notice}</p>}
-      <div className={s.layout}>
-        <div className='sheet'>
-          <QuestionView key={q.id} question={q} index={index} total={questions.length} selected={answers[index]} reveal={false} onSelect={choose} />
+    <div className={s.stage} style={paint(look)} data-long={isLong(q)}>
+      <h1 className='sr-only'>{round.label}</h1>
+      <div className={s.bar}>
+        <button className={s.quit} onClick={() => onExit(false)}>
+          Sair
+        </button>
+        <div className={s.track} role='progressbar' aria-label='Questões marcadas' aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={marked} style={{ '--at': marked / questions.length } as React.CSSProperties}>
+          <i />
+          <span className={s.rider}>
+            <Character id={look} state='thinking' size={52} look={{ x: -0.7, y: 0.3 }} />
+          </span>
+        </div>
+        <span className={s.clock} role='timer' aria-live='off' data-late={left < 300}>
+          {formatClock(left)}
+        </span>
+      </div>
+      <p className='sr-only' aria-live='polite'>
+        {left < 300 && left > 0 ? 'Faltam menos de cinco minutos.' : ''}
+      </p>
+      {round.notice && index === 0 && <p className={`note ${s.notice}`}>{round.notice}</p>}
+
+      <article key={q.id} className={s.cols} aria-labelledby={`q-${q.id}`}>
+        <Reading question={q} index={index} />
+        <div className={s.side}>
+          <Options question={q} selected={answers[index]} reveal={false} onSelect={choose} />
           <div className={s.turn}>
-            <button className='btn btn-ghost' disabled={index === 0} onClick={() => go(index - 1)}>
+            <button className='btn soft' aria-label='Questão anterior' disabled={index === 0} onClick={() => go(index - 1)}>
               Anterior
             </button>
-            {index < questions.length - 1 ? (
-              <button className='btn' onClick={() => go(index + 1)}>
-                Próxima
-              </button>
-            ) : (
-              <button className='btn' onClick={() => setConfirming(true)}>
-                Entregar prova
-              </button>
-            )}
+            <button className='btn soft' onClick={() => setFolha(true)} aria-label={`Folha de respostas, ${marked} de ${questions.length} marcadas`}>
+              {index + 1} de {questions.length}
+            </button>
+            <button className='btn' onClick={() => (index < questions.length - 1 ? go(index + 1) : setFolha(true))}>
+              {index < questions.length - 1 ? 'Próxima' : 'Entregar'}
+            </button>
           </div>
         </div>
+      </article>
 
-        <aside className={s.side} aria-label='Tempo e cartão-resposta'>
-          <div className={`${s.clock} ${left < 300 ? s.late : ''}`} role='timer' aria-live='off'>
-            <span>Tempo restante</span>
-            <strong>{formatClock(left)}</strong>
-          </div>
-          <div className={s.card}>
-            <h2>Cartão-resposta</h2>
-            <ol className={s.grid}>
-              {questions.map((item, i) => (
+      <Sheet open={folha} onClose={() => setFolha(false)} label='Folha de respostas'>
+        <div style={paint(look)}>
+          <h2 style={{ fontSize: 28 }}>Suas respostas</h2>
+          <p className='muted' style={{ marginTop: 6 }}>
+            {blank ? `Falta marcar ${blank}. Em branco conta como erro.` : 'Tudo marcado.'}
+          </p>
+          <ol className={s.answers}>
+            {questions.map((item, i) => {
+              const a = answers[i];
+              return (
                 <li key={item.id}>
-                  <button
-                    className={s.cell}
-                    data-marked={answers[i] !== null}
-                    aria-current={i === index}
-                    aria-label={`Questão ${i + 1}${answers[i] !== null ? `, marcada ${item.alternatives[answers[i]!].letter}` : ', em branco'}`}
-                    onClick={() => go(i)}
-                  >
-                    {answers[i] !== null ? item.alternatives[answers[i]!].letter : i + 1}
+                  <button data-marked={a !== null} aria-current={i === index} aria-label={`Questão ${i + 1}, ${a === null ? 'em branco' : `marcada ${item.alternatives[a].letter}`}`} onClick={() => go(i)}>
+                    {a === null ? i + 1 : item.alternatives[a].letter}
                   </button>
                 </li>
-              ))}
-            </ol>
-          </div>
-          {confirming ? (
-            <div className={s.confirm} role='alertdialog' aria-labelledby='confirm-text'>
-              <p id='confirm-text'>{blank ? `Ainda tem ${blank} em branco. Entregar mesmo assim?` : 'Tudo marcado. Entregar a prova?'}</p>
-              <div>
-                <button className='btn btn-small' onClick={() => void finish(false)} autoFocus>
-                  Entregar
-                </button>
-                <button className='btn btn-ghost btn-small' onClick={() => setConfirming(false)}>
-                  Voltar
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button className='btn btn-ghost' onClick={() => setConfirming(true)}>
-              Entregar prova
+              );
+            })}
+          </ol>
+          <div className='stack'>
+            <button className='btn wide' onClick={() => void finish()}>
+              {blank ? 'Entregar assim mesmo' : 'Entregar a prova'}
             </button>
-          )}
-        </aside>
-      </div>
+            <button className='btn soft wide' onClick={() => setFolha(false)}>
+              Continuar
+            </button>
+          </div>
+        </div>
+      </Sheet>
     </div>
   );
 }

@@ -1,220 +1,178 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Character, type CharacterState, type Look } from '@/components/cast';
+import { useFocusMode } from '@/components/site/Shell';
 import { useAccount } from '@/lib/client/account';
 import { messageOf } from '@/lib/client/api';
+import { paint } from '@/lib/client/cast';
+import { useLook } from '@/lib/client/look';
+import { calm } from '@/lib/client/motion';
+import type { SavedRound } from '@/lib/client/saved';
 import { useRound, type Outcome } from '@/lib/client/useRound';
-import { scoreExam } from '@/lib/game/scoring';
-import type { Question } from '@/lib/questions/types';
-import type { Mode } from '@/lib/validation';
-import { Buddy, lookAtOption, Tally } from './Buddy';
-import { QuestionView } from './QuestionView';
-import { ResultSheet } from './ResultSheet';
-import { Rolling } from './Rolling';
+import { Feedback } from './Feedback';
+import { isLong, Options, Reading } from './QuestionView';
+import { Result } from './Result';
 import s from './runner.module.css';
 
 interface Props {
-  questions: Question[];
-  /** Sealed round from the server. Without it the answers are already in `questions`. */
-  ticket?: string | null;
-  /** A challenge is kept apart from your own history. */
-  mode: Extract<Mode, 'treino' | 'estudo' | 'quiz'> | 'desafio';
-  label: string;
-  notice?: string | null;
-  /** Study mode: free navigation and a "show answer" button. */
+  initial: SavedRound;
+  /** Study mode: free navigation and a button to see the answer. */
   study?: boolean;
-  onExit: () => void;
+  onExit: (drop: boolean) => void;
+  exitLabel?: string;
   onAgain?: () => void;
   againLabel?: string;
   onOutcome?: (o: Outcome) => void;
-  exitLabel?: string;
 }
 
-export function PracticeRunner({ questions: served, ticket = null, mode, label, notice, study = false, onExit, onAgain, againLabel = 'Mais 10 questões', onOutcome, exitLabel = 'Mudar a escolha' }: Props) {
-  const { record, user } = useAccount();
-  const { questions, check, hand } = useRound(served, ticket);
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => served.map(() => null));
-  const [revealed, setRevealed] = useState<boolean[]>(() => served.map(() => false));
+/** Down the list, towards the text. */
+const lookAt = (i: number | null, n: number): Look => (i === null ? { x: -0.7, y: -0.5 } : { x: -0.8, y: -0.7 + (0.9 * i) / Math.max(1, n - 1) });
+
+export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAgain, againLabel, onOutcome }: Props) {
+  const { user } = useAccount();
+  const look = useLook();
+  const { round, change, check, hand } = useRound(initial);
+  const { questions, answers, revealed, index } = round;
+  /** Marked and waiting for the correction. */
+  const [held, setHeld] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [pointed, setPointed] = useState<number | null>(null);
-  const [done, setDone] = useState(false);
-  const [outcome, setOutcome] = useState<Outcome | 'waiting' | 'failed' | null>(null);
-  const started = useRef(0);
-  const [duration, setDuration] = useState(0);
-  const sheetRef = useRef<HTMLDivElement>(null);
+  const [hurt, setHurt] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const since = useRef(0);
+  useFocusMode(!round.done);
 
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-    started.current = Date.now();
-  }, []);
+    since.current = Date.now();
+  }, [index]);
 
   const q = questions[index];
   const last = index === questions.length - 1;
-  const pending = answers[index] !== null && !revealed[index];
+  const shown = revealed[index];
 
-  /** The bubble fills at once; the red pen comes as soon as the server has looked. */
+  /** The mark shows at once; the correction comes as soon as the server has looked. */
   const choose = useCallback(
     async (choice: number | null) => {
-      const at = index;
+      if (busy) return;
       setProblem(null);
-      setAnswers(a => a.map((v, i) => (i === at ? choice : v)));
+      setHeld(choice);
+      setBusy(true);
       try {
-        const res = await check(at, choice);
-        setAnswers(a => a.map((v, i) => (i === at ? res.choice : v)));
-        setRevealed(r => r.map((v, i) => (i === at ? true : v)));
+        await check(index, choice, Date.now() - since.current);
       } catch (e) {
-        setAnswers(a => a.map((v, i) => (i === at ? null : v)));
         setProblem(messageOf(e));
+      } finally {
+        setHeld(null);
+        setBusy(false);
       }
     },
-    [check, index]
+    [busy, check, index]
   );
 
-  const send = useCallback(async () => {
-    setOutcome('waiting');
-    try {
-      const out = await hand();
-      setOutcome(out);
-      if (out) onOutcome?.(out);
-    } catch {
-      setOutcome('failed');
-    }
-  }, [hand, onOutcome]);
-
+  const go = useCallback(
+    (to: number) => {
+      setProblem(null);
+      setPointed(null);
+      change(r => ({ ...r, index: to }));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      top.current?.focus({ preventScroll: true });
+    },
+    [change]
+  );
   const finish = useCallback(() => {
-    const ms = Date.now() - started.current;
-    setDuration(ms);
-    setDone(true);
-    const r = scoreExam(questions, answers);
-    const answered = study ? answers.filter(a => a !== null).length : r.total;
-    if (answered > 0 && mode !== 'desafio') {
-      void record({ mode, label, total: answered, correct: r.correct, durationMs: ms, byArea: r.byArea });
-    }
-    if (ticket) void send();
-  }, [answers, label, mode, questions, record, send, study, ticket]);
-
-  const go = useCallback((to: number) => {
-    setIndex(to);
-    setProblem(null);
-    setPointed(null);
-    sheetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    sheetRef.current?.focus({ preventScroll: true });
-  }, []);
-
+    change(r => ({ ...r, done: true, ms: r.ms ?? Date.now() - r.at }));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [change]);
   const next = useCallback(() => (last ? finish() : go(index + 1)), [finish, go, index, last]);
 
   useEffect(() => {
-    if (done || !revealed[index]) return;
+    if (round.done || !shown) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) {
-        e.preventDefault();
-        next();
-      }
+      if (e.key !== 'Enter' || e.target instanceof HTMLButtonElement || document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      next();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [done, index, next, revealed]);
+  }, [next, round.done, shown]);
 
-  const hits = questions.filter((x, i) => revealed[i] && answers[i] === x.correct).length;
-  // The run up to this question. A miss shows the broken tally until you move on.
-  const { run, broken } = useMemo(() => {
-    let run = 0;
-    let broken = false;
-    for (let i = 0; i <= index; i++) {
-      if (!revealed[i]) continue;
-      if (answers[i] === questions[i].correct) {
-        run = broken ? 1 : run + 1;
-        broken = false;
-      } else if (i === index) broken = true;
-      else run = 0;
-    }
-    return { run, broken };
+  // The answers stay in sight above the sheet that just came up.
+  useEffect(() => {
+    if (!shown || round.done) return;
+    const sheet = top.current?.querySelector<HTMLElement>('[data-sheet]');
+    const marks = [...(top.current?.querySelectorAll<HTMLElement>('[data-is="right"], [data-is="wrong"]') ?? [])];
+    if (!sheet || !marks.length) return;
+    // Every option if they fit above it, at least the marked ones if not.
+    const list = marks[0].closest('ol')!.getBoundingClientRect();
+    const floor = innerHeight - sheet.offsetHeight - 12;
+    const bottom = list.height < floor - 12 ? list.bottom : Math.max(...marks.map(m => m.getBoundingClientRect().bottom));
+    if (bottom > floor) window.scrollBy({ top: bottom - floor, behavior: calm() ? 'instant' : 'smooth' });
+  }, [index, round.done, shown]);
+
+  /** Right answers in a row up to here. */
+  const run = useMemo(() => {
+    let n = 0;
+    for (let i = index; i >= 0 && revealed[i] && answers[i] === questions[i].correct; i--) n++;
+    return n;
   }, [answers, index, questions, revealed]);
 
-  if (done) {
-    const r = scoreExam(questions, answers);
-    const answered = answers.filter(a => a !== null).length;
-    return (
-      <ResultSheet
-        title={r.correct === r.total ? 'Gabaritou.' : r.correct >= r.total * 0.7 ? 'Mandou bem.' : 'Bora revisar.'}
-        questions={questions}
-        answers={answers}
-        total={study ? answered || r.total : r.total}
-        durationMs={duration}
-        byArea={r.byArea}
-        saved={answered > 0 && mode !== 'desafio' ? (user ? 'account' : 'local') : null}
-        outcome={outcome}
-        onRetry={send}
-        ticket={ticket}
-        actions={
-          <>
-            {onAgain && (
-              <button className='btn' onClick={onAgain}>
-                {againLabel}
-              </button>
-            )}
-            <button className='btn btn-ghost' onClick={onExit}>
-              {exitLabel}
-            </button>
-          </>
-        }
-      />
-    );
-  }
+  if (round.done) return <Result round={round} change={change} hand={hand} study={study} account={!!user} onExit={() => onExit(true)} exitLabel={exitLabel} onAgain={onAgain} againLabel={againLabel} onOutcome={onOutcome} />;
 
-  const state = revealed[index] ? (answers[index] === q.correct ? 'right' : answers[index] === null ? 'idle' : 'wrong') : pending ? 'waiting' : 'thinking';
+  const right = shown && answers[index] === q.correct;
+  const state: CharacterState = shown ? (right ? 'right' : answers[index] === null ? 'idle' : 'wrong') : hurt ? 'waiting' : 'thinking';
+  const done = index + (shown ? 1 : 0);
+  const long = isLong(q);
 
   return (
-    <div>
-      {notice && <p className='notice'>{notice}</p>}
-      <div className={s.desk}>
-        <div className={s.bar}>
-          <span>{label}</span>
-          <div className={s.progress} role='progressbar' aria-label='Progresso' aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index + 1}>
-            {questions.map((item, i) => (
-              <span key={item.id} data-on={answers[i] !== null} data-now={i === index} />
-            ))}
-          </div>
+    <div className={s.stage} style={paint(look)} data-long={long} ref={top} tabIndex={-1}>
+      <h1 className='sr-only'>{round.label}</h1>
+      <div className={s.bar}>
+        <button className={s.quit} onClick={() => onExit(false)} onPointerEnter={() => setHurt(true)} onPointerLeave={() => setHurt(false)}>
+          Sair
+        </button>
+        <div className={s.track} role='progressbar' aria-label='Progresso' aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={done} style={{ '--at': done / questions.length } as React.CSSProperties}>
+          <i />
+          <span className={s.rider}>
+            <Character id={look} state={state} size={52} look={shown ? undefined : lookAt(held ?? pointed, q.alternatives.length)} />
+          </span>
         </div>
-        <Tally n={run} broken={broken} />
-        <p className={s.hits}>
-          <Rolling value={hits} />
-          <span className='sr-only'>{hits}</span> {hits === 1 ? 'certa' : 'certas'}
-        </p>
-        <Buddy state={state} look={lookAtOption(answers[index] ?? pointed, q.alternatives.length)} />
+        <span className={s.count}>
+          {index + 1} de {questions.length}
+        </span>
       </div>
-      <div className='sheet' ref={sheetRef} tabIndex={-1} style={{ scrollMarginTop: 170 }}>
-        <div key={q.id} className={index > 0 ? s.dealt : undefined}>
-          <QuestionView question={q} index={index} total={questions.length} selected={answers[index]} reveal={revealed[index]} disabled={pending} onSelect={choose} onPoint={setPointed} />
-        </div>
-        {problem && (
-          <p className='form-error' role='alert' style={{ marginTop: 18 }}>
-            {problem} Marque de novo.
-          </p>
-        )}
-        <div className={s.nav}>
-          <div>
-            {study && index > 0 && (
-              <button className='btn btn-ghost' onClick={() => go(index - 1)}>
-                Anterior
-              </button>
-            )}
-            {study && !revealed[index] && (
-              <button className='btn btn-ghost' disabled={pending} onClick={() => void choose(null)}>
+      {round.notice && index === 0 && <p className={`note ${s.notice}`}>{round.notice}</p>}
+
+      <article key={q.id} className={s.cols} aria-labelledby={`q-${q.id}`}>
+        <Reading question={q} index={index} />
+        <div className={s.side}>
+          <Options question={q} selected={shown ? answers[index] : held} reveal={shown} disabled={busy} onSelect={choose} onPoint={setPointed} />
+          {problem && (
+            <p className={`error ${s.problem}`} role='alert'>
+              {problem} Marque de novo.
+            </p>
+          )}
+          {study && !shown && (
+            <div className={s.free}>
+              {index > 0 && (
+                <button className='btn soft small' onClick={() => go(index - 1)}>
+                  Anterior
+                </button>
+              )}
+              <button className='btn soft small' disabled={busy} onClick={() => void choose(null)}>
                 Ver resposta
               </button>
-            )}
-          </div>
-          <div>
-            {(revealed[index] || study) && (
-              <button className='btn' onClick={next}>
-                {last ? 'Ver resultado' : study && !revealed[index] ? 'Pular' : 'Próxima'}
+              <button className='btn soft small' onClick={next}>
+                {last ? 'Terminar' : 'Pular'}
               </button>
-            )}
-          </div>
+            </div>
+          )}
+          <Feedback key={q.id} question={q} open={shown} choice={answers[index]} run={run} account={!!user} onNext={next} nextLabel={last ? 'Ver resultado' : 'Próxima questão'}>
+            <Character id={look} state={state} size='100%' look={shown ? { x: -0.5, y: -0.4 } : lookAt(held ?? pointed, q.alternatives.length)} />
+          </Feedback>
         </div>
-      </div>
+      </article>
     </div>
   );
 }

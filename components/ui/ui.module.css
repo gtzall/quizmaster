@@ -1,0 +1,223 @@
+.seg {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--seg);
+}
+.thumb {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / var(--n));
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 2px 6px #0000001a;
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 380ms var(--settle);
+}
+.seg label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 19px;
+  border-radius: 20px;
+  color: var(--mut);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 150ms;
+}
+.seg label[data-on='true'] {
+  color: var(--ink);
+}
+.seg input,
+.choices input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.seg label:has(:focus-visible),
+.choices label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .seg label {
+    min-height: 44px;
+  }
+}
+
+.choices legend {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.choices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choices label {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 48px;
+  padding: 6px 18px;
+  border-radius: 24px;
+  background: var(--seg);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, transform 160ms var(--ease);
+}
+.choices label:active {
+  transform: scale(0.97);
+}
+.choices label[data-on='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.choices small {
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 400;
+}
+.choices label[data-on='true'] small {
+  color: #cfcdd8;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: hidden;
+  display: none;
+  transition: display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+.sheet[open] {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+.sheet::backdrop {
+  background: #eeeff400;
+  transition: background-color 300ms, backdrop-filter 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+.sheet[open]::backdrop {
+  background: #eeeff4b8;
+  backdrop-filter: blur(6px);
+}
+.panel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-height: calc(100dvh - 64px);
+  border-radius: 38px 38px 0 0;
+  background: var(--card);
+  box-shadow: 0 -6px 40px #1b143024;
+  transform: translateY(105%);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.7, 0.4);
+}
+.sheet[data-tall='true'] .panel {
+  height: calc(100dvh - 88px);
+}
+.sheet[open] .panel {
+  transform: translateY(var(--drag, 0px));
+  transition: transform 460ms var(--settle);
+}
+.sheet[data-dragging] .panel {
+  transition: none;
+}
+.scroll {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 34px 22px calc(26px + env(safe-area-inset-bottom));
+  border-radius: inherit;
+}
+.handle {
+  position: absolute;
+  left: 0;
+  right: 76px;
+  top: 0;
+  z-index: 2;
+  height: 32px;
+  touch-action: none;
+  cursor: grab;
+}
+.handle::before {
+  content: '';
+  position: absolute;
+  left: calc(50% + 38px);
+  top: 9px;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: #b9b8c1;
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--seg);
+  transition: transform 160ms var(--ease);
+}
+.close:active {
+  transform: scale(0.94);
+}
+@starting-style {
+  .sheet[open] .panel {
+    transform: translateY(105%);
+  }
+  .sheet[open]::backdrop {
+    background: #eeeff400;
+    backdrop-filter: blur(0);
+  }
+}
+@media (min-width: 720px) {
+  .sheet[open] {
+    align-items: center;
+  }
+  .panel {
+    width: min(560px, calc(100vw - 48px));
+    max-height: calc(100dvh - 48px);
+    border-radius: 38px;
+    opacity: 0;
+    transform: translate(calc(var(--from-x, 0px) * 0.5), calc(var(--from-y, 0px) * 0.5)) scale(0.7);
+    transition: transform 240ms cubic-bezier(0.4, 0, 0.7, 0.4), opacity 180ms;
+  }
+  .sheet[data-tall='true'] .panel {
+    height: min(760px, calc(100dvh - 48px));
+  }
+  .sheet[open] .panel {
+    opacity: 1;
+    transition: transform 460ms var(--settle), opacity 140ms;
+  }
+  .scroll {
+    padding: 40px 36px 34px;
+  }
+  @starting-style {
+    .sheet[open] .panel {
+      opacity: 0;
+      transform: translate(calc(var(--from-x, 0px) * 0.5), calc(var(--from-y, 0px) * 0.5)) scale(0.7);
+    }
+  }
+}

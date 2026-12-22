@@ -1,138 +1,131 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { BadgeStrip } from '@/components/badges/BadgeStrip';
 import { Character } from '@/components/cast';
-import { Bubble } from '@/components/quiz/Bubble';
-import { Rolling } from '@/components/quiz/Rolling';
-import { PERIOD_LABEL, PERIODS, POINTS_PER_HIT, ROBOT_QUESTIONS_PER_DAY, type Period, type Placed } from '@/lib/game/ranking';
-import type { RankingView } from '@/lib/server/players';
-import { Pencils, type PencilsHandle } from './Pencils';
+import { Segmented } from '@/components/ui/Segmented';
+import { useLook } from '@/lib/client/look';
+import { gapText, hitsOf, ranked, sayHits } from '@/lib/game/gap';
+import { PERIOD_LABEL, PERIODS, POINTS_PER_HIT, ROBOT_QUESTIONS_PER_DAY, type Period } from '@/lib/game/ranking';
+import type { OwnView, RankingView } from '@/lib/server/players';
+import { Columns, type ColumnsHandle, type Seat } from './Columns';
 import s from './ranking.module.css';
+import { seatsOf } from './seats';
 
-const hits = (points: number) => {
-  const n = Math.ceil(points / POINTS_PER_HIT);
-  return n === 1 ? 'uma questão certa' : `${n} questões certas`;
-};
-const pts = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'ponto' : 'pontos'}`;
-const WHEN: Record<Period, string> = { semana: 'esta semana', mes: 'este mês', ano: 'este ano' };
+const OPTIONS = PERIODS.map(p => ({ value: p, label: PERIOD_LABEL[p] }));
 
-/** The story of the person in the centre, as someone would tell it. */
-export function gapText(list: Placed[], i: number, period: Period): string {
-  const p = list[i];
-  const me = list.find(x => x.you);
-  if (p.you || !me) {
-    const above = list.slice(0, i).findLast(x => x.points > p.points);
-    const tied = list.filter(x => x !== p && x.points === p.points && p.points > 0);
-    const who = p.you ? 'Você' : p.nick;
-    if (!above) return p.points === 0 ? 'Ninguém pontuou ainda. Uma questão certa já põe alguém na frente.' : tied.length ? `${who} divide a ponta com ${tied[0].nick}.` : `${who} está na frente ${WHEN[period]}.`;
-    const gap = above.points - p.points;
-    // One more hit than a tie needs, because passing is what counts.
-    return `Faltam ${pts(gap)} para ${p.you ? 'você alcançar' : 'alcançar'} ${above.nick}. São ${hits(gap)}.`;
-  }
-  const gap = p.points - me.points;
-  if (gap === 0) return `${p.nick} e você estão empatados.`;
-  return gap > 0 ? `${p.nick} está ${pts(gap)} na sua frente. Dá ${hits(gap)}.` : `${p.nick} está ${pts(-gap)} atrás de você.`;
+interface Props {
+  view: RankingView;
+  title: string;
+  me: OwnView | null;
+  /** The person is in this ranking, even with nothing scored yet. */
+  inside: boolean;
+  /** What to say while they are not in it. */
+  outside: string;
+  badges?: boolean;
+  /** Beside the list. */
+  children?: ReactNode;
+  /** Something for the owner of a class to do with each row. */
+  rowAction?: { code: string; Button: ComponentType<{ code: string; nick: string }> };
 }
 
-export function RankingClient({ initial, title, children }: { initial: RankingView; title: string; children?: ReactNode }) {
+export function RankingClient({ view, title, me, inside, outside, badges = true, children, rowAction }: Props) {
   const [period, setPeriod] = useState<Period>('semana');
-  const list = initial.board[period];
-  const mine = list.findIndex(p => p.you);
-  const [nick, setNick] = useState(() => (list.find(p => p.you) ?? list[Math.min(1, list.length - 1)])?.nick);
-  const pencils = useRef<PencilsHandle>(null);
-  const centre = Math.max(0, list.findIndex(p => p.nick === nick));
-  const p = list[centre];
-  const text = useMemo(() => (p ? gapText(list, centre, period) : ''), [centre, list, p, period]);
+  const own = useLook();
+  const board = view.board[period];
+  const list = useMemo(() => ranked(board), [board]);
+  const mine = list.find(p => p.you);
 
-  // Places nobody took yet are drawn empty, never filled with made-up people.
-  const vacant = [...(mine < 0 ? [{ name: 'Você', note: 'lugar vago', href: '#entrar' }] : []), ...['Um amigo', 'Outro amigo', 'Mais alguém'].slice(0, mine < 0 ? 2 : 3).map(name => ({ name, note: 'lugar vago', href: '/turma' }))];
+  const seats = useMemo(() => {
+    const out: Seat[] = seatsOf(board);
+    // Your place, waiting, at the foot of the stairs. Never a number you did not earn.
+    if (!mine) out.unshift({ key: 'voce-vago', name: 'Você', look: me?.nick ? me.look : own, position: null, hits: 0, you: true, note: inside ? 'acerte uma' : 'fora ainda' });
+    return out;
+  }, [board, inside, me, mine, own]);
 
-  const change = (to: Period) => {
-    setPeriod(to);
-    // Follow the same person to their new seat. A very long list may have left them out.
-    const i = Math.max(0, initial.board[to].findIndex(x => x.nick === nick));
-    requestAnimationFrame(() => pencils.current?.goTo(i));
-  };
+  const [who, setWho] = useState(() => (mine ? mine.nick : 'voce-vago'));
+  const found = seats.findIndex(x => x.key === who || (x.you && who === 'voce-vago'));
+  const youAt = seats.findIndex(x => x.you);
+  const centre = found < 0 ? youAt : found;
+  const columns = useRef<ColumnsHandle>(null);
+  const seat = seats[centre];
+  const leader = seats[seats.length - 1];
+  const at = list.findIndex(p => (p.robot ? `robo ${p.nick}` : p.nick) === seat.key);
+  const line = at < 0 ? (inside ? `Um acerto ${period === 'semana' ? 'nesta semana' : period === 'mes' ? 'neste mês' : 'neste ano'} e você entra` : outside) : gapText(list, at);
 
   return (
-    <>
-      <section className={s.stage} aria-label={title}>
-        <p className={s.giant} aria-hidden='true' key={period}>
-          {PERIOD_LABEL[period]}
-        </p>
-        <fieldset className={s.periods}>
-          <legend className='sr-only'>Período</legend>
-          {PERIODS.map((o, i) => (
-            <label key={o} className='chip'>
-              <input type='radio' name='period' checked={period === o} onChange={() => change(o)} />
-              <Bubble letter={'ABC'[i]} on={period === o} />
-              <span className='chip-text'>{PERIOD_LABEL[o]}</span>
-            </label>
-          ))}
-        </fieldset>
-        <Pencils ref={pencils} list={list} centre={centre} onCentre={useCallback((i: number) => setNick(list[i].nick), [list])} vacant={vacant} />
-        <div className={s.desk}>
-          <div className={s.story}>
-            <p className={s.place} aria-hidden='true'>
-              <Rolling value={p?.position ?? 0} />º
-            </p>
-            <p className={s.gap} role='status'>
-              <strong>{p?.nick}</strong>
-              {p?.robot && <span className={s.robot}>robô</span>}
-              <span className='sr-only'>, {p?.position}º lugar. </span>
-              <span className={s.sentence}>{text}</span>
-            </p>
-            {mine >= 0 && mine !== centre ? (
-              <button className='btn btn-small' onClick={() => pencils.current?.goTo(mine)}>
-                Voltar para mim
-              </button>
-            ) : (
-              <Link className='btn btn-small' href='/treino'>
-                {mine < 0 ? 'Fazer um treino' : 'Ganhar pontos'}
-              </Link>
-            )}
+    <div className={s.page}>
+      <div className={s.first}>
+        <header className={s.top}>
+          <h1>{title}</h1>
+          <p role='status'>{line}</p>
+          <Segmented name='periodo' legend='Período' options={OPTIONS} value={period} onChange={setPeriod} />
+        </header>
+
+        {leader && seats.length - 1 - centre > 1 && (
+          <button className={s.leader} data-near={seats.length - 1 - centre < 4} onClick={() => columns.current?.goTo(seats.length - 1)}>
+            <Character id={leader.look} size={46} />
+            <span>
+              1º {leader.name}
+              <small>{leader.hits.toLocaleString('pt-BR')}</small>
+            </span>
+          </button>
+        )}
+        {centre !== youAt && seats.length - 1 - centre <= 1 && (
+          <button className={s.leader} data-near={Math.abs(youAt - centre) < 4} onClick={() => columns.current?.goTo(youAt)}>
+            <Character id={seats[youAt].look} size={46} />
+            <span>Voltar para você</span>
+          </button>
+        )}
+
+        <Columns ref={columns} className={s.stage} seats={seats} centre={centre} onCentre={i => setWho(seats[i].key)} label='Colunas do ranking. Use as setas para andar pelas posições; a lista completa vem depois.' />
+
+        {badges && (
+          <div className={s.badges}>
+            <BadgeStrip me={me} />
           </div>
-        </div>
-      </section>
+        )}
+      </div>
 
       <div className={`wrap ${s.below}`}>
-        <section aria-labelledby='lista'>
-          <h2 id='lista' className={s.h2}>
-            {PERIOD_LABEL[period]}, do primeiro ao último
-          </h2>
-          <ol className={s.list}>
-            {list.map(x => (
-              <li key={x.nick} data-you={x.you} value={x.position}>
-                <span className={s.num}>{x.position}º</span>
-                <Character id={x.look} size={40} />
-                <span>
-                  {x.nick}
-                  {x.robot && <span className={s.robot}>robô</span>}
-                  {x.you && <span className={s.robot}>você</span>}
-                </span>
-                <strong>{pts(x.points)}</strong>
-              </li>
-            ))}
-          </ol>
+        <section className='card' aria-labelledby='lista'>
+          <h2 id='lista'>Do primeiro ao último</h2>
+          {list.length === 0 ? (
+            <p className='muted'>Ninguém acertou nada ainda {period === 'semana' ? 'nesta semana' : 'neste período'}.</p>
+          ) : (
+            <ol className={s.list}>
+              {list.map(p => (
+                <li key={(p.robot ? 'robo ' : '') + p.nick} value={p.position} data-you={p.you}>
+                  <b>{p.position}º</b>
+                  <Character id={p.look} size={44} />
+                  <span>
+                    {p.nick} {p.robot && <span className='tag'>robô</span>} {p.you && <span className='tag'>você</span>}
+                  </span>
+                  <strong>{sayHits(hitsOf(p.points))}</strong>
+                  {rowAction && !p.robot && !p.you && <rowAction.Button code={rowAction.code} nick={p.nick} />}
+                </li>
+              ))}
+            </ol>
+          )}
           <p className={s.rule}>
-            Cada questão certa vale {POINTS_PER_HIT} pontos, uma vez por semana. O servidor confere cada resposta. A semana vira na segunda, no horário de
-            Brasília.
+            Cada questão conta uma vez por semana, e o servidor confere cada resposta. A semana vira na segunda, no horário de Brasília.
           </p>
         </section>
-        <aside className={s.aside} id='entrar'>
-          {initial.robots && (
-            <div className={s.few}>
-              <h2 className={s.h2}>{initial.people === 0 ? 'Ainda não tem ninguém aqui.' : initial.people === 1 ? 'Só tem uma pessoa aqui.' : `Por enquanto são ${initial.people} pessoas.`}</h2>
-              <p>
-                Rabisco, Grafite e Nanquim são robôs do site e fazem companhia enquanto a turma não chega. Cada um responde {ROBOT_QUESTIONS_PER_DAY}{' '}
-                questões por dia, com a mesma pontaria do <Link href='/duelo'>duelo</Link>.
-              </p>
-            </div>
-          )}
+        <aside className={s.aside}>
           {children}
+          {view.robots && (
+            <section className={`card ${s.few}`}>
+              <h2>{view.people === 0 ? 'Ainda não tem ninguém aqui.' : view.people === 1 ? 'Por enquanto é uma pessoa só.' : `Por enquanto são ${view.people} pessoas.`}</h2>
+              <p className='muted'>
+                Tilt, Chip e Titã são robôs do site e fazem companhia até a turma chegar. Cada um responde {ROBOT_QUESTIONS_PER_DAY} questões por dia, com a mesma pontaria do{' '}
+                <Link href='/duelo'>duelo</Link>.
+              </p>
+            </section>
+          )}
         </aside>
       </div>
-    </>
+      <p className='sr-only'>Cada acerto vale {POINTS_PER_HIT} pontos.</p>
+    </div>
   );
 }

@@ -1,0 +1,138 @@
+.vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 16px 0;
+}
+.side {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  min-height: 332px;
+  padding-bottom: 46px;
+}
+.side::before {
+  content: '';
+  position: absolute;
+  inset: 110px 0 0;
+  border-radius: 34px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.who {
+  position: relative;
+  width: min(190px, 112%);
+  margin-bottom: -4px;
+  line-height: 0;
+}
+.name {
+  position: relative;
+  max-width: 94%;
+  overflow: hidden;
+  padding: 5px 13px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px #0000001f;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name small {
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+}
+.name[data-you='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.side b {
+  position: relative;
+  min-height: 1em;
+  margin-top: 14px;
+  color: color-mix(in oklab, var(--c), #17131c 48%);
+  font: 800 76px/1 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.vs[data-small='true'] {
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.vs[data-small='true'] .side {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 86px;
+  padding: 0 14px 0 6px;
+}
+.vs[data-small='true'] .side:last-child {
+  flex-direction: row-reverse;
+  padding: 0 6px 0 14px;
+}
+.vs[data-small='true'] .side::before {
+  inset: 18px 0 0;
+  border-radius: 24px;
+}
+.vs[data-small='true'] .who {
+  flex: none;
+  width: 76px;
+  margin: 0;
+}
+.vs[data-small='true'] b {
+  align-self: center;
+  margin: 18px 0 0;
+  font-size: 36px;
+}
+.vs[data-small='true'] .name {
+  position: absolute;
+  left: 78px;
+  top: 6px;
+  max-width: calc(100% - 82px);
+  padding: 2px 10px 3px;
+  font-size: 14px;
+}
+.vs[data-small='true'] .side:last-child .name {
+  left: auto;
+  right: 78px;
+}
+
+@media (min-width: 900px) {
+  .vs {
+    margin: 0;
+  }
+  .side {
+    min-height: 520px;
+    padding-bottom: 56px;
+  }
+  .side::before {
+    inset: 180px 0 0;
+  }
+  .who {
+    width: min(270px, 116%);
+  }
+  .side b {
+    font-size: 104px;
+  }
+  .name {
+    font-size: 17px;
+  }
+  .vs[data-small='true'] .side {
+    min-height: 104px;
+  }
+  .vs[data-small='true'] .who {
+    width: 94px;
+  }
+  .vs[data-small='true'] .name {
+    left: 98px;
+    font-size: 15px;
+  }
+  .vs[data-small='true'] .side:last-child .name {
+    right: 98px;
+  }
+  .vs[data-small='true'] b {
+    font-size: 44px;
+  }
+}

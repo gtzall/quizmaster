@@ -1,25 +1,42 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { BadgeStrip } from '@/components/badges/BadgeStrip';
+import { CAST, Character, type BadgeId, type CastId } from '@/components/cast';
+import { CastPicker, ProfileForm } from '@/components/ranking/ProfileForm';
+import { Lost } from '@/components/site/Lost';
+import { Sheet } from '@/components/ui/Sheet';
 import { readLocalHistory, useAccount } from '@/lib/client/account';
-import { computeStats, type Stats } from '@/lib/game/stats';
+import { api } from '@/lib/client/api';
+import { paint } from '@/lib/client/cast';
+import { setLook, useLook } from '@/lib/client/look';
+import { useMe } from '@/lib/client/useMe';
 import { formatClock, percent } from '@/lib/game/scoring';
+import { computeStats, type Stats } from '@/lib/game/stats';
 import { AREA_LABEL, type Area } from '@/lib/questions/types';
-import type { Attempt, Mode } from '@/lib/validation';
+import type { Attempt } from '@/lib/validation';
 import s from './account.module.css';
 
-const MODE_LABEL: Record<Mode, string> = { prova: 'Prova', treino: 'Treino', estudo: 'Estudo', duelo: 'Duelo', quiz: 'Quiz' };
-
 type Data = { status: 'loading' } | { status: 'error' } | { status: 'ready'; attempts: Attempt[]; stats: Stats };
+const SHOWN = 8;
 
 export function AccountClient() {
   const { user, ready, signOut } = useAccount();
   const router = useRouter();
-  const imported = useSearchParams().get('importados');
+  const look = useLook();
+  const { me, reload } = useMe();
   const [data, setData] = useState<Data>({ status: 'loading' });
+  const [editing, setEditing] = useState(false);
+  const [worn, setWorn] = useState<BadgeId | null | undefined>(undefined);
+  const [all, setAll] = useState(false);
+  const [imported, setImported] = useState(0);
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after mount
+    setImported(Number(new URLSearchParams(window.location.search).get('importados')) || 0);
+  }, []);
   useEffect(() => {
     if (!ready) return;
     if (!user) {
@@ -28,135 +45,190 @@ export function AccountClient() {
       setData({ status: 'ready', attempts, stats: computeStats(attempts) });
       return;
     }
-    fetch('/api/progress')
-      .then(r => (r.ok ? (r.json() as Promise<{ attempts: Attempt[]; stats: Stats }>) : Promise.reject(new Error())))
-      .then(d => setData({ status: 'ready', ...d }))
-      .catch(() => setData({ status: 'error' }));
+    api<{ attempts: Attempt[]; stats: Stats }>('/api/progress').then(
+      d => setData({ status: 'ready', ...d }),
+      () => setData({ status: 'error' })
+    );
   }, [ready, user]);
 
-  if (data.status === 'loading') {
+  if (data.status === 'loading')
     return (
-      <div aria-busy='true' aria-label='Carregando histórico'>
-        <div className='skel' style={{ height: 90, marginBottom: 30 }} />
-        <div className='skel' style={{ height: 260 }} />
+      <div className='wrap page' aria-busy='true' aria-label='Abrindo o seu histórico'>
+        <div className='skel' style={{ height: 330, borderRadius: 38, marginBottom: 20 }} />
+        <div className='skel' style={{ height: 240, borderRadius: 32 }} />
       </div>
     );
-  }
-  if (data.status === 'error') {
+  if (data.status === 'error')
     return (
-      <div className='sheet' role='alert'>
-        <p>Não conseguimos carregar seu histórico agora.</p>
-        <button className='btn' onClick={() => window.location.reload()}>
-          Tentar de novo
-        </button>
-      </div>
+      <Lost
+        alert
+        who='tilt'
+        state='wrong'
+        title='Seu histórico não abriu.'
+        actions={
+          <button className='btn' onClick={() => window.location.reload()}>
+            Tentar de novo
+          </button>
+        }
+      >
+        Ele está guardado na sua conta. Confira a internet.
+      </Lost>
     );
-  }
 
   const { attempts, stats } = data;
-  const areas = Object.entries(stats.byArea).filter(([a]) => a in AREA_LABEL) as [Area, { correct: number; total: number }][];
+  const view = me?.view ?? null;
+  const areas = (Object.entries(stats.byArea).filter(([a]) => a in AREA_LABEL) as [Area, { correct: number; total: number }][]).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total);
+  const name = view?.nick ?? (user ? user.name.split(' ')[0] : CAST.find(c => c.id === look)!.name);
 
   return (
-    <>
-      {imported && <p className='notice'>Trouxemos {imported} resultado(s) que estavam neste navegador para a sua conta.</p>}
-      {!user && (
-        <div className='notice'>
-          Você está sem conta: este histórico fica só neste navegador. <Link href='/cadastro'>Crie uma conta</Link> ou{' '}
-          <Link href='/entrar'>entre</Link> para guardar.
-        </div>
-      )}
+    <div className='wrap page'>
+      {imported > 0 && <p className={`note ${s.note}`}>{imported === 1 ? 'Um resultado que estava' : `${imported} resultados que estavam`} neste navegador já estão na sua conta.</p>}
 
-      {attempts.length === 0 ? (
-        <div className='sheet'>
-          <h2 className={s.h2}>Nenhuma prova corrigida ainda.</h2>
-          <p>Faça um treino de dez questões e a nota aparece aqui.</p>
-          <Link className='btn' href='/treino'>
-            Começar um treino
-          </Link>
+      <section className={s.me} style={paint(look)}>
+        <div className={s.who}>
+          <Character id={look} size='100%' follow worn={worn === undefined ? view?.worn : worn} />
         </div>
-      ) : (
-        <div className={`sheet ${s.cols}`}>
-          <section aria-labelledby='por-area'>
-            <h2 id='por-area' className={s.h2}>
-              Notas
-            </h2>
-            <table className={s.report}>
-              <thead>
-                <tr>
-                  <th scope='col'>Área</th>
-                  <th scope='col'>Certas</th>
-                  <th scope='col'>Acerto</th>
-                </tr>
-              </thead>
-              <tbody>
-                {areas.map(([area, v]) => (
-                  <tr key={area}>
-                    <th scope='row'>{AREA_LABEL[area]}</th>
-                    <td>
-                      {v.correct} de {v.total}
-                    </td>
-                    <td className={s.grade}>{percent(v.correct, v.total)}%</td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th scope='row'>Tudo, em {stats.attempts === 1 ? 'uma sessão' : `${stats.attempts} sessões`}</th>
-                  <td>
-                    {stats.correct} de {stats.questions}
-                  </td>
-                  <td className={s.grade}>{percent(stats.correct, stats.questions)}%</td>
-                </tr>
-              </tfoot>
-            </table>
-            {stats.duels.win + stats.duels.loss + stats.duels.draw > 0 && (
-              <p style={{ marginTop: 22 }}>
-                Duelos: {stats.duels.win} {stats.duels.win === 1 ? 'vitória' : 'vitórias'}, {stats.duels.loss} {stats.duels.loss === 1 ? 'derrota' : 'derrotas'}
-                {stats.duels.draw > 0 && ` e ${stats.duels.draw} ${stats.duels.draw === 1 ? 'empate' : 'empates'}`}.
-              </p>
+        <div className={s.say}>
+          <h1>{name}</h1>
+          <p>{user ? (view?.open ? 'Aparece no ranking público' : 'Fora do ranking público') : 'Sem conta, tudo fica só neste navegador'}</p>
+          <div className={s.numbers}>
+            <span>
+              <b>{stats.correct.toLocaleString('pt-BR')}</b>
+              {stats.correct === 1 ? 'acerto' : 'acertos'}
+            </span>
+            <span>
+              <b>{percent(stats.correct, stats.questions)}%</b>de {stats.questions.toLocaleString('pt-BR')}
+            </span>
+            <span>
+              <b>{me?.streak ?? 0}</b>
+              {me?.streak === 1 ? 'dia seguido' : 'dias seguidos'}
+            </span>
+          </div>
+          <div className='row'>
+            {!user && (
+              <Link className='btn' href='/cadastro'>
+                Criar conta
+              </Link>
             )}
-          </section>
-          <section aria-labelledby='historico'>
-            <h2 id='historico' className={s.h2}>
-              Últimas sessões
-            </h2>
-            <ul className={s.history}>
-              {attempts.slice(0, 30).map(a => (
-                <li key={a.id}>
-                  <span>
-                    {MODE_LABEL[a.mode]}: {a.label}
-                  </span>
+            <button className={`btn ${user ? '' : s.clear}`} onClick={() => setEditing(true)}>
+              {user ? 'Mudar perfil' : 'Trocar personagem'}
+            </button>
+            {!user && (
+              <Link className={`btn ${s.clear}`} href='/entrar'>
+                Entrar
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className={s.grid}>
+        <div className={s.badges}>
+          <BadgeStrip key={view ? Object.keys(view.badges).length : 'v'} me={view} onWorn={setWorn} />
+        </div>
+
+        <section className='card' aria-labelledby='areas'>
+          <h2 id='areas'>Por área</h2>
+          {areas.length === 0 ? (
+            <>
+              <p className='muted'>Faça dez questões e o seu acerto em cada área aparece aqui.</p>
+              <Link className='btn' href='/treino?ja=1' style={{ marginTop: 18 }}>
+                Começar
+              </Link>
+            </>
+          ) : (
+            <ul className={s.areas}>
+              {areas.map(([a, v]) => (
+                <li key={a}>
+                  <span>{AREA_LABEL[a]}</span>
                   <strong>
-                    {a.correct}/{a.total}
+                    {v.correct} de {v.total}
                   </strong>
-                  <small>
-                    {new Date(a.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}, {formatClock(a.durationMs / 1000)}
-                    {a.outcome && `, ${a.outcome === 'win' ? 'vitória' : a.outcome === 'loss' ? 'derrota' : 'empate'}`}
-                  </small>
+                  <i style={{ '--v': v.correct / v.total } as React.CSSProperties} aria-hidden='true' />
                 </li>
               ))}
             </ul>
-          </section>
-        </div>
-      )}
+          )}
+        </section>
 
-      {user && (
-        <div className={s.actions}>
-          <Link className='btn' href='/meus-quizzes'>
-            Meus quizzes
-          </Link>
-          <button
-            className='btn btn-ghost'
-            onClick={async () => {
-              await signOut();
-              router.push('/');
+        <section className={`card ${s.wide}`} aria-labelledby='ultimas'>
+          <h2 id='ultimas'>Últimas rodadas</h2>
+          {attempts.length === 0 ? (
+            <p className='muted'>Nenhuma ainda.</p>
+          ) : (
+            <>
+              <ul className={s.history}>
+                {attempts.slice(0, all ? 60 : SHOWN).map(a => (
+                  <li key={a.id}>
+                    <span>
+                      {a.label}
+                      <small>
+                        {new Date(a.at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}, {formatClock(a.durationMs / 1000)}
+                        {a.outcome && `, ${a.outcome === 'win' ? 'você venceu' : a.outcome === 'loss' ? 'o robô venceu' : 'empate'}`}
+                      </small>
+                    </span>
+                    <strong>
+                      {a.correct}
+                      <small> de {a.total}</small>
+                    </strong>
+                  </li>
+                ))}
+              </ul>
+              {!all && attempts.length > SHOWN && (
+                <button className='btn soft small' onClick={() => setAll(true)}>
+                  Ver mais
+                </button>
+              )}
+            </>
+          )}
+        </section>
+
+        {user && (
+          <section className={`card ${s.wide}`} aria-labelledby='mais'>
+            <h2 id='mais'>Sua conta</h2>
+            <p className='muted'>{user.email}</p>
+            <div className='row' style={{ marginTop: 16 }}>
+              <Link className='btn soft' href='/turmas'>
+                Turmas
+              </Link>
+              <Link className='btn soft' href='/meus-quizzes'>
+                Meus quizzes
+              </Link>
+              <button
+                className='btn soft'
+                onClick={async () => {
+                  await signOut();
+                  router.push('/');
+                  router.refresh();
+                }}
+              >
+                Sair da conta
+              </button>
+            </div>
+          </section>
+        )}
+      </div>
+
+      <Sheet open={editing} onClose={() => setEditing(false)} label='Seu perfil'>
+        <h2 style={{ fontSize: 28, marginBottom: 18 }}>{user ? 'Seu perfil' : 'Quem é você na turma?'}</h2>
+        {view ? (
+          <ProfileForm
+            me={view}
+            onSaved={() => {
+              setEditing(false);
+              reload();
               router.refresh();
             }}
-          >
-            Sair da conta
-          </button>
-        </div>
-      )}
-    </>
+          />
+        ) : (
+          <>
+            <CastPicker legend='Escolha um personagem' value={look} onChange={(id: CastId) => setLook(id)} />
+            <button className='btn wide' onClick={() => setEditing(false)}>
+              Pronto
+            </button>
+          </>
+        )}
+      </Sheet>
+    </div>
   );
 }

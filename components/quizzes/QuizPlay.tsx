@@ -1,26 +1,25 @@
 'use client';
 
-import { useState } from 'react';
-import { BookletSession } from '@/components/booklet/BookletSession';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
+import { Host, Setup } from '@/components/quiz/Setup';
+import { useSession } from '@/lib/client/useSession';
 import type { Question } from '@/lib/questions/types';
 
-/** A user quiz, opened like any other booklet. The questions are already here. */
-export function QuizPlay({ questions, title, subject, children }: { questions: Question[]; title: string; subject: string; children?: React.ReactNode }) {
-  const [run, setRun] = useState(0);
-  const start = () => setRun(r => r + 1);
+/** A quiz someone made. The questions are already here, so it opens at once. */
+export function QuizPlay({ id, questions, title, lead, subject, children }: { id: string; questions: Question[]; title: string; lead: string; subject: string; children?: React.ReactNode }) {
+  const { session, waiting, play, retry, leave } = useSession(`quiz-${id}`);
+  const start = () =>
+    play({ slot: `quiz-${id}`, mode: 'quiz', label: title, at: Date.now(), notice: null, ticket: null, questions, answers: questions.map(() => null), revealed: questions.map(() => false), receipts: [], index: 0, done: false });
   return (
-    <BookletSession
-      info={{ title: 'Quiz', lines: [subject, `${questions.length} questões`, 'Correção na hora'] }}
-      action='Abrir o quiz'
-      onStart={start}
-      run={run}
-      ready
-      onRetry={start}
-      onBack={() => setRun(0)}
-      setup={children ?? <p style={{ maxWidth: '56ch', fontSize: 19 }}>Você marca uma alternativa e a correção sai na hora. No fim, a nota.</p>}
+    <Host
+      {...{ session, retry, leave }}
+      setup={
+        <Setup title={title} lead={lead} who='estilosa' chosen={subject} facts={[`${questions.length} questões`, 'correção na hora']} action='Começar' onStart={start} waiting={waiting} onResume={play}>
+          {children}
+        </Setup>
+      }
     >
-      {() => <PracticeRunner key={run} questions={questions} mode='quiz' label={title} againLabel='Fazer de novo' onExit={() => setRun(0)} onAgain={start} />}
-    </BookletSession>
+      {(round, run) => <PracticeRunner key={run} initial={round} onExit={leave} exitLabel='Voltar ao quiz' onAgain={start} againLabel='Fazer de novo' />}
+    </Host>
   );
 }

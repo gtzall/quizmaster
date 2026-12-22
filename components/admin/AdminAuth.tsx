@@ -29,14 +29,14 @@ export function AdminAuth({ mode, code = false }: { mode: 'setup' | 'login'; cod
   }
 
   return (
-    <form className='sheet' style={{ maxWidth: 520 }} onSubmit={submit}>
+    <form className='card' onSubmit={submit}>
       {mode === 'setup' && (
-        <p>
+        <p style={{ marginBottom: 18 }}>
           Ainda não existe administrador. Crie o único acesso de moderação agora; depois disso esta tela some para sempre.
         </p>
       )}
       {error && (
-        <p className='form-error' role='alert'>
+        <p className='error' style={{ marginBottom: 16 }} role='alert'>
           {error}
         </p>
       )}
@@ -65,7 +65,7 @@ export function AdminAuth({ mode, code = false }: { mode: 'setup' | 'login'; cod
           <span className='hint'>É o valor da variável ADMIN_SETUP_CODE no servidor.</span>
         </div>
       )}
-      <button className='btn' disabled={busy}>
+      <button className='btn wide' disabled={busy}>
         {mode === 'setup' ? 'Criar administrador' : 'Entrar como administrador'}
       </button>
     </form>

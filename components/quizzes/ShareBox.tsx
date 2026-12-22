@@ -5,13 +5,13 @@ import { useState } from 'react';
 export function ShareBox({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className='field' style={{ maxWidth: 620 }}>
+    <div className='field' style={{ marginBottom: 0 }}>
       <label htmlFor='share'>Link do quiz</label>
       <div style={{ display: 'flex', gap: 8 }}>
         <input id='share' className='input' readOnly value={url} onFocus={e => e.currentTarget.select()} />
         <button
           type='button'
-          className='btn btn-small'
+          className='btn'
           onClick={() =>
             navigator.clipboard
               .writeText(url)

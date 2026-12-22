@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { DeleteQuiz } from '@/components/quizzes/DeleteQuiz';
 import { QuizPlay } from '@/components/quizzes/QuizPlay';
 import { ShareBox } from '@/components/quizzes/ShareBox';
-import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { currentUser, isAdmin } from '@/lib/server/auth';
 import { canView, getQuiz, quizToQuestions } from '@/lib/server/quizzes';
 import { SITE_URL } from '@/lib/site';
@@ -35,20 +34,10 @@ export default async function QuizPage({ params }: Props) {
   if (!data) notFound();
   const { quiz, owner } = data;
   return (
-    <Booklet>
-      <BookletHead
-        long
-        title={quiz.title}
-        fields={[
-          { label: 'Matéria', value: quiz.subject },
-          { label: 'Questões', value: quiz.questions.length },
-          { label: 'Autor', value: quiz.ownerName },
-          ...(quiz.description ? [{ label: 'Sobre', value: quiz.description, full: true }] : []),
-        ]}
-      />
-      <QuizPlay questions={quizToQuestions(quiz)} title={quiz.title} subject={quiz.subject}>
+    <QuizPlay id={quiz.id} questions={quizToQuestions(quiz)} title={quiz.title} lead={`${quiz.description ? `${quiz.description.replace(/[.!?]?$/, '.')} ` : ''}Feito por ${quiz.ownerName}.`} subject={quiz.subject}>
       {owner ? (
-        <div className='sheet'>
+        <div className='card stack'>
+          <h2>Este quiz é seu</h2>
           {quiz.visibility === 'private' ? (
             <p>Este quiz está privado: só você consegue abrir. Para compartilhar, edite e escolha &quot;Quem tiver o link&quot;.</p>
           ) : (
@@ -56,20 +45,19 @@ export default async function QuizPage({ params }: Props) {
           )}
           {quiz.status === 'pending' && <p className='muted'>Aguardando moderação para entrar na lista pública.</p>}
           {(quiz.blocked || quiz.status === 'rejected') && (
-            <p className='form-error'>
+            <p className='error'>
               A moderação não aprovou este quiz, então só você consegue abrir. Edite, deixe como &quot;Lista pública&quot; e salve para pedir outra
               revisão.
             </p>
           )}
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Link className='btn btn-small' href={`/quizzes/${quiz.id}/editar`}>
+          <div className='row'>
+            <Link className='btn soft small' href={`/quizzes/${quiz.id}/editar`}>
               Editar
             </Link>
             <DeleteQuiz id={quiz.id} title={quiz.title} />
           </div>
         </div>
       ) : undefined}
-      </QuizPlay>
-    </Booklet>
+    </QuizPlay>
   );
 }

@@ -1,14 +1,8 @@
-import { Booklet, BookletHead } from '@/components/site/Booklet';
 import { pageMeta } from '@/lib/site';
 import { TreinoClient } from './TreinoClient';
 
-export const metadata = pageMeta('Treino rápido', 'Dez questões do ENEM com correção na hora. Escolha a área e treine em poucos minutos.', '/treino');
+export const metadata = pageMeta('Treino rápido', 'Dez questões do ENEM com correção na hora. Escolha a área ou o assunto e treine em poucos minutos.', '/treino');
 
 export default function TreinoPage() {
-  return (
-    <Booklet>
-      <BookletHead letter='B' title='Treino' fields={[{ label: 'Instrução', value: 'Bom para os quinze minutos antes da aula. Marque e veja se acertou.', full: true }]} />
-      <TreinoClient />
-    </Booklet>
-  );
+  return <TreinoClient />;
 }

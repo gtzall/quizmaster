@@ -1,0 +1,108 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 20px 0;
+}
+.steps {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+.steps i {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: #e1e2e9;
+  transition: background-color 300ms;
+}
+.steps i[data-on='true'] {
+  background: var(--c);
+}
+.bar a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--mut);
+  font-weight: 600;
+  text-decoration: none;
+}
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.who {
+  width: min(250px, 34vh);
+  margin: 12px auto -16px;
+  line-height: 0;
+}
+.paper {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 30px 22px calc(24px + env(safe-area-inset-bottom));
+  border-radius: 38px 38px 0 0;
+  background: var(--card);
+  box-shadow: var(--lift);
+}
+.paper h1 {
+  font-size: clamp(30px, 7vw, 42px);
+  text-align: center;
+}
+.pick legend {
+  width: 100%;
+  color: var(--mut);
+  text-align: center;
+}
+.pick fieldset {
+  margin-bottom: 0;
+}
+.first {
+  display: grid;
+  gap: 10px;
+}
+.first a {
+  display: block;
+  padding: 17px 22px;
+  border-radius: 26px;
+  background: var(--ground);
+  font: 800 22px/1.2 var(--display);
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  transition: background-color 150ms, transform 160ms var(--ease);
+}
+.first a:active {
+  transform: scale(0.98);
+}
+.first small {
+  display: block;
+  margin-top: 2px;
+  color: var(--mut);
+  font: 400 16px/1.3 var(--text);
+  letter-spacing: 0;
+}
+@media (hover: hover) {
+  .first a:hover {
+    background: var(--seg);
+  }
+}
+@media (min-width: 720px) {
+  .stage {
+    justify-content: center;
+    padding-bottom: 32px;
+  }
+  .paper {
+    padding: 36px 34px 32px;
+    border-radius: 38px;
+  }
+}

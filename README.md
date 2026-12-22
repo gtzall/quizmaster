@@ -20,7 +20,7 @@ Existe um único administrador. Na primeira visita a `/admin` aparece "Criar adm
 
 - **Pontos:** 10 por questão certa. A rodada sai do servidor sem gabarito, junto de um bilhete cifrado; cada resposta é conferida em `/api/rodadas/conferir` e a rodada fecha em `/api/rodadas/entregar`. O navegador nunca envia pontuação. Vale a primeira resposta de cada questão, cada questão pontua uma vez por semana, até 200 por dia, e ninguém pontua mais rápido que uma questão a cada 3 segundos. O gabarito do ENEM é público, então nada disso impede alguém de consultar a prova em outra aba.
 - **Ranking:** semana (de segunda a domingo), mês e ano no fuso de São Paulo. Cada pessoa tem um registro só, com os pontos por dia; o ranking é calculado a partir deles e guardado por até 5 minutos. A gravação confere o ETag do Blob e refaz a conta se outra requisição gravou antes.
-- **Robôs:** com menos de 8 pessoas, os três robôs do duelo completam o ranking, marcados como robôs. Fazem 10 questões por dia com a pontaria que têm no duelo.
+- **Robôs:** com menos de 8 pessoas, os três robôs do duelo (Tilt, Chip e Titã) completam o ranking, marcados como robôs. Fazem 10 questões por dia com a pontaria que têm no duelo.
 - **Turmas:** código de 10 caracteres sorteado, até 45 pessoas. O nome sai de uma lista pronta.
 - **Desafios:** o link repete as mesmas questões por 60 dias e não vale pontos.
 - **Texto entre usuários:** só o apelido, que passa por filtro. O resto é escolhido de listas.
@@ -28,6 +28,6 @@ Existe um único administrador. Na primeira visita a `/admin` aparece "Criar adm
 ## Estrutura
 
 - `lib/questions`: tipos, normalizadores (ENEM, Open Trivia DB) e o banco local de reserva
-- `lib/game`: pontuação, tempo da prova, robô do duelo, estatísticas e as regras do ranking, dos apelidos e das figurinhas
+- `lib/game`: pontuação, tempo da prova, robô do duelo, estatísticas e as regras do ranking, dos apelidos e das conquistas
 - `lib/server`: store (Blob ou `.data/`), criptografia, autenticação, quizzes, progresso, rodadas, ranking, turmas e desafios
 - `app/api`: rotas que validam tudo no servidor

@@ -1,0 +1,24 @@
+.doc {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 38px;
+  background: var(--card);
+  box-shadow: var(--shade);
+  overflow-wrap: anywhere;
+}
+.doc h2 {
+  margin: 34px 0 10px;
+  font-size: 25px;
+}
+.doc h2:first-child {
+  margin-top: 0;
+}
+.doc ul {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.doc li::marker {
+  color: #b9b8c4;
+}

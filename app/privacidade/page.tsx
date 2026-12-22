@@ -1,25 +1,24 @@
-import { Booklet, BookletHead } from '@/components/site/Booklet';
+import { Page } from '@/components/site/Page';
 import { pageMeta } from '@/lib/site';
-import s from '../legal.module.css';
+import s from '@/components/site/legal.module.css';
 
 export const metadata = pageMeta('Privacidade', 'Quais dados o QuizMaster guarda, por quê e como apagar.', '/privacidade');
 
 export default function PrivacidadePage() {
   return (
-    <Booklet>
-      <BookletHead long title='Privacidade' fields={[{ label: 'Versão', value: 'dezembro de 2026', full: true }]} />
-      <article className={`sheet ${s.doc}`}>
+    <Page narrow title='Privacidade' lead='O que guardamos, quem vê e como apagar. Versão de dezembro de 2026.'>
+      <article className={s.doc}>
         <h2>O que guardamos</h2>
         <ul>
           <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), seus resultados e os quizzes que você criar.</li>
-          <li>Sem conta: os resultados ficam só no armazenamento local do seu navegador. Nada vai para o servidor.</li>
-          <li>Na competição, se você entrar: apelido, personagem, figurinhas, pontos por dia e em quais turmas está.</li>
+          <li>Sem conta: os resultados ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
+          <li>Na competição, se você entrar: apelido, personagem, conquistas, questões na sua revisão, pontos por dia e em quais turmas está.</li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
         </ul>
         <h2>O que os outros veem no ranking</h2>
         <p>
-          Você só aparece no ranking público se ligar essa opção na sua conta. Aí qualquer visitante vê o seu <strong>apelido</strong>, o personagem, a
-          figurinha que ele usa, a posição e os pontos da semana, do mês e do ano. Nome, e-mail, escola, histórico e respostas não aparecem. Desligou,
+          Você só aparece no ranking público se entrar nele com um apelido. Aí qualquer visitante vê o seu <strong>apelido</strong>, o personagem, a
+          conquista que ele usa, a posição e os pontos da semana, do mês e do ano. Nome, e-mail, escola, histórico e respostas não aparecem. Desligou,
           você sai na hora.
         </p>
         <ul>
@@ -47,6 +46,6 @@ export default function PrivacidadePage() {
           GitHub (github.com/gtzall/quizmaster), abrindo uma issue sem expor dados pessoais; o autor combina o restante em privado.
         </p>
       </article>
-    </Booklet>
+    </Page>
   );
 }

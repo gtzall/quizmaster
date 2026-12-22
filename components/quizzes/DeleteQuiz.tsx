@@ -10,7 +10,7 @@ export function DeleteQuiz({ id, title }: { id: string; title: string }) {
   const [error, setError] = useState<string | null>(null);
   if (!asking) {
     return (
-      <button className='btn btn-danger btn-small' onClick={() => setAsking(true)}>
+      <button className='btn danger small' onClick={() => setAsking(true)}>
         Apagar
       </button>
     );
@@ -19,7 +19,7 @@ export function DeleteQuiz({ id, title }: { id: string; title: string }) {
     <span role='group' aria-label={`Confirmar exclusão de ${title}`} style={{ display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
       <span>Apagar de vez?</span>
       <button
-        className='btn btn-danger btn-small'
+        className='btn danger small'
         onClick={async () => {
           const res = await fetch(`/api/quizzes/${id}`, { method: 'DELETE' }).catch(() => null);
           if (!res?.ok) return setError('Não deu para apagar.');
@@ -30,10 +30,10 @@ export function DeleteQuiz({ id, title }: { id: string; title: string }) {
       >
         Sim, apagar
       </button>
-      <button className='btn btn-ghost btn-small' onClick={() => setAsking(false)}>
+      <button className='btn soft small' onClick={() => setAsking(false)}>
         Cancelar
       </button>
-      {error && <span className='form-error'>{error}</span>}
+      {error && <span className='error' role='alert'>{error}</span>}
     </span>
   );
 }

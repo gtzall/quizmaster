@@ -1,0 +1,32 @@
+.h2 {
+  margin-bottom: 12px;
+  font-size: 26px;
+}
+.groups {
+  display: grid;
+  gap: 8px;
+}
+.groups li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  min-height: 60px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.groups span {
+  font-weight: 700;
+}
+.groups small {
+  color: var(--mut);
+  font-size: 15px;
+}
+.groups a {
+  margin-left: auto;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+}

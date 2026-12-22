@@ -1,54 +1,45 @@
 'use client';
 
 import { useState } from 'react';
-import { BookletSession } from '@/components/booklet/BookletSession';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
-import { Chips } from '@/components/setup/Chips';
-import { useQuestions, type QuestionQuery } from '@/lib/client/useQuestions';
+import { Host, Setup } from '@/components/quiz/Setup';
+import { Choices } from '@/components/ui/Segmented';
+import { useSession } from '@/lib/client/useSession';
 import { AREA_OPTIONS, yearOptions } from '@/lib/questions/options';
 import { AREA_LABEL, isEnemArea } from '@/lib/questions/types';
 
-const COUNTS = [
-  { value: '10', label: '10' },
-  { value: '20', label: '20' },
-  { value: '45', label: '45' },
-];
+const COUNTS = ['10', '20', '45'].map(v => ({ value: v, label: v }));
 
 export function EstudoClient({ years }: { years: number[] }) {
   const [year, setYear] = useState(String(years[0]));
   const [area, setArea] = useState('matematica');
   const [count, setCount] = useState('10');
-  const [query, setQuery] = useState<QuestionQuery | null>(null);
-  const [run, setRun] = useState(0);
-  const { state, retry } = useQuestions(query);
+  const { session, waiting, open, play, retry, leave } = useSession('estudo');
   const areaLabel = isEnemArea(area) ? AREA_LABEL[area] : 'Todas as áreas';
-  const back = () => {
-    setQuery(null);
-    setRun(0);
-  };
+  const start = () => open({ source: 'enem', mode: 'estudo', year: Number(year), area, count: Number(count) }, 'estudo', `ENEM ${year}, ${areaLabel}`);
 
   return (
-    <BookletSession
-      info={{ title: year, lines: [areaLabel, `${count} questões`, 'Sem relógio'] }}
-      action='Abrir o caderno'
-      onStart={() => {
-        setQuery({ source: 'enem', mode: 'estudo', year: Number(year), area, count: Number(count) });
-        setRun(1);
-      }}
-      run={run}
-      ready={state.status === 'ready'}
-      error={state.status === 'error' ? state.message : null}
-      onRetry={retry}
-      onBack={back}
+    <Host
+      {...{ session, retry, leave }}
       setup={
-        <>
-          <Chips name='year' legend='Ano' min={88} options={yearOptions(years)} value={year} onChange={setYear} />
-          <Chips name='area' legend='Área' options={AREA_OPTIONS} value={area} onChange={setArea} />
-          <Chips name='count' legend='Questões' min={88} options={COUNTS} value={count} onChange={setCount} />
-        </>
+        <Setup
+          title='Estudar sem relógio'
+          lead='Uma prova, no seu tempo. Pule, volte e veja a resposta quando quiser.'
+          who='gotica'
+          chosen={`ENEM ${year}`}
+          facts={[areaLabel, `${count} questões`]}
+          action='Abrir a prova'
+          onStart={start}
+          waiting={waiting}
+          onResume={play}
+        >
+          <Choices name='area' legend='Área' options={AREA_OPTIONS} value={area} onChange={setArea} />
+          <Choices name='count' legend='Quantas questões' options={COUNTS} value={count} onChange={setCount} />
+          <Choices name='year' legend='Ano' options={yearOptions(years)} value={year} onChange={setYear} />
+        </Setup>
       }
     >
-      {() => state.status === 'ready' && <PracticeRunner study questions={state.questions} ticket={state.ticket} notice={state.notice} mode='estudo' label={`ENEM ${year}, ${areaLabel}`} onExit={back} />}
-    </BookletSession>
+      {(round, run) => <PracticeRunner key={run} study initial={round} onExit={leave} exitLabel='Escolher outra prova' />}
+    </Host>
   );
 }

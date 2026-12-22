@@ -24,7 +24,7 @@ const ANYWHERE = [
 ].map(w => w.replace(/ /g, '').replace(/(.)\1+/g, '$1'));
 // Too short to look for inside other words ("cu" is in "escuro").
 const WHOLE = ['cu', 'cus', 'pau', 'pica', 'puta', 'putas', 'puto', 'viado', 'viadinho', 'ku', 'fdp', 'pqp', 'vsf', 'vtnc', 'tnc', 'krl', 'crl', 'rola', 'kct', 'xota', 'rape'];
-const RESERVED = ['admin', 'administrador', 'moderador', 'moderacao', 'quizmaster', 'suporte', 'oficial', 'professor', 'professora', 'inep', 'enem', 'rabisco', 'grafite', 'nanquim', 'robo', 'voce', 'convidado'].map(w => w.replace(/(.)\1+/g, '$1'));
+const RESERVED = ['admin', 'administrador', 'moderador', 'moderacao', 'quizmaster', 'suporte', 'oficial', 'professor', 'professora', 'inep', 'enem', 'rabisco', 'grafite', 'nanquim', 'tilt', 'chip', 'tita', 'robo', 'voce', 'convidado'].map(w => w.replace(/(.)\1+/g, '$1'));
 
 /** Returns what is wrong, in words for the form, or null when it is fine. */
 export function nickProblem(raw: string, account?: { name: string; email: string }): string | null {
@@ -47,7 +47,7 @@ export function nickProblem(raw: string, account?: { name: string; email: string
   return null;
 }
 
-const NOUNS = ['Clipe', 'Giz', 'Lápis', 'Caderno', 'Estojo', 'Compasso', 'Grampo', 'Fichário', 'Rascunho', 'Gabarito'];
+const NOUNS = ['Coruja', 'Foguete', 'Trovão', 'Onda', 'Cacto', 'Cometa', 'Pipa', 'Tubarão', 'Raio', 'Lontra'];
 const TRAITS = ['Veloz', 'Sereno', 'Curioso', 'Noturno', 'Teimoso', 'Discreto', 'Valente', 'Pontual', 'Risonho', 'Afiado'];
 /** For whoever has no idea, and so nobody needs to type anything about themselves. */
 export function suggestNick(rng: () => number = Math.random): string {

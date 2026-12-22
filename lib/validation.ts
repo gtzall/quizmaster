@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEFAULT_LOOK } from '@/components/cast/types';
 
 z.config(z.locales.ptBR());
 
@@ -132,11 +133,11 @@ export const finishSchema = z.object({
   receipts: z.array(z.string().max(80)).max(90).default([]),
   /** Only read for an exam, which is corrected at the end. */
   answers: z.array(choice).max(90).default([]),
-  look: z.string().max(20).default('borracha'),
+  look: z.string().max(20).default(DEFAULT_LOOK),
 });
 export type FinishInput = z.infer<typeof finishSchema>;
 
-export const challengeSchema = z.object({ ticket, proof: z.string().max(140), look: z.string().max(20).default('borracha') });
+export const challengeSchema = z.object({ ticket, proof: z.string().max(140), look: z.string().max(20).default(DEFAULT_LOOK) });
 
 export const profileSchema = z.object({
   nick: z.string().max(40).optional(),

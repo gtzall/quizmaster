@@ -187,7 +187,7 @@ describe('weeks, months and ties in São Paulo time', () => {
     expect(streak(days, '2026-03-03')).toBe(0);
   });
   it('shares the position in a tie', () => {
-    const r = (nick: string, p: number): Runner => ({ nick, look: 'giz', worn: null, points: { semana: p, mes: p, ano: p } });
+    const r = (nick: string, p: number): Runner => ({ nick, look: 'nerd', worn: null, points: { semana: p, mes: p, ano: p } });
     expect(place([r('Bia', 20), r('Ana', 20), r('Caio', 30), r('Davi', 5)], 'semana').map(p => [p.nick, p.position])).toEqual([['Caio', 1], ['Ana', 2], ['Bia', 2], ['Davi', 4]]);
   });
 });
@@ -271,7 +271,7 @@ describe('challenges', () => {
     expect(play.questions.map(q => q.id)).toEqual(questions.map(q => q.id));
     expect(play.questions.every(q => q.correct === -1)).toBe(true);
     const receipts = await Promise.all(questions.map(async (q, i) => (await answer(play.ticket, i, q.correct)).receipt));
-    const done = (await (await finish(post({ ticket: play.ticket, receipts, look: 'giz' }))).json()) as { challenge: { pass: string; me: string; comparison: { by: { nick: string }; replies: { id: string; you: boolean; answers: number[] }[] } } };
+    const done = (await (await finish(post({ ticket: play.ticket, receipts, look: 'nerd' }))).json()) as { challenge: { pass: string; me: string; comparison: { by: { nick: string }; replies: { id: string; you: boolean; answers: number[] }[] } } };
     expect(done.challenge.comparison.by.nick).toBe('Ana Giz');
     expect(done.challenge.comparison.replies[0]).toMatchObject({ you: true, answers: questions.map(q => q.correct) });
     expect(JSON.stringify(done)).not.toContain(ana.id);

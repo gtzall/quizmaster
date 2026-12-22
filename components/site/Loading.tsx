@@ -1,12 +1,8 @@
-import { Booklet } from '@/components/site/Booklet';
-
 export default function Loading() {
   return (
-    <Booklet>
-      <div className='booklet-head' aria-busy='true' aria-label='Carregando'>
-        <div className='skel' style={{ height: 'clamp(46px, 8vw, 112px)', width: 'min(620px, 80%)', background: 'var(--cor-deep)' }} />
-      </div>
-      <div className='sheet' style={{ minHeight: '46dvh' }} />
-    </Booklet>
+    <div className='wrap page' aria-busy='true' aria-label='Carregando'>
+      <div className='skel' style={{ height: 'clamp(40px, 6vw, 64px)', width: 'min(420px, 70%)', marginBottom: 28 }} />
+      <div className='skel' style={{ height: '44dvh', borderRadius: 38 }} />
+    </div>
   );
 }

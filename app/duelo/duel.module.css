@@ -1,206 +1,52 @@
-/* Choosing the rival --------------------------------------------------------- */
-
 .rivals {
-  border: 0;
-  border-top: 2px solid var(--ink);
-  margin: 0 0 30px;
-  padding: 14px 0 0;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
-
 .rivals legend {
-  float: left;
-  width: 100%;
-  padding: 0;
-  margin-bottom: 6px;
-  font: 700 25px/1.1 var(--font-display);
-  font-variant-numeric: lining-nums;
-  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  font-weight: 700;
 }
-
-.rival {
-  clear: both;
-  gap: 16px;
-  min-height: 74px;
-  border-bottom: 1px solid var(--ink);
-}
-
-.rival:last-child {
-  border-bottom: 0;
-}
-
-.rival strong {
-  display: block;
-  font: 700 28px/1 var(--font-display);
-  font-variant-numeric: lining-nums;
-  letter-spacing: -0.03em;
-}
-
-.rules {
-  margin: 0;
-  border-top: 2px solid var(--ink);
-}
-
-.rules div {
+.rivals label {
+  position: relative;
   display: grid;
-  grid-template-columns: 130px minmax(0, 60ch);
-  gap: 2px 20px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--ink);
-}
-
-.rules dt {
-  font-weight: 600;
-}
-
-.rules dd {
-  margin: 0;
-}
-
-/* Scoreboard ------------------------------------------------------------------ */
-
-.sticky {
-  position: sticky;
-  top: var(--head);
-  z-index: 6;
-  background: var(--cor);
-  padding: 10px 0 14px;
-}
-
-.board {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
-}
-
-.side {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-weight: 600;
-}
-
-.them {
-  justify-content: flex-end;
-}
-
-.points {
-  font: 700 clamp(42px, 5.4vw, 74px) / 1 var(--font-display);
-  letter-spacing: -0.04em;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.clock {
-  min-width: 64px;
-  text-align: center;
-  font-weight: 600;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.face {
-  display: grid;
-  transition: transform 0.3s var(--ease-out);
-}
-
-.face[data-mood='marcou'] {
-  transform: translateY(-4px);
-}
-
-.face[data-mood='errou'] {
-  transform: rotate(-9deg);
-}
-
-.track {
-  height: 16px;
-  margin-top: 8px;
+  justify-items: center;
   overflow: hidden;
-  border-bottom: 2px solid var(--ink);
-}
-
-/* Wood tip on the right, black lead at the end. */
-.pencil {
-  display: block;
-  height: 14px;
-  background: linear-gradient(90deg, var(--ink) calc(100% - 26px), #f0d3a4 calc(100% - 26px) calc(100% - 9px), var(--ink) calc(100% - 9px));
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%);
-}
-
-.after {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 10px 28px;
-  align-items: center;
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 2px solid var(--ink);
-}
-
-.after p {
-  margin: 0;
-}
-
-.final {
-  display: grid;
-  grid-template-columns: 1fr auto auto 1fr;
-  align-items: baseline;
-  gap: 8px clamp(18px, 4vw, 54px);
-  margin: clamp(28px, 4vw, 54px) 0 0;
   padding-top: 16px;
-  border-top: 2px solid var(--ink);
+  border-radius: 28px;
+  background: var(--seg);
+  cursor: pointer;
+  transition: transform 160ms var(--ease);
 }
-
-.final strong {
-  font: 700 clamp(44px, 8vw, 104px) / 0.9 var(--font-display);
-  font-variant-numeric: lining-nums;
-  letter-spacing: -0.05em;
+.rivals label:active {
+  transform: scale(0.97);
 }
-
-.final span:first-child {
-  text-align: right;
+.rivals label[data-on='true'] {
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
 }
-
-@media (max-width: 700px) {
-  .side {
-    gap: 8px;
-  }
-  .side > span:not(.face) {
-    font-size: 14px;
-  }
-  .points {
-    font-size: 36px;
-  }
-  .face svg {
-    width: 34px;
-    height: 32px;
-  }
-  .clock {
-    min-width: 40px;
-  }
-  .rules div,
-  .after {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .after .btn,
-  .after button {
-    width: 100%;
-  }
-  .final {
-    grid-template-columns: 1fr 1fr;
-  }
-  .final span:first-child {
-    text-align: left;
-  }
-  .final span:first-child {
-    order: 1;
-  }
-  .final strong:nth-child(2) {
-    order: 3;
-  }
-  .final span:last-child {
-    order: 2;
-  }
-  .final strong:nth-child(3) {
-    order: 4;
-  }
+.rivals label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.rivals input {
+  position: absolute;
+  opacity: 0;
+}
+.rivals label > span:last-child {
+  position: relative;
+  display: block;
+  width: calc(100% - 12px);
+  margin: -8px 6px 6px;
+  padding: 9px 4px 10px;
+  border-radius: 22px;
+  background: #fff;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+.rivals small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 400;
 }

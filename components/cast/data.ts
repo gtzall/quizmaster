@@ -1,53 +1,70 @@
-import type { CastMember, RobotId } from './types';
+import type { CastId, CharacterId, RobotId } from './types';
+
+export interface CastMember<Id extends CharacterId = CharacterId> {
+  id: Id;
+  name: string;
+  /** Colour of the column and of everything that belongs to this person. */
+  colour: string;
+}
 
 /** The class. Plain data, safe to read on the server. */
-export const CAST: readonly CastMember[] = [
-  { id: 'borracha', name: 'Borracha', colour: '#e9573f' },
-  { id: 'apontador', name: 'Apontador', colour: '#ff8d2e' },
-  { id: 'lapis', name: 'Lápis', colour: '#178055' },
-  { id: 'clipe', name: 'Clipe', colour: '#7c62d6' },
-  { id: 'regua', name: 'Régua', colour: '#f7c46c' },
-  { id: 'cola', name: 'Cola', colour: '#12a08f' },
-  { id: 'marca-texto', name: 'Marca-texto', colour: '#d3f531' },
-  { id: 'giz', name: 'Giz', colour: '#bfe2f6' },
+export const CAST: readonly CastMember<CastId>[] = [
+  { id: 'bruxa', name: 'Gata bruxa', colour: '#8b6cf2' },
+  { id: 'nerd', name: 'Nerd', colour: '#35b98f' },
+  { id: 'estilosa', name: 'Estilosa', colour: '#ff6a4d' },
+  { id: 'skatista', name: 'Skatista', colour: '#4a86ff' },
+  { id: 'gotica', name: 'Gótica', colour: '#e0455a' },
+  { id: 'caramelo', name: 'Caramelo', colour: '#f09a4e' },
+  { id: 'pombo', name: 'Pombo', colour: '#8d9bbb' },
+  { id: 'descolado', name: 'Descolado', colour: '#2fc4bb' },
 ];
 
 export const ROBOTS: readonly CastMember<RobotId>[] = [
-  { id: 'rabisco', name: 'Rabisco', colour: '#fefefd' },
-  { id: 'grafite', name: 'Grafite', colour: '#b9bfc3' },
-  { id: 'nanquim', name: 'Nanquim', colour: '#121211' },
+  { id: 'tilt', name: 'Tilt', colour: '#6fb9e6' },
+  { id: 'chip', name: 'Chip', colour: '#86c440' },
+  { id: 'tita', name: 'Titã', colour: '#6a6480' },
 ];
 
+const COLOUR = Object.fromEntries([...CAST, ...ROBOTS].map(c => [c.id, c.colour])) as Record<CharacterId, string>;
+export const colourOf = (id: CharacterId) => COLOUR[id];
+
+/** The ids are stored with each person, so they stay even when a name changes. */
 export const BADGE_IDS = [
+  'dez-seguidas',
   'primeira-prova',
   'semana-inteira',
-  'virada',
-  'venceu-nanquim',
-  'dez-seguidas',
-  'leu-a-explicacao',
+  'turma-junta',
   'quatro-areas',
+  'venceu-nanquim',
+  'leu-a-explicacao',
+  'virada',
   'no-tempo',
   'antes-da-aula',
-  'turma-junta',
 ] as const;
 export type BadgeId = (typeof BADGE_IDS)[number];
+
+export type PatchShape = 'flor' | 'gota' | 'escudo' | 'pedra' | 'arco';
 
 export interface BadgeInfo {
   id: BadgeId;
   name: string;
   /** What to do to earn it, in one plain sentence. */
   rule: string;
+  who: CharacterId;
+  shape: PatchShape;
+  colour: string;
 }
 
 export const BADGES: readonly BadgeInfo[] = [
-  { id: 'primeira-prova', name: 'Primeira prova', rule: 'Entregue uma prova de dez questões ou mais, sem deixar nenhuma em branco.' },
-  { id: 'semana-inteira', name: 'Semana inteira', rule: 'Responda pelo menos uma questão por dia, sete dias seguidos.' },
-  { id: 'virada', name: 'Virada', rule: 'Fique abaixo da metade numa área e depois volte nela com 70% de acerto.' },
-  { id: 'venceu-nanquim', name: 'Venceu o Nanquim', rule: 'Ganhe um duelo contra o Nanquim, o robô mais difícil.' },
-  { id: 'dez-seguidas', name: 'Ponta fina', rule: 'Acerte dez questões seguidas na mesma rodada.' },
-  { id: 'leu-a-explicacao', name: 'Foi entender', rule: 'Acerte na revisão dez questões que você tinha errado.' },
-  { id: 'quatro-areas', name: 'Quatro áreas', rule: 'Estude as quatro áreas do ENEM na mesma semana.' },
-  { id: 'no-tempo', name: 'No tempo', rule: 'Entregue uma prova de 45 questões ou mais, toda marcada, antes de o relógio zerar.' },
-  { id: 'antes-da-aula', name: 'Antes da aula', rule: 'Faça dez questões entre as cinco e as sete da manhã.' },
-  { id: 'turma-junta', name: 'Turma junta', rule: 'Mande um desafio e receba a resposta de um amigo.' },
+  { id: 'dez-seguidas', name: 'Sem pressa', rule: 'Dez questões seguidas sem errar, na mesma rodada.', who: 'caramelo', shape: 'flor', colour: '#ff8a3d' },
+  { id: 'primeira-prova', name: 'Primeira prova', rule: 'Uma prova de dez questões ou mais, sem nenhuma em branco.', who: 'bruxa', shape: 'gota', colour: '#4a8dff' },
+  { id: 'semana-inteira', name: 'Semana inteira', rule: 'Pelo menos uma questão por dia, sete dias seguidos.', who: 'estilosa', shape: 'escudo', colour: '#19c3a6' },
+  { id: 'turma-junta', name: 'Turma junta', rule: 'Mande um desafio e receba a resposta de um amigo.', who: 'pombo', shape: 'pedra', colour: '#ffb199' },
+  { id: 'quatro-areas', name: 'Quatro áreas', rule: 'Acerte nas quatro áreas do ENEM na mesma semana.', who: 'descolado', shape: 'arco', colour: '#a78bfa' },
+  { id: 'venceu-nanquim', name: 'Venceu o Titã', rule: 'Ganhe um duelo contra o Titã, o robô mais difícil.', who: 'tita', shape: 'flor', colour: '#ff5a46' },
+  { id: 'leu-a-explicacao', name: 'Foi entender', rule: 'Acerte na revisão dez questões que você tinha errado.', who: 'nerd', shape: 'gota', colour: '#8fd6bb' },
+  { id: 'virada', name: 'Virada', rule: 'Fique abaixo da metade numa área e volte nela com 70% de acerto.', who: 'skatista', shape: 'escudo', colour: '#ff8f74' },
+  { id: 'no-tempo', name: 'No tempo', rule: 'Uma prova de 45 questões ou mais, toda marcada, antes de o relógio zerar.', who: 'chip', shape: 'pedra', colour: '#4a86ff' },
+  { id: 'antes-da-aula', name: 'Antes da aula', rule: 'Dez questões entre as cinco e as sete da manhã.', who: 'gotica', shape: 'arco', colour: '#f2a3ad' },
 ];
+export const badgeById = (id: string | null | undefined) => BADGES.find(b => b.id === id);

@@ -1,0 +1,196 @@
+.box {
+  --w: 96px;
+  --gap: 18px;
+  --step: 114;
+  --tall: 312px;
+  --big: 1.17;
+  --at: 0;
+  position: relative;
+  height: calc(var(--tall) * 1.02 + var(--w) * 1.5);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 90px), #0000);
+  mask-image: linear-gradient(#000 calc(100% - 90px), #0000);
+}
+.box[data-live='true'] {
+  cursor: grab;
+}
+.box[data-held='true'] {
+  cursor: grabbing;
+}
+.box:focus-visible {
+  outline-offset: -4px;
+  border-radius: 28px;
+}
+.track {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  transform: translateX(calc(var(--at) * var(--step) * -1px));
+  transition: transform 460ms var(--settle);
+}
+.box[data-held='true'] .track {
+  transition: none;
+}
+.column,
+.rider {
+  position: absolute;
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  height: calc(var(--tall) * 1.2);
+  bottom: calc(var(--tall) * -0.2);
+  transform-origin: 50% 100%;
+  transform: translate(calc(var(--i) * var(--step) * 1px), calc((1 - var(--h)) * var(--tall)));
+  transition: transform 620ms var(--settle);
+}
+.rider {
+  z-index: 0;
+  height: auto;
+  bottom: var(--tall);
+  line-height: 0;
+  /* Looser than the column, so the bust arrives a moment later and settles. */
+  transition: transform 760ms var(--spring);
+}
+.rider > * {
+  left: -10%;
+  width: 120% !important;
+  margin-bottom: -3px;
+  transition: transform 520ms var(--spring);
+}
+.column::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 28%), color-mix(in oklab, var(--c), #fff 55%) 45%, #f1f2f6 100%);
+  transition: transform 460ms var(--settle);
+}
+.column {
+  isolation: isolate;
+  padding-top: 34px;
+  text-align: center;
+}
+.column > * {
+  position: relative;
+  transition: transform 460ms var(--settle);
+}
+.column b {
+  display: block;
+  color: color-mix(in oklab, var(--c), #17131c 48%);
+  font: 800 40px/1 var(--display);
+}
+.column small {
+  display: block;
+  margin-top: 5px;
+  color: color-mix(in oklab, var(--c), #17131c 68%);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.column em {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 1px 10px 2px;
+  border-radius: 10px;
+  background: #ffffffb3;
+  color: #3c3848;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.name {
+  position: absolute !important;
+  left: 50%;
+  top: -11px;
+  max-width: calc(var(--w) * 1.36);
+  overflow: hidden;
+  padding: 5px 13px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px #0000001f;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.column[data-you='true'] .name {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* The one in the middle is wider, and the writing grows with it. */
+.column[data-centre='true']::before {
+  transform: scaleX(var(--big));
+}
+.column[data-centre='true'] b {
+  transform: translateY(6px) scale(1.3);
+}
+.column[data-centre='true'] small {
+  transform: translateY(13px) scale(1.08);
+}
+.column[data-centre='true'] em {
+  transform: translateY(14px);
+}
+.column[data-you='true']::before {
+  background: linear-gradient(var(--c), color-mix(in oklab, var(--c), #fff 40%) 50%, #f1f2f6 100%);
+}
+.column[data-you='true'] b {
+  color: color-mix(in oklab, var(--c), #17131c 56%);
+}
+.rider[data-centre='true'] > * {
+  transform: scale(1.27);
+}
+.column[data-empty='true']::before {
+  background: linear-gradient(#e2e3ea, #ecedf2 60%, #f1f2f6);
+}
+.column[data-empty='true'] small {
+  color: var(--mut);
+}
+
+@media (min-width: 900px) {
+  .box {
+    --w: 138px;
+    --gap: 26px;
+    --step: 164;
+    --tall: 380px;
+  }
+  .column {
+    padding-top: 44px;
+  }
+  .column b {
+    font-size: 58px;
+  }
+  .column small {
+    font-size: 17px;
+  }
+  .name {
+    top: -14px;
+    padding: 6px 17px;
+    border-radius: 19px;
+    font-size: 17px;
+  }
+}
+@media (min-width: 900px) and (max-height: 860px) {
+  .box {
+    --tall: 300px;
+  }
+}
+@media (max-width: 899px) and (max-height: 720px) {
+  .box {
+    --tall: 250px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .column,
+  .rider {
+    transition: none !important;
+  }
+}

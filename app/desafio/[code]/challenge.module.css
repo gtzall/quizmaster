@@ -1,0 +1,89 @@
+.page {
+  max-width: 1080px;
+  padding: 0 0 48px;
+}
+.sheet {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  margin-top: -20px;
+  padding: 30px 22px 24px;
+  border-radius: 36px;
+  background: var(--card);
+  box-shadow: var(--lift);
+}
+.sheet h1 {
+  font-size: clamp(28px, 4vw, 46px);
+}
+.sheet > :global(.stack) {
+  margin-top: 8px;
+}
+.rows > div > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.rows ol {
+  margin: 6px 0 12px;
+}
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.people button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px 0 6px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--ground);
+  font-size: 15px;
+  font-weight: 600;
+}
+.people button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.react {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.react legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.react button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--seg);
+  font-size: 16px;
+  font-weight: 600;
+}
+.fine {
+  font-size: 15px;
+}
+.marks {
+  position: absolute;
+  right: -6px;
+  top: -16px;
+  display: flex;
+}
+@media (min-width: 900px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px var(--edge) 72px;
+  }
+  .sheet {
+    align-self: end;
+    margin: 0;
+    padding: 38px 34px 34px;
+    box-shadow: var(--shade);
+  }
+}

@@ -1,0 +1,137 @@
+.grid,
+.side {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.friend {
+  position: relative;
+}
+.friend::before {
+  content: '';
+  position: absolute;
+  inset: 90px 0 0;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.pair {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(100%, 400px);
+  margin: 0 auto -16px;
+}
+.pair > * + * {
+  margin-left: -10%;
+}
+.paper {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 0 10px 10px;
+  padding: 26px 20px 20px;
+  border-radius: 28px;
+  background: var(--card);
+}
+.paper h2 {
+  font-size: 30px;
+}
+.friend {
+  display: grid;
+  padding-bottom: 10px;
+}
+.paper {
+  margin-bottom: 0;
+}
+.code {
+  display: flex;
+  gap: 8px;
+}
+.code input {
+  min-width: 0;
+}
+.h2 {
+  margin-bottom: 14px;
+  font-size: 26px;
+}
+.robots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.robots a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-decoration: none;
+  transition: transform 260ms var(--spring);
+}
+.robots a::before {
+  content: '';
+  position: absolute;
+  inset: 34% 0 0;
+  border-radius: 28px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.robots a:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) {
+  .robots a:hover {
+    transform: translateY(-4px);
+  }
+  .list a:hover {
+    background: var(--ground);
+  }
+}
+.robots a > span:last-child {
+  position: relative;
+  width: calc(100% - 12px);
+  margin: -8px 6px 6px;
+  padding: 9px 4px 10px;
+  border-radius: 22px;
+  background: #fff;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+.robots small,
+.list small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 400;
+}
+.list {
+  margin: 12px -10px 0;
+}
+.list a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 6px 10px;
+  border-radius: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.list small {
+  font-size: 15px;
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+  .pair {
+    max-width: none;
+    width: 460px;
+  }
+  .friend::before {
+    inset: 120px 0 0;
+  }
+  .paper {
+    padding: 32px 28px 28px;
+  }
+}

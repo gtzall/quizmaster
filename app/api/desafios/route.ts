@@ -1,4 +1,4 @@
-import { CAST_IDS } from '@/components/cast/types';
+import { toCast } from '@/components/cast/types';
 import { currentUser } from '@/lib/server/auth';
 import { createChallenge, passFor } from '@/lib/server/challenges';
 import { fail, json, readBody } from '@/lib/server/http';
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   if (round.mode === 'desafio') return fail('Esta rodada já é um desafio. Passe o mesmo link adiante.', 422);
   // A ticket opened with an account only makes challenges for that account.
   if (round.uid && round.uid !== (await currentUser())?.id) return fail('Entre na conta que fez a rodada.', 401);
-  const look = (CAST_IDS as readonly string[]).includes(body.data.look) ? body.data.look : 'borracha';
+  const look = toCast(body.data.look);
   const made = await createChallenge(round, answers, look);
   return typeof made === 'string' ? fail(made, 422) : json({ code: made.code, pass: passFor(made.code) }, 201);
 }

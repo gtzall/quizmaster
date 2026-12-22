@@ -79,7 +79,7 @@ export function robotRunners(today: string): Runner[] {
       const days = Math.max(0, Math.round((Date.parse(today) - Date.parse(from)) / 86_400_000) + 1);
       return Math.round(days * ROBOT_QUESTIONS_PER_DAY * BOT_PROFILES[d].accuracy) * POINTS_PER_HIT;
     };
-    return { nick: BOT_PROFILES[d].name, look: BOT_PROFILES[d].name.toLowerCase() as CharacterId, worn: null, robot: true, points: { semana: points('semana'), mes: points('mes'), ano: points('ano') } };
+    return { nick: BOT_PROFILES[d].name, look: BOT_PROFILES[d].look, worn: null, robot: true, points: { semana: points('semana'), mes: points('mes'), ano: points('ano') } };
   });
 }
 

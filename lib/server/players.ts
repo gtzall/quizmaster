@@ -1,5 +1,5 @@
 import { revalidateTag, unstable_cache } from 'next/cache';
-import { CAST_IDS, type CastId } from '@/components/cast/types';
+import { DEFAULT_LOOK, isCast, toCast, type CastId } from '@/components/cast/types';
 import { earned, recoveredAreas, weakAreas, type BadgeId } from '../game/badges';
 import { nickKey, nickProblem } from '../game/nickname';
 import {
@@ -62,7 +62,7 @@ const MAX_DAYS = 400;
 const blank = (userId: string): Player => ({
   userId,
   nick: null,
-  look: 'borracha',
+  look: DEFAULT_LOOK,
   worn: null,
   open: false,
   days: {},
@@ -79,9 +79,12 @@ export const reviewView = (slips: Slips | undefined, today: string) => {
   return { due: dueNow(slips ?? {}, today).length, total: all.length, next: all.map(s => s.due).sort()[0] ?? null };
 };
 
-export const getPlayer = async (userId: string): Promise<Player> => (await getJSON<Player>(playerKey(userId))) ?? blank(userId);
+/** Characters changed once already, so an old record may name one that is gone. */
+const read = (p: Player | null, userId: string): Player => (p ? { ...p, look: toCast(p.look) } : blank(userId));
 
-export const changePlayer = async (userId: string, change: (p: Player) => Player | null): Promise<Player | null> => updateJSON<Player>(playerKey(userId), p => change(p ?? blank(userId)));
+export const getPlayer = async (userId: string): Promise<Player> => read(await getJSON<Player>(playerKey(userId)), userId);
+
+export const changePlayer = async (userId: string, change: (p: Player) => Player | null): Promise<Player | null> => updateJSON<Player>(playerKey(userId), p => change(read(p, userId)));
 
 /** What the person sees about themselves. */
 export const ownView = (p: Player, now = Date.now()) => {
@@ -111,9 +114,9 @@ export interface ProfileInput {
 /** Returns the new record or a message for the form. */
 export async function saveProfile(user: UserRecord, input: ProfileInput): Promise<Player | string> {
   const before = await getPlayer(user.id);
-  if (input.look !== undefined && !(CAST_IDS as readonly string[]).includes(input.look)) return 'Esse personagem não existe.';
+  if (input.look !== undefined && !isCast(input.look)) return 'Esse personagem não existe.';
   // hasOwn, because "constructor" is "in" every object.
-  if (input.worn && !Object.hasOwn(before.badges, input.worn)) return 'Você ainda não ganhou essa figurinha.';
+  if (input.worn && !Object.hasOwn(before.badges, input.worn)) return 'Você ainda não ganhou essa conquista.';
   const nick = input.nick?.trim();
   if ((input.open ?? before.open) && !(nick ?? before.nick)) return 'Escolha um apelido antes de entrar no ranking.';
 
@@ -257,7 +260,7 @@ export interface RankingView {
   robots: boolean;
 }
 
-/** The public ranking, or a class. `me` is read fresh, so your own pencil is never late. */
+/** The public ranking, or a class. `me` is read fresh, so your own column is never late. */
 export async function ranking(me: Player | null, code?: string, now = Date.now()): Promise<RankingView> {
   const today = dayOf(now);
   let rows = await (code ? classRows(code, today) : openRows(today));

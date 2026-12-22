@@ -1,14 +1,13 @@
-import { Booklet, BookletHead } from '@/components/site/Booklet';
+import { Page } from '@/components/site/Page';
 import { pageMeta } from '@/lib/site';
-import s from '../legal.module.css';
+import s from '@/components/site/legal.module.css';
 
 export const metadata = pageMeta('Termos de uso', 'As regras para usar o QuizMaster e publicar quizzes.', '/termos');
 
 export default function TermosPage() {
   return (
-    <Booklet>
-      <BookletHead long title='Termos de uso' fields={[{ label: 'Versão', value: 'dezembro de 2026', full: true }]} />
-      <article className={`sheet ${s.doc}`}>
+    <Page narrow title='Termos de uso' lead='Curtos, porque o site é simples. Versão de dezembro de 2026.'>
+      <article className={s.doc}>
         <h2>O que é o QuizMaster</h2>
         <p>
           Um projeto de conclusão de curso, gratuito, para estudar com questões do ENEM e quizzes da comunidade. Não tem vínculo com o INEP nem com o
@@ -30,6 +29,6 @@ export default function TermosPage() {
         <h2>Sem garantia</h2>
         <p>O site é oferecido como está, para estudo. Pode ficar fora do ar ou mudar sem aviso.</p>
       </article>
-    </Booklet>
+    </Page>
   );
 }
