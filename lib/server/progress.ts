@@ -1,12 +1,14 @@
 import { mergeHistory } from '../game/stats';
 import type { Attempt } from '../validation';
-import { getJSON, putJSON } from './store';
+import { del, getJSON, putJSON } from './store';
 
 const key = (userId: string) => `progress/${userId}.json`;
 
 export async function getHistory(userId: string): Promise<Attempt[]> {
   return (await getJSON<{ attempts: Attempt[] }>(key(userId)))?.attempts ?? [];
 }
+
+export const eraseHistory = (userId: string) => del(key(userId));
 
 // shortcut: read-modify-write without a lock; two tabs saving in the same
 // second can drop one attempt. Use ifMatch etags if that ever matters.

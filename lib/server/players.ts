@@ -204,6 +204,15 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
   return { counted: next !== null, gained, repeated, badges: fresh, before, player: next ?? (await getPlayer(userId)) };
 }
 
+/** Takes the person out of the ranking, frees the nickname and drops the record. */
+export async function erasePlayer(userId: string): Promise<void> {
+  const { nick } = await getPlayer(userId);
+  await del(openKey(userId));
+  if (nick) await del(nameKey(nick));
+  await del(playerKey(userId));
+  revalidateTag('ranking', { expire: 0 });
+}
+
 export async function giveBadge(userId: string, badge: BadgeId): Promise<void> {
   await changePlayer(userId, p => (badge in p.badges ? null : { ...p, badges: { ...p.badges, [badge]: new Date().toISOString() } }));
 }

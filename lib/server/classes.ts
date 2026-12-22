@@ -1,7 +1,7 @@
-import { randomInt } from 'node:crypto';
 import { revalidateTag } from 'next/cache';
 import { nickKey } from '../game/nickname';
 import { CLASS_NAMES, MAX_CLASSES, MAX_MEMBERS } from '../game/classes';
+import { newCode } from './crypto';
 import { changePlayer, getPlayer, memberPrefix, type Player } from './players';
 import { del, getJSON, list, putJSON } from './store';
 
@@ -12,10 +12,6 @@ export interface ClassRecord {
   ownerId: string;
   createdAt: string;
 }
-
-// No 0/o, 1/l/i: codes get read out loud. 31^10 is about 8 x 10^14.
-const ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz';
-export const newCode = (length = 10) => Array.from({ length }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
 
 /** Accepts what people paste: spaces, a dash, capitals. */
 export function readCode(raw: string): string | null {

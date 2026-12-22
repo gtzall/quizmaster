@@ -18,6 +18,7 @@ import { computeStats, type Stats } from '@/lib/game/stats';
 import { AREA_LABEL, type Area } from '@/lib/questions/types';
 import type { Attempt } from '@/lib/validation';
 import s from './account.module.css';
+import { Safety } from './Safety';
 
 type Data = { status: 'loading' } | { status: 'error' } | { status: 'ready'; attempts: Attempt[]; stats: Stats };
 const SHOWN = 8;
@@ -32,10 +33,12 @@ export function AccountClient() {
   const [worn, setWorn] = useState<BadgeId | null | undefined>(undefined);
   const [all, setAll] = useState(false);
   const [imported, setImported] = useState(0);
+  const [gone, setGone] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after mount
     setImported(Number(new URLSearchParams(window.location.search).get('importados')) || 0);
+    setGone(new URLSearchParams(window.location.search).has('apagada'));
   }, []);
   useEffect(() => {
     if (!ready) return;
@@ -82,6 +85,11 @@ export function AccountClient() {
 
   return (
     <div className='wrap page'>
+      {gone && !user && (
+        <p className={`note ${s.note}`} role='status'>
+          Sua conta foi apagada, com tudo o que estava nela.
+        </p>
+      )}
       {imported > 0 && <p className={`note ${s.note}`}>{imported === 1 ? 'Um resultado que estava' : `${imported} resultados que estavam`} neste navegador já estão na sua conta.</p>}
 
       <section className={s.me} style={paint(look)}>
@@ -184,28 +192,14 @@ export function AccountClient() {
         </section>
 
         {user && (
-          <section className={`card ${s.wide}`} aria-labelledby='mais'>
-            <h2 id='mais'>Sua conta</h2>
-            <p className='muted'>{user.email}</p>
-            <div className='row' style={{ marginTop: 16 }}>
-              <Link className='btn soft' href='/turmas'>
-                Turmas
-              </Link>
-              <Link className='btn soft' href='/meus-quizzes'>
-                Meus quizzes
-              </Link>
-              <button
-                className='btn soft'
-                onClick={async () => {
-                  await signOut();
-                  router.push('/');
-                  router.refresh();
-                }}
-              >
-                Sair da conta
-              </button>
-            </div>
-          </section>
+          <Safety
+            email={user.email}
+            onOut={async () => {
+              await signOut();
+              router.push('/');
+              router.refresh();
+            }}
+          />
         )}
       </div>
 

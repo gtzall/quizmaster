@@ -11,15 +11,24 @@ let py = 0;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v: number) => Math.max(-1, Math.min(1, v));
 
+function turn(el: HTMLElement, r: DOMRect, x: number, y: number) {
+  // The eyes sit a little under the middle of the drawing.
+  el.style.setProperty('--lx', clamp((x - (r.left + r.width / 2)) / (r.width * 1.1)).toFixed(2));
+  el.style.setProperty('--ly', clamp((y - (r.top + r.height * 0.44)) / (r.width * 1.1)).toFixed(2));
+}
+
 function aim() {
   frame = 0;
   const work = [...seen].filter(([, follow]) => follow).map(([el]) => [el, el.getBoundingClientRect()] as const);
   for (const [el, r] of work) {
     if (r.bottom < 0 || r.top > innerHeight || !r.width) continue;
-    // The eyes sit a little under the middle of the drawing.
-    el.style.setProperty('--lx', clamp((px - (r.left + r.width / 2)) / (r.width * 1.1)).toFixed(2));
-    el.style.setProperty('--ly', clamp((py - (r.top + r.height * 0.44)) / (r.width * 1.1)).toFixed(2));
+    turn(el, r, px, py);
   }
+}
+
+/** Everyone inside `root` looks at one point of the screen, such as the letter being typed. */
+export function lookAt(root: HTMLElement, x: number, y: number) {
+  for (const el of root.querySelectorAll<HTMLElement>('[data-who]')) turn(el, el.getBoundingClientRect(), x, y);
 }
 
 function onMove(e: PointerEvent) {

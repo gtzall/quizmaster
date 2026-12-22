@@ -48,9 +48,54 @@
   font: 800 38px/1 var(--display);
   letter-spacing: -0.04em;
 }
-.clear {
+/* Two classes, because the order of the style sheets changes in the build. */
+.say .clear {
   background: var(--seg);
   color: var(--ink);
+}
+.rows {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.rows :is(a, button) {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--ground);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 150ms, transform 160ms var(--ease);
+}
+.rows :is(a, button):active {
+  transform: scale(0.98);
+}
+.rows small {
+  display: block;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 400;
+}
+@media (hover: hover) {
+  .rows :is(a, button):hover {
+    background: var(--seg);
+  }
+}
+.exits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 18px;
+}
+.exits :global(.link) {
+  min-height: 44px;
+  color: var(--no-ink);
 }
 .say :global(.btn) {
   flex: 1 0 auto;
@@ -136,7 +181,10 @@
   .say :global(.btn) {
     flex: none;
   }
-  .clear {
+  .rows {
+    grid-template-columns: 1fr 1fr;
+  }
+  .say .clear {
     background: #ffffffc4;
   }
   .numbers b {

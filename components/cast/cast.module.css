@@ -87,7 +87,7 @@
   transform: scale(0.7, 0.4);
   transition: transform 260ms var(--spring), opacity 70ms;
 }
-.c:is(:not([data-state]), [data-state='idle'], [data-state='waiting'], [data-state='thinking']) [data-m='rest'],
+.c:is(:not([data-state]), [data-state='idle'], [data-state='waiting'], [data-state='thinking'], [data-state='shy']) [data-m='rest'],
 .c:is([data-state='right'], [data-state='winner']) [data-m='happy'],
 .c[data-state='wrong'] [data-m='sad'],
 .c[data-state='asleep'] [data-m='oh'] {
@@ -96,12 +96,12 @@
 }
 
 /* Shut eyes: the lash line falls to the bottom and turns into a smile of its own. */
-.c:is([data-blink], [data-state='asleep']) {
+.c:is([data-blink], [data-state='asleep'], [data-state='shy']) {
   --shut: 1;
   --lash: -0.5;
   --lash-y: 5px;
 }
-.c:is([data-blink], [data-state='asleep'], [data-state='winner']) [data-bare] {
+.c:is([data-blink], [data-state='asleep'], [data-state='winner'], [data-state='shy']) [data-bare] {
   opacity: 1;
 }
 
@@ -142,6 +142,13 @@
   --lash: 0.85;
   --lash-y: 5px;
   --ear: -12deg;
+}
+/* Eyes shut on purpose, face turned away: someone is typing a password. */
+.c[data-state='shy'] {
+  --turn: -7deg;
+  --hy: 0.8%;
+  --brow-y: -5px;
+  --ear: 6deg;
 }
 .c[data-state='asleep'] {
   --turn: 8deg;

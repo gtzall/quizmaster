@@ -1,3 +1,7 @@
+import type { UserRecord } from './auth';
+import { verifyPassword } from './crypto';
+import { fail } from './http';
+
 /**
  * Login throttle. It never locks an account: past the free tries, each new try
  * on the same key waits its turn, and the gap doubles every 4 failures. The
@@ -70,6 +74,16 @@ export function loginOk(key: string, one = false): void {
   if (!e) return;
   if (one) e.count = Math.max(0, e.count - 1);
   else entries.delete(key);
+}
+
+/** Asks for the password again before something that cannot be undone. Returns the refusal, or null. */
+export async function samePerson(req: Request, user: UserRecord, password: string): Promise<Response | null> {
+  const key = `again:${clientIp(req)}:${user.id}`;
+  const tooSoon = await holdLogin([takeTurn(key, 5)]);
+  if (tooSoon) return tooSoon;
+  if (!(await verifyPassword(password, user.passwordHash))) return fail('A senha não confere.', 403);
+  loginOk(key);
+  return null;
 }
 
 /** Plain counter for signups and the like. */

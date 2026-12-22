@@ -2,14 +2,16 @@ import { createHash } from 'node:crypto';
 import { cookies } from 'next/headers';
 import {
   hashPassword,
+  newCode,
   newId,
   SESSION_TTL_S,
   signSession,
+  stamp,
   verifyPassword,
   verifySession,
   type SessionPayload,
 } from './crypto';
-import { del, getJSON, putJSON } from './store';
+import { del, getJSON, putJSON, updateJSON } from './store';
 
 export const USER_COOKIE = 'qm_session';
 export const ADMIN_COOKIE = 'qm_admin';
@@ -20,6 +22,10 @@ export interface UserRecord {
   email: string;
   passwordHash: string;
   createdAt: string;
+  /** Hashes of the recovery codes not used yet. The codes themselves are never kept. */
+  codes?: string[];
+  /** When the password was last recovered, in seconds. Sessions older than this are dead. */
+  since?: number;
 }
 
 export interface PublicUser {
@@ -86,6 +92,31 @@ export async function checkLogin(
   const user = ref ? await getUser(ref.userId) : null;
   const ok = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
   return ok && user ? user : null;
+}
+
+const CODES = 6;
+const codeHash = (userId: string, code: string) => stamp(`codigo.${userId}.${code.toLowerCase().replace(/[^a-z0-9]/g, '')}`);
+
+/** Gives new recovery codes, to be shown once, and drops the old ones. Each has about 59 bits, so a keyed hash is enough. */
+export async function freshCodes(userId: string): Promise<string[]> {
+  const codes = Array.from({ length: CODES }, () => newCode(12).match(/.{4}/g)!.join('-'));
+  await updateJSON<UserRecord>(userKey(userId), u => u && { ...u, codes: codes.map(c => codeHash(userId, c)) });
+  return codes;
+}
+
+/** Trades a recovery code for a new password. The code is spent and every open session ends. */
+export async function resetPassword(email: string, code: string, password: string): Promise<UserRecord | null> {
+  const ref = await getJSON<{ userId: string }>(emailKey(email));
+  // Worked out either way, so the time does not tell which e-mails exist.
+  const passwordHash = await hashPassword(password);
+  if (!ref) return null;
+  const hash = codeHash(ref.userId, code);
+  return updateJSON<UserRecord>(userKey(ref.userId), u => (u?.codes?.includes(hash) ? { ...u, passwordHash, codes: u.codes.filter(c => c !== hash), since: Math.floor(Date.now() / 1000) } : null));
+}
+
+export async function eraseUser(user: UserRecord): Promise<void> {
+  await del(emailKey(user.email));
+  await del(userKey(user.id));
 }
 
 export async function adminExists(): Promise<boolean> {
@@ -173,7 +204,8 @@ export async function endSession(role: SessionPayload['role']): Promise<void> {
 
 export async function currentUser(): Promise<UserRecord | null> {
   const s = await liveSession('user');
-  return s ? getUser(s.sub) : null;
+  const user = s && (await getUser(s.sub));
+  return user && s.exp - SESSION_TTL_S >= (user.since ?? 0) ? user : null;
 }
 
 export async function isAdmin(): Promise<boolean> {

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Page } from '@/components/site/Page';
 import { pageMeta } from '@/lib/site';
 import s from '@/components/site/legal.module.css';
@@ -10,7 +11,7 @@ export default function PrivacidadePage() {
       <article className={s.doc}>
         <h2>O que guardamos</h2>
         <ul>
-          <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), seus resultados e os quizzes que você criar.</li>
+          <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), os códigos de recuperação também em hash, seus resultados e os quizzes que você criar.</li>
           <li>Sem conta: os resultados ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
           <li>Na competição, se você entrar: apelido, personagem, conquistas, questões na sua revisão, pontos por dia e em quais turmas está.</li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
@@ -43,8 +44,25 @@ export default function PrivacidadePage() {
         </p>
         <h2>Seus direitos (LGPD)</h2>
         <p>
-          Você pode pedir acesso, correção ou exclusão dos seus dados. Como este é um projeto acadêmico, o pedido é feito pelo repositório do projeto no
-          GitHub (github.com/gtzall/quizmaster), abrindo uma issue sem expor dados pessoais; o autor combina o restante em privado.
+          Você faz tudo sozinho, na hora, em <Link href='/conta'>Você</Link>, na parte “Sua conta”:
+        </p>
+        <ul>
+          <li>
+            <strong>Ver:</strong> “Baixar meus dados” traz num arquivo tudo o que está ligado à sua conta.
+          </li>
+          <li>
+            <strong>Corrigir:</strong> apelido e personagem mudam em “Mudar perfil”. Para trocar o nome ou o e-mail, apague a conta e crie outra.
+          </li>
+          <li>
+            <strong>Apagar:</strong> “Apagar a conta” pede a sua senha e remove, sem volta, o cadastro, o histórico, os pontos, o apelido, os quizzes e as suas
+            respostas em desafios. Você sai do ranking e das turmas, e as que você criou acabam. Um desafio que você mandou continua abrindo para quem tem o
+            link, sem dizer de quem veio.
+          </li>
+        </ul>
+        <h2>Se esquecer a senha</h2>
+        <p>
+          O site não manda e-mail. Ao criar a conta você recebe seis códigos, e cada um troca a senha uma vez. Guardamos só o hash deles, então não dá para
+          mostrar de novo: em “Sua conta” você gera outros. Sem a senha e sem um código, ninguém consegue abrir a conta, nem o autor do site.
         </p>
       </article>
     </Page>

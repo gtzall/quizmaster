@@ -24,6 +24,7 @@ export const CHARACTER_STATES = [
   'wrong',
   'asleep',
   'winner',
+  'shy',
 ] as const;
 export type CharacterState = (typeof CHARACTER_STATES)[number];
 

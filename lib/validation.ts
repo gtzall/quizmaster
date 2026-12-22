@@ -16,6 +16,10 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(200),
 });
 
+export const passwordSchema = loginSchema.pick({ password: true });
+
+export const recoverSchema = z.object({ email: loginSchema.shape.email, code: z.string().trim().min(1).max(40), password: signupSchema.shape.password });
+
 export const adminSchema = z.object({
   username: z
     .string()
@@ -103,6 +107,7 @@ const FIELD: Record<string, string> = {
   email: 'E-mail',
   password: 'Senha',
   username: 'Usuário',
+  code: 'Código',
 };
 
 /** First zod issue as a short Portuguese message, e.g. "Questão 2, enunciado: ...". */

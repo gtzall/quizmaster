@@ -1,6 +1,6 @@
 import type { Question } from '../questions/types';
-import { newCode, readCode } from './classes';
-import { sameSecret, stamp } from './crypto';
+import { readCode } from './classes';
+import { newCode, sameSecret, stamp } from './crypto';
 import { getPlayer, giveBadge } from './players';
 import { questionsById } from './questions';
 import type { Round } from './rounds';
@@ -30,7 +30,7 @@ export interface Reply extends Face {
   reaction?: number;
 }
 
-const TTL_DAYS = 60;
+export const TTL_DAYS = 60;
 export const MAX_REPLIES = 30;
 const key = (code: string) => `desafios/${code}.json`;
 const replyPrefix = (code: string) => `desafio-respostas/${code}/`;

@@ -376,3 +376,17 @@ html[data-focus] :is(.shell-top, .shell-tabs, .shell-foot) {
     display: none;
   }
 }
+
+/* The door to the account is a whole screen: no bar at the foot of it. */
+html:has([data-door]) {
+  --tab: 0px;
+}
+html:has([data-door]) :is(.shell-tabs, .shell-foot) {
+  display: none;
+}
+@media (min-width: 900px) {
+  html:has([data-door]) .shell-top {
+    position: relative;
+    z-index: 6;
+  }
+}

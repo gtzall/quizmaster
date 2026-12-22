@@ -13,10 +13,15 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { decrypt, encrypt, hashPassword, signSession, verifyPassword, verifySession } from '@/lib/server/crypto';
 import { del, getJSON, list, putJSON } from '@/lib/server/store';
-import { ADMIN_COOKIE, adminExists, checkAdminLogin, checkLogin, createAdmin, createUser, currentUser, endSession, isAdmin, startSession, USER_COOKIE } from '@/lib/server/auth';
+import { ADMIN_COOKIE, adminExists, checkAdminLogin, checkLogin, createAdmin, createUser, currentUser, endSession, getUser, isAdmin, startSession, USER_COOKIE } from '@/lib/server/auth';
 import { clientIp, loginOk, takeTurn } from '@/lib/server/limits';
 import { POST as login } from '@/app/api/auth/login/route';
 import { POST as adminLogin } from '@/app/api/admin/login/route';
+import { DELETE as leave, GET as myData } from '@/app/api/auth/conta/route';
+import { POST as recover } from '@/app/api/auth/recuperar/route';
+import { POST as signup } from '@/app/api/auth/signup/route';
+import { createClass, getClass, joinClass } from '@/lib/server/classes';
+import { getPlayer, ranking, saveProfile } from '@/lib/server/players';
 import { GET as readQuiz } from '@/app/api/quizzes/[id]/route';
 import { canView, saveQuiz, getQuiz, listApproved, listPending, setStatus, signQuizzes } from '@/lib/server/quizzes';
 
@@ -147,6 +152,66 @@ describe('sessions', () => {
     jar.set(ADMIN_COOKIE, jar.get(USER_COOKIE)!);
     expect(await isAdmin()).toBe(false);
     jar.clear();
+  });
+});
+
+describe('recovery and goodbye', () => {
+  const ask = async (body: unknown) => {
+    const res = await recover(post(body));
+    return { status: res.status, body: (await res.json()) as { left?: number; error?: string } };
+  };
+  it('gives a new password for a code, once, and ends the open sessions', async () => {
+    jar.clear();
+    const made = (await (await signup(post({ name: 'Duda', email: 'duda@example.com', password: 'senha-antiga' }))).json()) as { codes: string[] };
+    expect(made.codes).toHaveLength(6);
+    expect(new Set(made.codes).size).toBe(6);
+    const u = (await currentUser())!;
+    expect(JSON.stringify(u)).not.toContain(made.codes[0]);
+    const old = jar.get(USER_COOKIE)!;
+    expect((await ask({ email: 'duda@example.com', code: 'aaaa-bbbb-cccc', password: 'senha-nova-1' })).status).toBe(401);
+    expect((await ask({ email: 'ninguem@example.com', code: made.codes[0], password: 'senha-nova-1' })).status).toBe(401);
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 5000);
+    const typed = made.codes[0].toUpperCase().replaceAll('-', ' ');
+    expect(await ask({ email: 'Duda@example.com', code: typed, password: 'senha-nova-1' })).toMatchObject({ status: 200, body: { left: 5 } });
+    expect((await currentUser())?.id).toBe(u.id);
+    jar.set(USER_COOKIE, old);
+    expect(await currentUser()).toBeNull();
+    expect(await checkLogin('duda@example.com', 'senha-antiga')).toBeNull();
+    expect((await checkLogin('duda@example.com', 'senha-nova-1'))?.id).toBe(u.id);
+    expect((await ask({ email: 'duda@example.com', code: made.codes[0], password: 'senha-nova-2' })).status).toBe(401);
+    jest.restoreAllMocks();
+  });
+
+  it('erases the account, its classes, quizzes, nickname and traces, and leaves the others alone', async () => {
+    const [ana, bia] = await Promise.all(['ana2', 'bia2'].map(n => createUser('Fulana ' + n, n + '@example.com', 'senha-de-teste')));
+    if (ana === 'taken' || bia === 'taken') throw new Error('unexpected');
+    await saveProfile(ana, { nick: 'Vai Embora', open: true });
+    await saveProfile(bia, { nick: 'Fica Aqui', open: true });
+    const [hers, other] = [await createClass(ana.id, 1), await createClass(bia.id, 2)];
+    if (typeof hers === 'string' || typeof other === 'string') throw new Error('unexpected');
+    await joinClass(ana.id, other);
+    await joinClass(bia.id, hers);
+    await saveQuiz({ title: 'Quiz que some', description: '', subject: 'Artes', visibility: 'public', questions: [] }, { id: ana.id, nick: 'Vai Embora' });
+    await putJSON('desafios/abcdefghjk.json', { code: 'abcdefghjk', questions: [], answers: [], by: { userId: ana.id, nick: 'Vai Embora', look: 'nerd' }, createdAt: new Date().toISOString() });
+    await putJSON(`desafio-respostas/zzzzzzzzzz/${ana.id}.json`, { id: ana.id, nick: 'Vai Embora' });
+
+    jar.clear();
+    await startSession(ana.id, 'user');
+    const mine = await (await myData()).text();
+    expect(mine).toContain('ana2@example.com');
+    expect(mine).not.toMatch(/scrypt|codes|bia2/);
+    const bye = (password: string) => leave(new Request('http://localhost/api', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) }));
+    expect((await bye('errada')).status).toBe(403);
+    expect(await getUser(ana.id)).not.toBeNull();
+    expect((await bye('senha-de-teste')).status).toBe(200);
+
+    const records = await Promise.all((await list('')).map(async k => k + JSON.stringify(await getJSON(k))));
+    // Only the session records of other devices could name the id, and they open nothing.
+    expect(records.filter(r => (r.includes(ana.id) || /Vai Embora|vaiembora|ana2/.test(r)) && !r.startsWith('sessions/'))).toEqual([]);
+    expect(await getClass(hers.code)).toBeNull();
+    expect((await getPlayer(bia.id)).classes).toEqual([other.code]);
+    expect((await ranking(null)).board.semana.map(p => p.nick)).toEqual(expect.arrayContaining(['Fica Aqui']));
+    expect(typeof (await createUser('Outra', 'ana2@example.com', 'senha-de-teste'))).toBe('object');
   });
 });
 

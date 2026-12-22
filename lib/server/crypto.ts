@@ -5,6 +5,7 @@ import {
   createHmac,
   hkdfSync,
   randomBytes,
+  randomInt,
   scrypt as scryptCb,
   timingSafeEqual,
 } from 'node:crypto';
@@ -144,6 +145,10 @@ export function sameSecret(a: string, b: string): boolean {
   const digest = (s: string) => createHash('sha256').update(s).digest();
   return timingSafeEqual(digest(a), digest(b));
 }
+
+// No 0/o, 1/l/i: codes get read out loud and copied by hand. 31^10 is about 8 x 10^14.
+const ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz';
+export const newCode = (length = 10) => Array.from({ length }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
 
 export function newId(bytes = 12): string {
   return randomBytes(bytes).toString('base64url');

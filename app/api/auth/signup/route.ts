@@ -1,4 +1,4 @@
-import { createUser, startSession, toPublic } from '@/lib/server/auth';
+import { createUser, freshCodes, startSession, toPublic } from '@/lib/server/auth';
 import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
 import { signupSchema } from '@/lib/validation';
@@ -10,5 +10,6 @@ export async function POST(req: Request) {
   const user = await createUser(body.data.name, body.data.email, body.data.password);
   if (user === 'taken') return fail('Já existe uma conta com esse e-mail.', 409);
   await startSession(user.id, 'user');
-  return json({ user: toPublic(user) }, 201);
+  // Shown this once. Without e-mail, they are the only way back in without the password.
+  return json({ user: toPublic(user), codes: await freshCodes(user.id) }, 201);
 }
