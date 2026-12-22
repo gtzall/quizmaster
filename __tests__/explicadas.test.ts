@@ -1,0 +1,30 @@
+import duel from '@/lib/questions/duel-enem.json';
+import { EXPLAINED, explainedPart, whyOf } from '@/lib/questions/explicadas';
+import raw from '@/lib/questions/explicadas.json';
+
+/** `certa` was worked out from the question; `correctAlternative` came from the INEP. */
+describe('explained questions', () => {
+  it('agree with the official key and explain a different, existing option', () => {
+    expect(raw).toHaveLength(40);
+    expect(new Set(EXPLAINED.map(q => q.id)).size).toBe(40);
+    for (const [i, q] of raw.entries()) {
+      const { certa, engana, passos, porque } = q.explicacao;
+      expect([q.index, certa]).toEqual([q.index, q.correctAlternative]);
+      expect(engana).not.toBe(certa);
+      expect(q.alternatives.map(a => a.letter)).toContain(engana);
+      expect(porque).toMatch(new RegExp(`^A ${engana}[ ,]`));
+      expect(passos.length).toBeGreaterThan(1);
+      expect(EXPLAINED[i].alternatives[EXPLAINED[i].correct].letter).toBe(certa);
+      expect(whyOf(EXPLAINED[i].id)).toContain(porque);
+      const same = duel.find(d => d.year === q.year && d.index === q.index);
+      if (same) expect(same.correctAlternative).toBe(certa);
+    }
+  });
+  it('spread each first round over the four areas', () => {
+    for (const n of [0, 1, 2, 3]) {
+      expect(explainedPart(n)).toHaveLength(10);
+      expect(new Set(explainedPart(n).map(q => q.area)).size).toBe(4);
+    }
+    expect(explainedPart(4)).toEqual([]);
+  });
+});

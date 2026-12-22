@@ -7,6 +7,7 @@ import { clientIp, overLimit } from '@/lib/server/limits';
 import { countRound, ownView } from '@/lib/server/players';
 import { ownerOf, proofOf, reveal, scoreRound } from '@/lib/server/rounds';
 import { toCast } from '@/components/cast/types';
+import { whyOf } from '@/lib/questions/explicadas';
 import { finishSchema } from '@/lib/validation';
 
 /** Ends a round: the server scores it, counts the points and gives the badges. */
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
     // Not for a round of an account that is signed out: its points are still open.
     proof: mine || !round.uid ? proofOf(round, answers) : null,
     // The exam gets its key now; the other modes already have it.
-    keys: round.mode === 'prova' ? round.qs.map(q => ({ correct: q.c, explanation: q.x ?? null })) : undefined,
+    keys: round.mode === 'prova' ? round.qs.map(q => ({ correct: q.c, explanation: q.x ?? whyOf(q.id) })) : undefined,
   };
 
   if (round.mode === 'desafio') {

@@ -1,3 +1,4 @@
+import { whyOf } from '../questions/explicadas';
 import type { Question } from '../questions/types';
 import { readCode } from './classes';
 import { newCode, sameSecret, stamp } from './crypto';
@@ -97,7 +98,7 @@ export async function comparison(c: Challenge, me: string | null, myRound: strin
   replies.sort((a, b) => a.at.localeCompare(b.at));
   return {
     label: c.label,
-    questions: c.questions,
+    questions: c.questions.map(q => ({ ...q, explanation: q.explanation ?? whyOf(q.id) })),
     by: { nick: c.by.nick, look: c.by.look, answers: c.answers, you: !!me && me === c.by.userId },
     replies: replies.map(r => {
       const you = r.id === myRound || (!!me && me === r.userId);

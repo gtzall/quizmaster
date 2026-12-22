@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
 import { FromAddress, Host, Setup } from '@/components/quiz/Setup';
 import { Choices } from '@/components/ui/Segmented';
+import { nextFirst, tookFirst } from '@/lib/client/firsts';
 import { useSession, type QuestionQuery } from '@/lib/client/useSession';
 import { AREA_OPTIONS } from '@/lib/questions/options';
 import { TOPICS, topicById } from '@/lib/questions/topics';
@@ -21,12 +22,16 @@ export function TreinoClient() {
 
   const start = (area: string, topicId: string) => {
     const t = topicById(topicId);
-    const query: QuestionQuery = t
+    // A newcomer starts with the questions that come with an explanation.
+    const first = !t && area === 'todas' ? nextFirst() : null;
+    const query: QuestionQuery = first !== null
+      ? { source: 'primeiras', mode: 'treino', parte: first, count: COUNT }
+      : t
       ? { source: 'assunto', mode: 'treino', topic: t.id, count: COUNT }
       : area === 'opentdb'
         ? { source: 'opentdb', mode: 'treino', count: COUNT }
         : { source: 'enem', mode: 'treino', year: 'any', area, count: COUNT };
-    open(query, 'treino', `Treino, ${(t?.label ?? SUBJECTS.find(o => o.value === area)?.label ?? '').toLowerCase()}`);
+    open(query, 'treino', `Treino, ${(t?.label ?? SUBJECTS.find(o => o.value === area)?.label ?? '').toLowerCase()}`, () => first !== null && tookFirst(first));
   };
 
   return (

@@ -3,6 +3,7 @@ import { botMove, DIFFICULTIES, roundLimit, type BotMove, type Difficulty } from
 import { dayOf, hourOf, MIN_MS_PER_HIT, periodStart, type RoundFacts } from '../game/ranking';
 import type { Marked } from '../game/review';
 import { SECONDS_PER_QUESTION } from '../game/scoring';
+import { whyOf } from '../questions/explicadas';
 import { topicOf } from '../questions/topicOf';
 import type { Question } from '../questions/types';
 import { decrypt, encrypt, newId, sameSecret, stamp } from './crypto';
@@ -146,7 +147,7 @@ export async function checkAnswer(round: Round, index: number, choice: number | 
   return {
     choice: counted,
     correct: q.c,
-    explanation: q.x ?? null,
+    explanation: q.x ?? whyOf(q.id),
     receipt: `${index}.${mark(counted)}.${ms}.${stamp(receiptText(round.id, index, counted, ms))}`,
     ...(move ? { robot: { choice: move[0], timeMs: move[1], correct: move[0] === q.c } } : {}),
   };

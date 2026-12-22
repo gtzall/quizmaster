@@ -48,7 +48,7 @@ export default function Home() {
           <div>
             <dt>As questões são do ENEM</dt>
             <dd>
-              Textos, imagens e gabarito do INEP, pela API aberta <a href='https://enem.dev'>enem.dev</a>. Se ela cair, entra um conjunto pequeno de questões nossas, e o site avisa.
+              Textos, imagens e gabarito do INEP, pela API aberta <a href='https://enem.dev'>enem.dev</a>. Quarenta delas têm explicação nossa, e é por elas que você começa. Se ela cair, entra um conjunto pequeno de questões nossas, e o site avisa.
             </dd>
           </div>
           <div>

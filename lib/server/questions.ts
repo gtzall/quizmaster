@@ -1,5 +1,6 @@
 import { DUEL_POOL, duelQuestions } from '../questions/duel';
 import { fetchEnemYear, KNOWN_YEARS } from '../questions/enem';
+import { EXPLAINED, explainedPart } from '../questions/explicadas';
 import { LOCAL_QUESTIONS } from '../questions/local';
 import { sample, sampleEvenly } from '../questions/sample';
 import type { Topic } from '../questions/topics';
@@ -15,6 +16,7 @@ export type SourceRequest =
       count: number;
     }
   | { source: 'assunto'; topic: Topic; count: number }
+  | { source: 'primeiras'; part: number; count: number }
   | { source: 'revisao'; ids: string[]; count: number }
   | { source: 'duelo'; area: EnemArea | 'todas'; count: number }
   | { source: 'opentdb'; count: number }
@@ -43,7 +45,7 @@ function fallback(
 
 /** Finds questions again by id, in the order asked. The ones that cannot be found are left out. */
 export async function questionsById(ids: readonly string[]): Promise<Question[]> {
-  const byId = new Map<string, Question>([...LOCAL_QUESTIONS, ...DUEL_POOL].map(q => [q.id, q]));
+  const byId = new Map<string, Question>([...LOCAL_QUESTIONS, ...DUEL_POOL, ...EXPLAINED].map(q => [q.id, q]));
   const years = new Set(ids.filter(id => !byId.has(id) && id.startsWith('enem-')).map(id => Number(id.split('-')[1])));
   const exams = await Promise.all([...years].filter(y => KNOWN_YEARS.includes(y)).map(y => fetchEnemYear(y).catch(() => [])));
   for (const q of exams.flat()) if (!byId.has(q.id)) byId.set(q.id, q);
@@ -63,6 +65,8 @@ export async function loadQuestions(req: SourceRequest): Promise<QuestionSet> {
   const count = Math.max(1, Math.min(90, Math.floor(req.count)));
   if (req.source === 'local')
     return { questions: sample(LOCAL_QUESTIONS, count), notice: null };
+
+  if (req.source === 'primeiras') return { questions: explainedPart(req.part).slice(0, count), notice: null };
 
   if (req.source === 'revisao') return { questions: (await questionsById(req.ids)).slice(0, count), notice: null };
 

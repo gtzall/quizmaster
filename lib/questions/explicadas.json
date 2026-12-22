@@ -1,0 +1,1563 @@
+[
+  {
+    "year": 2012,
+    "index": 47,
+    "discipline": "ciencias-natureza",
+    "context": "Um dos problemas ambientais vivenciados pela agricultura hoje em dia é a compactação do solo, devida ao intenso tráfego de máquinas cada vez mais pesadas, reduzindo a produtividade das culturas.",
+    "alternativesIntroduction": "Uma das formas de prevenir o problema de compactação do solo é substituir os pneus dos tratores por pneus mais",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Largos, reduzindo a pressão sobre o solo."
+      },
+      {
+        "letter": "B",
+        "text": "Estreitos, reduzindo a pressão sobre o solo."
+      },
+      {
+        "letter": "C",
+        "text": "Largos, aumentando a pressão sobre o solo."
+      },
+      {
+        "letter": "D",
+        "text": "Estreitos, aumentando a pressão sobre o solo."
+      },
+      {
+        "letter": "E",
+        "text": "Altos, reduzindo a pressão sobre o solo."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "Pressão é força dividida por área. O peso do trator é a força, e a área é a parte do pneu que encosta no chão.",
+        "Pneu mais largo encosta em mais chão. O mesmo peso se espalha por uma área maior, a pressão cai e o solo compacta menos."
+      ],
+      "engana": "C",
+      "porque": "A C acerta o pneu e erra o efeito: área maior diminui a pressão, não aumenta."
+    }
+  },
+  {
+    "year": 2013,
+    "index": 159,
+    "discipline": "matematica",
+    "context": "Para se construir um contrapiso, é comum, na constituição do concreto, se utilizar cimento, areia e brita, na seguinte proporção: 1 parte de cimento, 4 partes de areia e 2 partes de brita. Para construir o contrapiso de uma garagem, uma construtora encomendou um caminhão betoneira com 14 m³ de concreto.",
+    "alternativesIntroduction": "Qual é o volume de cimento, em m³, na carga de concreto trazido pela betoneira?",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "1,75"
+      },
+      {
+        "letter": "B",
+        "text": "2,00"
+      },
+      {
+        "letter": "C",
+        "text": "2,33"
+      },
+      {
+        "letter": "D",
+        "text": "4,00"
+      },
+      {
+        "letter": "E",
+        "text": "8,00"
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Some as partes da mistura: 1 + 4 + 2 = 7 partes.",
+        "Os 14 m³ se dividem em 7 partes iguais: 14 ÷ 7 = 2 m³ cada uma. O cimento é 1 parte, então são 2 m³."
+      ],
+      "engana": "C",
+      "porque": "A C divide 14 por 6, só areia e brita, e deixa o cimento fora do total."
+    }
+  },
+  {
+    "year": 2014,
+    "index": 13,
+    "discipline": "ciencias-humanas",
+    "context": "Quando é meio-dia nos Estados Unidos, o Sol, todo mundo sabe, está se deitando na França. Bastaria ir à França num minuto para assistir ao pôr do sol.\n\nSAINT-EXUPÉRY, A. **O Pequeno Príncipe.** Rio de Janeiro: Agir, 1996.",
+    "alternativesIntroduction": "A diferença espacial citada é causada por qual característica física da Terra?",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Achatamento de suas regiões polares."
+      },
+      {
+        "letter": "B",
+        "text": "Movimento em torno de seu próprio eixo."
+      },
+      {
+        "letter": "C",
+        "text": "Arredondamento de sua forma geométrica."
+      },
+      {
+        "letter": "D",
+        "text": "Variação periódica de sua distância do Sol."
+      },
+      {
+        "letter": "E",
+        "text": "Inclinação em relação ao seu plano de órbita."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "A Terra gira em torno do próprio eixo em 24 horas. É esse giro, a rotação, que faz cada lugar passar pela luz e pela sombra.",
+        "Enquanto o Sol está alto nos Estados Unidos, a França, mais a leste, já está saindo da luz, e lá anoitece. Daí vêm os fusos horários."
+      ],
+      "engana": "E",
+      "porque": "A E, a inclinação do eixo, explica as estações do ano, e não a diferença de horas."
+    }
+  },
+  {
+    "year": 2016,
+    "index": 135,
+    "discipline": "linguagens",
+    "context": "**L.J.C.**\n– 5 tiros?\n– É.\n– Brincando de pegador?\n– É. O PM pensou que…\n– Hoje?\n– Cedinho.\n\nCOELHO, M. In: FREIRE, M. (Org.). **Os cem menores contos brasileiros do século**. São Paulo: Ateliê Editorial, 2004.",
+    "alternativesIntroduction": "Os sinais de pontuação são elementos com importantes funções para a progressão temática. Nesse miniconto, as reticências foram utilizadas para indicar",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Uma fala hesitante."
+      },
+      {
+        "letter": "B",
+        "text": "Uma informação implícita."
+      },
+      {
+        "letter": "C",
+        "text": "Uma situação incoerente."
+      },
+      {
+        "letter": "D",
+        "text": "A eliminação de uma ideia."
+      },
+      {
+        "letter": "E",
+        "text": "A interrupção de uma ação."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Alguém conta um crime aos pedaços: cinco tiros em quem estava “brincando de pegador”. E o PM “pensou que…”.",
+        "A frase para antes do fim porque o resto não precisa ser dito. O leitor completa: pensou que era alguém fugindo. A informação fica implícita."
+      ],
+      "engana": "A",
+      "porque": "A A engana porque reticências também marcam hesitação. Aqui ninguém está em dúvida: o fim da frase é que fica por conta do leitor."
+    }
+  },
+  {
+    "year": 2012,
+    "index": 50,
+    "discipline": "ciencias-natureza",
+    "context": "Os carrinhos de brinquedo podem ser de vários tipos. Dentre eles, há os movidos a corda, em que uma mola em seu interior é comprimida quando a criança puxa o carrinho para trás. Ao ser solto, o carrinho entra em movimento enquanto a mola volta à sua forma inicial.",
+    "alternativesIntroduction": "O processo de conversão de energia que ocorre no carrinho descrito também é verificado em",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Um dínamo."
+      },
+      {
+        "letter": "B",
+        "text": "Um freio de automóvel."
+      },
+      {
+        "letter": "C",
+        "text": "Um motor a combustão."
+      },
+      {
+        "letter": "D",
+        "text": "Uma usina hidroelétrica."
+      },
+      {
+        "letter": "E",
+        "text": "Uma atiradeira (estilingue)."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "A mola comprimida guarda energia potencial elástica. Quando o carrinho é solto, ela vira energia cinética, a do movimento.",
+        "No estilingue é igual: o elástico esticado guarda energia e, ao soltar, ela vira o movimento da pedra."
+      ],
+      "engana": "D",
+      "porque": "A D engana porque a usina também parte de energia guardada. Mas ali é a da água no alto, a gravitacional, e o fim é energia elétrica. Não há nada elástico."
+    }
+  },
+  {
+    "year": 2012,
+    "index": 164,
+    "discipline": "matematica",
+    "context": "Uma mãe recorreu à bula para verificar a dosagem de um remédio que precisava dar a seu filho. Na bula, recomendava-se a seguinte dosagem: 5 gotas para cada 2 kg de massa corporal a cada 8 horas.",
+    "alternativesIntroduction": "Se a mãe ministrou corretamente 30 gotas do remédio a seu filho a cada 8 horas, então a massa corporal dele é de",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "12 kg."
+      },
+      {
+        "letter": "B",
+        "text": "16 kg."
+      },
+      {
+        "letter": "C",
+        "text": "24 kg."
+      },
+      {
+        "letter": "D",
+        "text": "36 kg."
+      },
+      {
+        "letter": "E",
+        "text": "75 kg."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "São 5 gotas para cada 2 kg. Em 30 gotas cabem 30 ÷ 5 = 6 grupos de 5 gotas.",
+        "Cada grupo vale 2 kg: 6 × 2 = 12 kg. O “a cada 8 horas” não entra na conta, porque é igual na bula e no que a mãe fez."
+      ],
+      "engana": "E",
+      "porque": "A E vem de inverter a proporção: 30 × 5 ÷ 2 = 75."
+    }
+  },
+  {
+    "year": 2023,
+    "index": 67,
+    "discipline": "ciencias-humanas",
+    "context": "No sul da Bahia, desde o século XVIII, tem-se registros de um tipo de sistema agroflorestal. Até hoje, esse sistema é característica marcante da paisagem da região, conhecido como cabruca, que consiste no cultivo do cacau à sombra do dossel da floresta nativa. Esse sistema de cultivo do cacau (graças à tolerância da espécie à sombra) é considerado amigável para a vida silvestre, pois apresenta superioridade em termos de conservação da biodiversidade quando comparado com outras plantações tropicais (monoculturas de dendê, seringa ou café), agricultura ou pastagens.\n\nSOLLBERG, I.; SCHIAVETTI, A. MORAES M. E. B. Manejo agrícola no Refúgio de Vida Silvestre de Una: agroflorestas como uma perspectiva de conservação. Revista Árvore. n. 2, 2014 (adaptado)",
+    "alternativesIntroduction": "A prática produtiva apresentada é um exemplo de",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Difusão comercial de lavouras temporárias."
+      },
+      {
+        "letter": "B",
+        "text": "Utilização sustentável dos recursos naturais."
+      },
+      {
+        "letter": "C",
+        "text": "Ampliação tecnológica da pecuária intensiva."
+      },
+      {
+        "letter": "D",
+        "text": "Padronização alimentar dos povos tradicionais."
+      },
+      {
+        "letter": "E",
+        "text": "Modernização logística de plantios convencionais."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Na cabruca, o cacau cresce à sombra das árvores nativas. A floresta não é derrubada para dar lugar à plantação.",
+        "O texto diz que assim se conserva mais biodiversidade do que nas monoculturas ou no pasto. Produzir com a floresta de pé é uso sustentável."
+      ],
+      "engana": "A",
+      "porque": "A A fala em lavoura temporária, a que se planta de novo a cada colheita, como o milho. O cacaueiro é uma árvore e produz por muitos anos."
+    }
+  },
+  {
+    "year": 2017,
+    "index": 15,
+    "discipline": "linguagens",
+    "context": "**Sítio Gerimum**\n\nEste é o meu lugar (…)\n\nMeu Gerimum é com g\n\nVocê pode ter estranhado\n\nGerimum em abundância\n\nAqui era plantado\n\nE com a letra g\n\nMeu lugar foi registrado.\n\nOLIVEIRA, H. D. **Língua Portuguesa,** n. 88, fev. 2013 (fragmento)",
+    "alternativesIntroduction": "Nos versos de um menino de 12 anos, o emprego da palavra “Gerimum”grafada com a letra “g” tem por objetivo",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Valorizar usos informais caracterizadores da norma nacional."
+      },
+      {
+        "letter": "B",
+        "text": "Confirmar o uso da norma-padrão em contexto da linguagem poética."
+      },
+      {
+        "letter": "C",
+        "text": "Enfatizar um processo recorrente na transformação da língua portuguesa."
+      },
+      {
+        "letter": "D",
+        "text": "Registrar a diversidade étnica e linguística presente no território brasileiro."
+      },
+      {
+        "letter": "E",
+        "text": "Reafirmar discursivamente a forte relação do falante com seu lugar de origem."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "Repare em “Este é o meu lugar”, “Meu Gerimum” e “Meu lugar foi registrado”. O menino repete que aquele lugar é dele.",
+        "O dicionário registra “jerimum”, mas o nome do sítio é com g. A letra vira marca de quem é dali e reforça o laço entre ele e a terra."
+      ],
+      "engana": "D",
+      "porque": "A D engana porque fala da diversidade do Brasil inteiro, e o poema trata de um lugar só, o dele."
+    }
+  },
+  {
+    "year": 2012,
+    "index": 63,
+    "discipline": "ciencias-natureza",
+    "context": "Há milhares de anos o homem faz uso da biotecnologia para a produção de alimentos como pães, cervejas e vinhos. Na fabricação de pães, por exemplo, são usados fungos unicelulares, chamados de leveduras, que são comercializados como fermento biológico. Eles são usados para promover o crescimento da massa, deixando-a leve e macia.",
+    "alternativesIntroduction": "O crescimento da massa do pão pelo processo citado é resultante da",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Liberação de gás carbônico."
+      },
+      {
+        "letter": "B",
+        "text": "Formação de ácido lático."
+      },
+      {
+        "letter": "C",
+        "text": "Formação de água."
+      },
+      {
+        "letter": "D",
+        "text": "Produção de ATP."
+      },
+      {
+        "letter": "E",
+        "text": "Liberação de calor."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "A levedura se alimenta dos açúcares da massa e faz a fermentação alcoólica, que solta duas coisas: álcool e gás carbônico.",
+        "O gás fica preso em bolhas. Elas empurram a massa, que cresce e fica leve. O álcool evapora no forno."
+      ],
+      "engana": "B",
+      "porque": "A B engana porque também lembra fermentação, só que outra: a que produz ácido lático é a do iogurte, feita por bactérias."
+    }
+  },
+  {
+    "year": 2011,
+    "index": 162,
+    "discipline": "matematica",
+    "context": "O número mensal de passagens de uma determinada empresa aérea aumentou no ano passado nas seguintes condições: em janeiro foram vendidas 33 000 passagens; em fevereiro, 34 500; em março, 36 000. Esse padrão de crescimento se mantém para os meses subsequentes.",
+    "alternativesIntroduction": "Quantas passagens foram vendidas por essa empresa em julho do ano passado?",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "38 000"
+      },
+      {
+        "letter": "B",
+        "text": "40 500"
+      },
+      {
+        "letter": "C",
+        "text": "41 000"
+      },
+      {
+        "letter": "D",
+        "text": "42 000"
+      },
+      {
+        "letter": "E",
+        "text": "48 000"
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "De um mês para o outro são sempre 1.500 passagens a mais: 34.500 − 33.000 = 1.500.",
+        "De janeiro a julho há 6 aumentos: 6 × 1.500 = 9.000. E 33.000 + 9.000 = 42.000."
+      ],
+      "engana": "B",
+      "porque": "A B é o valor de junho, com 5 aumentos. Conte os passos a partir de janeiro: fevereiro, março, abril, maio, junho e julho."
+    }
+  },
+  {
+    "year": 2018,
+    "index": 79,
+    "discipline": "ciencias-humanas",
+    "context": "A quem não basta pouco, nada basta.\n\nEPICURO. **Os pensadores.** São Paulo: Abril Cultural, 1985.",
+    "alternativesIntroduction": "Remanescente do período helenístico, a máxima apresentada valoriza a seguinte virtude:",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Esperança, tida como confiança no porvir."
+      },
+      {
+        "letter": "B",
+        "text": "Justiça, interpretada como retidão de caráter."
+      },
+      {
+        "letter": "C",
+        "text": "Temperança, marcada pelo domínio da vontade."
+      },
+      {
+        "letter": "D",
+        "text": "Coragem, definida como fortitude na dificuldade."
+      },
+      {
+        "letter": "E",
+        "text": "Prudência, caracterizada pelo correto uso da razão."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Leia a frase ao contrário: quem não se contenta com pouco não vai se contentar nunca. O problema está no desejo sem limite, e não na falta de coisas.",
+        "Para Epicuro, viver bem é ficar com os prazeres simples e dominar os excessos. Essa virtude é a temperança."
+      ],
+      "engana": "E",
+      "porque": "A E engana porque Epicuro também valoriza a prudência. Mas a frase fala de se satisfazer com pouco, e não de pensar bem antes de agir."
+    }
+  },
+  {
+    "year": 2017,
+    "index": 27,
+    "discipline": "linguagens",
+    "context": "**Nuances**\n\nEuforia: alegria barulhenta. Felicidade: alegria silenciosa.\n\nGravar: quando o ator é de televisão. Filmar: quando ele quer deixar claro que não é de televisão.\n\nGrávida: em qualquer ocasião. Gestante: em filas e assentos preferenciais.\n\nGuardar: na gaveta. Salvar: no Computador. Salvaguardar: no Exército.\n\nMenta: no sorvete, na bala ou no xarope.\n\nHortelã: na horta ou no suco de abacaxi.\n\nPeça: quando você vai assistir. Espetáculo: quando você está em cartaz com ele.\n\nDUVIVIER, G. Folha de S. Paulo, 24 mar. 2014 (adaptado)",
+    "alternativesIntroduction": "O texto trata da diferença de sentido entre vocábulos muito próximos. Essa diferença é apresentada considerando-se a(s)",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Alternâncias na sonoridade."
+      },
+      {
+        "letter": "B",
+        "text": "Adequação às situações de uso."
+      },
+      {
+        "letter": "C",
+        "text": "Marcação flexional das palavras."
+      },
+      {
+        "letter": "D",
+        "text": "Grafia na norma-padrão da língua."
+      },
+      {
+        "letter": "E",
+        "text": "Categorias gramaticais das palavras."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Compare os pares: “grávida” serve em qualquer ocasião, “gestante” aparece em fila e assento preferencial. “Guardar” é na gaveta, “salvar” é no computador.",
+        "As palavras querem dizer quase o mesmo. O que muda é onde e quando cada uma aparece, ou seja, a situação de uso."
+      ],
+      "engana": "E",
+      "porque": "A E engana porque há verbos e substantivos na lista. Mas, dentro de cada par, a classe é a mesma: não é ela que faz a diferença."
+    }
+  },
+  {
+    "year": 2013,
+    "index": 76,
+    "discipline": "ciencias-natureza",
+    "context": "Uma pessoa necessita da força de atrito em seus pés para se deslocar sobre uma superfície. Logo, uma pessoa que sobe uma rampa em linha reta será auxiliada pela força de atrito exercida pelo chão em seus pés.",
+    "alternativesIntroduction": "Em relação ao movimento dessa pessoa, quais são a direção e o sentido da força de atrito mencionada no texto?",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Perpendicular ao plano e no mesmo sentido do movimento."
+      },
+      {
+        "letter": "B",
+        "text": "Paralelo ao plano e no sentido contrário ao movimento."
+      },
+      {
+        "letter": "C",
+        "text": "Paralelo ao plano e no mesmo sentido do movimento"
+      },
+      {
+        "letter": "D",
+        "text": "Horizontal e no mesmo sentido do movimento."
+      },
+      {
+        "letter": "E",
+        "text": "Vertical e sentido para cima."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Para andar, o pé empurra o chão para trás. O chão responde empurrando o pé para a frente: essa é a força de atrito, por ação e reação.",
+        "O atrito age sempre ao longo da superfície. Numa rampa, ele é paralelo a ela e aponta rampa acima, no sentido em que a pessoa anda."
+      ],
+      "engana": "B",
+      "porque": "A B vem da ideia de que o atrito sempre atrapalha o movimento. Aqui ele impede o pé de escorregar para trás, e por isso aponta para a frente."
+    }
+  },
+  {
+    "year": 2013,
+    "index": 167,
+    "discipline": "matematica",
+    "context": "Suponha que uma peça, quando moldada em argila, possuía uma base retangular cujos lados mediam 30 cm e 15 cm. Após o cozimento, esses lados foram reduzidos em 20%.",
+    "alternativesIntroduction": "Em relação à área original, a área da base dessa peça, após o cozimento, ficou reduzida em",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "4%"
+      },
+      {
+        "letter": "B",
+        "text": "20%"
+      },
+      {
+        "letter": "C",
+        "text": "36%"
+      },
+      {
+        "letter": "D",
+        "text": "64%"
+      },
+      {
+        "letter": "E",
+        "text": "96%"
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Reduzir 20% é ficar com 80%. Os lados viram 30 × 0,8 = 24 cm e 15 × 0,8 = 12 cm.",
+        "A área era 30 × 15 = 450 cm² e passou a 24 × 12 = 288 cm². Sobrou 288 ÷ 450 = 0,64, ou 64%. A redução foi de 100% − 64% = 36%."
+      ],
+      "engana": "D",
+      "porque": "A D é a parte que sobrou, e a pergunta quer a parte que se perdeu."
+    }
+  },
+  {
+    "year": 2019,
+    "index": 81,
+    "discipline": "ciencias-humanas",
+    "context": "A partir da segunda metade do século XVII, o número de escravos recém-chegados cresce no Rio e se estabiliza na Bahia. Nenhum lugar servia tão bem à recepção de escravos quanto o Rio de Janeiro.\n\n**FRANÇA, R. O tamanho real da escravidão. O Globo, 5 abr. 2015 (adaptado).**",
+    "alternativesIntroduction": "Na matéria, o jornalista informa uma mudança na dinâmica do tráfico atlântico que está relacionada à seguinte atividade:",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Coleta de drogas do sertão."
+      },
+      {
+        "letter": "B",
+        "text": "Extração de metais preciosos."
+      },
+      {
+        "letter": "C",
+        "text": "Adoção da pecuária extensiva."
+      },
+      {
+        "letter": "D",
+        "text": "Retirada de madeira do litoral."
+      },
+      {
+        "letter": "E",
+        "text": "Exploração da lavoura de tabaco."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "A pista é a data e o lugar: a partir do fim do século XVII, o Rio recebe cada vez mais escravizados.",
+        "Foi quando se encontrou ouro em Minas Gerais. As minas exigiam muita gente, e o Rio era o porto que servia essa região."
+      ],
+      "engana": "E",
+      "porque": "A E engana porque o tabaco pesava na Bahia. Mas lá o número ficou estável, e a pergunta é por que cresceu no Rio."
+    }
+  },
+  {
+    "year": 2023,
+    "index": 6,
+    "discipline": "linguagens",
+    "context": "A sessão do Comitê Olímpico Internacional (COI) aprovou uma mudança histórica e inédita no lema olímpico, criado em 1894 pelo Barão Pierre de Coubertin para expressar os valores e a excelência do esporte. Mais de 120 anos depois, o lema tem sua primeira alteração para ressaltar a solidariedade e incluir a palavra “juntos” mais rápido, mais alto, mais forte – juntos. A mudança foi aprovada por unanimidade pelos membros do COI e celebrada pelo presidente da entidade.\n\nDisponível em: https://ge.globo.com Acesso em: 10 nov. 2021 (adaptado)",
+    "alternativesIntroduction": "De acordo com o texto, a alteração do lema olímpico teve como objetivo a",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Unificação do lema anterior ao atual."
+      },
+      {
+        "letter": "B",
+        "text": "Aproximação entre o lema olímpico e o COI."
+      },
+      {
+        "letter": "C",
+        "text": "Junção do lema olímpico com os princípios esportivos."
+      },
+      {
+        "letter": "D",
+        "text": "Associação entre o lema olímpico e a cooperatividade."
+      },
+      {
+        "letter": "E",
+        "text": "Vinculação entre o lema olímpico e os eventos atléticos."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "O que mudou no lema foi a entrada da palavra “juntos”. O próprio texto diz para quê: “ressaltar a solidariedade”.",
+        "Ser solidário e fazer junto é cooperar. A mudança, então, liga o lema à cooperatividade."
+      ],
+      "engana": "C",
+      "porque": "A C engana porque fala em princípios do esporte, mas “mais rápido, mais alto, mais forte” já cuidava deles. A novidade é a união."
+    }
+  },
+  {
+    "year": 2022,
+    "index": 92,
+    "discipline": "ciencias-natureza",
+    "context": "De acordo com a Organização Mundial da Saúde, a filariose e a leishmaniose são consideradas doenças tropicais infecciosas e constituem uma preocupação para a saúde pública por ser alto o índice de mortalidade a elas associado.",
+    "alternativesIntroduction": "Uma medida profilática comum a essas duas doenças é o(a)",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Incineração do lixo orgânico."
+      },
+      {
+        "letter": "B",
+        "text": "Construção de rede de esgoto."
+      },
+      {
+        "letter": "C",
+        "text": "Uso de vermífugo pela população."
+      },
+      {
+        "letter": "D",
+        "text": "Controle das populações dos vetores."
+      },
+      {
+        "letter": "E",
+        "text": "Consumo de carnes vermelhas bem cozidas."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Profilaxia é o que evita a doença antes de ela chegar. Filariose e leishmaniose têm algo em comum: as duas são transmitidas pela picada de um inseto.",
+        "Na filariose é um pernilongo, e na leishmaniose, o mosquito-palha. Com menos desses insetos, que são os vetores, as duas doenças circulam menos."
+      ],
+      "engana": "C",
+      "porque": "A C engana porque a filariose é mesmo causada por um verme. A leishmaniose, não: o causador é um protozoário, e vermífugo não serve para as duas."
+    }
+  },
+  {
+    "year": 2016,
+    "index": 154,
+    "discipline": "matematica",
+    "context": "• Marca A: 2 g de fibras a cada 50 g de pão;\n• Marca B: 5 g de fibras a cada 40 g de pão;\n• Marca C: 5 g de fibras a cada 100 g de pão;\n• Marca D: 6 g de fibras a cada 90 g de pão;\n• Marca E: 7 g de fibras a cada 70 g de pão.\n\nRecomenda-se a ingestão do pão que possui a maior concentração de fibras.",
+    "alternativesIntroduction": "A marca a ser escolhida é",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "A"
+      },
+      {
+        "letter": "B",
+        "text": "B"
+      },
+      {
+        "letter": "C",
+        "text": "C"
+      },
+      {
+        "letter": "D",
+        "text": "D"
+      },
+      {
+        "letter": "E",
+        "text": "E"
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Para comparar, veja quanta fibra há em cada grama de pão: divida a fibra pela massa.",
+        "A: 2 ÷ 50 = 0,04. B: 5 ÷ 40 = 0,125. C: 5 ÷ 100 = 0,05. D: 6 ÷ 90 = 0,07, mais ou menos. E: 7 ÷ 70 = 0,1. O maior é o da marca B."
+      ],
+      "engana": "E",
+      "porque": "A E engana porque tem a maior quantidade de fibra, 7 g, mas espalhada em 70 g de pão."
+    }
+  },
+  {
+    "year": 2010,
+    "index": 21,
+    "discipline": "ciencias-humanas",
+    "context": "As ruínas do povoado de Canudos, no sertão norte da Bahia, além de significativas para a identidade cultural, dessa região, são úteis às investigações sobre a Guerra de Canudos e o modo de vida dos antigos revoltosos.",
+    "alternativesIntroduction": "Essas ruínas foram reconhecidas como patrimônio cultural material pelo Iphan (Instituto do Patrimônio Histórico e Artístico Nacional) porque reúnem um conjunto de",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Objetos arqueológicos e paisagísticos."
+      },
+      {
+        "letter": "B",
+        "text": "Acervos museológicos e bibliográficos."
+      },
+      {
+        "letter": "C",
+        "text": "Núcleos urbanos e etnográficos"
+      },
+      {
+        "letter": "D",
+        "text": "Práticas e representações de uma sociedade."
+      },
+      {
+        "letter": "E",
+        "text": "Expressões e técnicas de uma sociedade extinta."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "A palavra-chave é “material”. Patrimônio material é o que dá para tocar e visitar: construções, objetos, lugares.",
+        "De Canudos restam as ruínas e o terreno onde o povoado existiu. Isso é um conjunto de vestígios arqueológicos e de paisagem."
+      ],
+      "engana": "D",
+      "porque": "A D engana porque o texto fala do modo de vida dos revoltosos. Práticas e representações, porém, são patrimônio imaterial."
+    }
+  },
+  {
+    "year": 2018,
+    "index": 36,
+    "discipline": "linguagens",
+    "context": "O rio que fazia uma volta atrás de nossa casa era a imagem de um vidro mole que fazia uma volta atrás de casa.  \nPassou um homem e disse: Essa volta que o rio faz por trás de sua casa se chama enseada. Não era mais a imagem de uma cobra de vidro que fazia uma volta atrás de casa.  \nEra uma enseada.  \nAcho que o nome empobreceu a imagem.\n\nBARROS, M. **O** **livro das ignorãças**. Rio de Janeiro: Best Seller, 2008.",
+    "alternativesIntroduction": "O sujeito poético questiona o uso do vocábulo “enseada” porque a",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Terminologia mencionada é incorreta."
+      },
+      {
+        "letter": "B",
+        "text": "Nomeação minimiza a percepção subjetiva."
+      },
+      {
+        "letter": "C",
+        "text": "Palavra é aplicada a outro espaço geográfico."
+      },
+      {
+        "letter": "D",
+        "text": "Designação atribuída ao termo é desconhecida."
+      },
+      {
+        "letter": "E",
+        "text": "Definição modifica o significado do termo no dicionário."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Para quem fala no poema, o rio era “uma cobra de vidro”. Aí passa um homem e diz que aquilo se chama enseada.",
+        "O nome troca uma imagem só dele por uma palavra comum. Por isso “o nome empobreceu a imagem”: o jeito pessoal de ver ficou menor."
+      ],
+      "engana": "A",
+      "porque": "A A engana porque há uma crítica à palavra. Mas o poeta não diz que ela está errada, e sim que ela diz menos."
+    }
+  },
+  {
+    "year": 2015,
+    "index": 67,
+    "discipline": "ciencias-natureza",
+    "context": "Durante uma expedição, um grupo de estudantes perdeu-se de seu guia. Ao longo do dia em que esse grupo estava perdido, sem água e debaixo de sol, os estudantes passaram a sentir cada vez mais sede. Consequentemente, o sistema excretor desses indivíduos teve um acréscimo em um dos seus processos funcionais.",
+    "alternativesIntroduction": "Nessa situação o sistema excretor dos estudantes",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Aumentou a filtração glomerular."
+      },
+      {
+        "letter": "B",
+        "text": "Produziu maior volume de urina."
+      },
+      {
+        "letter": "C",
+        "text": "Produziu urina com menos ureia."
+      },
+      {
+        "letter": "D",
+        "text": "Produziu urina com maior concentração de sais."
+      },
+      {
+        "letter": "E",
+        "text": "Reduziu a reabsorção de glicose e aminoácidos."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Sem beber água e suando, o corpo perde água e o sangue fica mais concentrado. O cérebro percebe e libera mais hormônio antidiurético, o ADH.",
+        "O ADH faz os rins devolverem mais água para o sangue. Sobra menos água para dissolver os sais, e a urina sai em menor volume e mais concentrada."
+      ],
+      "engana": "B",
+      "porque": "A B é o contrário do que o corpo precisa: produzir mais urina seria jogar fora a água que está faltando."
+    }
+  },
+  {
+    "year": 2011,
+    "index": 143,
+    "discipline": "matematica",
+    "context": "Para uma atividade realizada no laboratório de Matemática, um aluno precisa construir uma maquete da quadra de esportes da escola que tem 28 m de comprimento por 12 m de largura. A maquete deverá ser construída na escala de 1 : 250.",
+    "alternativesIntroduction": "Que medidas de comprimento e largura, em cm, o aluno utilizará na construção da maquete?",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "4,8 e 11,2"
+      },
+      {
+        "letter": "B",
+        "text": "7,0 e 3,0"
+      },
+      {
+        "letter": "C",
+        "text": "11,2 e 4,8"
+      },
+      {
+        "letter": "D",
+        "text": "28,0 e 12,0"
+      },
+      {
+        "letter": "E",
+        "text": "30,0 e 70,0"
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Escala 1 : 250 quer dizer que cada 1 cm da maquete vale 250 cm na quadra.",
+        "Passe tudo para centímetros: 28 m são 2.800 cm e 12 m são 1.200 cm. Agora divida por 250: 2.800 ÷ 250 = 11,2 e 1.200 ÷ 250 = 4,8."
+      ],
+      "engana": "A",
+      "porque": "A A tem os números certos na ordem trocada: a pergunta pede primeiro o comprimento, que é o lado maior."
+    }
+  },
+  {
+    "year": 2014,
+    "index": 14,
+    "discipline": "ciencias-humanas",
+    "context": "Uma norma só deve pretender validez quando todos os que possam ser concernidos por ela cheguem (ou possam chegar), enquanto participantes de um discurso prático, a um acordo quanto à validade dessa norma.\n\n_HABERMAS, J. Consciência moral e agir comunicativo. Rio de Janeiro: Tempo Brasileiro, 1989._",
+    "alternativesIntroduction": "Segundo Habermas, a validez de uma norma deve ser estabelecida pelo(a):",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Liberdade humana, que consagra a vontade."
+      },
+      {
+        "letter": "B",
+        "text": "Razão comunicativa, que requer um consenso."
+      },
+      {
+        "letter": "C",
+        "text": "Conhecimento filosófico, que expressa a verdade."
+      },
+      {
+        "letter": "D",
+        "text": "Técnica científica, que aumento o poder do homem."
+      },
+      {
+        "letter": "E",
+        "text": "Poder político, que se concentra no sistema partidário."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "O texto dá a condição: a norma só vale se todos os atingidos por ela puderem chegar a um acordo, conversando.",
+        "Acordo entre todos é consenso. Chegar a ele pelo diálogo é o que Habermas chama de razão comunicativa."
+      ],
+      "engana": "E",
+      "porque": "A E parece natural, porque leis passam por partidos. Mas, no texto, quem valida a norma são todas as pessoas atingidas, e não quem está no poder."
+    }
+  },
+  {
+    "year": 2019,
+    "index": 24,
+    "discipline": "linguagens",
+    "context": "**Blues da piedade**\n\nVamos pedir piedade  \nSenhor, piedade  \nPra essa gente careta e covarde  \nVamos pedir piedade  \nSenhor, piedade  \nLhes dê grandeza e um pouco de coragem\n\n**CAZUZA.** _Cazuza: o poeta não morreu_. Rio de Janeiro:  \nUniversal Music, 2000 (fragmento).",
+    "alternativesIntroduction": "Todo gênero apresenta elementos constitutivos que condicionam seu uso em sociedade. A letra de canção identifica-se com o gênero ladainha, essencialmente, pela utilização da sequência textual",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Expositiva, por discorrer sobre um dado tema."
+      },
+      {
+        "letter": "B",
+        "text": "Narrativa, por apresentar uma cadeia de ações."
+      },
+      {
+        "letter": "C",
+        "text": "Injuntiva, por chamar o interlocutor à participação."
+      },
+      {
+        "letter": "D",
+        "text": "Descritiva, por enumerar características de um personagem."
+      },
+      {
+        "letter": "E",
+        "text": "Argumentativa, por incitar o leitor a uma tomada de atitude."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Ladainha é uma reza em que alguém puxa e os outros acompanham, como em “Vamos pedir piedade”.",
+        "“Vamos pedir” chama o ouvinte para fazer junto, e “lhes dê grandeza” é um pedido. Texto que chama, pede ou manda fazer é injuntivo."
+      ],
+      "engana": "E",
+      "porque": "A E engana porque também fala em levar alguém a agir. Mas argumentar é convencer com razões, e a letra não explica nada: só chama e pede."
+    }
+  },
+  {
+    "year": 2015,
+    "index": 74,
+    "discipline": "ciencias-natureza",
+    "context": "A palavra “biotecnologia” surgiu no século XX, quando o cientista Herbert Boyer introduziu a informação responsável pela fabricação da insulina humana em uma bactéria, para que ela passasse a produzir a substância.",
+    "alternativesIntroduction": "As bactérias modificadas por Herbert Boyer passaram a produzir insulina humana porque receberam",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "A sequência de DNA codificante de insulina humana."
+      },
+      {
+        "letter": "B",
+        "text": "A proteína sintetizada por células humanas."
+      },
+      {
+        "letter": "C",
+        "text": "Um RNA recombinante de insulina humana."
+      },
+      {
+        "letter": "D",
+        "text": "O RNA mensageiro de insulina humana."
+      },
+      {
+        "letter": "E",
+        "text": "Um cromossomo da espécie humana."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "A receita de uma proteína fica no DNA. Para fabricar insulina humana sempre, a bactéria precisa ter essa receita guardada nela.",
+        "O trecho de DNA da insulina é colocado na bactéria. Ela lê o gene, faz o RNA e, com ele, a proteína. Quando se divide, passa a receita adiante."
+      ],
+      "engana": "D",
+      "porque": "A D engana porque o RNA mensageiro também leva a receita. Só que ele dura pouco e não é copiado quando a bactéria se divide."
+    }
+  },
+  {
+    "year": 2009,
+    "index": 154,
+    "discipline": "matematica",
+    "context": "A rampa de um hospital tem na sua parte mais elevada uma altura de 2,2 metros. Um paciente ao caminhar sobre a rampa percebe que se deslocou 3,2 metros e alcançou uma altura de 0,8 metro.",
+    "alternativesIntroduction": "A distância em metros que o paciente ainda deve caminhar para atingir o ponto mais alto da rampa é",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "1,16 metros."
+      },
+      {
+        "letter": "B",
+        "text": "3,0 metros."
+      },
+      {
+        "letter": "C",
+        "text": "5,4 metros."
+      },
+      {
+        "letter": "D",
+        "text": "5,6 metros."
+      },
+      {
+        "letter": "E",
+        "text": "7,04 metros."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "A rampa sobe sempre no mesmo ritmo. Para subir 0,8 m, o paciente andou 3,2 m. Cada metro de altura custa 3,2 ÷ 0,8 = 4 m de caminhada.",
+        "Faltam 2,2 − 0,8 = 1,4 m de altura. E 1,4 × 4 = 5,6 m."
+      ],
+      "engana": "E",
+      "porque": "A E sai de multiplicar 2,2 por 3,2, uma altura por uma caminhada. Essa conta não diz quanto falta andar."
+    }
+  },
+  {
+    "year": 2020,
+    "index": 72,
+    "discipline": "ciencias-humanas",
+    "context": "Montaigne deu o nome para um novo gênero literário; foi dos primeiros a instituir na literatura moderna um espaço privado, o espaço do “eu”, do texto íntimo. Ele cria um novo processo de escrita filosófica, no qual hesitações, autocríticas, correções entram no próprio texto.\n\nCOELHO, M. **Montaigne**. São Paulo: Publifolha, 2001 (adaptado).",
+    "alternativesIntroduction": "O novo gênero de escrita aludido no texto é o(a)",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Confissão, que relata experiências de transformação."
+      },
+      {
+        "letter": "B",
+        "text": "Ensaio, que expõe concepções subjetivas de um tema."
+      },
+      {
+        "letter": "C",
+        "text": "Carta, que comunica informações para um conhecido."
+      },
+      {
+        "letter": "D",
+        "text": "Meditação, que propõe preparações para o conhecimento."
+      },
+      {
+        "letter": "E",
+        "text": "Diálogo, que discute assuntos com diferentes interlocutores."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "O texto descreve uma escrita filosófica em primeira pessoa, com dúvidas, autocríticas e correções à mostra.",
+        "Esse é o ensaio: o autor pensa um tema a partir do ponto de vista dele, sem fingir que a conclusão já estava pronta. O livro de Montaigne se chama Ensaios."
+      ],
+      "engana": "A",
+      "porque": "A A engana por causa do “texto íntimo”. Confissão conta a transformação de quem escreve, e aqui o “eu” serve para pensar um assunto."
+    }
+  },
+  {
+    "year": 2020,
+    "index": 36,
+    "discipline": "linguagens",
+    "context": "LUTA: prática corporal imprevisível, caracterizada por determinado estado de contato proposital, que possibilita a duas ou mais pessoas se enfrentarem numa constante troca de ações ofensivas e/ou defensivas, regidas por regras, com o objetivo mútuo sobre um alvo móvel personificado no oponente.\n\nGOMES, M. S. P. _et al_. Ensino das lutas: dos princípios condicionais aos grupos situacionais.\n\n**Movimento**, n. 2, abr.-jun. 2010 (adaptado).",
+    "alternativesIntroduction": "De acordo com o texto, podemos identificar uma abordagem das lutas nas aulas de educação física quando o professor realiza uma proposta envolvendo",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Contato corporal intenso entre o aluno e seu oponente."
+      },
+      {
+        "letter": "B",
+        "text": "Contenda entre os alunos que se agridem fisicamente."
+      },
+      {
+        "letter": "C",
+        "text": "Confronto corporal em que os vencedores são previamente identificados."
+      },
+      {
+        "letter": "D",
+        "text": "Combate corporal intencional com ações regulamentadas entre os oponentes."
+      },
+      {
+        "letter": "E",
+        "text": "Conflito resolvido pelos alunos por meio de regras previamente estabelecidas."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "O texto define luta com três ideias: contato de propósito, ações de ataque e defesa entre oponentes, e regras.",
+        "A certa tem as três: combate corporal intencional, ações regulamentadas e oponentes."
+      ],
+      "engana": "A",
+      "porque": "A A engana porque tem contato e oponente. Mas fala em contato intenso e deixa as regras de fora: a definição pede intenção, não força."
+    }
+  },
+  {
+    "year": 2020,
+    "index": 109,
+    "discipline": "ciencias-natureza",
+    "context": "As panelas de pressão reduzem o tempo de cozimento dos alimentos por elevar a temperatura de ebulição da água. Os usuários conhecedores do utensílio normalmente abaixam a intensidade do fogo em panelas de pressão após estas iniciarem a saída dos vapores.",
+    "alternativesIntroduction": "Ao abaixar o fogo, reduz-se a chama, pois assim evita-se o(a)",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Aumento da pressão interna e os riscos de explosão."
+      },
+      {
+        "letter": "B",
+        "text": "Dilatação da panela e a desconexão com sua tampa."
+      },
+      {
+        "letter": "C",
+        "text": "Perda da qualidade nutritiva do alimento."
+      },
+      {
+        "letter": "D",
+        "text": "Deformação da borracha de vedação."
+      },
+      {
+        "letter": "E",
+        "text": "Consumo de gás desnecessário."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "Quando o vapor começa a sair pela válvula, a panela já chegou à pressão de trabalho. A água está fervendo e a temperatura não sobe mais.",
+        "Fogo mais alto só faz a água evaporar mais depressa. O alimento não cozinha antes, então a chama forte é gás jogado fora."
+      ],
+      "engana": "A",
+      "porque": "A A engana porque parece questão de segurança. Com a válvula funcionando, o vapor a mais sai por ela e a pressão não continua subindo."
+    }
+  },
+  {
+    "year": 2011,
+    "index": 164,
+    "discipline": "matematica",
+    "context": "Muitas medidas podem ser tomadas em nossas casas visando à utilização racional de energia elétrica. Isso deve ser uma atitude diária de cidadania. Uma delas pode ser a redução do tempo no banho. Um chuveiro com potência de 4 800 W consome 4,8 kW por hora.",
+    "alternativesIntroduction": "Uma pessoa que toma dois banhos diariamente, de 10 minutos cada, consumirá, em sete dias, quantos kW?",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "0,8"
+      },
+      {
+        "letter": "B",
+        "text": "1,6"
+      },
+      {
+        "letter": "C",
+        "text": "5,6"
+      },
+      {
+        "letter": "D",
+        "text": "11,2"
+      },
+      {
+        "letter": "E",
+        "text": "33,6"
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Dois banhos de 10 minutos são 20 minutos por dia. Em 7 dias, 140 minutos.",
+        "O chuveiro gasta 4,8 em uma hora, ou seja, 4,8 ÷ 60 = 0,08 por minuto. E 0,08 × 140 = 11,2. O enunciado escreve kW, mas a energia gasta se mede em kWh."
+      ],
+      "engana": "C",
+      "porque": "A C é a conta com um banho só por dia: 70 minutos × 0,08 = 5,6."
+    }
+  },
+  {
+    "year": 2023,
+    "index": 47,
+    "discipline": "ciencias-humanas",
+    "context": "Felizes tempos eram esses! As moças iam à missa de madrugada. De dia ninguém as via e se alguma, em dia de festa, queria passear com a avó ou a tia, havia de ir de cadeirinhas. Bem razão têm os nossos velhos de chorar por esses tempos, em que as filhas não sabiam escrever, e por isso não mandavam nem recebiam bilhetinhos.\n\nNovo correio de Modas, 1853, apud DONEGÁ, A. L.\n\nPublicar ficção em meado do século XIX,: um estudo de revistas femininas editadas pelos irmãos Laemmert. Campinas, unicamp, 2013 (adaptado)",
+    "alternativesIntroduction": "Na perspectiva do autor,  as tradições e os costumes sociofamiliares sofreram alterações no século XIX, decorrentes de quais fatores?",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Hábitos de leitura e mobilidade regional."
+      },
+      {
+        "letter": "B",
+        "text": "Circulação de impressos e trânsito religioso."
+      },
+      {
+        "letter": "C",
+        "text": "Valorização da lingua e imigração estrangeira."
+      },
+      {
+        "letter": "D",
+        "text": "Práticas de letramento e transformação cultural."
+      },
+      {
+        "letter": "E",
+        "text": "Flexibilização do ensino e reformismo pedagógico."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "O autor tem saudade do tempo em que as moças não sabiam escrever e, por isso, não trocavam bilhetinhos. Ou seja: agora elas sabem.",
+        "Ler e escrever no dia a dia é letramento. Com ele mudaram os costumes da família e das moças, e isso é transformação cultural."
+      ],
+      "engana": "A",
+      "porque": "A A engana porque cita a leitura, mas o texto não fala de gente mudando de região."
+    }
+  },
+  {
+    "year": 2016,
+    "index": 96,
+    "discipline": "linguagens",
+    "context": "Ler não é decifrar, como num jogo de adivinhações, o sentido de um texto. É, a partir do texto, ser capaz de atribuir-lhe significado, conseguir relacioná-lo a todos os outros textos significativos para cada um, reconhecer  nele o tipo de  leitura que seu autor pretendia e, dono da própria vontade, entregar-se a essa leitura, ou rebelar-se contra ela, propondo uma outra não prevista.\n\n(LAJOLO, M.  **Do mundo  da leitura para a  leitura do  mundo**. São  Paulo:  Ática, 1993)",
+    "alternativesIntroduction": "Nesse  texto, a  autora apresenta reflexões sobre o  processo de produção de  sentidos, valendo-se da metalinguagem.  Essa função da linguagem torna-se evidente pelo  fato de  o  texto",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Ressaltar a importância da  intertextualidade."
+      },
+      {
+        "letter": "B",
+        "text": "Propor leituras diferentes das previsíveis."
+      },
+      {
+        "letter": "C",
+        "text": "Apresentar o ponto de vista da autora."
+      },
+      {
+        "letter": "D",
+        "text": "Discorrer sobre o ato da leitura."
+      },
+      {
+        "letter": "E",
+        "text": "Focar a participação do leitor."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Metalinguagem é a linguagem falando dela mesma: um poema sobre fazer poemas, um texto sobre ler textos.",
+        "Aqui a autora usa um texto para explicar o que é ler. O assunto é a própria leitura, e é isso que mostra a função metalinguística."
+      ],
+      "engana": "C",
+      "porque": "A C engana porque a autora dá mesmo a opinião dela. Só que opinião cabe em qualquer tema: o que faz a metalinguagem é o tema ser a leitura."
+    }
+  },
+  {
+    "year": 2014,
+    "index": 89,
+    "discipline": "ciencias-natureza",
+    "context": "Na década de 1990, células do cordão umbilical de recém-nascidos humanos começaram a ser guardadas por criopreservação, uma vez que apresentam alto potencial terapêutico em consequência de suas características peculiares.",
+    "alternativesIntroduction": "O poder terapêutico dessas células baseia-se em sua capacidade de",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Multiplicação lenta."
+      },
+      {
+        "letter": "B",
+        "text": "Comunicação entre células."
+      },
+      {
+        "letter": "C",
+        "text": "Adesão a diferentes tecidos."
+      },
+      {
+        "letter": "D",
+        "text": "Diferenciação em células especializadas."
+      },
+      {
+        "letter": "E",
+        "text": "Reconhecimento de células semelhantes."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "O sangue do cordão umbilical tem células-tronco, que ainda não se especializaram.",
+        "Elas conseguem se transformar em outros tipos, como as células do sangue. É isso que permite repor células doentes num tratamento."
+      ],
+      "engana": "C",
+      "porque": "A C engana porque a célula nova precisa mesmo se fixar no corpo. Mas aderir não basta: para tratar, ela tem que virar o tipo que está faltando."
+    }
+  },
+  {
+    "year": 2022,
+    "index": 164,
+    "discipline": "matematica",
+    "context": "Um borrifador de atuação automática libera, a cada acionamento, uma mesma quantidade de inseticida. O recipiente desse produto, quando cheio, contém 360 mL de inseticida, que duram 60 dias se o borrifador permanecer ligado ininterruptamente e for acionado a cada 48 minutos.",
+    "alternativesIntroduction": "A quantidade de inseticida que é liberada a cada acionamento do borrifador, em mililitro, é",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "0,125."
+      },
+      {
+        "letter": "B",
+        "text": "0,200."
+      },
+      {
+        "letter": "C",
+        "text": "4,800."
+      },
+      {
+        "letter": "D",
+        "text": "6,000."
+      },
+      {
+        "letter": "E",
+        "text": "12,000."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "60 dias × 24 horas × 60 minutos = 86.400 minutos.",
+        "Um acionamento a cada 48 minutos dá 86.400 ÷ 48 = 1.800 acionamentos. Os 360 mL são para todos eles: 360 ÷ 1.800 = 0,2 mL."
+      ],
+      "engana": "D",
+      "porque": "A D é 360 ÷ 60 = 6 mL, que é o gasto por dia, e não por acionamento."
+    }
+  },
+  {
+    "year": 2022,
+    "index": 88,
+    "discipline": "ciencias-humanas",
+    "context": "Entretanto, nosso amigo Basso tem o ânimo alegre. Isso resulta da filosofia: estar alegre diante da morte, forte e contente qualquer que seja o estado do corpo, sem desfalecer, ainda que desfaleça.\n\n**Sêneca, L. Cartas morais. Lisboa: Calouste Gulbenkian, 1990.**",
+    "alternativesIntroduction": "O excerto refere-se a uma carta de Sêneca na qual se apresenta como um bem fundamental da filosofia promover a",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Valorização de disputas dialógicas"
+      },
+      {
+        "letter": "B",
+        "text": "Rejeição das convenções sociais"
+      },
+      {
+        "letter": "C",
+        "text": "Inspiração de natureza religiosa"
+      },
+      {
+        "letter": "D",
+        "text": "Exaltação do sofrimento"
+      },
+      {
+        "letter": "E",
+        "text": "Moderação das paixões"
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "Basso está com o corpo fraco e perto da morte, e mesmo assim segue alegre e firme. Sêneca diz que isso vem da filosofia.",
+        "É a ideia central do estoicismo: não deixar o medo, a dor ou a tristeza mandarem em você. Em outras palavras, moderar as paixões."
+      ],
+      "engana": "D",
+      "porque": "A D engana porque a carta fala de dor. Mas ela não elogia o sofrimento: elogia quem não se abala com ele."
+    }
+  },
+  {
+    "year": 2018,
+    "index": 8,
+    "discipline": "linguagens",
+    "context": "— Famigerado? \\[…\\]  \n— Famigerado é “inóxio”, é “célebre”, “notório”, “notável”…  \n— Vosmecê mal não veja em minha grossaria no não entender. Mais me diga: é desaforado? É caçoável? É de arrenegar? Farsância? Nome de ofensa?  \n— Vilta nenhuma, nenhum doesto. São expressões neutras, de outros usos…  \n— Pois… e o que é que é, em fala de pobre, linguagem de em dia de semana?  \n— Famigerado? Bem. É: “importante”, que merece louvor, respeito…\n\nROSA, G. Famigerado. In: Primeiras estórias. Rio de Janeiro: Nova Fronteira, 2001.",
+    "alternativesIntroduction": "Nesse texto, a associação de vocábulos da língua portuguesa a determinados dias da semana remete ao",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Local de origem dos interlocutores."
+      },
+      {
+        "letter": "B",
+        "text": "Estado emocional dos interlocutores."
+      },
+      {
+        "letter": "C",
+        "text": "Grau de coloquialidade da comunicação."
+      },
+      {
+        "letter": "D",
+        "text": "Nível de intimidade entre os interlocutores."
+      },
+      {
+        "letter": "E",
+        "text": "Conhecimento compartilhado na comunicação."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "O homem não entende as palavras difíceis e pede a explicação “em fala de pobre, linguagem de em dia de semana”.",
+        "Dia de semana é o dia comum, de trabalho. Falar assim é falar simples, como no cotidiano. Ele está pedindo uma linguagem mais coloquial."
+      ],
+      "engana": "D",
+      "porque": "A D engana porque a intimidade também deixa a fala informal. Mas o pedido é para entender as palavras, e não para ficar mais próximo."
+    }
+  },
+  {
+    "year": 2023,
+    "index": 108,
+    "discipline": "ciencias-natureza",
+    "context": "O fogão por indução funciona a partir do surgimento de uma corrente elétrica induzida no fundo da panela, com consequente transformação de energia elétrica em calor por efeito Joule. A principal vantagem desses fogões é a eficiência energética, que é substancialmente maior que a dos fogões convencionais.",
+    "alternativesIntroduction": "A corrente elétrica mencionada é induzida por",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Radiação."
+      },
+      {
+        "letter": "B",
+        "text": "Condução."
+      },
+      {
+        "letter": "C",
+        "text": "Campo elétrico variável."
+      },
+      {
+        "letter": "D",
+        "text": "Campo magnético variável."
+      },
+      {
+        "letter": "E",
+        "text": "Ressonância eletromagnética."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Embaixo do fogão de indução há uma bobina com corrente alternada. Corrente que muda o tempo todo cria um campo magnético que também muda o tempo todo.",
+        "Esse campo atravessa o fundo de metal da panela e faz surgir uma corrente nele. É a indução eletromagnética. A corrente aquece o metal, e esse é o efeito Joule."
+      ],
+      "engana": "C",
+      "porque": "A C troca o campo: na indução, o que faz a corrente aparecer na panela é a variação do campo magnético."
+    }
+  },
+  {
+    "year": 2013,
+    "index": 150,
+    "discipline": "matematica",
+    "context": "Numa escola com 1 200 alunos foi realizada uma pesquisa sobre o conhecimento desses em duas línguas estrangeiras, inglês e espanhol.\n\nNessa pesquisa constatou-se que 600 alunos falam inglês, 500 falam espanhol e 300 não falam qualquer um desses idiomas.",
+    "alternativesIntroduction": "Escolhendo-se um aluno dessa escola ao acaso e sabendo-se que ele não fala inglês, qual a probabilidade de que esse aluno fale espanhol?",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "1/2"
+      },
+      {
+        "letter": "B",
+        "text": "5/8"
+      },
+      {
+        "letter": "C",
+        "text": "1/4"
+      },
+      {
+        "letter": "D",
+        "text": "5/6"
+      },
+      {
+        "letter": "E",
+        "text": "5/14"
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "Quantos falam as duas? 1.200 − 300 = 900 alunos falam pelo menos uma. Somando os grupos dá 600 + 500 = 1.100, então 200 foram contados duas vezes.",
+        "Só espanhol: 500 − 200 = 300. A pergunta já diz que o aluno não fala inglês, e esses são 1.200 − 600 = 600.",
+        "A chance é de 300 em 600, ou 1/2."
+      ],
+      "engana": "C",
+      "porque": "A C divide os 300 por todos os 1.200 alunos, que dá 1/4, e esquece que só interessam os que não falam inglês."
+    }
+  },
+  {
+    "year": 2023,
+    "index": 54,
+    "discipline": "ciencias-humanas",
+    "context": "Eu poderia concluir que a raiva é um pensamento, que estar com raiva é pensar que alguém é detestável, e que esse pensamento, como todos os outros — assim como Descartes o mostrou —, não poderia residir em nenhum fragmento de matéria. A raiva seria, portanto, espírito. Porém, quando me volto para minha própria experiência da raiva, devo confessar que ela não estava fora do meu corpo, mas inexplicavelmente nele.\n\nMERLEAU-PONTY, M. Quinta conversa: o homem visto de fora. São Paulo: Martins Fontes, 1948 (adaptado).",
+    "alternativesIntroduction": "No que se refere ao problema do corpo, a filosofia cartesiana apresenta-se como contraponto ao entendimento expresso no texto por",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Apresentar uma visão dualista."
+      },
+      {
+        "letter": "B",
+        "text": "Confirmar uma tese naturalista."
+      },
+      {
+        "letter": "C",
+        "text": "Demonstrar uma premissa relativa."
+      },
+      {
+        "letter": "D",
+        "text": "Sustentar um argumento idealista."
+      },
+      {
+        "letter": "E",
+        "text": "Defender uma posição intencionalista."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "O texto dá as duas posições. Para Descartes, o pensamento não pode estar na matéria, e a raiva seria só espírito. Para Merleau-Ponty, a raiva aparece no próprio corpo.",
+        "Separar espírito e corpo em duas coisas diferentes é o dualismo. É aí que Descartes fica do lado oposto ao do texto."
+      ],
+      "engana": "D",
+      "porque": "A D engana porque Descartes dá muito peso ao pensamento. Mas ele não nega a matéria: diz que as duas coisas existem, separadas."
+    }
+  },
+  {
+    "year": 2023,
+    "index": 21,
+    "discipline": "linguagens",
+    "context": "Um grupo de pesquisadores da Universidade Federal do Ceará desenvolveu um dicionário para traduzir sintomas de doenças da linguagem popular para os termos médicos. Defruço, chanha e piloura, por exemplo, podem ser termos conhecidos para muitos, mas, durante uma consulta médica, o desconhecimento pode significar um diagnóstico errado.\n\n“Isso é um registro histórico e pode ser muito útil para estudos dessas comunidades, na abordagem médica delas. É de certa forma pioneiro no Brasil e, sem dúvida, um instrumento de trabalho importante, porque a comunicação é fundamental na relação médico-paciente”, avalia o reitor da instituição.\n\nDisponível em: https://gl.globo.com. Acesso em: 1 nov. 2021 (adaptado).",
+    "alternativesIntroduction": "Ao registrarem usos regionais de termos da área médica, pesquisadores",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Apontaram erros motivados pelo desconhecimento da variedade linguística local."
+      },
+      {
+        "letter": "B",
+        "text": "Explicaram problemas provocados pela incapacidade de comunicação."
+      },
+      {
+        "letter": "C",
+        "text": "Descobriram novos sintomas de doenças existentes na comunidade."
+      },
+      {
+        "letter": "D",
+        "text": "Propiciaram melhor compreensão dos sintomas dos pacientes."
+      },
+      {
+        "letter": "E",
+        "text": "Divulgaram um novo rol de doenças características da localidade."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "O dicionário traduz os nomes populares, como “defruço”, para os termos médicos. O médico passa a saber do que o paciente está se queixando.",
+        "O texto avisa que não conhecer esses nomes pode levar a um diagnóstico errado. Com o registro, os sintomas são mais bem compreendidos."
+      ],
+      "engana": "A",
+      "porque": "A A engana porque cita o desconhecimento da fala local. Mas o trabalho não foi apontar erros, e sim criar uma ferramenta para a consulta."
+    }
+  }
+]

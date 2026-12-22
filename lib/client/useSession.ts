@@ -10,6 +10,7 @@ export type QuestionQuery =
   | { source: 'enem'; mode: 'prova' | 'treino' | 'estudo'; year: number | 'any'; area: string; count: number }
   | { source: 'duelo'; mode: 'duelo'; robo: Difficulty; area: string; count: number }
   | { source: 'opentdb'; mode: 'treino' | 'duelo'; robo?: Difficulty; count: number }
+  | { source: 'primeiras'; mode: 'treino'; parte: number; count: number }
   | { source: 'assunto'; mode: 'treino'; topic: string; count: number }
   | { source: 'revisao'; mode: 'treino'; ids?: string; count: number }
   | { source: 'desafio'; code: string };
@@ -60,7 +61,7 @@ export function useSession(slot: string, resume = true) {
   useEffect(() => () => asked.current?.abort(), []);
 
   const open = useCallback(
-    (query: QuestionQuery, mode: SavedRound['mode'], label: string) => {
+    (query: QuestionQuery, mode: SavedRound['mode'], label: string, onOpen?: () => void) => {
       told.current = true;
       const go = async () => {
         asked.current?.abort();
@@ -85,6 +86,7 @@ export function useSession(slot: string, resume = true) {
             index: 0,
             done: false,
           });
+          onOpen?.();
         } catch (e) {
           if (!ctrl.signal.aborted) setSession({ status: 'error', message: messageOf(e) });
         }

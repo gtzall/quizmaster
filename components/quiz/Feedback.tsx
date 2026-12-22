@@ -8,6 +8,7 @@ import { REASONS } from '@/lib/game/review';
 import { topicById } from '@/lib/questions/topics';
 import type { Question } from '@/lib/questions/types';
 import { isShort } from './QuestionView';
+import { Why } from './Why';
 import s from './runner.module.css';
 
 interface Props {
@@ -61,7 +62,7 @@ export function Feedback({ question, open, choice, run, account, onNext, nextLab
         <div className={s.why}>
           {text ??
             (q.explanation ? (
-              <p>{q.explanation}</p>
+              <Why question={q} />
             ) : (
               <p>
                 {q.source === 'enem' ? 'O INEP divulga só o gabarito desta questão.' : 'Quem fez a questão não deixou explicação.'}

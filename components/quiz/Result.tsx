@@ -25,6 +25,7 @@ import type { RankingView } from '@/lib/server/players';
 import { Options, Reading } from './QuestionView';
 import s from './result.module.css';
 import { Rolling } from './Rolling';
+import { Why } from './Why';
 
 interface Props {
   round: SavedRound;
@@ -221,7 +222,11 @@ export function Result({ round, change, hand, study = false, account, title, onE
           <div className={s.review}>
             <Reading question={questions[opened]} index={opened} />
             <Options question={questions[opened]} selected={answers[opened]} reveal onSelect={() => undefined} keyboard={false} />
-            {questions[opened].explanation && <p className='note'>{questions[opened].explanation}</p>}
+            {questions[opened].explanation && (
+              <div className='note'>
+                <Why question={questions[opened]} />
+              </div>
+            )}
             <div className={s.steps}>
               <button className='btn soft' disabled={opened === 0} onClick={() => setOpened(opened - 1)}>
                 Anterior

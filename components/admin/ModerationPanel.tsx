@@ -112,6 +112,9 @@ export function ModerationPanel({ pending, approved }: { pending: QuizRecord[]; 
           </ul>
         )}
       </section>
+      <Link className='btn soft' href='/admin/explicacoes' style={{ marginTop: 36, marginRight: 10 }}>
+        Ler as explicações
+      </Link>
       <button
         className='btn soft'
         style={{ marginTop: 36 }}

@@ -32,6 +32,10 @@ export async function GET(req: Request) {
   let request: SourceRequest;
   if (source === 'opentdb' || source === 'local') {
     request = { source, count };
+  } else if (source === 'primeiras') {
+    const part = Number(p.get('parte'));
+    if (![0, 1, 2, 3].includes(part)) return fail('Rodada inválida.', 400);
+    request = { source, part, count };
   } else if (source === 'assunto') {
     const topic = topicById(p.get('topic') ?? undefined);
     if (!topic) return fail('Assunto inválido.', 400);
@@ -62,6 +66,8 @@ export async function GET(req: Request) {
   // Written here because a challenge shows it to another person.
   const label = robot
     ? `Duelo contra ${BOT_PROFILES[robot].name}, ${area}`
+    : request.source === 'primeiras'
+    ? 'Treino do ENEM, todas as áreas'
     : `${mode === 'prova' ? 'Prova' : mode === 'estudo' ? 'Estudo' : 'Treino'}${request.source === 'enem' ? ' do ENEM' : ''}${request.source === 'enem' && request.year !== 'any' ? ` ${request.year}` : ''}, ${area}`;
   const named = request.source === 'revisao' ? 'Revisão das erradas' : request.source === 'assunto' ? `Treino, ${request.topic.label}` : label;
   const set = await loadQuestions(request);

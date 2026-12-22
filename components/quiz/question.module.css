@@ -216,3 +216,15 @@
     transform: translateY(14px) scale(0.3);
   }
 }
+
+.why > * + * {
+  margin-top: 9px;
+}
+.why small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+}
+p + .why {
+  margin-top: 9px;
+}

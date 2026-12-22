@@ -152,9 +152,11 @@
   line-height: 1.15;
 }
 .why {
-  max-height: 32dvh;
+  max-height: 36dvh;
   margin: 8px 0 14px;
   overflow: auto;
+  /* A soft line at the edge that still has text to show. */
+  background: linear-gradient(var(--card) 40%, #fff0) 0 0 / 100% 28px no-repeat local, linear-gradient(#fff0, var(--card) 60%) 0 100% / 100% 28px no-repeat local, linear-gradient(#1b14301c, #1b143000) 0 0 / 100% 9px no-repeat, linear-gradient(#1b143000, #1b14301c) 0 100% / 100% 9px no-repeat;
   color: var(--mut);
   font-size: 16.5px;
   line-height: 1.45;
@@ -202,7 +204,13 @@
 }
 .sheet[data-tight='true'] .why {
   min-height: 48px;
-  padding-right: 108px;
+}
+/* The text goes around her and then takes the whole width. */
+.sheet[data-tight='true'] .why::before {
+  content: '';
+  float: right;
+  width: 100px;
+  height: 40px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet[data-open='true'] .paper {

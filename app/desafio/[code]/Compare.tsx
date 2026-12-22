@@ -11,6 +11,7 @@ import { api, messageOf } from '@/lib/client/api';
 import { shareLink } from '@/lib/client/share';
 import { REACTIONS } from '@/lib/game/classes';
 import type { Comparison } from '@/lib/server/challenges';
+import { Why } from '@/components/quiz/Why';
 import s from './challenge.module.css';
 
 /** Both answers to every question, side by side. */
@@ -150,7 +151,11 @@ export function Compare({ code, data, known, sender, onReload }: { code: string;
                 </span>
               )}
             />
-            {questions[opened].explanation && <p className='note'>{questions[opened].explanation}</p>}
+            {questions[opened].explanation && (
+              <div className='note'>
+                <Why question={questions[opened]} />
+              </div>
+            )}
           </div>
         )}
       </Sheet>

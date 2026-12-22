@@ -18,12 +18,20 @@ Existe um único administrador. Na primeira visita a `/admin` aparece "Criar adm
 
 ## Competição
 
-- **Pontos:** 10 por questão certa. A rodada sai do servidor sem gabarito, junto de um bilhete cifrado; cada resposta é conferida em `/api/rodadas/conferir` e a rodada fecha em `/api/rodadas/entregar`. O navegador nunca envia pontuação. Vale a primeira resposta de cada questão, cada questão pontua uma vez por semana, até 200 por dia, e ninguém pontua mais rápido que uma questão a cada 3 segundos. O gabarito do ENEM é público, então nada disso impede alguém de consultar a prova em outra aba.
+- **Pontos:** 10 por questão certa. A rodada sai do servidor sem gabarito, junto de um bilhete cifrado; cada resposta é conferida em `/api/rodadas/conferir` e a rodada fecha em `/api/rodadas/entregar`. O navegador nunca envia pontuação. Vale a primeira resposta de cada questão, cada questão pontua uma vez por semana, até 200 por dia, e ninguém pontua mais rápido que uma questão a cada 3 segundos. Uma resposta que o servidor já mostrou nesta semana àquela conta ou àquele navegador não pontua de novo, e a revisão (questões escolhidas) nunca pontua. O gabarito do ENEM é público e dá para usar dois aparelhos, então nada disso impede alguém de consultar a prova em outra aba.
 - **Ranking:** semana (de segunda a domingo), mês e ano no fuso de São Paulo. Cada pessoa tem um registro só, com os pontos por dia; o ranking é calculado a partir deles e guardado por até 5 minutos. A gravação confere o ETag do Blob e refaz a conta se outra requisição gravou antes.
 - **Robôs:** com menos de 8 pessoas, os três robôs do duelo (Tilt, Chip e Titã) completam o ranking, marcados como robôs. Fazem 10 questões por dia com a pontaria que têm no duelo.
 - **Turmas:** código de 10 caracteres sorteado, até 45 pessoas. O nome sai de uma lista pronta.
 - **Desafios:** o link repete as mesmas questões por 60 dias e não vale pontos.
 - **Texto entre usuários:** só o apelido, que passa por filtro. O resto é escolhido de listas.
+
+## Explicações
+
+O INEP divulga só o gabarito. Quarenta questões reais têm explicação escrita para o site, em `lib/questions/explicadas.json`, junto do enunciado. São as primeiras que um visitante novo recebe, e em `/admin/explicacoes` o administrador lê todas. Nada é gerado na hora.
+
+## Conta
+
+O site não envia e-mail. No cadastro a pessoa recebe seis códigos de recuperação, mostrados uma vez e guardados só em hash; `/recuperar` troca um código por uma senha nova. Em `/conta` dá para gerar outros, baixar os próprios dados e apagar a conta.
 
 ## A turma
 

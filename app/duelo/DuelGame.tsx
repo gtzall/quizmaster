@@ -7,6 +7,7 @@ import { isLong, Options, Reading } from '@/components/quiz/QuestionView';
 import { Result } from '@/components/quiz/Result';
 import s from '@/components/quiz/runner.module.css';
 import { Versus } from '@/components/quiz/Versus';
+import { Why } from '@/components/quiz/Why';
 import { useAnswersInSight } from '@/components/quiz/useAnswersInSight';
 import { useFocusMode } from '@/components/site/Shell';
 import { useAccount } from '@/lib/client/account';
@@ -202,10 +203,12 @@ export function DuelGame({ initial, difficulty, onAgain, onExit }: { initial: Sa
             title={shown ? (now.points > now.botPoints ? `Rodada sua: ${now.points} a ${now.botPoints}.` : now.points < now.botPoints ? `Rodada de ${bot.name}: ${now.botPoints} a ${now.points}.` : now.points ? 'Rodada empatada.' : 'Ninguém pontuou.') : ''}
             text={
               shown && (
+                <>
                 <p>
                   {answers[index] === null ? 'Seu tempo acabou' : `Você levou ${seconds(now.timeMs)}`}. {bot.name} marcou {q.alternatives[now.bot.choice]?.letter} em {seconds(now.bot.timeMs)}.
-                  {q.explanation && ` ${q.explanation}`}
                 </p>
+                <Why question={q} />
+                </>
               )
             }
           >
