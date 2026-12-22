@@ -53,7 +53,7 @@ export function AccountClient() {
 
   if (data.status === 'loading')
     return (
-      <div className='wrap page' aria-busy='true' aria-label='Abrindo o seu histórico'>
+      <div className='wrap page' style={{ minHeight: '125svh' }} aria-busy='true' aria-label='Abrindo o seu histórico'>
         <div className='skel' style={{ height: 330, borderRadius: 38, marginBottom: 20 }} />
         <div className='skel' style={{ height: 240, borderRadius: 32 }} />
       </div>

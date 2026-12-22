@@ -185,3 +185,11 @@
     gap: 16px;
   }
 }
+@media (min-width: 600px) and (max-width: 899px) {
+  .one {
+    bottom: calc(var(--u) * (var(--y) - 10));
+  }
+  .one:nth-child(-n + 4) {
+    bottom: calc(var(--u) * (var(--y) + 165));
+  }
+}

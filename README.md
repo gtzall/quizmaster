@@ -25,6 +25,14 @@ Existe um único administrador. Na primeira visita a `/admin` aparece "Criar adm
 - **Desafios:** o link repete as mesmas questões por 60 dias e não vale pontos.
 - **Texto entre usuários:** só o apelido, que passa por filtro. O resto é escolhido de listas.
 
+## A turma
+
+Oito personagens (`components/cast/turma.ts`) e três robôs (`robos.ts`), desenhados em SVG. Cada um tem duas camadas, ombros e cabeça, e o CSS move olhos, sobrancelhas, boca e cabeça conforme o estado. Para trocar um desenho, basta mudar a entrada dele: o resto do site só conhece o `id`. Em desenvolvimento, `/elenco` mostra todos (`?quem=bruxa` abre os estados de um, `?figuras=1` as conquistas).
+
+## Nada se perde
+
+A rodada fica guardada no navegador a cada resposta: atualizar a página, perder a conexão ou criar a conta no fim não apaga nada. A questão errada volta em 1, 3 e 7 dias em `/revisao`, com ou sem conta.
+
 ## Estrutura
 
 - `lib/questions`: tipos, normalizadores (ENEM, Open Trivia DB) e o banco local de reserva

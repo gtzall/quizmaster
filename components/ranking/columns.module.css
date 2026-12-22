@@ -20,8 +20,11 @@
   cursor: grabbing;
 }
 .box:focus-visible {
-  outline-offset: -4px;
-  border-radius: 28px;
+  outline: 0;
+}
+.box:focus-visible .column[data-centre='true'] .name {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 .track {
   position: absolute;
@@ -192,5 +195,12 @@
   .column,
   .rider {
     transition: none !important;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .box {
+    --w: 124px;
+    --step: 148;
+    --tall: 440px;
   }
 }

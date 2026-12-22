@@ -4,7 +4,7 @@
   padding: clamp(12px, 3vh, 36px) 10px 32px;
 }
 .who {
-  width: min(230px, 30vh);
+  width: min(160px, 22vh);
   margin-bottom: -16px;
   line-height: 0;
 }
@@ -23,6 +23,9 @@
   margin: 8px 0 22px;
 }
 @media (min-width: 720px) {
+  .who {
+    width: min(230px, 28vh);
+  }
   .paper {
     padding: 38px 36px 32px;
   }

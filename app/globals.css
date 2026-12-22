@@ -48,6 +48,8 @@ body {
 }
 main {
   flex: 1;
+  /* Hats and ears reach over the edge; the page does not. */
+  overflow-x: clip;
   width: 100%;
 }
 h1,
