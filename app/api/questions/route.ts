@@ -4,6 +4,7 @@ import { dayOf } from '@/lib/game/ranking';
 import { topicById } from '@/lib/questions/topics';
 import { currentUser } from '@/lib/server/auth';
 import { getChallenge } from '@/lib/server/challenges';
+import { markDevice } from '@/lib/server/device';
 import { fail, json } from '@/lib/server/http';
 import { getPlayer } from '@/lib/server/players';
 import { loadQuestions, type SourceRequest } from '@/lib/server/questions';
@@ -18,7 +19,7 @@ export async function GET(req: Request) {
   if (p.get('source') === 'desafio') {
     const c = await getChallenge(p.get('code') ?? '');
     if (!c) return fail('Esse desafio não existe mais.', 404);
-    const round = openRound({ uid, mode: 'desafio', label: c.label, questions: c.questions, desafio: c.code });
+    const round = openRound({ uid, mode: 'desafio', label: c.label, questions: c.questions, desafio: c.code, dev: await markDevice() });
     return json({ ...round, notice: null });
   }
 
@@ -64,5 +65,5 @@ export async function GET(req: Request) {
     : `${mode === 'prova' ? 'Prova' : mode === 'estudo' ? 'Estudo' : 'Treino'}${request.source === 'enem' ? ' do ENEM' : ''}${request.source === 'enem' && request.year !== 'any' ? ` ${request.year}` : ''}, ${area}`;
   const named = request.source === 'revisao' ? 'Revisão das erradas' : request.source === 'assunto' ? `Treino, ${request.topic.label}` : label;
   const set = await loadQuestions(request);
-  return json({ ...openRound({ uid, mode, label: named, questions: set.questions, robot }), notice: set.notice });
+  return json({ ...openRound({ uid, mode, label: named, questions: set.questions, robot, dev: await markDevice(), free: request.source === 'revisao' }), notice: set.notice });
 }

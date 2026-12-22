@@ -51,7 +51,7 @@ interface Out {
   correct: number;
   proof: string | null;
   keys?: { correct: number }[];
-  score: { gained: number; counted: boolean; badges: string[] } | null;
+  score: { gained: number; counted: boolean; repeated: number; free: boolean; badges: string[] } | null;
 }
 async function open(mode: string, count = 5) {
   const res = await getQuestions(new Request(`http://localhost/api/questions?source=local&count=${count}&mode=${mode}`));
@@ -140,6 +140,42 @@ describe('points come from answers the server checked', () => {
     expect((await hand({ ticket: r.ticket, receipts })).score?.gained).toBe(50);
     await startSession((await person('Cola Dois')).id, 'user');
     expect((await hand({ ticket: r.ticket, receipts })).score).toBeNull();
+  });
+
+  it('pays nothing for a key this browser or account saw first in another round', async () => {
+    jar.clear();
+    const ids = LOCAL_QUESTIONS.map(q => q.id).join(',');
+    const chosen = async () => (await (await getQuestions(new Request(`http://localhost/api/questions?source=revisao&count=20&ids=${ids}`))).json()) as { ticket: string; questions: Question[] };
+    const peek = await chosen();
+    await Promise.all(peek.questions.slice(0, 19).map((_, i) => answer(peek.ticket, i, null)));
+
+    await startSession((await person('Espiao Um')).id, 'user');
+    const r = await open('prova', 20);
+    later(20);
+    const out = await hand({ ticket: r.ticket, answers: r.questions.map(key) });
+    expect(out).toMatchObject({ correct: 20, score: { gained: 10, repeated: 19 } });
+
+    // The account remembers too, on another device and before anything is handed in.
+    const spy = await person('Espiao Dois');
+    jar.clear();
+    await startSession(spy.id, 'user');
+    const half = await open('treino', 20);
+    await Promise.all(half.questions.map((_, i) => answer(half.ticket, i, null)));
+    jar.clear();
+    await startSession(spy.id, 'user');
+    const again = await open('prova', 20);
+    later(20);
+    expect((await hand({ ticket: again.ticket, answers: again.questions.map(key) })).score?.gained).toBe(0);
+  });
+
+  it('pays nothing for a round of chosen questions, in points or badges', async () => {
+    jar.clear();
+    await startSession((await person('Espiao Tres')).id, 'user');
+    const ids = LOCAL_QUESTIONS.slice(0, 12).map(q => q.id).join(',');
+    const r = (await (await getQuestions(new Request(`http://localhost/api/questions?source=revisao&count=12&ids=${ids}`))).json()) as { ticket: string; questions: Question[] };
+    const receipts = await Promise.all(r.questions.map(async (q, i) => (await answer(r.ticket, i, key(q))).receipt));
+    later(5);
+    expect(await hand({ ticket: r.ticket, receipts })).toMatchObject({ correct: 12, score: { gained: 0, free: true, badges: expect.not.arrayContaining(['dez-seguidas']) } });
   });
 
   it('keeps the notebook of mistakes private and brings it back when due', async () => {

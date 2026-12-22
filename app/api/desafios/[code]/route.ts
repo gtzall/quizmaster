@@ -1,7 +1,9 @@
 import { currentUser } from '@/lib/server/auth';
 import { comparison, getChallenge, passOk, react } from '@/lib/server/challenges';
+import { deviceOf } from '@/lib/server/device';
 import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
+import { reveal } from '@/lib/server/rounds';
 import { reactionSchema } from '@/lib/validation';
 
 type Ctx = { params: Promise<{ code: string }> };
@@ -13,6 +15,7 @@ export async function GET(req: Request, { params }: Ctx) {
   const me = (await currentUser())?.id ?? null;
   const sender = !!me && me === c.by.userId;
   if (!sender && !passOk(c.code, req.headers.get('x-passe'))) return fail('Termine o desafio para ver as respostas.', 403);
+  await reveal(`desafio.${c.code}`, c.questions.map(q => q.id), [me, await deviceOf()]);
   return json({ comparison: await comparison(c, me, req.headers.get('x-rodada')) });
 }
 

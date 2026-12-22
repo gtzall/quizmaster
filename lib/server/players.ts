@@ -155,11 +155,13 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
   const today = dayOf(now);
   const start = periodStart('semana', today);
   let gained = 0;
+  let repeated = 0;
   let fresh: BadgeId[] = [];
   let before = 0;
   const next = await changePlayer(userId, p => {
     // Runs again if another request wrote first, so nothing is carried over.
     gained = 0;
+    repeated = 0;
     fresh = [];
     before = periodPoints(p.days, 'semana', today);
     if (p.rounds.includes(roundId)) return null;
@@ -170,7 +172,8 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
     let room = Math.max(0, Math.min(maxHits, MAX_HITS_PER_DAY - already));
     let counted = 0;
     for (const h of hits) {
-      if (h.right && !seen.has(h.id) && room > 0) {
+      if (h.right && (h.known || seen.has(h.id))) repeated++;
+      else if (h.right && room > 0) {
         counted++;
         room--;
         if (h.area !== 'geral') areas.add(h.area);
@@ -198,7 +201,7 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
       badges: { ...p.badges, ...Object.fromEntries(fresh.map(b => [b, new Date(now).toISOString()])) },
     };
   });
-  return { counted: next !== null, gained, badges: fresh, before, player: next ?? (await getPlayer(userId)) };
+  return { counted: next !== null, gained, repeated, badges: fresh, before, player: next ?? (await getPlayer(userId)) };
 }
 
 export async function giveBadge(userId: string, badge: BadgeId): Promise<void> {

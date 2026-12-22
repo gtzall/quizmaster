@@ -33,6 +33,8 @@ export interface Marked {
   right: boolean;
   /** Left empty: not a mistake to learn from. */
   blank?: boolean;
+  /** The person had already seen its key this week. */
+  known?: boolean;
 }
 
 /** Questions that can be found again by id. The Open Trivia DB and user quizzes cannot. */

@@ -136,7 +136,14 @@ export function Result({ round, change, hand, study = false, account, title, onE
               </button>
             </p>
           )}
-          {!account && ready && round.ticket && round.mode !== 'desafio' && r.correct > 0 && (
+          {score && score.counted && (score.free || score.repeated > 0) && (
+            <p className='note'>
+              {score.free
+                ? 'Revisão não soma pontos no ranking, mas conta como dia de estudo.'
+                : `${score.repeated === 1 ? 'Um acerto não somou' : `${score.repeated} acertos não somaram`} pontos: a resposta já tinha aparecido para você nesta semana.`}
+            </p>
+          )}
+          {!account && ready && round.ticket && round.mode !== 'desafio' && round.slot !== 'revisao' && r.correct > 0 && (
             <p className='note'>
               Estes acertos ainda não estão no ranking.{' '}
               <Link href={`/cadastro?volta=${encodeURIComponent(window.location.pathname)}`}>Crie uma conta</Link> e eles entram, esta rodada também.

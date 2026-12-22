@@ -15,7 +15,7 @@ export interface Outcome {
   total: number;
   proof: string | null;
   keys?: { correct: number; explanation: string | null }[];
-  score?: { gained: number; before: number; badges: BadgeId[]; counted: boolean; me: OwnView } | null;
+  score?: { gained: number; before: number; badges: BadgeId[]; counted: boolean; repeated: number; free: boolean; me: OwnView } | null;
   challenge?: { code: string; pass: string; full: boolean; me: string; comparison: Comparison } | null;
 }
 

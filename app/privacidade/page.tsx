@@ -14,6 +14,7 @@ export default function PrivacidadePage() {
           <li>Sem conta: os resultados ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
           <li>Na competição, se você entrar: apelido, personagem, conquistas, questões na sua revisão, pontos por dia e em quais turmas está.</li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
+          <li>Um cookie com um número sorteado para este navegador, por 8 dias. Serve só para a mesma resposta não valer ponto duas vezes: ele não diz quem você é.</li>
         </ul>
         <h2>O que os outros veem no ranking</h2>
         <p>

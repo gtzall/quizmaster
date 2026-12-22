@@ -1,10 +1,11 @@
 import { currentUser } from '@/lib/server/auth';
 import { comparison, getChallenge, passFor, reply } from '@/lib/server/challenges';
+import { deviceOf } from '@/lib/server/device';
 import { provenAnswers } from '@/lib/server/finish';
 import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
 import { countRound, ownView } from '@/lib/server/players';
-import { ownerOf, proofOf, scoreRound } from '@/lib/server/rounds';
+import { ownerOf, proofOf, reveal, scoreRound } from '@/lib/server/rounds';
 import { toCast } from '@/components/cast/types';
 import { finishSchema } from '@/lib/validation';
 
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
   const { facts, hits, maxHits } = scoreRound(round, answers);
   const user = await currentUser();
   const mine = !!user && user.id === (await ownerOf(round, user.id));
+  const known = await reveal(round.id, hits.map(h => h.id), [mine ? user.id : null, round.uid, round.dev, await deviceOf()]);
   const result = {
     correct: facts.correct,
     total: facts.total,
@@ -38,6 +40,6 @@ export async function POST(req: Request) {
   }
 
   if (!mine) return json({ ...result, score: null });
-  const counted = await countRound(user.id, round.id, facts, hits, maxHits);
-  return json({ ...result, score: { gained: counted.gained, before: counted.before, badges: counted.badges, counted: counted.counted, me: ownView(counted.player) } });
+  const counted = await countRound(user.id, round.id, facts, hits.map(h => ({ ...h, known: known.has(h.id) })), maxHits);
+  return json({ ...result, score: { gained: counted.gained, before: counted.before, badges: counted.badges, counted: counted.counted, repeated: counted.repeated, free: !!round.free, me: ownView(counted.player) } });
 }

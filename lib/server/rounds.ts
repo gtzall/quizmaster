@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { botMove, DIFFICULTIES, roundLimit, type BotMove, type Difficulty } from '../game/bot';
-import { hourOf, MIN_MS_PER_HIT, type RoundFacts } from '../game/ranking';
+import { dayOf, hourOf, MIN_MS_PER_HIT, periodStart, type RoundFacts } from '../game/ranking';
 import type { Marked } from '../game/review';
 import { SECONDS_PER_QUESTION } from '../game/scoring';
 import { topicOf } from '../questions/topicOf';
@@ -27,11 +27,15 @@ export interface Round {
   qs: { id: string; c: number; n: number; a: Question['area']; t?: string; x?: string }[];
   robot?: { who: Difficulty; moves: [choice: number, timeMs: number][] };
   desafio?: string;
+  /** The browser it was opened in. */
+  dev?: string;
+  /** The person chose the questions, so it is worth no points. */
+  free?: true;
 }
 
 const TTL_MS = 24 * 3600_000;
 
-export function openRound(input: { uid: string | null; mode: RoundMode; label: string; questions: Question[]; robot?: Difficulty; desafio?: string }, now = Date.now()) {
+export function openRound(input: { uid: string | null; mode: RoundMode; label: string; questions: Question[]; robot?: Difficulty; desafio?: string; dev?: string; free?: boolean }, now = Date.now()) {
   const served = input.questions.map(q => ({ ...q, topic: topicOf(q)?.id }));
   const round: Round = {
     k: 'rodada',
@@ -42,6 +46,8 @@ export function openRound(input: { uid: string | null; mode: RoundMode; label: s
     at: now,
     qs: served.map(q => ({ id: q.id, c: q.correct, n: q.alternatives.length, a: q.area, ...(q.topic ? { t: q.topic } : {}), ...(q.explanation ? { x: q.explanation } : {}) })),
     desafio: input.desafio,
+    dev: input.dev,
+    ...(input.free ? { free: true } : {}),
   };
   if (input.robot) {
     const who = input.robot;
@@ -75,12 +81,12 @@ const firstSeen = new Map<string, string>();
  */
 // shortcut: two instances asked in the same instant can both say "first"; write
 // one createOnly record per answer if the store plan allows that many writes.
-async function first(key: string, value: string): Promise<string> {
+async function first(key: string, value: string, days = 1): Promise<string> {
   const held = firstSeen.get(key);
   if (held !== undefined) return held;
   firstSeen.set(key, value);
   if (firstSeen.size > 20_000) for (const k of [...firstSeen.keys()].slice(0, 5000)) firstSeen.delete(k);
-  const shared = await unstable_cache(async () => value, ['resposta', key], { revalidate: 24 * 3600 })();
+  const shared = await unstable_cache(async () => value, ['resposta', key], { revalidate: days * 24 * 3600 })();
   firstSeen.set(key, shared);
   return shared;
 }
@@ -93,6 +99,19 @@ export const handIn = async (round: Round, answers: readonly (number | null)[]) 
 
 /** A visitor's round goes to the first account that hands it in, so signing up at the end loses nothing. */
 export const ownerOf = async (round: Round, userId: string) => round.uid ?? first(`${round.id}.dono`, userId);
+
+/**
+ * Notes that these people and browsers saw the keys of these questions, and says
+ * which ones they had already seen this week in another round. Those give no
+ * points: otherwise a round without an account would be an answer sheet for the next.
+ */
+export async function reveal(roundId: string, ids: readonly string[], who: readonly (string | null | undefined)[], now = Date.now()): Promise<Set<string>> {
+  const week = periodStart('semana', dayOf(now));
+  const eyes = [...new Set(who.filter(w => !!w))];
+  const known = new Set<string>();
+  await Promise.all(ids.flatMap(id => eyes.map(async w => (await first(`visto.${w}.${week}.${id}`, roundId, 8)) !== roundId && known.add(id))));
+  return known;
+}
 
 const proofText = (round: Round, card: string) => `entrega.${round.id}.${card}`;
 /** Says "these were the final answers of this round", so a challenge cannot carry better ones. */
@@ -116,11 +135,12 @@ export interface Checked {
   robot?: BotMove;
 }
 
-export async function checkAnswer(round: Round, index: number, choice: number | null, timeMs: number): Promise<Checked | null> {
+export async function checkAnswer(round: Round, index: number, choice: number | null, timeMs: number, dev: string | null = null): Promise<Checked | null> {
   const q = round.qs[index];
   // An exam is only corrected when it is handed in.
   if (!q || round.mode === 'prova' || (choice !== null && choice >= q.n)) return null;
-  const counted = fromMark(await first(`${round.id}.${index}`, mark(choice)));
+  const [held] = await Promise.all([first(`${round.id}.${index}`, mark(choice)), reveal(round.id, [q.id], [round.uid, round.dev, dev])]);
+  const counted = fromMark(held);
   const ms = Math.max(0, Math.round(timeMs));
   const move = round.robot?.moves[index];
   return {
@@ -176,7 +196,9 @@ export function scoreRound(round: Round, answers: readonly (number | null)[], no
   // A minute of slack: the clock on the page starts after the cover opens.
   facts.inTime = now - round.at <= (round.qs.reduce((s, q) => s + SECONDS_PER_QUESTION[q.a], 0) + 60) * 1000;
   if (round.robot) facts.robot = { who: round.robot.who, correct: round.robot.moves.filter((m, i) => m[0] === round.qs[i].c).length };
-  return { facts, hits, maxHits: Math.floor((now - round.at) / MIN_MS_PER_HIT) };
+  // Whoever picks the questions could pick ten easy ones for a badge as well.
+  if (round.free) Object.assign(facts, { run: 0, byArea: {} });
+  return { facts, hits, maxHits: round.free ? 0 : Math.floor((now - round.at) / MIN_MS_PER_HIT) };
 }
 
 export const isDifficulty = (v: string | null): v is Difficulty => !!v && (DIFFICULTIES as readonly string[]).includes(v);
