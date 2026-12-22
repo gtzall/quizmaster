@@ -102,7 +102,8 @@ export function Door() {
     if (calm()) return;
     const wide = innerWidth >= 900;
     const from = crossed ? (wide ? (side ? 90 : -90) : 0) : 0;
-    form.current!.animate([{ opacity: 0, transform: `translateX(${from}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, delay: crossed && wide ? 330 : 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    // On a phone the sheet stays, so nobody shows through it: only what is written on it changes.
+    for (const el of wide ? [form.current!] : form.current!.firstElementChild!.children) el.animate([{ opacity: 0, transform: `translateX(${from}px)` }, { opacity: 1, transform: 'none' }], { duration: 480, delay: crossed && wide ? 330 : 60, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     if (!crossed) return;
     crowd.current!.querySelectorAll<HTMLElement>('[data-hop]').forEach((el, i) =>
       el.animate(
@@ -216,15 +217,6 @@ export function Door() {
             )}
             <div className={s.field}>
               <label htmlFor='password'>{kind === 'recuperar' ? 'Senha nova' : 'Senha'}</label>
-              {kind === 'entrar' ? (
-                <Link className={s.hint} href={`/recuperar${search}`}>
-                  Esqueci a senha
-                </Link>
-              ) : (
-                <span className={s.hint} id='pw-hint'>
-                  8 letras ou mais
-                </span>
-              )}
               <span className={s.secret}>
                 <input
                   className='input'
@@ -242,6 +234,16 @@ export function Door() {
                   {open ? 'Esconder' : 'Mostrar'}
                 </button>
               </span>
+              {/* After the field for the keyboard, beside the label for the eye. */}
+              {kind === 'entrar' ? (
+                <Link className={s.hint} href={`/recuperar${search}`}>
+                  Esqueci a senha
+                </Link>
+              ) : (
+                <span className={s.hint} id='pw-hint'>
+                  8 letras ou mais
+                </span>
+              )}
             </div>
             <button className='btn wide' disabled={busy}>
               {busy ? 'Um momento' : text.action}
