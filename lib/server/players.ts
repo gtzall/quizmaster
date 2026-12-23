@@ -269,6 +269,8 @@ export interface RankingView {
   board: Board;
   /** Real people in it, robots left out. */
   people: number;
+  /** Everyone in a class, with or without points. */
+  members?: { nick: string; look: CastId; you: boolean }[];
   robots: boolean;
 }
 
@@ -284,5 +286,5 @@ export async function ranking(me: Player | null, code?: string, now = Date.now()
   const robots = rows.length < ROBOTS_UNTIL;
   const runners: Runner[] = rows.map(({ id, ...r }) => (id === me?.userId ? { ...r, you: true } : r));
   if (robots) runners.push(...robotRunners(today));
-  return { board: Object.fromEntries(PERIODS.map(p => [p, windowed(place(runners, p))])) as unknown as Board, people: rows.length, robots };
+  return { board: Object.fromEntries(PERIODS.map(p => [p, windowed(place(runners, p))])) as unknown as Board, people: rows.length, robots, ...(code ? { members: rows.map(r => ({ nick: r.nick, look: toCast(r.look), you: r.id === me?.userId })) } : {}) };
 }

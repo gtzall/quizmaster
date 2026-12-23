@@ -279,7 +279,10 @@ describe('classes', () => {
 
     await leaveClass(bia.id, c);
     expect(await removeMember(bia.id, c, 'Caio')).toBe(false);
+    // Someone who never scored is still listed, so the owner can see and remove them.
+    expect((await ranking(await getPlayer(owner.id), c.code)).members!.map(m => m.nick)).toContain('Caio');
     expect(await removeMember(owner.id, c, 'Caio')).toBe(true);
+    expect((await ranking(await getPlayer(owner.id), c.code)).members!.map(m => m.nick)).not.toContain('Caio');
     expect(await people()).toEqual(['Dono']);
     expect(await joinClass(caio.id, c)).toMatch(/tirou você/);
     expect(typeof (await joinClass(bia.id, c))).toBe('object');

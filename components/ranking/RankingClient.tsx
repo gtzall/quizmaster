@@ -36,6 +36,8 @@ export function RankingClient({ view, title, me, inside, outside, badges = true,
   const board = view.board[period];
   const list = useMemo(() => ranked(board), [board]);
   const mine = list.find(p => p.you);
+  const quiet = view.members?.filter(m => !list.some(p => !p.robot && p.nick === m.nick)) ?? [];
+  const when = period === 'semana' ? 'nesta semana' : period === 'mes' ? 'neste mês' : 'neste ano';
 
   const seats = useMemo(() => {
     const out: Seat[] = seatsOf(board);
@@ -52,7 +54,7 @@ export function RankingClient({ view, title, me, inside, outside, badges = true,
   const seat = seats[centre];
   const leader = seats[seats.length - 1];
   const at = list.findIndex(p => (p.robot ? `robo ${p.nick}` : p.nick) === seat.key);
-  const line = at < 0 ? (inside ? `Um acerto ${period === 'semana' ? 'nesta semana' : period === 'mes' ? 'neste mês' : 'neste ano'} e você entra` : outside) : gapText(list, at);
+  const line = at < 0 ? (inside ? `Um acerto ${when} e você entra` : outside) : gapText(list, at);
 
   return (
     <div className={s.page}>
@@ -106,6 +108,22 @@ export function RankingClient({ view, title, me, inside, outside, badges = true,
                 </li>
               ))}
             </ol>
+          )}
+          {quiet.length > 0 && (
+            <>
+              <h3 className={s.quiet}>Na turma, sem acertos {when}</h3>
+              <ul className={s.list}>
+                {quiet.map(m => (
+                  <li key={m.nick} data-you={m.you}>
+                    <Character id={m.look} size={44} />
+                    <span>
+                      {m.nick} {m.you && <span className='tag'>você</span>}
+                    </span>
+                    {rowAction && !m.you && <rowAction.Button code={rowAction.code} nick={m.nick} />}
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
           <p className={s.rule}>
             Cada questão conta uma vez por semana, e o servidor confere cada resposta. A semana vira na segunda, no horário de Brasília.
