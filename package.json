@@ -17,6 +17,7 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "format": "prettier --write .",
+    "check:cabecas": "node scripts/cabecas.mjs",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "engines": {

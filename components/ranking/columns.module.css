@@ -1,17 +1,21 @@
+/*
+ * The box is the measure of everything in it. An odd number of columns fills its
+ * width, so none is cut by the side, and the columns are only as tall as leaves
+ * room for the biggest head above the highest one, hop included.
+ */
 .box {
-  --w: 96px;
-  --gap: 18px;
-  --step: 114;
-  --tall: 312px;
+  --cap: 312px;
   --big: 1.17;
   --at: 0;
+  --fade: 40px;
+  container-type: size;
   position: relative;
-  height: calc(var(--tall) * 1.02 + var(--w) * 1.75);
+  height: calc(var(--cap) * 1.12 + 190px);
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
   user-select: none;
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 90px), #0000);
-  mask-image: linear-gradient(#000 calc(100% - 90px), #0000);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), #0000);
+  mask-image: linear-gradient(#000 calc(100% - var(--fade)), #0000);
 }
 .box[data-live='true'] {
   cursor: grab;
@@ -27,12 +31,17 @@
   outline-offset: 3px;
 }
 .track {
+  --fit: 3;
+  --step: calc(100cqw / var(--fit));
+  --w: min(var(--step) * 0.8, 24cqh, 150px);
+  /* 1.12 is the highest a column goes, 1.9 widths the biggest head and its hop. */
+  --tall: min(var(--cap), (100cqh - var(--w) * 1.9) / 1.12);
   position: absolute;
   left: 50%;
   top: 0;
   bottom: 0;
   width: 0;
-  transform: translateX(calc(var(--at) * var(--step) * -1px));
+  transform: translateX(calc(var(--at) * var(--step) * -1));
   transition: transform 460ms var(--settle);
 }
 .box[data-held='true'] .track {
@@ -46,7 +55,12 @@
   height: calc(var(--tall) * 1.2);
   bottom: calc(var(--tall) * -0.2);
   transform-origin: 50% 100%;
-  transform: translate(calc(var(--i) * var(--step) * 1px), calc((1 - var(--h)) * var(--tall)));
+  /* However short, a column still shows what is written on it. */
+  --foot: 156px;
+  transform: translate(
+    calc(var(--i) * var(--step)),
+    min((1 - var(--h)) * var(--tall), var(--tall) - var(--foot))
+  );
   transition: transform 620ms var(--settle);
 }
 .rider {
@@ -63,13 +77,20 @@
   margin-bottom: -3px;
   transition: transform 520ms var(--spring);
 }
+:is(.column, .rider)[data-empty='true'] {
+  --foot: 104px;
+}
 .column::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: 28px 28px 0 0;
-  background: linear-gradient(color-mix(in oklab, var(--c), #fff 28%), color-mix(in oklab, var(--c), #fff 55%) 45%, #f1f2f6 100%);
+  background: linear-gradient(
+    color-mix(in oklab, var(--c), #fff 28%),
+    color-mix(in oklab, var(--c), #fff 55%) 45%,
+    #f1f2f6 100%
+  );
   transition: transform 460ms var(--settle);
 }
 .column {
@@ -142,7 +163,11 @@
   transform: translateY(14px);
 }
 .column[data-you='true']::before {
-  background: linear-gradient(var(--c), color-mix(in oklab, var(--c), #fff 40%) 50%, #f1f2f6 100%);
+  background: linear-gradient(
+    var(--c),
+    color-mix(in oklab, var(--c), #fff 40%) 50%,
+    #f1f2f6 100%
+  );
 }
 .column[data-you='true'] b {
   color: color-mix(in oklab, var(--c), #17131c 56%);
@@ -159,10 +184,12 @@
 
 @media (min-width: 900px) {
   .box {
-    --w: 138px;
-    --gap: 26px;
-    --step: 164;
-    --tall: 380px;
+    --cap: 380px;
+    --fade: 80px;
+    height: calc(var(--cap) * 1.12 + 285px);
+  }
+  :is(.column, .rider) {
+    --foot: 214px;
   }
   .column {
     padding-top: 44px;
@@ -180,14 +207,41 @@
     font-size: 17px;
   }
 }
-@media (min-width: 900px) and (max-height: 860px) {
+@media (min-width: 900px) and (max-height: 800px) {
   .box {
-    --tall: 300px;
+    --fade: 40px;
+  }
+  :is(.column, .rider) {
+    --foot: 152px;
+  }
+  .column {
+    padding-top: 34px;
+  }
+  .column b {
+    font-size: 44px;
+  }
+  .column small {
+    font-size: 16px;
   }
 }
-@media (max-width: 899px) and (max-height: 720px) {
-  .box {
-    --tall: 250px;
+@container (min-width: 560px) {
+  .track {
+    --fit: 5;
+  }
+}
+@container (min-width: 1160px) {
+  .track {
+    --fit: 7;
+  }
+}
+@container (min-width: 1400px) {
+  .track {
+    --fit: 9;
+  }
+}
+@container (min-width: 1760px) {
+  .track {
+    --fit: 11;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -199,8 +253,6 @@
 }
 @media (min-width: 600px) and (max-width: 899px) {
   .box {
-    --w: 124px;
-    --step: 148;
-    --tall: 440px;
+    --cap: 440px;
   }
 }

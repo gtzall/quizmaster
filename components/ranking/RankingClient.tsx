@@ -61,8 +61,6 @@ export function RankingClient({ view, title, me, inside, outside, badges = true,
           <h1>{title}</h1>
           <p role='status'>{line}</p>
           <Segmented name='periodo' legend='Período' options={OPTIONS} value={period} onChange={setPeriod} />
-        </header>
-
         {leader && seats.length - 1 - centre > 1 && (
           <button className={s.leader} data-near={seats.length - 1 - centre < 4} onClick={() => columns.current?.goTo(seats.length - 1)}>
             <Character id={leader.look} size={46} />
@@ -78,6 +76,7 @@ export function RankingClient({ view, title, me, inside, outside, badges = true,
             <span>Voltar para você</span>
           </button>
         )}
+        </header>
 
         <Columns ref={columns} className={s.stage} seats={seats} centre={centre} onCentre={i => setWho(seats[i].key)} label='Colunas do ranking. Use as setas para andar pelas posições; a lista completa vem depois.' />
 

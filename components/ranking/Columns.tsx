@@ -39,17 +39,20 @@ export function Columns({ seats, centre, onCentre, label, ref, className = '' }:
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; at: number; from: number; moved: boolean; v: number; last: number } | null>(null);
   const [held, setHeld] = useState(false);
-  const step = () => parseFloat(getComputedStyle(box.current!).getPropertyValue('--step')) || 114;
+  const track = useRef<HTMLDivElement>(null);
+  /** How many columns the width holds, which the CSS decides. Always odd. */
+  const fits = () => Number(getComputedStyle(track.current!).getPropertyValue('--fit')) || 3;
+  const step = () => box.current!.clientWidth / fits();
   const put = (at: number) => box.current!.style.setProperty('--at', String(at));
-  /** How many columns fit. The first paint guesses a phone. */
+  /** The first paint guesses a phone. */
   const [fit, setFit] = useState(3);
   const n = seats.length;
   /** Nobody stands beside an empty space: at the ends the group moves over. */
-  const half = Math.min((n - 1) / 2, fit < 5 ? 1 : (fit - 1) / 2);
+  const half = Math.min((n - 1) / 2, (fit - 1) / 2);
   const rest = (i: number) => Math.max(half, Math.min(n - 1 - half, i));
 
   useEffect(() => {
-    const measure = () => setFit(Math.floor(box.current!.clientWidth / step()));
+    const measure = () => setFit(fits());
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
@@ -133,10 +136,10 @@ export function Columns({ seats, centre, onCentre, label, ref, className = '' }:
       onPointerUp={up}
       onPointerCancel={up}
     >
-      <div className={s.track} aria-hidden='true'>
+      <div ref={track} className={s.track} aria-hidden='true'>
         {order.map(({ p, i }) =>
           Math.abs(i - centre) <= DRAWN ? (
-            <div key={p.key} className={s.rider} data-centre={i === centre} style={at(i, p)}>
+            <div key={p.key} className={s.rider} data-centre={i === centre} data-empty={p.position === null} style={at(i, p)}>
               <Character
                 id={p.look}
                 worn={p.worn}

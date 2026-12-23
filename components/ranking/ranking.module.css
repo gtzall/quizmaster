@@ -54,15 +54,16 @@
   font-size: 14px;
   font-weight: 600;
 }
-.stage {
-  flex: 1;
-  min-height: 420px;
-  margin-top: -8px;
+.first .stage {
+  flex: 1 0 0;
+  height: auto;
+  /* Below this the columns would have nothing to say. */
+  min-height: 372px;
 }
 .badges {
   position: relative;
   z-index: 2;
-  margin: -44px 10px 8px;
+  margin: -12px 10px 8px;
 }
 .below {
   display: grid;
@@ -133,7 +134,9 @@
   border-radius: 24px;
   background: var(--ground);
   cursor: pointer;
-  transition: background-color 150ms, transform 160ms var(--ease);
+  transition:
+    background-color 150ms,
+    transform 160ms var(--ease);
 }
 .pick label > * {
   margin-bottom: -10px;
@@ -142,7 +145,10 @@
   transform: scale(0.96);
 }
 .pick label[data-on='true'] {
-  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+  background: linear-gradient(
+    color-mix(in oklab, var(--c), #fff 25%),
+    color-mix(in oklab, var(--c), #fff 70%)
+  );
 }
 .pick label:has(:focus-visible) {
   outline: 3px solid var(--ink);
@@ -195,14 +201,20 @@
 }
 
 @media (min-width: 900px) {
+  /* The title and the badges have a row of their own: the stage starts under them. */
   .first {
-    min-height: max(620px, calc(100svh - 94px));
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) auto;
+    min-height: max(600px, calc(100svh - 94px));
   }
   .top {
-    position: absolute;
-    left: 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: 14px;
     padding: 22px 40px 0;
-    max-width: 520px;
+  }
+  .top > :is(h1, p) {
+    grid-column: 1 / -1;
   }
   .top h1 {
     font-size: 64px;
@@ -215,27 +227,35 @@
     margin-top: 14px;
   }
   .leader {
-    right: auto;
-    left: 356px;
-    top: 147px;
+    position: static;
+    margin-top: 14px;
   }
   .leader[data-near='true'] {
     display: none;
   }
-  .stage {
-    flex: none;
-    margin-top: auto;
+  .first .stage {
+    grid-column: 1 / -1;
+    min-height: 420px;
   }
   .badges {
-    position: absolute;
-    right: 40px;
-    top: 22px;
+    grid-area: 1 / 2;
     width: 400px;
-    margin: 0;
+    margin: 22px 40px 0 0;
   }
   .below {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 28px;
     padding-top: 48px;
+  }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+  .top h1 {
+    font-size: 48px;
+  }
+  .top p {
+    font-size: 18px;
+  }
+  .badges {
+    width: 340px;
   }
 }
