@@ -10,7 +10,7 @@ import s from './editor.module.css';
 
 type Draft = { prompt: string; alternatives: string[]; correct: number; explanation: string };
 
-const emptyQuestion = (): Draft => ({ prompt: '', alternatives: ['', '', '', ''], correct: 0, explanation: '' });
+const emptyQuestion = (): Draft => ({ prompt: '', alternatives: ['', '', '', ''], correct: -1, explanation: '' });
 
 const VIS: { value: Visibility; label: string; hint: string }[] = [
   { value: 'private', label: 'Só eu', hint: 'Ninguém mais abre, nem com o link.' },
@@ -77,13 +77,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    const parsed = quizInputSchema.safeParse({
-      title,
-      subject,
-      description,
-      visibility,
-      questions: questions.map(q => ({ ...q, alternatives: q.alternatives.map(a => a.trim()).filter(Boolean) })),
-    });
+    const parsed = quizInputSchema.safeParse({ title, subject, description, visibility, questions });
     if (!parsed.success) {
       setError(firstIssue(parsed.error));
       return;
@@ -177,7 +171,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
                   type='button'
                   className={s.minus}
                   aria-label={`Tirar a alternativa ${LETTERS[j]}`}
-                  onClick={() => update(i, { alternatives: q.alternatives.filter((_, k) => k !== j), correct: q.correct === j ? 0 : q.correct > j ? q.correct - 1 : q.correct })}
+                  onClick={() => update(i, { alternatives: q.alternatives.filter((_, k) => k !== j), correct: q.correct === j ? -1 : q.correct > j ? q.correct - 1 : q.correct })}
                 >
                   Tirar
                 </button>

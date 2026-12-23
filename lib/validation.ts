@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DEFAULT_LOOK } from '@/components/cast/types';
+import { LETTERS } from '@/lib/questions/types';
 
 z.config(z.locales.ptBR());
 
@@ -31,26 +32,24 @@ export const adminSchema = z.object({
   code: z.string().max(200).default(''),
 });
 
+/** Blank boxes are dropped here, for the editor and the server alike, and the marked answer moves with them. */
 export const quizQuestionSchema = z
   .object({
     prompt: text(5, 600),
-    alternatives: z.array(text(1, 200)).min(2).max(5),
-    correct: z.number().int().min(0).max(4),
+    alternatives: z.array(z.string().trim().max(200)).max(5),
+    /** -1 while nothing is marked. */
+    correct: z.number().int().min(-1).max(4),
     explanation: z.string().trim().max(600).optional().default(''),
   })
-  .refine(q => q.correct < q.alternatives.length, {
-    message: 'Resposta certa fora das alternativas',
-    path: ['correct'],
-  })
-  .refine(
-    q =>
-      new Set(q.alternatives.map(a => a.toLowerCase())).size ===
-      q.alternatives.length,
-    {
-      message: 'Alternativas repetidas',
-      path: ['alternatives'],
-    }
-  );
+  .transform((q, ctx) => {
+    const filled = q.alternatives.filter(Boolean);
+    const say = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
+    if (filled.length < 2) say('alternatives', 'escreva pelo menos duas');
+    else if (q.alternatives[q.correct] === undefined) say('correct', 'marque qual alternativa é a certa');
+    else if (!q.alternatives[q.correct]) say('correct', `a alternativa ${LETTERS[q.correct]}, marcada como certa, está em branco. Escreva o texto dela ou marque outra`);
+    else if (new Set(filled.map(a => a.toLowerCase())).size < filled.length) say('alternatives', 'há duas iguais');
+    return { ...q, alternatives: filled, correct: q.alternatives.slice(0, q.correct).filter(Boolean).length };
+  });
 
 export const VISIBILITIES = ['private', 'link', 'public'] as const;
 export type Visibility = (typeof VISIBILITIES)[number];

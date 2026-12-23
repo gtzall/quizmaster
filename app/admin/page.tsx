@@ -3,13 +3,15 @@ import { ModerationPanel } from '@/components/admin/ModerationPanel';
 import { Page } from '@/components/site/Page';
 import { adminExists, isAdmin } from '@/lib/server/auth';
 import { pageMeta } from '@/lib/site';
-import { listApproved, listPending } from '@/lib/server/quizzes';
+import { doubtfulKeys, listApproved, listPending, type QuizRecord } from '@/lib/server/quizzes';
 
 export const metadata = {
   ...pageMeta('Moderação', 'Área restrita: revisão dos quizzes enviados para a lista pública.', '/admin'),
   robots: { index: false, follow: false },
 };
 export const dynamic = 'force-dynamic';
+
+const listed = (q: QuizRecord) => ({ ...q, doubtful: doubtfulKeys(q) });
 
 export default async function AdminPage() {
   const [exists, admin] = await Promise.all([adminExists(), isAdmin()]);
@@ -31,7 +33,7 @@ export default async function AdminPage() {
   const [pending, approved] = await Promise.all([listPending(), listApproved()]);
   return (
     <Page title='Moderação' lead='Quiz marcado como público espera aqui. Só entra na lista depois de aprovado.'>
-      <ModerationPanel pending={pending} approved={approved} />
+      <ModerationPanel pending={pending.map(listed)} approved={approved.map(listed)} />
     </Page>
   );
 }

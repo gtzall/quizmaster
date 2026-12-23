@@ -14,6 +14,8 @@ export interface QuizRecord extends QuizInput {
   status: ModerationStatus;
   /** Set by a rejection and cleared only by an approval, so editing cannot bring it back. */
   blocked?: boolean;
+  /** Saved after the editor learned to move the marked answer past blank boxes. */
+  keyed?: true;
   createdAt: string;
   updatedAt: string;
 }
@@ -27,6 +29,8 @@ export interface QuizSummary {
   status: ModerationStatus;
   by: string | null;
   count: number;
+  /** Numbers of the questions whose key the author should check. */
+  doubtful: number[];
   updatedAt: string;
 }
 
@@ -43,6 +47,15 @@ const idFromKey = (key: string) =>
     .pop()!
     .replace(/\.json$/, '');
 
+/**
+ * Questions whose stored key may be one the author did not mark: the old editor
+ * dropped blank boxes and kept the old position. The record does not say how many
+ * boxes there were, so these can only be pointed out. The first position and a
+ * full set of five are always safe.
+ */
+export const doubtfulKeys = (q: QuizRecord): number[] =>
+  q.keyed ? [] : q.questions.flatMap((x, i) => (x.correct > 0 && x.alternatives.length < 5 ? [i + 1] : []));
+
 export const summarise = (q: QuizRecord): QuizSummary => ({
   id: q.id,
   title: q.title,
@@ -52,6 +65,7 @@ export const summarise = (q: QuizRecord): QuizSummary => ({
   status: q.status,
   by: q.by,
   count: q.questions.length,
+  doubtful: doubtfulKeys(q),
   updatedAt: q.updatedAt,
 });
 
@@ -102,6 +116,7 @@ export async function saveQuiz(
     ownerId: owner.id,
     by: owner.nick,
     status,
+    keyed: true,
     blocked: existing?.blocked || existing?.status === 'rejected',
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,

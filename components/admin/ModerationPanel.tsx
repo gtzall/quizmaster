@@ -6,8 +6,10 @@ import { useState } from 'react';
 import type { QuizRecord } from '@/lib/server/quizzes';
 
 type Action = 'approve' | 'reject' | 'remove';
+/** `doubtful` are the questions whose stored key may not be the one the author marked. */
+export type Listed = QuizRecord & { doubtful: number[] };
 
-function Row({ quiz, actions }: { quiz: QuizRecord; actions: Action[] }) {
+function Row({ quiz, actions }: { quiz: Listed; actions: Action[] }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
@@ -46,6 +48,11 @@ function Row({ quiz, actions }: { quiz: QuizRecord; actions: Action[] }) {
           ))}
         </ol>
       </details>
+      {quiz.doubtful.length > 0 && (
+        <p className='note' style={{ marginTop: 10 }}>
+          Confira a resposta certa {quiz.doubtful.length === 1 ? 'da questão' : 'das questões'} {quiz.doubtful.join(', ')}. Este quiz foi salvo quando o editor ainda trocava a certa se houvesse uma alternativa em branco antes dela, e o registro não diz se isso aconteceu aqui. O aviso some quando quem criou salvar de novo.
+        </p>
+      )}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
         <Link className='btn soft small' href={`/quizzes/${quiz.id}`}>
           Abrir
@@ -80,7 +87,7 @@ function Row({ quiz, actions }: { quiz: QuizRecord; actions: Action[] }) {
   );
 }
 
-export function ModerationPanel({ pending, approved }: { pending: QuizRecord[]; approved: QuizRecord[] }) {
+export function ModerationPanel({ pending, approved }: { pending: Listed[]; approved: Listed[] }) {
   const router = useRouter();
   return (
     <div className='card'>

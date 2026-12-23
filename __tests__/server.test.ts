@@ -23,7 +23,7 @@ import { POST as signup } from '@/app/api/auth/signup/route';
 import { createClass, getClass, joinClass } from '@/lib/server/classes';
 import { getPlayer, ranking, saveProfile } from '@/lib/server/players';
 import { GET as readQuiz } from '@/app/api/quizzes/[id]/route';
-import { canView, saveQuiz, getQuiz, listApproved, listPending, setStatus, signQuizzes } from '@/lib/server/quizzes';
+import { canView, doubtfulKeys, saveQuiz, getQuiz, listApproved, listPending, setStatus, signQuizzes } from '@/lib/server/quizzes';
 
 let dir: string;
 beforeAll(() => {
@@ -237,6 +237,14 @@ describe('quizzes', () => {
     // Editing sends it back to the queue.
     await saveQuiz({ ...input, visibility: 'public', title: 'Novo título' }, { id: 'owner1', nick: 'Ana' }, (await getQuiz(q.id))!);
     expect(await listApproved()).toHaveLength(0);
+  });
+  it('points out keys saved by the old editor that may be wrong, until the quiz is saved again', async () => {
+    const owner = { id: 'owner4', nick: null };
+    const q = await saveQuiz(input, owner);
+    expect(doubtfulKeys(q)).toEqual([]);
+    const old = { ...q, keyed: undefined };
+    expect(doubtfulKeys(old)).toEqual([2, 3]);
+    expect(doubtfulKeys(await saveQuiz(input, owner, old))).toEqual([]);
   });
   it('swaps the account name of an old record for the nickname, in the answer and in the store', async () => {
     const q = await saveQuiz({ ...input, visibility: 'link' }, { id: 'owner3', nick: null });

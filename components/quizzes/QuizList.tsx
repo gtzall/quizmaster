@@ -24,6 +24,11 @@ export function QuizList({ quizzes, owner = false, actions }: { quizzes: QuizSum
               {q.subject}, {q.count} questões{owner ? `, ${VIS[q.visibility]}${STATUS[q.status] ? `, ${STATUS[q.status]}` : ''}` : q.by ? `, por ${q.by}` : ''}
             </span>
             {q.description && <span>{q.description}</span>}
+            {owner && q.doubtful.length > 0 && (
+              <span className={s.check}>
+                Confira a resposta certa {q.doubtful.length === 1 ? 'da questão' : 'das questões'} {q.doubtful.join(', ')}. Um erro antigo do editor trocava a certa quando havia uma alternativa em branco antes dela. Abra em Editar e salve de novo.
+              </span>
+            )}
             {actions && <span className={s.actions}>{actions(q)}</span>}
           </div>
         </li>
