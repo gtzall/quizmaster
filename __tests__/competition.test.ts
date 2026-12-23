@@ -101,6 +101,11 @@ describe('points come from answers the server checked', () => {
     const out = await hand({ ticket: r.ticket, correct: 5, points: 9999, answers: r.questions.map(key), receipts: [...borrowed.map(b => b.receipt), `0.${key(r.questions[0])}.10.AAAA`] });
     expect(out.correct).toBe(0);
     expect(out.score?.gained).toBe(0);
+    // Two tabs with the same exam: the first card counts, and the second tab is told which one it was.
+    const exam = openRound({ uid: null, mode: 'prova', label: 'Prova', questions: LOCAL_QUESTIONS.slice(0, 3) });
+    const cards = [];
+    for (const answers of [[0, 1, null], [2, 2, 2]]) cards.push(((await (await finish(post({ ticket: exam.ticket, receipts: [], answers }))).json()) as { answers: (number | null)[] }).answers);
+    expect(cards).toEqual([[0, 1, null], [0, 1, null]]);
     expect((await finish(post({ ticket: `${r.ticket.slice(0, -4)}AAAA`, receipts: [] }))).status).toBe(410);
   });
 

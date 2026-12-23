@@ -1,13 +1,13 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BadgeId } from '../game/badges';
 import type { BotMove } from '../game/bot';
 import type { Comparison } from '../server/challenges';
 import type { OwnView } from '../server/players';
 import { api } from './api';
 import { getLook } from './look';
-import { saveRound, type SavedRound } from './saved';
+import { follow, isSlot, keepHere, saveRound, type SavedRound } from './saved';
 
 /** What /api/rodadas/entregar says about a finished round. */
 export interface Outcome {
@@ -15,6 +15,8 @@ export interface Outcome {
   total: number;
   proof: string | null;
   keys?: { correct: number; explanation: string | null }[];
+  /** Exam: the answer card that counted, the first one handed in. */
+  answers?: (number | null)[];
   score?: { gained: number; before: number; badges: BadgeId[]; counted: boolean; repeated: number; free: boolean; me: OwnView } | null;
   challenge?: { code: string; pass: string; full: boolean; me: string; comparison: Comparison } | null;
 }
@@ -42,6 +44,20 @@ export function useRound(initial: SavedRound) {
     setRound(now.current);
   }, []);
 
+  // Two tabs on the same round show the same answers.
+  useEffect(() => {
+    const on = (e: StorageEvent) => {
+      if (e.storageArea !== window.localStorage || !isSlot(e.key, now.current.slot)) return;
+      const next = follow(now.current, e.newValue);
+      if (!next) return;
+      now.current = next;
+      keepHere(next);
+      setRound(next);
+    };
+    window.addEventListener('storage', on);
+    return () => window.removeEventListener('storage', on);
+  }, []);
+
   const check = useCallback(
     async (index: number, choice: number | null, timeMs = 0): Promise<Checked> => {
       const { ticket, questions } = now.current;
@@ -49,6 +65,8 @@ export function useRound(initial: SavedRound) {
         ? await api<Checked>('/api/rodadas/conferir', { body: { ticket, index, choice, timeMs: Math.round(timeMs) } })
         : { choice, correct: questions[index].correct, explanation: questions[index].explanation, receipt: '' };
       const at = <T,>(list: T[], v: T) => list.map((x, i) => (i === index ? v : x));
+      // Another tab may have brought this answer while ours was on its way.
+      if (now.current.revealed[index]) return res;
       change(r => ({
         ...r,
         questions: at(r.questions, { ...r.questions[index], correct: res.correct, explanation: res.explanation }),
@@ -67,8 +85,12 @@ export function useRound(initial: SavedRound) {
     const { ticket, receipts, answers, mode } = now.current;
     if (!ticket) return null;
     const out = await api<Outcome>('/api/rodadas/entregar', { body: { ticket, receipts, answers: mode === 'prova' ? answers : undefined, look: getLook() } });
-    const keys = out.keys;
-    if (keys) change(r => ({ ...r, questions: r.questions.map((q, i) => ({ ...q, ...keys[i] })), revealed: r.revealed.map(() => true) }));
+    const { keys } = out;
+    if (keys)
+      change(r => {
+        const counted = out.answers ?? r.answers;
+        return { ...r, questions: r.questions.map((q, i) => ({ ...q, ...keys[i] })), answers: counted, revealed: r.revealed.map(() => true), elsewhere: r.elsewhere || counted.some((a, i) => a !== r.answers[i]) };
+      });
     return out;
   }, [change]);
 

@@ -14,6 +14,7 @@ import { useAccount } from '@/lib/client/account';
 import { messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
+import { bringUp } from '@/lib/client/motion';
 import type { SavedRound } from '@/lib/client/saved';
 import { useRound } from '@/lib/client/useRound';
 import { BOT_PROFILES, duelOutcome, roundLimit, roundPoints, type Difficulty } from '@/lib/game/bot';
@@ -184,7 +185,7 @@ export function DuelGame({ initial, difficulty, onAgain, onExit }: { initial: Sa
             }
           />
           {problem && held && (
-            <div className={s.problem} role='alert'>
+            <div className={s.problem} role='alert' ref={bringUp}>
               <p className='error'>{problem}</p>
               <button className='btn wide' style={{ marginTop: 10 }} onClick={() => void lock(held.choice, held)}>
                 Conferir de novo

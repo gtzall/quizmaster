@@ -28,6 +28,10 @@ export interface SavedRound {
   robotMs?: number[];
   /** Duel: what each side did in the rounds already played. */
   duel?: { timeMs: number; bot: BotMove }[];
+  /** Exam: the clock ran out before it was handed in. */
+  late?: boolean;
+  /** Exam: another tab handed it in first, with these answers. */
+  elsewhere?: boolean;
   /** Already in the history of this browser or account. */
   recorded?: boolean;
 }
@@ -55,6 +59,28 @@ function each(run: (s: Storage) => void) {
 }
 
 export const saveRound = (r: SavedRound) => each(s => s.setItem(PREFIX + r.slot, JSON.stringify(r)));
+/**
+ * The same round open in another tab moved on. Returns what this tab should show,
+ * or null to stay as it is: a different round, or one that is behind this one.
+ */
+export function follow(mine: SavedRound, raw: string | null): SavedRound | null {
+  const r = parse(raw);
+  if (!r?.ticket || r.ticket !== mine.ticket) return null;
+  const seen = (x: SavedRound) => x.revealed.filter(Boolean).length;
+  if ((mine.done && !r.done) || seen(r) < seen(mine)) return null;
+  // Each tab keeps its own place until the round is over.
+  return { ...r, index: r.done ? r.index : mine.index };
+}
+
+export function keepHere(r: SavedRound) {
+  try {
+    sessionStorage.setItem(PREFIX + r.slot, JSON.stringify(r));
+  } catch {
+    // Storage blocked: the round goes on in memory.
+  }
+}
+export const isSlot = (key: string | null, slot: string) => key === PREFIX + slot;
+
 export const dropRound = (slot: string) => each(s => s.removeItem(PREFIX + slot));
 
 /** Finished rounds the server has not counted yet: the connection dropped, or there was no account. This tab's own is left for the page that shows it. */

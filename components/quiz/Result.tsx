@@ -86,6 +86,13 @@ export function Result({ round, change, hand, study = false, account, title, onE
     if (round.ticket) void send();
   }, [account, answers, change, questions, r, ready, record, round, send, total]);
 
+  useEffect(() => {
+    if (sent !== 'failed') return;
+    const again = () => void send();
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, [send, sent]);
+
   // The score counts up while the character watches it.
   useEffect(() => {
     if (count >= r.correct) return;
@@ -127,6 +134,8 @@ export function Result({ round, change, hand, study = false, account, title, onE
             {round.ms !== undefined && `, em ${formatClock(round.ms / 1000)}`}. Toque numa questão para rever.
           </p>
           <Dots round={round} onOpen={setOpened} upTo={over ? questions.length : 0} />
+
+          {(round.elsewhere || round.late) && <p className='note'>{round.elsewhere ? 'Esta prova já tinha sido entregue em outra aba. Valem as respostas de lá.' : 'O tempo acabou e a prova foi entregue com o que estava marcado.'}</p>}
 
           {sent === 'waiting' && account && <div className='skel' style={{ height: 52, margin: '14px 0' }} aria-label='Contando os pontos' />}
           {sent === 'failed' && (

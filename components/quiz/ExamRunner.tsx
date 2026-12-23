@@ -35,7 +35,7 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
   const finish = useCallback(async () => {
     setFolha(false);
     setHanding('yes');
-    change(r => ({ ...r, done: true, ms: r.ms ?? Math.min(Date.now() - r.at, total * 1000) }));
+    change(r => ({ ...r, done: true, late: r.late ?? since() <= 0, ms: r.ms ?? Math.min(Date.now() - r.at, total * 1000) }));
     try {
       outcome.current = await hand();
       if (!outcome.current?.keys) throw new Error('A correção não chegou. Tente de novo.');
@@ -44,7 +44,24 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
     } catch (e) {
       setHanding({ error: messageOf(e) });
     }
-  }, [change, hand, total]);
+  }, [change, hand, since, total]);
+
+  // Closed or refreshed before the correction arrived: it goes in now.
+  const owed = useRef(initial.done && !initial.revealed.every(Boolean));
+  useEffect(() => {
+    if (!owed.current) return;
+    owed.current = false;
+    void finish();
+  }, [finish]);
+
+  // The connection came back: hand it in without asking.
+  const stuck = typeof handing === 'object';
+  useEffect(() => {
+    if (!stuck) return;
+    const again = () => void finish();
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, [finish, stuck]);
 
   useEffect(() => {
     if (round.done) return;
@@ -90,12 +107,12 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
     return (
       <Lost
         who={look}
-        state={typeof handing === 'object' ? 'wrong' : 'thinking'}
-        title={typeof handing === 'object' ? 'A prova ainda está com você.' : handing === 'yes' ? 'Corrigindo a sua prova.' : 'Falta entregar.'}
+        state={stuck ? 'wrong' : 'thinking'}
+        title={stuck ? 'A prova ainda está com você.' : handing === 'yes' && round.late ? 'O tempo acabou. Corrigindo a sua prova.' : handing === 'yes' ? 'Corrigindo a sua prova.' : 'Falta entregar.'}
         actions={
           handing !== 'yes' && (
             <button className='btn' onClick={() => void finish()}>
-              Entregar {typeof handing === 'object' ? 'de novo' : 'agora'}
+              Entregar {stuck ? 'de novo' : 'agora'}
             </button>
           )
         }

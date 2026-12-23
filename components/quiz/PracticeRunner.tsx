@@ -7,6 +7,7 @@ import { useAccount } from '@/lib/client/account';
 import { messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
+import { bringUp } from '@/lib/client/motion';
 import type { SavedRound } from '@/lib/client/saved';
 import { useAnswersInSight } from './useAnswersInSight';
 import { useRound, type Outcome } from '@/lib/client/useRound';
@@ -139,7 +140,7 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
           <Options question={q} selected={shown ? answers[index] : held} reveal={shown} disabled={busy} onSelect={choose} onPoint={setPointed} />
           {!shown && <p className={s.keys}>Pelo teclado: A a {q.alternatives.at(-1)?.letter} para marcar, Enter para seguir.</p>}
           {problem && (
-            <p className={`error ${s.problem}`} role='alert'>
+            <p className={`error ${s.problem}`} role='alert' ref={bringUp}>
               {problem}
             </p>
           )}

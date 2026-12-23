@@ -30,6 +30,8 @@ export async function POST(req: Request) {
     proof: mine || !round.uid ? proofOf(round, answers) : null,
     // The exam gets its key now; the other modes already have it.
     keys: round.mode === 'prova' ? round.qs.map((q, i) => ({ correct: q.c, explanation: q.x ?? why(q.id, answers[i] ?? null) })) : undefined,
+    // The first card handed in is the one that counts, and another tab may have sent it.
+    answers: round.mode === 'prova' ? answers : undefined,
   };
 
   if (round.mode === 'desafio') {

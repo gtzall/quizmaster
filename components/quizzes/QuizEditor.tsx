@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Choices } from '@/components/ui/Segmented';
 import { LETTERS } from '@/lib/questions/types';
+import { bringUp } from '@/lib/client/motion';
 import { firstIssue, quizInputSchema, quizQuestionSchema, type QuizInput, type Visibility } from '@/lib/validation';
 import s from './editor.module.css';
 
@@ -24,9 +25,6 @@ const putDraft = (key: string, draft: string | null) => {
   for (const s of [sessionStorage, localStorage]) if (draft === null) s.removeItem(key);
   else s.setItem(key, draft);
 };
-
-/** The bar at the foot would cover a message low on the screen. */
-const bringUp = (e: HTMLElement | null) => e?.scrollIntoView({ block: 'center' });
 
 export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }) {
   const router = useRouter();
