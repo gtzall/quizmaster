@@ -1,7 +1,7 @@
-import { whyOf } from '../questions/explicadas';
 import type { Question } from '../questions/types';
 import { readCode } from './classes';
 import { newCode, sameSecret, stamp } from './crypto';
+import { teller } from './explanations';
 import { getPlayer, giveBadge } from './players';
 import { questionsById } from './questions';
 import type { Round } from './rounds';
@@ -96,9 +96,12 @@ export async function react(code: string, replyId: string, reaction: number, me:
 export async function comparison(c: Challenge, me: string | null, myRound: string | null) {
   const replies = (await Promise.all((await list(replyPrefix(c.code))).map(k => getJSON<Reply>(k)))).filter((r): r is Reply => !!r);
   replies.sort((a, b) => a.at.localeCompare(b.at));
+  // Each person reads about the option they marked.
+  const mine = replies.find(r => r.id === myRound || (!!me && me === r.userId))?.answers ?? c.answers;
+  const why = await teller();
   return {
     label: c.label,
-    questions: c.questions.map(q => ({ ...q, explanation: q.explanation ?? whyOf(q.id) })),
+    questions: c.questions.map((q, i) => ({ ...q, explanation: q.explanation ?? why(q.id, mine[i] ?? null) })),
     by: { nick: c.by.nick, look: c.by.look, answers: c.answers, you: !!me && me === c.by.userId },
     replies: replies.map(r => {
       const you = r.id === myRound || (!!me && me === r.userId);

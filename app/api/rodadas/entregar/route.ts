@@ -1,13 +1,13 @@
 import { currentUser } from '@/lib/server/auth';
 import { comparison, getChallenge, passFor, reply } from '@/lib/server/challenges';
 import { deviceOf } from '@/lib/server/device';
+import { teller } from '@/lib/server/explanations';
 import { provenAnswers } from '@/lib/server/finish';
 import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
 import { countRound, ownView } from '@/lib/server/players';
 import { ownerOf, proofOf, reveal, scoreRound } from '@/lib/server/rounds';
 import { toCast } from '@/components/cast/types';
-import { whyOf } from '@/lib/questions/explicadas';
 import { finishSchema } from '@/lib/validation';
 
 /** Ends a round: the server scores it, counts the points and gives the badges. */
@@ -22,13 +22,14 @@ export async function POST(req: Request) {
   const user = await currentUser();
   const mine = !!user && user.id === (await ownerOf(round, user.id));
   const known = await reveal(round.id, hits.map(h => h.id), [mine ? user.id : null, round.uid, round.dev, await deviceOf()]);
+  const why = await teller();
   const result = {
     correct: facts.correct,
     total: facts.total,
     // Not for a round of an account that is signed out: its points are still open.
     proof: mine || !round.uid ? proofOf(round, answers) : null,
     // The exam gets its key now; the other modes already have it.
-    keys: round.mode === 'prova' ? round.qs.map(q => ({ correct: q.c, explanation: q.x ?? whyOf(q.id) })) : undefined,
+    keys: round.mode === 'prova' ? round.qs.map((q, i) => ({ correct: q.c, explanation: q.x ?? why(q.id, answers[i] ?? null) })) : undefined,
   };
 
   if (round.mode === 'desafio') {

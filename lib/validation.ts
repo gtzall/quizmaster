@@ -102,6 +102,8 @@ const FIELD: Record<string, string> = {
   alternatives: 'alternativas',
   explanation: 'explicação',
   correct: 'resposta certa',
+  passos: 'Passos',
+  erradas: 'Motivos',
   name: 'Nome',
   email: 'E-mail',
   password: 'Senha',
@@ -142,6 +144,16 @@ export const finishSchema = z.object({
 export type FinishInput = z.infer<typeof finishSchema>;
 
 export const challengeSchema = z.object({ ticket, proof: z.string().max(140), look: z.string().max(20).default(DEFAULT_LOOK) });
+
+const written = { passos: z.array(text(1, 700)).min(1).max(8), erradas: z.partialRecord(z.enum(LETTERS), text(10, 500)) };
+export const explanationSchema = z.object({
+  id: z.string().max(40),
+  change: z.discriminatedUnion('action', [
+    z.object({ action: z.literal('read'), seen: z.object(written) }),
+    z.object({ action: z.literal('edit'), ...written }),
+    z.object({ action: z.enum(['unread', 'hide', 'show', 'restore']) }),
+  ]),
+});
 
 export const profileSchema = z.object({
   nick: z.string().max(40).optional(),

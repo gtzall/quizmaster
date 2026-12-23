@@ -7,7 +7,10 @@ export function Why({ question: q }: { question: Question }) {
   return (
     <div className={s.why}>
       {q.explanation.split('\n').map((line, i) => (
-        <p key={i}>{line.replace(/ ([÷×+−]) /g, '\u00a0$1\u00a0')}</p>
+        <p key={i}>
+          {/^A letra [A-E]/.test(line) && <strong>{line.slice(0, 9)}</strong>}
+          {line.replace(/^A letra [A-E]/, '').replace(/ ([÷×+−]) /g, '\u00a0$1\u00a0')}
+        </p>
       ))}
       {q.source === 'enem' && <small>Explicação do QuizMaster, não do INEP.</small>}
     </div>

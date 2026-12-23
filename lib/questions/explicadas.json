@@ -35,7 +35,12 @@
         "Pneu mais largo encosta em mais chão. O mesmo peso se espalha por uma área maior, a pressão cai e o solo compacta menos."
       ],
       "engana": "C",
-      "porque": "A C acerta o pneu e erra o efeito: área maior diminui a pressão, não aumenta."
+      "erradas": {
+        "B": "A letra B erra o caminho: pneu estreito encosta em menos chão, e aí a pressão sobe.",
+        "C": "A letra C acerta o pneu e erra o efeito: área maior diminui a pressão, não aumenta.",
+        "D": "A letra D diz algo verdadeiro, o estreito aumenta a pressão, mas isso piora o problema. A pergunta quer a forma de prevenir.",
+        "E": "A letra E fala de altura, e o que conta na pressão é a área que encosta no chão. Quem aumenta essa área é a largura."
+      }
     }
   },
   {
@@ -74,7 +79,12 @@
         "Os 14 m³ se dividem em 7 partes iguais: 14 ÷ 7 = 2 m³ cada uma. O cimento é 1 parte, então são 2 m³."
       ],
       "engana": "C",
-      "porque": "A C divide 14 por 6, só areia e brita, e deixa o cimento fora do total."
+      "erradas": {
+        "A": "A letra A é 14 ÷ 8, como se a mistura tivesse uma parte a mais. São 1 + 4 + 2 = 7.",
+        "C": "A letra C divide 14 por 6, só areia e brita, e deixa o cimento fora do total.",
+        "D": "A letra D é o volume de brita: 2 partes de 2 m³. O cimento é 1 parte só.",
+        "E": "A letra E é o volume de areia: 4 partes de 2 m³."
+      }
     }
   },
   {
@@ -113,7 +123,12 @@
         "Enquanto o Sol está alto nos Estados Unidos, a França, mais a leste, já está saindo da luz, e lá anoitece. Daí vêm os fusos horários."
       ],
       "engana": "E",
-      "porque": "A E, a inclinação do eixo, explica as estações do ano, e não a diferença de horas."
+      "erradas": {
+        "A": "A letra A fala dos polos achatados, um detalhe da forma da Terra. A forma não muda ao longo do dia, e a hora muda.",
+        "C": "A letra C explica só por que um lado fica claro e o outro escuro. O que leva cada lugar de um lado para o outro é o giro.",
+        "D": "A letra D fala da distância até o Sol, que muda ao longo do ano. A cena compara dois lugares no mesmo instante.",
+        "E": "A letra E, a inclinação do eixo, explica as estações do ano, e não a diferença de horas."
+      }
     }
   },
   {
@@ -152,7 +167,12 @@
         "A frase para antes do fim porque o resto não precisa ser dito. O leitor completa: pensou que era alguém fugindo. A informação fica implícita."
       ],
       "engana": "A",
-      "porque": "A A engana porque reticências também marcam hesitação. Aqui ninguém está em dúvida: o fim da frase é que fica por conta do leitor."
+      "erradas": {
+        "A": "A letra A engana porque reticências também marcam hesitação. Aqui ninguém está em dúvida: o fim da frase é que fica por conta do leitor.",
+        "C": "A letra C não serve porque a conversa faz sentido: dá para entender o que houve sem que ninguém diga.",
+        "D": "A letra D inverte a coisa: a ideia não some. Ela continua ali, para o leitor completar.",
+        "E": "A letra E troca fala por ação. O que para no meio é a frase, e os tiros já tinham acontecido."
+      }
     }
   },
   {
@@ -191,7 +211,12 @@
         "No estilingue é igual: o elástico esticado guarda energia e, ao soltar, ela vira o movimento da pedra."
       ],
       "engana": "D",
-      "porque": "A D engana porque a usina também parte de energia guardada. Mas ali é a da água no alto, a gravitacional, e o fim é energia elétrica. Não há nada elástico."
+      "erradas": {
+        "A": "A letra A é o caminho do movimento para a eletricidade: no dínamo, girar o eixo gera corrente. Nenhuma mola guarda energia ali.",
+        "B": "A letra B é o contrário: o freio tira o movimento do carro e transforma em calor.",
+        "C": "A letra C parte da energia química do combustível, que queima. O carrinho não queima nada.",
+        "D": "A letra D engana porque a usina também parte de energia guardada. Mas ali é a da água no alto, a gravitacional, e o fim é energia elétrica. Não há nada elástico."
+      }
     }
   },
   {
@@ -230,7 +255,12 @@
         "Cada grupo vale 2 kg: 6 × 2 = 12 kg. O “a cada 8 horas” não entra na conta, porque é igual na bula e no que a mãe fez."
       ],
       "engana": "E",
-      "porque": "A E vem de inverter a proporção: 30 × 5 ÷ 2 = 75."
+      "erradas": {
+        "B": "A letra B não bate com a bula: 16 kg são 8 grupos de 2 kg, e pediriam 40 gotas.",
+        "C": "A letra C não bate com a bula: 24 kg são 12 grupos de 2 kg, e pediriam 60 gotas, o dobro do que ela deu.",
+        "D": "A letra D não bate com a bula: 36 kg são 18 grupos de 2 kg, e pediriam 90 gotas.",
+        "E": "A letra E vem de inverter a proporção: 30 × 5 ÷ 2 = 75."
+      }
     }
   },
   {
@@ -265,11 +295,16 @@
     "explicacao": {
       "certa": "B",
       "passos": [
-        "Na cabruca, o cacau cresce à sombra das árvores nativas. A floresta não é derrubada para dar lugar à plantação.",
-        "O texto diz que assim se conserva mais biodiversidade do que nas monoculturas ou no pasto. Produzir com a floresta de pé é uso sustentável."
+        "Na cabruca, o cacau cresce à sombra das árvores nativas. Tira-se a vegetação mais baixa para plantar, mas as árvores altas da floresta ficam.",
+        "O texto diz que assim se conserva mais biodiversidade do que nas monoculturas ou no pasto. Produzir mantendo as árvores nativas é uso sustentável."
       ],
       "engana": "A",
-      "porque": "A A fala em lavoura temporária, a que se planta de novo a cada colheita, como o milho. O cacaueiro é uma árvore e produz por muitos anos."
+      "erradas": {
+        "A": "A letra A fala em lavoura temporária, a que se planta de novo a cada colheita, como o milho. O cacaueiro é uma árvore e produz por muitos anos.",
+        "C": "A letra C fala de criar gado, e o texto é sobre plantar cacau. As pastagens aparecem só na comparação, e perdem.",
+        "D": "A letra D fala do que os povos comem. O texto não trata de alimentação, e sim do jeito de plantar.",
+        "E": "A letra E fala em modernizar plantios convencionais. A cabruca vem do século XVIII e é justamente diferente das monoculturas."
+      }
     }
   },
   {
@@ -308,7 +343,12 @@
         "O dicionário registra “jerimum”, mas o nome do sítio é com g. A letra vira marca de quem é dali e reforça o laço entre ele e a terra."
       ],
       "engana": "D",
-      "porque": "A D engana porque fala da diversidade do Brasil inteiro, e o poema trata de um lugar só, o dele."
+      "erradas": {
+        "A": "A letra A fala de uma norma do país inteiro. O menino defende a grafia de um lugar só, porque é o dele.",
+        "B": "A letra B é o contrário: a norma-padrão escreve “jerimum”, com j. O verso “Você pode ter estranhado” mostra que ele sabe disso.",
+        "C": "A letra C fala de uma mudança que se repete na língua. Aqui é o nome de um sítio, registrado assim, e não uma tendência.",
+        "D": "A letra D engana porque fala da diversidade do Brasil inteiro, e o poema trata de um lugar só, o dele."
+      }
     }
   },
   {
@@ -347,7 +387,12 @@
         "O gás fica preso em bolhas. Elas empurram a massa, que cresce e fica leve. O álcool evapora no forno."
       ],
       "engana": "B",
-      "porque": "A B engana porque também lembra fermentação, só que outra: a que produz ácido lático é a do iogurte, feita por bactérias."
+      "erradas": {
+        "B": "A letra B engana porque também lembra fermentação, só que outra: a que produz ácido lático é a do iogurte, feita por bactérias.",
+        "C": "A letra C não explica o volume: quem estufa a massa é um gás, e a água presa nela é líquida.",
+        "D": "A letra D fala de algo que a levedura produz mesmo, mas o ATP é a energia que ela gasta para viver. Ele fica na célula e não empurra a massa.",
+        "E": "A letra E fala de algo que acontece, mas em pouca quantidade. Sem gás, não haveria bolhas para deixar a massa leve."
+      }
     }
   },
   {
@@ -386,7 +431,12 @@
         "De janeiro a julho há 6 aumentos: 6 × 1.500 = 9.000. E 33.000 + 9.000 = 42.000."
       ],
       "engana": "B",
-      "porque": "A B é o valor de junho, com 5 aumentos. Conte os passos a partir de janeiro: fevereiro, março, abril, maio, junho e julho."
+      "erradas": {
+        "A": "A letra A nem aparece na sequência: abril tem 37.500 e maio já tem 39.000.",
+        "B": "A letra B é o valor de junho, com 5 aumentos. Conte os passos a partir de janeiro: fevereiro, março, abril, maio, junho e julho.",
+        "C": "A letra C nem aparece na sequência: de junho, com 40.500, ela pula para 42.000 em julho.",
+        "E": "A letra E é o valor de novembro: 33.000 mais 10 aumentos de 1.500."
+      }
     }
   },
   {
@@ -425,7 +475,12 @@
         "Para Epicuro, viver bem é ficar com os prazeres simples e dominar os excessos. Essa virtude é a temperança."
       ],
       "engana": "E",
-      "porque": "A E engana porque Epicuro também valoriza a prudência. Mas a frase fala de se satisfazer com pouco, e não de pensar bem antes de agir."
+      "erradas": {
+        "A": "A letra A fala de confiar no futuro. A frase trata do que basta agora, e não do que virá.",
+        "B": "A letra B fala de ser correto com os outros. A frase trata da relação de cada um com os próprios desejos.",
+        "D": "A letra D fala de enfrentar dificuldades. Na frase não há perigo nenhum: há quem nunca se satisfaz.",
+        "E": "A letra E engana porque Epicuro também valoriza a prudência. Mas a frase fala de se satisfazer com pouco, e não de pensar bem antes de agir."
+      }
     }
   },
   {
@@ -464,7 +519,12 @@
         "As palavras querem dizer quase o mesmo. O que muda é onde e quando cada uma aparece, ou seja, a situação de uso."
       ],
       "engana": "E",
-      "porque": "A E engana porque há verbos e substantivos na lista. Mas, dentro de cada par, a classe é a mesma: não é ela que faz a diferença."
+      "erradas": {
+        "A": "A letra A fala de som, e o texto não comenta a pronúncia de nenhuma das palavras.",
+        "C": "A letra C fala de mudar a terminação, como em gato e gata. O texto troca uma palavra por outra.",
+        "D": "A letra D fala do jeito de escrever. Todas as palavras do texto estão na grafia padrão, e nenhuma é corrigida.",
+        "E": "A letra E engana porque há verbos e substantivos na lista. Mas, dentro de cada par, a classe é a mesma: não é ela que faz a diferença."
+      }
     }
   },
   {
@@ -503,7 +563,12 @@
         "O atrito age sempre ao longo da superfície. Numa rampa, ele é paralelo a ela e aponta rampa acima, no sentido em que a pessoa anda."
       ],
       "engana": "B",
-      "porque": "A B vem da ideia de que o atrito sempre atrapalha o movimento. Aqui ele impede o pé de escorregar para trás, e por isso aponta para a frente."
+      "erradas": {
+        "A": "A letra A descreve outra força. Quem é perpendicular ao plano é a normal, que segura a pessoa em cima da rampa.",
+        "B": "A letra B vem da ideia de que o atrito sempre atrapalha o movimento. Aqui ele impede o pé de escorregar para trás, e por isso aponta para a frente.",
+        "D": "A letra D só valeria num chão plano. A rampa é inclinada, e o atrito acompanha a inclinação dela.",
+        "E": "A letra E aponta reto para cima. O atrito não sai da superfície: ele age ao longo da rampa."
+      }
     }
   },
   {
@@ -542,7 +607,12 @@
         "A área era 30 × 15 = 450 cm² e passou a 24 × 12 = 288 cm². Sobrou 288 ÷ 450 = 0,64, ou 64%. A redução foi de 100% − 64% = 36%."
       ],
       "engana": "D",
-      "porque": "A D é a parte que sobrou, e a pergunta quer a parte que se perdeu."
+      "erradas": {
+        "A": "A letra A é 20% de 20%, a multiplicação dos dois descontos. O certo é multiplicar o que sobrou de cada lado: 0,8 × 0,8.",
+        "B": "A letra B é a redução de cada lado. A área depende dos dois, então perde mais do que isso.",
+        "D": "A letra D é a parte que sobrou, e a pergunta quer a parte que se perdeu.",
+        "E": "A letra E é 100% − 4%, e o 4% vem de multiplicar os descontos. Pela conta das áreas, sobraram 288 dos 450 cm²."
+      }
     }
   },
   {
@@ -577,11 +647,17 @@
     "explicacao": {
       "certa": "B",
       "passos": [
-        "A pista é a data e o lugar: a partir do fim do século XVII, o Rio recebe cada vez mais escravizados.",
-        "Foi quando se encontrou ouro em Minas Gerais. As minas exigiam muita gente, e o Rio era o porto que servia essa região."
+        "A pista é a data e o lugar: o texto diz que, da segunda metade do século XVII em diante, o Rio recebe cada vez mais escravizados.",
+        "No fim desse século se encontrou ouro em Minas Gerais. As minas exigiam muita gente, e o Rio era o porto que servia essa região."
       ],
       "engana": "E",
-      "porque": "A E engana porque o tabaco pesava na Bahia. Mas lá o número ficou estável, e a pergunta é por que cresceu no Rio."
+      "conferir": "O texto desta questão, como veio do enem.dev, diz “segunda metade do século XVII”. O ouro de Minas é do fim desse século, e o auge é no XVIII. Confira no caderno do INEP se o século é esse mesmo.",
+      "erradas": {
+        "A": "A letra A leva para a Amazônia, onde quem mais trabalhava nessa coleta eram os indígenas. O porto do Rio não servia essa região.",
+        "C": "A letra C fala de uma atividade que ocupava pouca gente, com o gado solto no interior. Ela não explica tanta chegada de escravizados.",
+        "D": "A letra D lembra o pau-brasil, que é do começo da colonização, no século XVI, e foi cortado principalmente por indígenas.",
+        "E": "A letra E engana porque o tabaco pesava na Bahia. Mas lá o número ficou estável, e a pergunta é por que cresceu no Rio."
+      }
     }
   },
   {
@@ -620,7 +696,12 @@
         "Ser solidário e fazer junto é cooperar. A mudança, então, liga o lema à cooperatividade."
       ],
       "engana": "C",
-      "porque": "A C engana porque fala em princípios do esporte, mas “mais rápido, mais alto, mais forte” já cuidava deles. A novidade é a união."
+      "erradas": {
+        "A": "A letra A fala em juntar dois lemas. O lema é um só, e ganhou uma palavra.",
+        "B": "A letra B fala em aproximar o lema do COI. O lema já é do COI, que só votou a mudança.",
+        "C": "A letra C engana porque fala em princípios do esporte, mas “mais rápido, mais alto, mais forte” já cuidava deles. A novidade é a união.",
+        "E": "A letra E fala em ligar o lema às provas. “Mais rápido, mais alto, mais forte” já fazia isso, antes da palavra nova."
+      }
     }
   },
   {
@@ -659,7 +740,12 @@
         "Na filariose é um pernilongo, e na leishmaniose, o mosquito-palha. Com menos desses insetos, que são os vetores, as duas doenças circulam menos."
       ],
       "engana": "C",
-      "porque": "A C engana porque a filariose é mesmo causada por um verme. A leishmaniose, não: o causador é um protozoário, e vermífugo não serve para as duas."
+      "erradas": {
+        "A": "A letra A só ajudaria em uma: o mosquito-palha se cria em matéria orgânica, mas o pernilongo da filariose se cria em água parada.",
+        "B": "A letra B só ajudaria em uma: o esgoto tratado tira a água suja onde o pernilongo da filariose se cria, e o mosquito-palha não se cria na água.",
+        "C": "A letra C engana porque a filariose é mesmo causada por um verme. A leishmaniose, não: o causador é um protozoário, e vermífugo não serve para as duas.",
+        "E": "A letra E previne a teníase, que se pega comendo carne mal cozida. Filariose e leishmaniose se pegam por picada."
+      }
     }
   },
   {
@@ -698,7 +784,12 @@
         "A: 2 ÷ 50 = 0,04. B: 5 ÷ 40 = 0,125. C: 5 ÷ 100 = 0,05. D: 6 ÷ 90 = 0,07, mais ou menos. E: 7 ÷ 70 = 0,1. O maior é o da marca B."
       ],
       "engana": "E",
-      "porque": "A E engana porque tem a maior quantidade de fibra, 7 g, mas espalhada em 70 g de pão."
+      "erradas": {
+        "A": "A letra A tem 2 ÷ 50 = 0,04 g de fibra por grama de pão, a menor concentração das cinco.",
+        "C": "A letra C tem os mesmos 5 g da marca B, mas em 100 g de pão. Dá 0,05, menos da metade.",
+        "D": "A letra D tem 6 g, mais que a B, só que em 90 g de pão. Dá 0,07, mais ou menos.",
+        "E": "A letra E engana porque tem a maior quantidade de fibra, 7 g, mas espalhada em 70 g de pão."
+      }
     }
   },
   {
@@ -737,7 +828,12 @@
         "De Canudos restam as ruínas e o terreno onde o povoado existiu. Isso é um conjunto de vestígios arqueológicos e de paisagem."
       ],
       "engana": "D",
-      "porque": "A D engana porque o texto fala do modo de vida dos revoltosos. Práticas e representações, porém, são patrimônio imaterial."
+      "erradas": {
+        "B": "A letra B fala de peças de museu e de livros. O texto fala de ruínas, que estão no próprio lugar.",
+        "C": "A letra C fala de uma cidade e do seu povo. O povoado foi destruído: o que o texto aponta são as ruínas.",
+        "D": "A letra D engana porque o texto fala do modo de vida dos revoltosos. Práticas e representações, porém, são patrimônio imaterial.",
+        "E": "A letra E cita um saber fazer, e isso é patrimônio imaterial. O reconhecimento foi como patrimônio material."
+      }
     }
   },
   {
@@ -776,7 +872,12 @@
         "O nome troca uma imagem só dele por uma palavra comum. Por isso “o nome empobreceu a imagem”: o jeito pessoal de ver ficou menor."
       ],
       "engana": "A",
-      "porque": "A A engana porque há uma crítica à palavra. Mas o poeta não diz que ela está errada, e sim que ela diz menos."
+      "erradas": {
+        "A": "A letra A engana porque há uma crítica à palavra. Mas o poeta não diz que ela está errada, e sim que ela diz menos.",
+        "C": "A letra C fala de usar a palavra para outro lugar. O homem usa “enseada” para a volta daquele rio mesmo, atrás da casa.",
+        "D": "A letra D fala de não saber o que a palavra quer dizer. Ele entende o nome, e justamente por isso compara com a imagem que tinha.",
+        "E": "A letra E fala de dicionário, que o poema não cita. O que mudou foi o jeito de ver o rio."
+      }
     }
   },
   {
@@ -815,7 +916,12 @@
         "O ADH faz os rins devolverem mais água para o sangue. Sobra menos água para dissolver os sais, e a urina sai em menor volume e mais concentrada."
       ],
       "engana": "B",
-      "porque": "A B é o contrário do que o corpo precisa: produzir mais urina seria jogar fora a água que está faltando."
+      "erradas": {
+        "A": "A letra A faria perder mais água. Com sede, o corpo tende a filtrar menos sangue, e não mais.",
+        "B": "A letra B é o contrário do que o corpo precisa: produzir mais urina seria jogar fora a água que está faltando.",
+        "C": "A letra C é o contrário: a ureia sai em menos água, então a urina fica mais concentrada nela também.",
+        "E": "A letra E fala de substâncias que o rim saudável devolve quase todas ao sangue, com sede ou sem. O que muda com a sede é a água."
+      }
     }
   },
   {
@@ -854,7 +960,12 @@
         "Passe tudo para centímetros: 28 m são 2.800 cm e 12 m são 1.200 cm. Agora divida por 250: 2.800 ÷ 250 = 11,2 e 1.200 ÷ 250 = 4,8."
       ],
       "engana": "A",
-      "porque": "A A tem os números certos na ordem trocada: a pergunta pede primeiro o comprimento, que é o lado maior."
+      "erradas": {
+        "A": "A letra A tem os números certos na ordem trocada: a pergunta pede primeiro o comprimento, que é o lado maior.",
+        "B": "A letra B mantém a proporção entre os lados, mas não a escala: 7 cm × 250 são 17,5 m, e a quadra tem 28 m.",
+        "D": "A letra D só troca metro por centímetro. Isso seria a escala 1 : 100.",
+        "E": "A letra E passa longe da escala: 30 cm × 250 são 75 m, bem mais que a quadra."
+      }
     }
   },
   {
@@ -879,7 +990,7 @@
       },
       {
         "letter": "D",
-        "text": "Técnica científica, que aumento o poder do homem."
+        "text": "Técnica científica, que aumenta o poder do homem."
       },
       {
         "letter": "E",
@@ -893,7 +1004,12 @@
         "Acordo entre todos é consenso. Chegar a ele pelo diálogo é o que Habermas chama de razão comunicativa."
       ],
       "engana": "E",
-      "porque": "A E parece natural, porque leis passam por partidos. Mas, no texto, quem valida a norma são todas as pessoas atingidas, e não quem está no poder."
+      "erradas": {
+        "A": "A letra A fala da vontade de cada um. No texto, uma vontade sozinha não basta: é preciso o acordo de todos os atingidos.",
+        "C": "A letra C fala de uma verdade que o filósofo descobre. No texto, a norma vale pelo acordo a que as pessoas chegam.",
+        "D": "A letra D fala de ciência e de poder. O texto não cita nenhum dos dois: cita participantes de um discurso.",
+        "E": "A letra E parece natural, porque leis passam por partidos. Mas, no texto, quem valida a norma são todas as pessoas atingidas, e não quem está no poder."
+      }
     }
   },
   {
@@ -932,7 +1048,12 @@
         "“Vamos pedir” chama o ouvinte para fazer junto, e “lhes dê grandeza” é um pedido. Texto que chama, pede ou manda fazer é injuntivo."
       ],
       "engana": "E",
-      "porque": "A E engana porque também fala em levar alguém a agir. Mas argumentar é convencer com razões, e a letra não explica nada: só chama e pede."
+      "erradas": {
+        "A": "A letra A fala de explicar um tema. A letra não explica o que é piedade: ela pede piedade.",
+        "B": "A letra B fala de contar uma história. Não há personagem que faça uma coisa e depois outra.",
+        "D": "A letra D fala de descrever. “Careta e covarde” descreve, mas é de passagem: o que se repete é o pedido.",
+        "E": "A letra E engana porque também fala em levar alguém a agir. Mas argumentar é convencer com razões, e a letra não explica nada: só chama e pede."
+      }
     }
   },
   {
@@ -971,7 +1092,12 @@
         "O trecho de DNA da insulina é colocado na bactéria. Ela lê o gene, faz o RNA e, com ele, a proteína. Quando se divide, passa a receita adiante."
       ],
       "engana": "D",
-      "porque": "A D engana porque o RNA mensageiro também leva a receita. Só que ele dura pouco e não é copiado quando a bactéria se divide."
+      "erradas": {
+        "B": "A letra B entregaria a insulina pronta, e ela acabaria. A bactéria precisa da receita para fabricar sempre.",
+        "C": "A letra C troca a molécula. O que se recombina e fica guardado na bactéria é o DNA, e não o RNA.",
+        "D": "A letra D engana porque o RNA mensageiro também leva a receita. Só que ele dura pouco e não é copiado quando a bactéria se divide.",
+        "E": "A letra E exagera: um cromossomo carrega muitos genes. Bastou o trecho que traz a receita da insulina."
+      }
     }
   },
   {
@@ -1010,7 +1136,12 @@
         "Faltam 2,2 − 0,8 = 1,4 m de altura. E 1,4 × 4 = 5,6 m."
       ],
       "engana": "E",
-      "porque": "A E sai de multiplicar 2,2 por 3,2, uma altura por uma caminhada. Essa conta não diz quanto falta andar."
+      "erradas": {
+        "A": "A letra A é pouco: andando 1,16 m nessa rampa, o paciente sobe só 0,29 m, e faltam 1,4 m.",
+        "B": "A letra B é pouco: andando 3 m nessa rampa, o paciente sobe só 0,75 m, e faltam 1,4 m.",
+        "C": "A letra C soma 2,2 com 3,2, uma altura com uma caminhada. O valor fica perto do certo por acaso.",
+        "E": "A letra E sai de multiplicar 2,2 por 3,2, uma altura por uma caminhada. Essa conta não diz quanto falta andar."
+      }
     }
   },
   {
@@ -1049,7 +1180,12 @@
         "Esse é o ensaio: o autor pensa um tema a partir do ponto de vista dele, sem fingir que a conclusão já estava pronta. O livro de Montaigne se chama Ensaios."
       ],
       "engana": "A",
-      "porque": "A A engana por causa do “texto íntimo”. Confissão conta a transformação de quem escreve, e aqui o “eu” serve para pensar um assunto."
+      "erradas": {
+        "A": "A letra A engana por causa do “texto íntimo”. Confissão conta a transformação de quem escreve, e aqui o “eu” serve para pensar um assunto.",
+        "C": "A letra C fala de escrever para alguém conhecido. O texto não cita destinatário: cita um espaço do “eu”.",
+        "D": "A letra D lembra as Meditações, de Descartes. O texto fala de hesitações e correções à mostra, e não de se preparar para conhecer.",
+        "E": "A letra E pede mais de uma voz conversando. O texto descreve uma voz só, a de quem escreve."
+      }
     }
   },
   {
@@ -1088,7 +1224,12 @@
         "A certa tem as três: combate corporal intencional, ações regulamentadas e oponentes."
       ],
       "engana": "A",
-      "porque": "A A engana porque tem contato e oponente. Mas fala em contato intenso e deixa as regras de fora: a definição pede intenção, não força."
+      "erradas": {
+        "A": "A letra A engana porque tem contato e oponente. Mas fala em contato intenso e deixa as regras de fora: a definição pede intenção, não força.",
+        "B": "A letra B fala em agressão. No texto, a luta tem regras e um objetivo em comum, e agredir não é nada disso.",
+        "C": "A letra C já sabe quem vence. O texto diz que a luta é imprevisível.",
+        "E": "A letra E tem as regras, mas deixa de fora o corpo: não há contato, nem ataque, nem defesa."
+      }
     }
   },
   {
@@ -1127,7 +1268,12 @@
         "Fogo mais alto só faz a água evaporar mais depressa. O alimento não cozinha antes, então a chama forte é gás jogado fora."
       ],
       "engana": "A",
-      "porque": "A A engana porque parece questão de segurança. Com a válvula funcionando, o vapor a mais sai por ela e a pressão não continua subindo."
+      "erradas": {
+        "A": "A letra A engana porque parece questão de segurança. Com a válvula funcionando, o vapor a mais sai por ela e a pressão não continua subindo.",
+        "B": "A letra B não é o motivo: a tampa fica travada enquanto há pressão, e a panela já está na temperatura em que vai cozinhar.",
+        "C": "A letra C não muda com a chama: a água continua fervendo na mesma temperatura, e o alimento cozinha igual.",
+        "D": "A letra D não é o motivo: a borracha é feita para essa temperatura, que não sobe mais depois que o vapor começa a sair."
+      }
     }
   },
   {
@@ -1166,7 +1312,12 @@
         "O chuveiro gasta 4,8 em uma hora, ou seja, 4,8 ÷ 60 = 0,08 por minuto. E 0,08 × 140 = 11,2. O enunciado escreve kW, mas a energia gasta se mede em kWh."
       ],
       "engana": "C",
-      "porque": "A C é a conta com um banho só por dia: 70 minutos × 0,08 = 5,6."
+      "erradas": {
+        "A": "A letra A é um banho só: 10 minutos × 0,08 = 0,8.",
+        "B": "A letra B é o gasto de um dia: 20 minutos × 0,08 = 1,6. Faltou multiplicar por 7.",
+        "C": "A letra C é a conta com um banho só por dia: 70 minutos × 0,08 = 5,6.",
+        "E": "A letra E é 4,8 × 7, como se o chuveiro ficasse ligado uma hora por dia. São 20 minutos."
+      }
     }
   },
   {
@@ -1205,7 +1356,12 @@
         "Ler e escrever no dia a dia é letramento. Com ele mudaram os costumes da família e das moças, e isso é transformação cultural."
       ],
       "engana": "A",
-      "porque": "A A engana porque cita a leitura, mas o texto não fala de gente mudando de região."
+      "erradas": {
+        "A": "A letra A engana porque cita a leitura, mas o texto não fala de gente mudando de região.",
+        "B": "A letra B acerta em parte, porque o texto cita um hábito de missa. Mas ninguém muda de religião nele.",
+        "C": "A letra C fala de estrangeiros chegando, e o texto não cita nenhum. O que preocupa o autor são as moças do lugar.",
+        "E": "A letra E fala de reforma nas escolas. O texto não cita escola nem método: cita bilhetinhos e passeios."
+      }
     }
   },
   {
@@ -1244,7 +1400,12 @@
         "Aqui a autora usa um texto para explicar o que é ler. O assunto é a própria leitura, e é isso que mostra a função metalinguística."
       ],
       "engana": "C",
-      "porque": "A C engana porque a autora dá mesmo a opinião dela. Só que opinião cabe em qualquer tema: o que faz a metalinguagem é o tema ser a leitura."
+      "erradas": {
+        "A": "A letra A pega um pedaço do texto, o de relacionar a leitura com outros textos. Isso é uma ideia da autora, e não o que faz a metalinguagem.",
+        "B": "A letra B pega o final do texto, sobre propor uma leitura não prevista. Metalinguagem é a linguagem tratar dela mesma, e não o conselho que se dá.",
+        "C": "A letra C engana porque a autora dá mesmo a opinião dela. Só que opinião cabe em qualquer tema: o que faz a metalinguagem é o tema ser a leitura.",
+        "E": "A letra E fala de quem lê. O leitor aparece, mas o que faz a metalinguagem é o assunto ser a leitura."
+      }
     }
   },
   {
@@ -1283,7 +1444,12 @@
         "Elas conseguem se transformar em outros tipos, como as células do sangue. É isso que permite repor células doentes num tratamento."
       ],
       "engana": "C",
-      "porque": "A C engana porque a célula nova precisa mesmo se fixar no corpo. Mas aderir não basta: para tratar, ela tem que virar o tipo que está faltando."
+      "erradas": {
+        "A": "A letra A seria um defeito: para repor células num tratamento, é bom que elas se multipliquem bem.",
+        "B": "A letra B fala de algo que as células do corpo fazem em geral. Não é o que torna especiais as do cordão.",
+        "C": "A letra C engana porque a célula nova precisa mesmo se fixar no corpo. Mas aderir não basta: para tratar, ela tem que virar o tipo que está faltando.",
+        "E": "A letra E não trata ninguém: reconhecer uma célula parecida não repõe a que está doente."
+      }
     }
   },
   {
@@ -1322,7 +1488,12 @@
         "Um acionamento a cada 48 minutos dá 86.400 ÷ 48 = 1.800 acionamentos. Os 360 mL são para todos eles: 360 ÷ 1.800 = 0,2 mL."
       ],
       "engana": "D",
-      "porque": "A D é 360 ÷ 60 = 6 mL, que é o gasto por dia, e não por acionamento."
+      "erradas": {
+        "A": "A letra A divide 360 por 60 × 48, como se os 48 minutos fossem vezes por dia. São 30 acionamentos por dia.",
+        "C": "A letra C não fecha a conta: 1.800 acionamentos de 4,8 mL gastariam 8.640 mL, e o recipiente tem 360.",
+        "D": "A letra D é 360 ÷ 60 = 6 mL, que é o gasto por dia, e não por acionamento.",
+        "E": "A letra E não fecha a conta: com 12 mL por vez, os 360 mL acabariam em 30 acionamentos, um dia só."
+      }
     }
   },
   {
@@ -1361,7 +1532,12 @@
         "É a ideia central do estoicismo: não deixar o medo, a dor ou a tristeza mandarem em você. Em outras palavras, moderar as paixões."
       ],
       "engana": "D",
-      "porque": "A D engana porque a carta fala de dor. Mas ela não elogia o sofrimento: elogia quem não se abala com ele."
+      "erradas": {
+        "A": "A letra A fala de debater. Na carta não há discussão: há um homem alegre diante da morte.",
+        "B": "A letra B fala de ir contra os costumes. O texto não cita costume nenhum da sociedade.",
+        "C": "A letra C fala de religião, e o texto diz de onde vem a calma: “Isso resulta da filosofia”.",
+        "D": "A letra D engana porque a carta fala da morte e de um corpo que desfalece. Mas ela não elogia o sofrimento: elogia quem não se abala com ele."
+      }
     }
   },
   {
@@ -1400,7 +1576,12 @@
         "Dia de semana é o dia comum, de trabalho. Falar assim é falar simples, como no cotidiano. Ele está pedindo uma linguagem mais coloquial."
       ],
       "engana": "D",
-      "porque": "A D engana porque a intimidade também deixa a fala informal. Mas o pedido é para entender as palavras, e não para ficar mais próximo."
+      "erradas": {
+        "A": "A letra A fala de lugar. “Dia de semana” é ocasião, e não de onde a pessoa vem.",
+        "B": "A letra B fala de emoção. Ele pode até estar desconfiado, mas o pedido é por palavras mais simples.",
+        "D": "A letra D engana porque a intimidade também deixa a fala informal. Mas o pedido é para entender as palavras, e não para ficar mais próximo.",
+        "E": "A letra E é o contrário: a pergunta existe porque os dois não conhecem as mesmas palavras."
+      }
     }
   },
   {
@@ -1435,11 +1616,16 @@
     "explicacao": {
       "certa": "D",
       "passos": [
-        "Embaixo do fogão de indução há uma bobina com corrente alternada. Corrente que muda o tempo todo cria um campo magnético que também muda o tempo todo.",
+        "Embaixo do vidro do fogão de indução há uma bobina com corrente alternada. Corrente que muda o tempo todo cria um campo magnético que também muda o tempo todo.",
         "Esse campo atravessa o fundo de metal da panela e faz surgir uma corrente nele. É a indução eletromagnética. A corrente aquece o metal, e esse é o efeito Joule."
       ],
       "engana": "C",
-      "porque": "A C troca o campo: na indução, o que faz a corrente aparecer na panela é a variação do campo magnético."
+      "erradas": {
+        "A": "A letra A fala de calor ou luz que viaja pelo espaço, como o de uma brasa. Aqui a panela esquenta por dentro, com a corrente que nasce nela.",
+        "B": "A letra B exige contato. A bobina não encosta na panela: o vidro fica entre as duas.",
+        "C": "A letra C troca o campo: na indução, o que faz a corrente aparecer na panela é a variação do campo magnético.",
+        "E": "A letra E exige uma frequência certa, como a de um rádio sintonizado. Para induzir a corrente, basta o campo magnético variar."
+      }
     }
   },
   {
@@ -1479,7 +1665,12 @@
         "A chance é de 300 em 600, ou 1/2."
       ],
       "engana": "C",
-      "porque": "A C divide os 300 por todos os 1.200 alunos, que dá 1/4, e esquece que só interessam os que não falam inglês."
+      "erradas": {
+        "B": "A letra B é 500 em 800, os que falam espanhol e os que não falam nada. Só que 200 desses 500 falam inglês e não entram.",
+        "C": "A letra C divide os 300 por todos os 1.200 alunos, que dá 1/4, e esquece que só interessam os que não falam inglês.",
+        "D": "A letra D é 500 em 600. Mas 200 dos 500 que falam espanhol falam inglês também, e esses estão fora.",
+        "E": "A letra E é 500 em 1.400, a soma 600 + 500 + 300. Ela conta duas vezes quem fala as duas línguas, e a escola tem 1.200."
+      }
     }
   },
   {
@@ -1518,7 +1709,12 @@
         "Separar espírito e corpo em duas coisas diferentes é o dualismo. É aí que Descartes fica do lado oposto ao do texto."
       ],
       "engana": "D",
-      "porque": "A D engana porque Descartes dá muito peso ao pensamento. Mas ele não nega a matéria: diz que as duas coisas existem, separadas."
+      "erradas": {
+        "B": "A letra B explicaria o pensamento pela natureza, pelo corpo. Descartes faz o contrário: tira o pensamento da matéria.",
+        "C": "A letra C fala em premissa relativa. No texto, Descartes é citado por uma afirmação firme: o pensamento não reside na matéria.",
+        "D": "A letra D engana porque Descartes dá muito peso ao pensamento. Mas ele não nega a matéria: diz que as duas coisas existem, separadas.",
+        "E": "A letra E lembra a ideia de que toda consciência é consciência de algo. Ela é da fenomenologia, a corrente de Merleau-Ponty, e não de Descartes."
+      }
     }
   },
   {
@@ -1557,7 +1753,12 @@
         "O texto avisa que não conhecer esses nomes pode levar a um diagnóstico errado. Com o registro, os sintomas são mais bem compreendidos."
       ],
       "engana": "A",
-      "porque": "A A engana porque cita o desconhecimento da fala local. Mas o trabalho não foi apontar erros, e sim criar uma ferramenta para a consulta."
+      "erradas": {
+        "A": "A letra A engana porque cita o desconhecimento da fala local. Mas o trabalho não foi apontar erros, e sim criar uma ferramenta para a consulta.",
+        "B": "A letra B fala de explicar problemas. O texto cita o risco de errar o diagnóstico, mas o que os pesquisadores fizeram foi um dicionário.",
+        "C": "A letra C fala de sintomas novos. Os sintomas são os mesmos: o dicionário traduz os nomes deles.",
+        "E": "A letra E fala de doenças do lugar. O que é do lugar são as palavras, e não as doenças."
+      }
     }
   }
 ]

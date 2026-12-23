@@ -8,6 +8,7 @@ Plataforma de estudo com questões reais do ENEM (2009 a 2023, via [enem.dev](ht
 npm install
 npm run dev        # http://localhost:3000
 npm run verify     # typecheck, lint, testes e build
+npm run check:cabecas -- http://localhost:3000/ranking   # nenhuma cabeça cortada, em nove tamanhos (abre um navegador)
 ```
 
 Sem `BLOB_READ_WRITE_TOKEN`, contas, progresso e quizzes ficam em `.data/` (ignorado pelo git). Com o token, vão para um Vercel Blob privado, sempre criptografados (AES-256-GCM, chave derivada por HKDF do token).
@@ -27,7 +28,9 @@ Existe um único administrador. Na primeira visita a `/admin` aparece "Criar adm
 
 ## Explicações
 
-O INEP divulga só o gabarito. Quarenta questões reais têm explicação escrita para o site, em `lib/questions/explicadas.json`, junto do enunciado. São as primeiras que um visitante novo recebe, e em `/admin/explicacoes` o administrador lê todas. Nada é gerado na hora.
+O INEP divulga só o gabarito. Quarenta questões reais têm explicação escrita para o site, em `lib/questions/explicadas.json`, junto do enunciado: os passos até a certa e um motivo para cada alternativa errada. Quem erra lê sobre a que marcou. Nada é gerado na hora.
+
+Em `/admin/explicacoes` o administrador lê uma por uma, edita ou esconde. A versão dele fica no armazenamento e vale mais que a do arquivo. **Em produção, o aluno só vê explicação que já foi lida**; se o texto mudar depois, ela volta para a fila. Nas outras aparece que o INEP divulga só o gabarito.
 
 ## Conta
 

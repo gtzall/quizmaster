@@ -3,10 +3,10 @@ import { botMove, DIFFICULTIES, roundLimit, type BotMove, type Difficulty } from
 import { dayOf, hourOf, MIN_MS_PER_HIT, periodStart, type RoundFacts } from '../game/ranking';
 import type { Marked } from '../game/review';
 import { SECONDS_PER_QUESTION } from '../game/scoring';
-import { whyOf } from '../questions/explicadas';
 import { topicOf } from '../questions/topicOf';
 import type { Question } from '../questions/types';
 import { decrypt, encrypt, newId, sameSecret, stamp } from './crypto';
+import { teller } from './explanations';
 
 /**
  * A round is a sealed ticket the browser carries but cannot read or change: which
@@ -140,14 +140,14 @@ export async function checkAnswer(round: Round, index: number, choice: number | 
   const q = round.qs[index];
   // An exam is only corrected when it is handed in.
   if (!q || round.mode === 'prova' || (choice !== null && choice >= q.n)) return null;
-  const [held] = await Promise.all([first(`${round.id}.${index}`, mark(choice)), reveal(round.id, [q.id], [round.uid, round.dev, dev])]);
+  const [held, why] = await Promise.all([first(`${round.id}.${index}`, mark(choice)), teller(), reveal(round.id, [q.id], [round.uid, round.dev, dev])]);
   const counted = fromMark(held);
   const ms = Math.max(0, Math.round(timeMs));
   const move = round.robot?.moves[index];
   return {
     choice: counted,
     correct: q.c,
-    explanation: q.x ?? whyOf(q.id),
+    explanation: q.x ?? why(q.id, counted),
     receipt: `${index}.${mark(counted)}.${ms}.${stamp(receiptText(round.id, index, counted, ms))}`,
     ...(move ? { robot: { choice: move[0], timeMs: move[1], correct: move[0] === q.c } } : {}),
   };

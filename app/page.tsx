@@ -3,6 +3,7 @@ import { Crowd } from '@/components/home/Crowd';
 import s from '@/components/home/home.module.css';
 import { TryOne } from '@/components/home/TryOne';
 import { LOCAL_QUESTIONS } from '@/lib/questions/local';
+import { shownCount } from '@/lib/server/explanations';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
@@ -11,7 +12,8 @@ const TRY = [3, 0, 15, 5].map(i => LOCAL_QUESTIONS[i]);
 
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION, inLanguage: 'pt-BR' };
 
-export default function Home() {
+export default async function Home() {
+  const explained = await shownCount();
   return (
     <>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -48,7 +50,7 @@ export default function Home() {
           <div>
             <dt>As questões são do ENEM</dt>
             <dd>
-              Textos, imagens e gabarito do INEP, pela API aberta <a href='https://enem.dev'>enem.dev</a>. Quarenta delas têm explicação nossa, e é por elas que você começa. Se ela cair, entra um conjunto pequeno de questões nossas, e o site avisa.
+              Textos, imagens e gabarito do INEP, pela API aberta <a href='https://enem.dev'>enem.dev</a>. {explained > 1 ? `${explained} delas têm explicação nossa, que diz também por que a alternativa que você marcou não serve.` : 'O INEP divulga só o gabarito, sem explicação.'} Se a API cair, entra um conjunto pequeno de questões nossas, e o site avisa.
             </dd>
           </div>
           <div>

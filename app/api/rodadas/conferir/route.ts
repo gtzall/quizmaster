@@ -4,7 +4,7 @@ import { clientIp, overLimit } from '@/lib/server/limits';
 import { checkAnswer, readRound } from '@/lib/server/rounds';
 import { checkSchema } from '@/lib/validation';
 
-/** Corrects one answer. Touches no storage, so it is quick. */
+/** Corrects one answer. Reads only the shared cache, so it is quick. */
 export async function POST(req: Request) {
   // A whole school can share one address, so this only stops a flood.
   if (overLimit(`check:${clientIp(req)}`, 6000, 3600_000)) return fail('Muitas respostas seguidas. Espere um pouco.', 429);
