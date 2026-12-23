@@ -51,7 +51,7 @@ const LOOK = `(async () => {
   const bad = [];
   let seen = 0;
   const press = key => box.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
-  const name = () => box.querySelector('[class*=__column][data-centre=true]').innerText.replace(/\\n+/g, ' ');
+  const name = () => box.querySelector('[class*=_column][data-centre=true]').innerText.replace(/\\n+/g, ' ');
   const cover = [...document.querySelectorAll('header h1, header p, header fieldset, [class*=leader], [class*=badges]:has(ul)')];
   const hit = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
   press('Home');
@@ -61,7 +61,7 @@ const LOOK = `(async () => {
     last = name();
     seen++;
     const edge = box.getBoundingClientRect();
-    for (const rider of box.querySelectorAll('[class*=__rider]')) {
+    for (const rider of box.querySelectorAll('[class*=_rider]')) {
       // The drawn shapes, not the frame around them: hats and ears count.
       const parts = [...rider.querySelectorAll('svg')].map(v => v.lastElementChild.getBoundingClientRect()).filter(r => r.width);
       const head = { left: Math.min(...parts.map(r => r.left)), right: Math.max(...parts.map(r => r.right)), top: Math.min(...parts.map(r => r.top)), bottom: Math.max(...parts.map(r => r.bottom)) };
@@ -72,7 +72,7 @@ const LOOK = `(async () => {
       if (side > 8) bad.push(last + ': ' + who + ' cut at the side by ' + Math.round(side) + 'px');
       for (const c of cover) if (c.offsetParent && hit(head, c.getBoundingClientRect())) bad.push(last + ': ' + who + ' under ' + (c.className || c.tagName));
     }
-    const small = box.querySelector('[class*=__column][data-centre=true] small').getBoundingClientRect();
+    const small = box.querySelector('[class*=_column][data-centre=true] small').getBoundingClientRect();
     const badges = document.querySelector('[class*=badges]:has(ul)');
     if (badges && hit(small, badges.getBoundingClientRect())) bad.push(last + ': the text of the column is under the badges');
   }
