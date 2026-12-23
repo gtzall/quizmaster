@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `Desafio: ${c.questions.length} questões`;
   // No nickname and no score in the preview: it shows in any chat the link lands in.
   const description = 'Responda as mesmas questões e veja quem acertou mais, uma por uma.';
-  return { title, description, alternates: { canonical: null }, robots: { index: false }, openGraph: { title, description, siteName: SITE_NAME, images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630 }] } };
+  return { title, description, alternates: { canonical: null }, robots: { index: false }, openGraph: { title, description, siteName: SITE_NAME } };
 }
 
 export default async function ChallengePage({ params }: Props) {

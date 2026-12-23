@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Choices } from '@/components/ui/Segmented';
 import { LETTERS } from '@/lib/questions/types';
-import { firstIssue, quizInputSchema, type QuizInput, type Visibility } from '@/lib/validation';
+import { firstIssue, quizInputSchema, quizQuestionSchema, type QuizInput, type Visibility } from '@/lib/validation';
 import s from './editor.module.css';
 
 type Draft = { prompt: string; alternatives: string[]; correct: number; explanation: string };
@@ -25,6 +25,9 @@ const putDraft = (key: string, draft: string | null) => {
   else s.setItem(key, draft);
 };
 
+/** The bar at the foot would cover a message low on the screen. */
+const bringUp = (e: HTMLElement | null) => e?.scrollIntoView({ block: 'center' });
+
 export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }) {
   const router = useRouter();
   const [title, setTitle] = useState(initial?.title ?? '');
@@ -35,6 +38,9 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
     initial?.questions.map(q => ({ ...q, explanation: q.explanation ?? '' })) ?? [emptyQuestion(), emptyQuestion(), emptyQuestion()]
   );
   const [error, setError] = useState<string | null>(null);
+  /** Where the error is: `p0` for a question's text, `a0` for its options, null for the foot of the page. */
+  const [spot, setSpot] = useState<string | null>(null);
+  const [gone, setGone] = useState<{ q: Draft; at: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [back, setBack] = useState(false);
   const [out, setOut] = useState(false);
@@ -72,14 +78,32 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
     }
   }, [description, from, id, key, questions, subject, title, visibility]);
 
-  const update = (i: number, patch: Partial<Draft>) => setQuestions(qs => qs.map((q, j) => (j === i ? { ...q, ...patch } : q)));
+  const update = (i: number, patch: Partial<Draft>) => {
+    if (spot?.slice(1) === String(i)) {
+      setError(null);
+      setSpot(null);
+    }
+    setQuestions(qs => qs.map((q, j) => (j === i ? { ...q, ...patch } : q)));
+  };
+
+  const ready = questions.map(q => quizQuestionSchema.safeParse(q).success);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    setSpot(null);
     const parsed = quizInputSchema.safeParse({ title, subject, description, visibility, questions });
     if (!parsed.success) {
       setError(firstIssue(parsed.error));
+      const [part, i, field] = parsed.error.issues[0].path;
+      let place = String(part);
+      if (part === 'questions' && typeof i === 'number') {
+        setSpot(`${field === 'prompt' ? 'p' : 'a'}${i}`);
+        const { alternatives, correct } = questions[i];
+        const blank = alternatives.findIndex(a => !a.trim());
+        place = field === 'prompt' ? `p${i}` : field === 'explanation' ? `e${i}` : field === 'correct' ? (correct < 0 ? `c${i}-0` : `a${i}-${correct}`) : `a${i}-${Math.max(0, blank)}`;
+      }
+      document.getElementById(place)?.focus();
       return;
     }
     setBusy(true);
@@ -105,7 +129,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
   }
 
   return (
-    <form className={s.form} onSubmit={submit}>
+    <form className={s.form} onSubmit={submit} noValidate>
       {back && (
         <p className='note'>
           Trouxemos de volta o que você não tinha salvado.{' '}
@@ -143,23 +167,44 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
       {questions.map((q, i) => (
         <fieldset key={i} className='card' aria-label={`Questão ${i + 1}`}>
           <div className={s.qhead}>
-            <h2>Questão {i + 1}</h2>
+            <h2>
+              Questão {i + 1} {ready[i] && <span className={s.ready}>pronta</span>}
+            </h2>
             {questions.length > 3 && (
-              <button type='button' className='btn danger small' onClick={() => setQuestions(qs => qs.filter((_, j) => j !== i))}>
-                Remover questão
+              <button
+                type='button'
+                className='btn soft small'
+                onClick={() => {
+                  setGone({ q, at: i });
+                  setSpot(null);
+                  setQuestions(qs => qs.filter((_, j) => j !== i));
+                }}
+              >
+                Remover
               </button>
             )}
           </div>
           <div className='field'>
             <label htmlFor={`p${i}`}>Enunciado</label>
-            <textarea className='input' id={`p${i}`} value={q.prompt} onChange={e => update(i, { prompt: e.target.value })} maxLength={600} required />
+            <textarea className='input' id={`p${i}`} value={q.prompt} onChange={e => update(i, { prompt: e.target.value })} maxLength={600} required aria-describedby={spot === `p${i}` ? `erro-p${i}` : undefined} />
+            {error && spot === `p${i}` && (
+              <p className='error' id={`erro-p${i}`} role='alert' ref={bringUp}>
+                {error}
+              </p>
+            )}
           </div>
-          <p className='label' style={{ marginBottom: 8 }}>Alternativas (marque a certa)</p>
+          <p className='label' style={{ marginBottom: 8 }}>
+            Alternativas <span className='hint'>Toque na letra da certa. As vazias ficam de fora.</span>
+          </p>
           {q.alternatives.map((a, j) => (
-            <div key={j} className={s.alt}>
-              <input type='radio' name={`c${i}`} checked={q.correct === j} onChange={() => update(i, { correct: j })} aria-label={`Alternativa ${LETTERS[j]} é a certa`} />
+            <div key={j} className={s.alt} data-right={q.correct === j}>
+              <label className={s.letter}>
+                <input type='radio' id={`c${i}-${j}`} name={`c${i}`} checked={q.correct === j} onChange={() => update(i, { correct: j })} aria-label={`Alternativa ${LETTERS[j]} é a certa`} />
+                <i aria-hidden='true'>{LETTERS[j]}</i>
+              </label>
               <input
                 className='input'
+                id={`a${i}-${j}`}
                 value={a}
                 aria-label={`Alternativa ${LETTERS[j]}`}
                 placeholder={`Alternativa ${LETTERS[j]}`}
@@ -180,6 +225,11 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
               )}
             </div>
           ))}
+          {error && spot === `a${i}` && (
+            <p className='error' role='alert' ref={bringUp} style={{ margin: '4px 0 12px' }}>
+              {error}
+            </p>
+          )}
           {q.alternatives.length < 5 && (
             <button type='button' className='btn soft small' onClick={() => update(i, { alternatives: [...q.alternatives, ''] })}>
               Adicionar alternativa
@@ -192,16 +242,31 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
         </fieldset>
       ))}
 
+      {gone && (
+        <p className={`note ${s.gone}`} role='status'>
+          Você removeu a questão {gone.at + 1}.{' '}
+          <button
+            type='button'
+            className='link'
+            onClick={() => {
+              setQuestions(qs => [...qs.slice(0, gone.at), gone.q, ...qs.slice(gone.at)]);
+              setGone(null);
+            }}
+          >
+            Desfazer
+          </button>
+        </p>
+      )}
       <div className={s.footer}>
         {questions.length < 40 && (
           <button type='button' className='btn soft' onClick={() => setQuestions(qs => [...qs, emptyQuestion()])}>
-            Adicionar questão
+            Nova questão
           </button>
         )}
         <button className='btn' disabled={busy}>
-          {busy ? 'Salvando' : 'Salvar quiz'}
+          {busy ? 'Salvando' : `Salvar, ${ready.filter(Boolean).length} de ${questions.length} prontas`}
         </button>
-        {error && (
+        {error && spot === null && (
           <p className='error' role='alert'>
             {error}{' '}
             {out && (

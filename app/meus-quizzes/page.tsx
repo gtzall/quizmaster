@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { DeleteQuiz } from '@/components/quizzes/DeleteQuiz';
 import { QuizList } from '@/components/quizzes/QuizList';
+import { Lost } from '@/components/site/Lost';
 import { Page } from '@/components/site/Page';
 import { currentUser } from '@/lib/server/auth';
 import { listByOwner, summarise } from '@/lib/server/quizzes';
@@ -14,14 +15,25 @@ export default async function MeusQuizzesPage() {
   const quizzes = (await listByOwner(user.id)).map(summarise);
   return (
     <Page title='Meus quizzes' lead='Começam particulares. Você escolhe quem abre.'>
-      <Link className='btn' href='/quizzes/novo' style={{ marginBottom: 24 }}>
-        Criar um quiz
-      </Link>
+      {quizzes.length > 0 && (
+        <Link className='btn' href='/quizzes/novo' style={{ marginBottom: 24 }}>
+          Criar um quiz
+        </Link>
+      )}
       {quizzes.length === 0 ? (
-        <div className='card'>
-          <h2>Você ainda não criou nenhum.</h2>
-          <p>Um quiz pode ter de 3 a 40 questões. Ele começa privado.</p>
-        </div>
+        <Lost
+          heading='h2'
+          who='nerd'
+          state='thinking'
+          title='Você ainda não criou nenhum.'
+          actions={
+            <Link className='btn' href='/quizzes/novo'>
+              Criar um quiz
+            </Link>
+          }
+        >
+          Escrever a pergunta é um dos melhores jeitos de estudar. Bastam três questões, e só você vê até decidir mostrar.
+        </Lost>
       ) : (
         <QuizList
           quizzes={quizzes}

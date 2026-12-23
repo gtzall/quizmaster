@@ -3,6 +3,12 @@
   justify-items: center;
   padding: clamp(24px, 6vh, 72px) var(--edge) 64px;
 }
+.lost[data-inside] {
+  padding: 0 0 32px;
+}
+.lost[data-inside] .who {
+  width: clamp(150px, 22vh, 210px);
+}
 .who {
   width: clamp(200px, 30vh, 300px);
   margin-bottom: -26px;
@@ -19,7 +25,7 @@
   box-shadow: var(--lift);
   text-align: center;
 }
-.card h1 {
+.card :is(h1, h2) {
   font-size: clamp(30px, 5vw, 44px);
 }
 .card p {

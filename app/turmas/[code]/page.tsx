@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) notFound();
   const title = CLASS_NAMES[c.name];
   const description = 'Entre na turma com um apelido e veja quem está estudando.';
-  return { title, description, alternates: { canonical: null }, robots: { index: false }, openGraph: { title, description, siteName: SITE_NAME, images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630 }] } };
+  return { title, description, alternates: { canonical: null }, robots: { index: false }, openGraph: { title, description, siteName: SITE_NAME } };
 }
 
 export default async function ClassPage({ params }: Props) {

@@ -2,6 +2,7 @@ import { AdminAuth } from '@/components/admin/AdminAuth';
 import { ModerationPanel } from '@/components/admin/ModerationPanel';
 import { Page } from '@/components/site/Page';
 import { adminExists, isAdmin } from '@/lib/server/auth';
+import { readings } from '@/lib/server/explanations';
 import { pageMeta } from '@/lib/site';
 import { doubtfulKeys, listApproved, listPending, type QuizRecord } from '@/lib/server/quizzes';
 
@@ -30,10 +31,10 @@ export default async function AdminPage() {
       </Page>
     );
   }
-  const [pending, approved] = await Promise.all([listPending(), listApproved()]);
+  const [pending, approved, texts] = await Promise.all([listPending(), listApproved(), readings()]);
   return (
     <Page title='Moderação' lead='Quiz marcado como público espera aqui. Só entra na lista depois de aprovado.'>
-      <ModerationPanel pending={pending.map(listed)} approved={approved.map(listed)} />
+      <ModerationPanel pending={pending.map(listed)} approved={approved.map(listed)} unread={texts.filter(t => !t.read && !t.hidden).length} />
     </Page>
   );
 }

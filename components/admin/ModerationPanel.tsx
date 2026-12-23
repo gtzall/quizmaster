@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { LETTERS } from '@/lib/questions/types';
 import type { QuizRecord } from '@/lib/server/quizzes';
+import s from './panel.module.css';
 
 type Action = 'approve' | 'reject' | 'remove';
 /** `doubtful` are the questions whose stored key may not be the one the author marked. */
@@ -28,32 +30,39 @@ function Row({ quiz, actions }: { quiz: Listed; actions: Action[] }) {
   }
 
   return (
-    <li style={{ padding: '20px 0' }}>
+    <li className={s.quiz}>
       <details>
-        <summary style={{ cursor: 'pointer' }}>
-          <strong style={{ fontFamily: 'var(--display)', fontSize: 23 }}>{quiz.title}</strong>{' '}
-          <span className='muted'>
+        <summary>
+          <strong>{quiz.title}</strong>
+          <span>
             {quiz.subject}, {quiz.questions.length} questões, {quiz.by ? `por ${quiz.by}` : 'de alguém sem apelido'}
           </span>
         </summary>
-        <ol style={{ marginTop: 12, paddingLeft: 22, listStyle: 'decimal' }}>
+        {quiz.description && <p className='muted'>{quiz.description}</p>}
+        <ol className={s.questions}>
           {quiz.questions.map((q, i) => (
-            <li key={i} style={{ marginBottom: 10 }}>
-              {q.prompt}
-              <br />
-              <span className='muted'>
-                Certa: {q.alternatives[q.correct]}. Outras: {q.alternatives.filter((_, j) => j !== q.correct).join('; ')}
-              </span>
+            <li key={i}>
+              <b>{q.prompt}</b>
+              <ul>
+                {q.alternatives.map((a, j) => (
+                  <li key={j} data-right={j === q.correct}>
+                    {LETTERS[j]}. {a}
+                    {j === q.correct && <span className='sr-only'>, marcada como certa</span>}
+                  </li>
+                ))}
+              </ul>
+              {q.explanation && <p className='muted'>{q.explanation}</p>}
             </li>
           ))}
         </ol>
       </details>
       {quiz.doubtful.length > 0 && (
         <p className='note' style={{ marginTop: 10 }}>
-          Confira a resposta certa {quiz.doubtful.length === 1 ? 'da questão' : 'das questões'} {quiz.doubtful.join(', ')}. Este quiz foi salvo quando o editor ainda trocava a certa se houvesse uma alternativa em branco antes dela, e o registro não diz se isso aconteceu aqui. O aviso some quando quem criou salvar de novo.
+          Confira a resposta certa {quiz.doubtful.length === 1 ? 'da questão' : 'das questões'} {quiz.doubtful.join(', ')}. Este quiz foi salvo quando o editor ainda trocava a certa se houvesse uma alternativa em branco
+          antes dela, e o registro não diz se isso aconteceu aqui. O aviso some quando quem criou salvar de novo.
         </p>
       )}
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+      <div className={s.actions}>
         <Link className='btn soft small' href={`/quizzes/${quiz.id}`}>
           Abrir
         </Link>
@@ -81,22 +90,24 @@ function Row({ quiz, actions }: { quiz: Listed; actions: Action[] }) {
             Apagar
           </button>
         )}
-        {error && <span className='error' role='alert'>{error}</span>}
+        {error && (
+          <span className='error' role='alert'>
+            {error}
+          </span>
+        )}
       </div>
     </li>
   );
 }
 
-export function ModerationPanel({ pending, approved }: { pending: Listed[]; approved: Listed[] }) {
+export function ModerationPanel({ pending, approved, unread }: { pending: Listed[]; approved: Listed[]; unread: number }) {
   const router = useRouter();
   return (
-    <div className='card'>
-      <section aria-labelledby='fila' style={{ marginBottom: 48 }}>
-        <h2 id='fila'>
-          Fila de moderação ({pending.length})
-        </h2>
+    <div className={s.panel}>
+      <section className={`card ${s.queue}`} aria-labelledby='fila'>
+        <h2 id='fila'>{pending.length === 0 ? 'Nada na fila.' : pending.length === 1 ? '1 quiz esperando você' : `${pending.length} quizzes esperando você`}</h2>
         {pending.length === 0 ? (
-          <p className='muted'>Nada esperando revisão.</p>
+          <p className='muted'>Quando alguém pedir para entrar na lista pública, o quiz aparece aqui com todas as questões abertas para ler.</p>
         ) : (
           <ul>
             {pending.map(q => (
@@ -105,33 +116,33 @@ export function ModerationPanel({ pending, approved }: { pending: Listed[]; appr
           </ul>
         )}
       </section>
-      <section aria-labelledby='publicos'>
-        <h2 id='publicos'>
-          Na lista pública ({approved.length})
-        </h2>
-        {approved.length === 0 ? (
-          <p className='muted'>Nenhum quiz aprovado ainda.</p>
-        ) : (
-          <ul>
-            {approved.map(q => (
-              <Row key={q.id} quiz={q} actions={['reject', 'remove']} />
-            ))}
-          </ul>
-        )}
-      </section>
-      <Link className='btn soft' href='/admin/explicacoes' style={{ marginTop: 36, marginRight: 10 }}>
-        Ler as explicações
-      </Link>
-      <button
-        className='btn soft'
-        style={{ marginTop: 36 }}
-        onClick={async () => {
-          await fetch('/api/admin/logout', { method: 'POST' });
-          router.refresh();
-        }}
-      >
-        Sair do admin
-      </button>
+      <aside className={s.side}>
+        <Link className={`card ${s.go}`} href='/admin/explicacoes'>
+          <h2>Explicações</h2>
+          <p className='muted'>{unread === 0 ? 'Você leu todas. Dá para reler, editar ou esconder.' : `${unread === 1 ? 'Falta 1' : `Faltam ${unread}`} para ler. Aluno só vê a que você já leu.`}</p>
+        </Link>
+        <section className='card' aria-labelledby='publicos'>
+          <h2 id='publicos'>Na lista pública: {approved.length}</h2>
+          {approved.length === 0 ? (
+            <p className='muted'>Nenhum quiz aprovado ainda.</p>
+          ) : (
+            <ul>
+              {approved.map(q => (
+                <Row key={q.id} quiz={q} actions={['reject', 'remove']} />
+              ))}
+            </ul>
+          )}
+        </section>
+        <button
+          className='btn soft'
+          onClick={async () => {
+            await fetch('/api/admin/logout', { method: 'POST' });
+            router.refresh();
+          }}
+        >
+          Sair do admin
+        </button>
+      </aside>
     </div>
   );
 }

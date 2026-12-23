@@ -140,7 +140,7 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
           {!shown && <p className={s.keys}>Pelo teclado: A a {q.alternatives.at(-1)?.letter} para marcar, Enter para seguir.</p>}
           {problem && (
             <p className={`error ${s.problem}`} role='alert'>
-              {problem} Marque de novo.
+              {problem}
             </p>
           )}
           {study && !shown && (
