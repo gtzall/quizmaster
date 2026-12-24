@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { BadgeStrip } from '@/components/badges/BadgeStrip';
 import { CAST, Character, type BadgeId, type CastId } from '@/components/cast';
 import { CastPicker, ProfileForm } from '@/components/ranking/ProfileForm';
@@ -24,6 +24,19 @@ import { Safety } from './Safety';
 
 type Data = { status: 'loading' } | { status: 'error' } | { status: 'ready'; attempts: Attempt[]; stats: Stats };
 const SHOWN = 8;
+
+/** What it is comes in the page itself; only the number waits for the account. */
+function Fitas({ quantas }: { quantas?: number }) {
+  return (
+    <section className={`card ${s.fitas}`} aria-labelledby='fitas'>
+      <h2 id='fitas'>Favoritos</h2>
+      <p className='muted'>Toque na fita de uma prova, de uma questão ou de um quiz e ela fica guardada aqui.</p>
+      <Link className='btn soft' href='/favoritos'>
+        {!quantas ? 'Abrir os favoritos' : quantas === 1 ? 'Abrir o meu favorito' : `Abrir os ${quantas} favoritos`}
+      </Link>
+    </section>
+  );
+}
 
 export function AccountClient() {
   const { user, ready, signOut } = useAccount();
@@ -52,7 +65,8 @@ export function AccountClient() {
       return;
     }
     api<{ attempts: Attempt[]; stats: Stats }>('/api/progress').then(
-      d => setData({ status: 'ready', ...d }),
+      // The answer may already be here: drawn in pieces, so the page answers the finger meanwhile.
+      d => startTransition(() => setData({ status: 'ready', ...d })),
       () => setData({ status: 'error' })
     );
   }, [ready, user]);
@@ -60,8 +74,12 @@ export function AccountClient() {
   if (data.status === 'loading')
     return (
       <div className='wrap page' style={{ minHeight: '125svh' }} aria-busy='true' aria-label='Abrindo o seu histórico'>
-        <div className='skel' style={{ height: 330, borderRadius: 38, marginBottom: 20 }} />
-        <div className='skel' style={{ height: 240, borderRadius: 32 }} />
+        <div className={`skel ${s.abrindo}`} />
+        <div className={s.grid}>
+          <div className={`skel ${s.faixa}`} />
+          <Fitas />
+          <div className='skel' />
+        </div>
       </div>
     );
   if (data.status === 'error')
@@ -139,15 +157,7 @@ export function AccountClient() {
           <BadgeStrip key={view ? Object.keys(view.badges).length : 'v'} me={view} onWorn={setWorn} />
         </div>
 
-        <section className={`card ${s.fitas}`} aria-labelledby='fitas'>
-          <h2 id='fitas'>Favoritos</h2>
-          <p className='muted'>
-            {!favoritos ? 'Abrindo.' : favoritos.length ? `${favoritos.length} com a sua fita, entre provas, questões e quizzes.` : 'Toque na fita de uma prova, de uma questão ou de um quiz e ela fica guardada aqui.'}
-          </p>
-          <Link className='btn soft' href='/favoritos'>
-            Abrir os favoritos
-          </Link>
-        </section>
+        <Fitas quantas={favoritos?.length} />
 
         <section className='card' aria-labelledby='areas'>
           <h2 id='areas'>Por área</h2>

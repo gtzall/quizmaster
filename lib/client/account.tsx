@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { mergeHistory } from '../game/stats';
 import type { Attempt } from '../validation';
 import type { OwnView } from '../server/players';
-import { api } from './api';
+import { adiantada, api } from './api';
 import { setLook } from './look';
 import { handOver } from './notebook';
 import { dropRound, readUnsent } from './saved';
@@ -97,8 +97,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const ask = () =>
-      fetch('/api/auth/me')
-        .then(r => r.json() as Promise<{ user: SessionUser | null }>)
+      adiantada<{ user: SessionUser | null }>('/api/auth/me')
+        .then(d => d ?? fetch('/api/auth/me').then(r => r.json() as Promise<{ user: SessionUser | null }>))
         .then(d => {
           window.removeEventListener('online', ask);
           setUser(d.user);
