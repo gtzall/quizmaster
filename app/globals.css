@@ -427,7 +427,8 @@ a[data-going] {
 html[data-focus] {
   --tab: 0px;
 }
-html[data-focus] :is(.shell-top, .shell-tabs, .shell-foot) {
+html[data-focus] :is(.shell-top, .shell-tabs, .shell-foot),
+html[data-corrigindo] .shell-foot {
   display: none;
 }
 

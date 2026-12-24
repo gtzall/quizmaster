@@ -103,7 +103,6 @@ export function FolhaRunner({
   >('marcando');
   const [agora, setAgora] = useState(() => Date.now());
   const pausada = folha.pausaDesde !== null;
-  useFocusMode(true);
 
   useEffect(() => {
     const id = window.setInterval(() => setAgora(Date.now()), 1000);
@@ -132,6 +131,8 @@ export function FolhaRunner({
     void mandar();
   }, [mandar]);
   const preso = typeof estado === 'object';
+  // The bars come back with the tap that hands it in, not in the middle of the correction.
+  useFocusMode(estado === 'marcando');
   useEffect(() => {
     if (!preso) return;
     const outra = () => void mandar();

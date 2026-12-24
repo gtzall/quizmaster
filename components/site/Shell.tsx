@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, type CSSProperties } from 'react';
+import { useLayoutEffect, type CSSProperties } from 'react';
 import { Character } from '@/components/cast';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { useGoing } from '@/lib/client/going';
@@ -99,7 +99,8 @@ export function TabBar() {
 
 /** While a round is on, only the round is on the screen. */
 export function useFocusMode(on: boolean) {
-  useEffect(() => {
+  // Before the paint: what comes in next is measured with the bars already in place.
+  useLayoutEffect(() => {
     if (!on) return;
     document.documentElement.dataset.focus = '';
     return () => {

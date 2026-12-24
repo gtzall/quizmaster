@@ -34,7 +34,9 @@ let voo: { id: string; desde: number; de: Map<number, DOMRect> } | null = null;
 export function guardarBolhas(id: string) {
   const de = new Map<number, DOMRect>();
   for (const e of document.querySelectorAll<HTMLElement>('[data-bolha]')) {
-    const c = e.getBoundingClientRect();
+    // A line the browser left undrawn, far from the screen, answers for its bubble: asking the bubble would lay the whole sheet out again.
+    const linha = e.checkVisibility?.({ contentVisibilityAuto: true }) === false && e.closest('[data-questao]')?.getBoundingClientRect();
+    const c = linha ? new DOMRect(linha.x + linha.width / 2 - 18, linha.y, 36, 36) : e.getBoundingClientRect();
     if (c.width) de.set(Number(e.dataset.bolha), c);
   }
   voo = { id, desde: voo?.id === id ? voo.desde : performance.now(), de };
@@ -114,6 +116,15 @@ export function Cartao({ id, bolhas, tempos, onAbrir }: { id: string; bolhas: Bo
   );
 }
 
+/** The bars at the foot of the page stay away until the correction ends. */
+function useSemRodape(on: boolean) {
+  useLayoutEffect(() => {
+    if (!on) return;
+    document.documentElement.toggleAttribute('data-corrigindo', true);
+    return () => void document.documentElement.toggleAttribute('data-corrigindo', false);
+  }, [on]);
+}
+
 /**
  * The correction of a sheet that was just handed in. Any touch or key ends it
  * at once. A sheet opened later, or with less motion asked for, is already
@@ -124,18 +135,17 @@ export function useCorrecao(id: string | null, n: number) {
   const [chegou] = useState(() => !!id && voo?.id === id);
   const [tempos] = useState<number[] | null>(() => (id && n && voo?.id === id && !calm() ? ritmo(n, Math.max(120, 620 - (performance.now() - voo.desde))) : null));
   const [fim, setFim] = useState(!tempos);
+  useSemRodape(!fim);
   useEffect(() => {
     if (fim) {
       if (voo?.id === id) voo = null;
       return;
     }
-    document.documentElement.toggleAttribute('data-corrigindo', true);
     const acaba = () => setFim(true);
     const t = window.setTimeout(acaba, tempos!.at(-1)! + 640);
     const jeitos = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
     for (const j of jeitos) window.addEventListener(j, acaba, { passive: true });
     return () => {
-      document.documentElement.toggleAttribute('data-corrigindo', false);
       window.clearTimeout(t);
       for (const j of jeitos) window.removeEventListener(j, acaba);
     };
@@ -180,6 +190,7 @@ export function Corretor({ look, bolhas, tempos, certas, total, state, worn, som
 
 /** Handed in, and the correction on its way: already the page of the result, with the bubbles still black. */
 export function Entregando({ id, look, bolhas, titulo, children, preso, acoes }: { id: string; look: CharacterId; bolhas: Bolha[]; titulo: string; children: ReactNode; preso: boolean; acoes?: ReactNode }) {
+  useSemRodape(!preso);
   return (
     <div className={`wrap ${r.page}`} style={paint(look)}>
       <div className={r.peak}>

@@ -31,7 +31,8 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
   const [handing, setHanding] = useState<'no' | 'yes' | { error: string }>('no');
   const outcome = useRef<Outcome | null>(null);
   const graded = round.done && round.revealed.every(Boolean);
-  useFocusMode(!graded);
+  // The bars come back with the tap that hands it in, not in the middle of the correction.
+  useFocusMode(!round.done);
 
   const finish = useCallback(async () => {
     guardarBolhas(idDe(initial));
