@@ -148,5 +148,7 @@ for (let ano = de; ano <= ate; ano++) {
 // A cover that is only a picture takes the time of the same day in another sitting of that year: the edict gives one time for both.
 // In 2020 only the digital booklet of day 1 has it in letters: "cinco horas e trinta minutos".
 for (const p of provas) if (!p.minutos) p.minutos = provas.find(o => o.ano === p.ano && o.nome === p.nome && o.minutos)?.minutos ?? (p.id.startsWith('enem-2020-dia1') ? 330 : null);
+// The covers of 2020 are drawn, so the word was never read there. The essay is on page 19 of both booklets.
+for (const p of provas) if (/^enem-2020-dia1(-ppl)?$/.test(p.id)) p.comRedacao = true;
 gravar('enem', provas);
 writeFileSync(path.join(FONTES, 'enem-cadernos.json'), JSON.stringify(mapa, null, 1));

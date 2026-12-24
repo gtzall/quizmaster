@@ -1589,6 +1589,7 @@
    }
   ],
   "minutos": 330,
+  "comRedacao": true,
   "anulada": "fora",
   "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
   "versoes": [
@@ -1732,6 +1733,7 @@
    }
   ],
   "minutos": 330,
+  "comRedacao": true,
   "anulada": "fora",
   "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
   "versoes": [
