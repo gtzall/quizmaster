@@ -91,6 +91,11 @@ async function bringAlong(): Promise<number> {
   return local.length;
 }
 
+/** Essays are only loaded by who has one in this browser. */
+const comRedacoes = async (f: (m: typeof import('./redacoes')) => unknown) => {
+  if (Object.keys(localStorage).some(k => k.startsWith('qm.redacao.'))) await f(await import('./redacoes'));
+};
+
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [ready, setReady] = useState(false);
@@ -104,6 +109,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           setUser(d.user);
           remember(d.user);
           if (d.user) void bringAlong();
+          void comRedacoes(m => (d.user ? m.levarRedacoes(d.user.id) : m.sairDasRedacoes())).catch(() => undefined);
         })
         .catch(() => {
           setUser(lastOne());
@@ -126,16 +132,20 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const signedIn = useCallback<AccountState['signedIn']>(async u => {
     setUser(u);
     remember(u);
+    void comRedacoes(m => m.levarRedacoes(u.id)).catch(() => undefined);
     // The character chosen in the account comes along.
     await api<{ me: OwnView }>('/api/perfil').then(d => d.me.nick && setLook(d.me.look), () => undefined);
     return bringAlong();
   }, []);
 
   const signOut = useCallback(async () => {
+    // What is still on its way goes first, while the session lasts.
+    await comRedacoes(m => user && m.levarRedacoes(user.id)).catch(() => undefined);
     await fetch('/api/auth/logout', { method: 'POST' });
     setUser(null);
     remember(null);
-  }, []);
+    await comRedacoes(m => m.sairDasRedacoes()).catch(() => undefined);
+  }, [user]);
 
   const value = useMemo(() => ({ user, ready, record, signedIn, signOut }), [user, ready, record, signedIn, signOut]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
