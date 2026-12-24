@@ -207,3 +207,68 @@
     font-size: 25px;
   }
 }
+
+/* The essay has a line of its own: the pigeon and the sheet it brings. */
+.redacao {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 24px;
+  padding: 0 0 0 20px;
+  border-radius: 34px;
+  background: linear-gradient(110deg, color-mix(in oklab, var(--c), #fff 70%), color-mix(in oklab, var(--c), #fff 25%));
+  text-decoration: none;
+  transition: transform 300ms var(--spring);
+}
+.redacao:active {
+  transform: scale(0.98);
+}
+.dela {
+  padding: 20px 0;
+}
+.dela strong {
+  display: block;
+  font: 800 clamp(34px, 5vw, 64px) / 1 var(--display);
+  letter-spacing: -0.045em;
+}
+.dela small {
+  display: block;
+  max-width: 34ch;
+  margin-top: 8px;
+  color: #2d2838;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.carta {
+  position: relative;
+  align-self: stretch;
+  min-height: 150px;
+  padding: 8px 14px 0;
+  line-height: 0;
+}
+.carta > span:last-child {
+  position: absolute;
+  inset: 84px 8px auto;
+  filter: drop-shadow(0 -3px 10px #1b14302b);
+  transition: transform 420ms var(--spring);
+}
+@media (hover: hover) {
+  .redacao:hover .carta > span:last-child {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+@media (min-width: 900px) {
+  .redacao {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    padding-left: 44px;
+  }
+  .carta {
+    min-height: 230px;
+    padding: 12px 58px 0;
+  }
+  .carta > span:last-child {
+    inset: 138px 34px auto;
+  }
+}

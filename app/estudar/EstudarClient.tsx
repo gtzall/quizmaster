@@ -10,7 +10,12 @@ import { abertas, marcadas, type Folha } from '@/lib/client/folhas';
 import { useFavoritos } from '@/lib/client/favoritos';
 import { useLook } from '@/lib/client/look';
 import { readWaiting, type SavedRound } from '@/lib/client/saved';
+import { redacaoAberta } from '@/lib/client/redacoes';
+import { useAccount } from '@/lib/client/account';
 import { useMe } from '@/lib/client/useMe';
+import { linhasDe } from '@/lib/redacao/linhas';
+import type { Redacao } from '@/lib/redacao/tipos';
+import { Pagina } from '@/components/redacao/Pagina';
 import { dayOf } from '@/lib/game/ranking';
 import { topicById } from '@/lib/questions/topics';
 import s from './estudar.module.css';
@@ -84,6 +89,13 @@ export function EstudarClient() {
       Object.values(abertas()).sort((a, b) => b.aberta - a.aberta)[0] ?? null
     );
   }, []);
+
+  const { user, ready } = useAccount();
+  const [redacao, setRedacao] = useState<Redacao | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after mount
+    if (ready) setRedacao(redacaoAberta(user?.id ?? null));
+  }, [ready, user]);
 
   const today = dayOf(new Date());
   const slips = useMemo(() => Object.values(me?.slips ?? {}), [me]);
@@ -227,6 +239,18 @@ export function EstudarClient() {
 
       <section className={s.block} aria-labelledby='jeitos'>
         <h2 id='jeitos'>Outros jeitos de estudar</h2>
+        <Link className={s.redacao} style={paint('pombo')} href={redacao ? `/redacao/folha?id=${redacao.id}` : '/redacao'}>
+          <span className={s.dela}>
+            <strong>Redação</strong>
+            <small>{redacao ? 'Você tem uma no meio. Continue de onde parou.' : 'Temas que caíram no ENEM, 30 linhas e a revisão pelas cinco competências'}</small>
+          </span>
+          <span className={s.carta} aria-hidden='true'>
+            <Character id='pombo' size='100%' follow />
+            <span>
+              <Pagina linhas={redacao?.modo === 'tela' ? linhasDe(redacao.texto, redacao.letra) : []} cabe={redacao?.letra ?? 80} />
+            </span>
+          </span>
+        </Link>
         <ul className={s.modes}>
           {MODES.map(m => (
             <li key={m.href} style={paint(m.who)}>

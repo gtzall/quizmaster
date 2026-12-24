@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Character } from '@/components/cast';
 import { ExamRunner } from '@/components/quiz/ExamRunner';
@@ -112,7 +113,10 @@ export function ProvaClient({ years }: { years: number[] }) {
               />
               <p className='muted'>
                 São 3 min 20 s por questão em Natureza e Matemática e 3 minutos
-                em Linguagens e Humanas, já descontada a hora da redação.
+                em Linguagens e Humanas, já descontada a hora da redação. Ela tem
+                o lugar dela: <Link href='/redacao'>treine só a redação</Link> ou
+                faça o <Link href='/provas/enem'>dia inteiro de prova</Link> com
+                as duas.
               </p>
             </div>
           </div>

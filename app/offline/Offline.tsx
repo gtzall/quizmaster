@@ -6,7 +6,7 @@ import { AoVoltar } from '@/lib/client/online';
 import s from './offline.module.css';
 
 /** Pages worth offering, in the order a person would look for them. The rest of what is kept comes after. */
-const FIRST = ['/', '/estudar', '/provas', '/provas/plano', '/favoritos', '/revisao', '/treino'];
+const FIRST = ['/', '/estudar', '/provas', '/provas/plano', '/favoritos', '/revisao', '/redacao', '/treino'];
 
 /** Stands in the place of a page that was never opened here. The address stays, so the page itself opens when the connection is back. */
 export function Offline() {

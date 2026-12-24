@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/site';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ['', '/estudar', '/treino', '/treino/nivel', '/prova', '/provas', '/provas/plano', '/estudo', '/desafios', '/duelo', '/ranking', '/turmas', '/quizzes', '/cadastro', '/privacidade', '/termos'].map(p => ({
+  const pages = ['', '/estudar', '/treino', '/treino/nivel', '/prova', '/provas', '/provas/plano', '/estudo', '/redacao', '/desafios', '/duelo', '/ranking', '/turmas', '/quizzes', '/cadastro', '/privacidade', '/termos'].map(p => ({
     url: `${SITE_URL}${p}`,
     changeFrequency: 'weekly' as const,
     priority: p === '' ? 1 : 0.7,

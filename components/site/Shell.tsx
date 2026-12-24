@@ -14,7 +14,7 @@ import s from './shell.module.css';
 /** Which place of the site each path belongs to. */
 const PLACES = {
   provas: ['/provas'],
-  estudar: ['/estudar', '/prova', '/treino', '/estudo', '/revisao', '/quizzes', '/meus-quizzes'],
+  estudar: ['/estudar', '/prova', '/treino', '/estudo', '/revisao', '/redacao', '/quizzes', '/meus-quizzes'],
   favoritos: ['/favoritos'],
   ranking: ['/ranking'],
   desafios: ['/desafios', '/desafio', '/duelo'],
