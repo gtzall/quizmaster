@@ -6,6 +6,7 @@ import { eraseHistory, getHistory } from './progress';
 import { deleteQuiz, listByOwner } from './quizzes';
 import { chaveDosFavoritos, favoritosDe } from './favoritos';
 import { chaveDasFolhas, folhasDe, sairDosDesafios } from './folhas';
+import { chaveDasRedacoes, redacoesDe } from './redacoes';
 import { del, list, updateJSON } from './store';
 
 /**
@@ -28,6 +29,7 @@ export async function deleteAccount(user: UserRecord): Promise<void> {
   await sairDosDesafios(user.id);
   await del(chaveDasFolhas(user.id));
   await del(chaveDosFavoritos(user.id));
+  await del(chaveDasRedacoes(user.id));
   await eraseHistory(user.id);
   await erasePlayer(user.id);
   await eraseUser(user);
@@ -42,6 +44,7 @@ export async function everythingOf(user: UserRecord) {
     historico: await getHistory(user.id),
     provas: await folhasDe(user.id),
     favoritos: await favoritosDe(user.id),
+    redacoes: (await redacoesDe(user.id)).map(g => g.redacao),
     quizzes: (await listByOwner(user.id)).map(q => ({ ...q, ownerId: undefined })),
   };
 }

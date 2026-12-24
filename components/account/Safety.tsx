@@ -114,7 +114,7 @@ export function Safety({ email, onOut }: { email: string; onOut: () => Promise<v
           <>
             <h2 style={{ fontSize: 28 }}>Apagar a conta de vez?</h2>
             <p className='muted' style={{ marginTop: 8 }}>
-              Somem o histórico, os pontos, as conquistas, o apelido e os seus quizzes. Você sai do ranking e das turmas, e as turmas que você criou acabam para todo mundo. Não dá para desfazer.
+              Somem o histórico, as redações, os pontos, as conquistas, o apelido e os seus quizzes. Você sai do ranking e das turmas, e as turmas que você criou acabam para todo mundo. Não dá para desfazer.
             </p>
             <Again action='Apagar para sempre' danger run={erase} />
             <button className='btn soft wide' style={{ marginTop: 10 }} onClick={close}>
