@@ -1,0 +1,484 @@
+.topo {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: 56px;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.eu {
+  width: 164px;
+  margin-top: -66px;
+  line-height: 0;
+}
+.fala {
+  position: relative;
+  width: calc(100% - 20px);
+  margin: -14px 10px 10px;
+  padding: 22px 22px 20px;
+  border-radius: 28px;
+  background: var(--card);
+}
+.fala h1 {
+  font-size: clamp(36px, 5.4vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.fala p {
+  margin: 10px 0 18px;
+  color: var(--mut);
+}
+.semConta {
+  max-width: 60ch;
+  margin-top: 6px;
+  color: var(--mut);
+}
+.fala p {
+  min-height: 3em;
+}
+.fala :global(.btn) {
+  flex: 1 1 auto;
+}
+.fala .claro {
+  background: var(--seg);
+  color: var(--ink);
+}
+.aviso {
+  margin-top: 16px;
+}
+.parte {
+  margin-top: 40px;
+}
+.parte > h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.filtros {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+}
+.filtros label {
+  grid-auto-flow: column;
+  align-items: baseline;
+  gap: 8px;
+}
+@media (max-width: 699px) {
+  .filtros {
+    margin-inline: calc(var(--edge) * -1);
+  }
+  .filtros legend {
+    padding-left: var(--edge);
+  }
+  .filtros fieldset > div {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: -4px 0;
+    padding: 4px var(--edge);
+    scrollbar-width: none;
+  }
+  .filtros label {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* One, two or three exams: each is a poster with the whole sheet and what to do next. */
+.cartazes {
+  display: grid;
+  gap: 40px 16px;
+  margin-top: 46px;
+}
+.cartazes li {
+  position: relative;
+  container-type: inline-size;
+}
+.cartazes .quem {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  bottom: calc(100% - 126px);
+  width: 122px;
+  max-width: none;
+  margin: 0;
+}
+.cartazes .coluna {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  grid-template-rows: repeat(5, auto) 1fr;
+  justify-items: start;
+  height: 100%;
+  padding: 18px 20px 20px;
+  text-align: left;
+}
+.cartazes .placa {
+  position: static;
+  grid-column: 2;
+}
+.cartazes .coluna b {
+  grid-column: 2;
+  height: 77px;
+  font-size: 68px;
+  line-height: 80px;
+}
+.cartazes .nome,
+.cartazes .como,
+.cartazes .bolhas {
+  grid-column: 1 / -1;
+}
+.cartazes .nome {
+  margin-top: 12px;
+  font-size: 21px;
+}
+.cartazes .como {
+  font-size: 16px;
+}
+.cartazes .bolhas {
+  grid-template-columns: repeat(var(--cols), 1fr);
+  max-width: none;
+  margin-top: 0;
+}
+.vai {
+  grid-column: 1 / -1;
+  align-self: end;
+  justify-self: stretch;
+  margin-top: 18px;
+  padding: 13px 26px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+@container (min-width: 600px) {
+  .cartazes .quem {
+    left: 26px;
+    bottom: 0;
+    width: 208px;
+  }
+  .cartazes .coluna {
+    grid-template-columns: 230px minmax(0, 0.8fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 14px;
+    min-height: 262px;
+    padding: 26px 76px 26px 20px;
+  }
+  .cartazes .nome,
+  .cartazes .como,
+  .cartazes .vai {
+    grid-column: 2;
+  }
+  .cartazes .nome {
+    margin-top: 6px;
+  }
+  .cartazes .vai {
+    justify-self: start;
+  }
+  .cartazes .bolhas {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    align-self: center;
+    gap: 5px;
+    padding: 0;
+  }
+}
+@media (min-width: 900px) {
+  .cartazes {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+}
+
+/* While the list is short, the exams beside it. */
+.perto {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.perto li {
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+  border-radius: 26px;
+  background: color-mix(in oklab, var(--c), #fff 80%);
+}
+.perto a {
+  flex: 1;
+  display: grid;
+  padding: 14px 8px 14px 20px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.perto b {
+  font: 800 20px/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+.perto span {
+  color: #2d2838;
+  font-size: 15px;
+}
+
+/* Each exam is a column of the ranking with its answer sheet printed on it. */
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 10px;
+  margin-top: 18px;
+}
+.colunas li {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+}
+.quem {
+  width: 74%;
+  max-width: 158px;
+  margin-bottom: -6px;
+  line-height: 0;
+  transition: transform 420ms var(--spring);
+}
+.coluna {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 32px 12px 18px;
+  border-radius: 30px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 28%), color-mix(in oklab, var(--c), #fff 68%));
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 200ms var(--ease);
+}
+.coluna:active {
+  transform: scale(0.97);
+}
+.placa {
+  position: absolute;
+  top: -14px;
+  max-width: 94%;
+  padding: 5px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px #0000001f;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.coluna b {
+  color: color-mix(in oklab, var(--c), #17131c 52%);
+  font: 800 46px/1 var(--display);
+  letter-spacing: -0.045em;
+}
+.nome {
+  margin-top: 6px;
+  font-weight: 700;
+}
+.nome small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.como {
+  margin-top: 2px;
+  color: color-mix(in oklab, var(--c), #17131c 68%);
+  font-size: 15px;
+  font-weight: 600;
+}
+.bolhas {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 190px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.bolhas i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff9e;
+}
+.bolhas [data-e='marcada'] {
+  background: var(--ink);
+}
+.bolhas [data-e='certa'] {
+  background: color-mix(in oklab, var(--c), #17131c 42%);
+}
+.bolhas [data-e='errada'] {
+  background: #ffffff9e;
+  box-shadow: inset 0 0 0 2px var(--no);
+}
+/* The ribbon hangs from the edge of the column, not from the head above it. */
+.colunas li > [data-jeito='fita'] {
+  grid-row: 2;
+}
+
+.linhas,
+.quizzes {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.linhas li,
+.quizzes li {
+  position: relative;
+}
+.linha {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 20px 60px 18px 22px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--shade);
+  color: var(--ink);
+  font: 700 18px/1.4 var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: transform 200ms var(--ease);
+}
+.linha:active,
+.quiz:active {
+  transform: scale(0.985);
+}
+.linha small {
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 600;
+}
+.letras {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: end;
+  margin: 6px -38px 0 0;
+}
+.letras i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--c), #fff 72%);
+  color: color-mix(in oklab, var(--c), #17131c 62%);
+  font: 700 14px/1 var(--text);
+}
+.letras em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 16px;
+}
+.quiz {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-height: 132px;
+  height: 100%;
+  padding: 20px 126px 20px 22px;
+  border-radius: 30px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 28%), color-mix(in oklab, var(--c), #fff 68%));
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: transform 200ms var(--ease);
+}
+.quiz strong {
+  font: 800 23px/1.12 var(--display);
+  letter-spacing: -0.03em;
+}
+.quiz span {
+  color: #2d2838;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.canto {
+  position: absolute;
+  right: 40px;
+  bottom: 0;
+  width: 88px;
+  line-height: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .colunas li:hover .quem {
+    transform: translateY(-7px);
+  }
+  .linha:hover,
+  .quiz:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (min-width: 720px) {
+  .linhas,
+  .quizzes {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .colunas {
+    grid-template-columns: repeat(var(--m), minmax(0, 1fr));
+    gap: 30px 16px;
+  }
+  .perto {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* One left over takes the whole line. */
+  .linhas li:last-child:nth-child(odd),
+  .quizzes li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .coluna {
+    padding: 36px 18px 22px;
+  }
+  .coluna b {
+    font-size: 60px;
+  }
+}
+@media (max-width: 719px) {
+  .colunas li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 900px) {
+  .colunas {
+    grid-template-columns: repeat(var(--d), minmax(0, 1fr));
+  }
+  .perto {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .topo {
+    grid-template-columns: 1fr 320px;
+    align-items: end;
+    margin-top: 40px;
+  }
+  .eu {
+    grid-column: 2;
+    grid-row: 1;
+    width: 280px;
+    margin: -48px 40px 0 0;
+  }
+  .fala {
+    width: auto;
+    place-self: center start;
+    margin: 34px 0 34px 44px;
+    padding: 0;
+    background: none;
+  }
+  .fala p {
+    min-height: 0;
+    margin: 14px 0 24px;
+    color: #2d2838;
+    font-size: 19px;
+  }
+  .fala :global(.btn) {
+    flex: none;
+  }
+  .fala .claro {
+    background: #ffffffc4;
+  }
+}

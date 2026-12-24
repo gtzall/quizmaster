@@ -1,4 +1,5 @@
 import { Lost } from '@/components/site/Lost';
+import { AoVoltar } from '@/lib/client/online';
 import s from './runner.module.css';
 
 /** Shaped like the question that is coming. */
@@ -42,6 +43,7 @@ export function ErrorState({ message, onRetry, onBack }: { message: string; onRe
         </>
       }
     >
+      <AoVoltar faz={onRetry} />
       {message}
     </Lost>
   );

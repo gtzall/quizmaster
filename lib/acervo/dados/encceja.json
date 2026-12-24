@@ -1,0 +1,898 @@
+[
+ {
+  "id": "encceja-2022-fund-ciencias-naturais",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Fundamental, Ciências Naturais",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Naturais",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_ciencias_naturais.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_ciencias_naturais.pdf",
+    "chave": "ACBDADBBDDCAACCDBDBBCACAADBCBD"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática"
+ },
+ {
+  "id": "encceja-2022-fund-historia-e-geografia",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Fundamental, História e Geografia",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "História e Geografia",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_historia_geografia.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_historia_geografia.pdf",
+    "chave": "CBBBCDBBDADABCDCACABAADCDACACD"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Língua Portuguesa"
+ },
+ {
+  "id": "encceja-2022-fund-lingua-portuguesa",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Fundamental, Língua Portuguesa",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Língua Portuguesa",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_lingua_portuguesa.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_lingua_portuguesa.pdf",
+    "chave": "ABCDCACDCBDBACADCCABADCBDCDAAB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de História e Geografia e a redação"
+ },
+ {
+  "id": "encceja-2022-fund-matematica",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Fundamental, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_matematica.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_matematica.pdf",
+    "chave": "ABDADABCAACDCCBDCBDCBDDBCCBABA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Naturais"
+ },
+ {
+  "id": "encceja-2022-medio-ciencias-da-natureza",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Médio, Ciências da Natureza",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EM_ciencias_natureza.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EM_ciencias_natureza.pdf",
+    "chave": "DBCADACABBBDADBBBCADAADCCBCDCC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática"
+ },
+ {
+  "id": "encceja-2022-medio-ciencias-humanas",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Médio, Ciências Humanas",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EM_ciencias_humanas.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EM_ciencias_humanas.pdf",
+    "chave": "BDABDCDACADCBCACBADDABACDBCBAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Linguagens"
+ },
+ {
+  "id": "encceja-2022-medio-linguagens",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Médio, Linguagens",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EM_linguagens.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EM_linguagens.pdf",
+    "chave": "ABDCACBDBBAABCBBABDCDDBCBAADCA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Humanas e a redação"
+ },
+ {
+  "id": "encceja-2022-medio-matematica",
+  "banca": "encceja",
+  "ano": 2022,
+  "nome": "Ensino Médio, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EM_matematica.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EM_matematica.pdf",
+    "chave": "DCBCBDACDADABDABBDCBCDCACACBAB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências da Natureza"
+ },
+ {
+  "id": "encceja-2020-fund-ciencias-naturais",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Fundamental, Ciências Naturais",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Naturais",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EF_ciencias_naturais.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EF_ciencias_naturais.pdf",
+    "chave": "DACCBDCBACDCBACDCCBBADBBDAAADB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática"
+ },
+ {
+  "id": "encceja-2020-fund-historia-e-geografia",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Fundamental, História e Geografia",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "História e Geografia",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EF_historia_geografia.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EF_historia_geografia.pdf",
+    "chave": "ADCACDACDCBAABBBCADBACBADACCDB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Língua Portuguesa"
+ },
+ {
+  "id": "encceja-2020-fund-lingua-portuguesa",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Fundamental, Língua Portuguesa",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Língua Portuguesa",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EF_lingua_portuguesa.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EF_lingua_portuguesa.pdf",
+    "chave": "DDDAACDACDCBCABAADBBBADBDABDAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de História e Geografia e a redação"
+ },
+ {
+  "id": "encceja-2020-fund-matematica",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Fundamental, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EF_matematica.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EF_matematica.pdf",
+    "chave": "BBCBCBCDADCDBAABADDCCDAAACBDCB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Naturais"
+ },
+ {
+  "id": "encceja-2020-medio-ciencias-da-natureza",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Médio, Ciências da Natureza",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EM_ciencias_natureza.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EM_ciencias_natureza.pdf",
+    "chave": "CBCABDADCDABDCCBADBAACBBADDCDC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática"
+ },
+ {
+  "id": "encceja-2020-medio-ciencias-humanas",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Médio, Ciências Humanas",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EM_ciencias_humanas.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EM_ciencias_humanas.pdf",
+    "chave": "CCCDDACDBCDBAAACDBBDCDACABDDDB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Linguagens"
+ },
+ {
+  "id": "encceja-2020-medio-linguagens",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Médio, Linguagens",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EM_linguagens.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EM_linguagens.pdf",
+    "chave": "DDABACCAABCABCADACBDABDADCADAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Humanas e a redação"
+ },
+ {
+  "id": "encceja-2020-medio-matematica",
+  "banca": "encceja",
+  "ano": 2020,
+  "nome": "Ensino Médio, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_PV_EM_matematica.pdf.pdf",
+    "gabarito": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2020_GB_EM_matematica.pdf",
+    "chave": "CDADDADCDCBDCAADBCAABBBCABBBCC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências da Natureza"
+ },
+ {
+  "id": "encceja-2018-fund-ciencias-naturais",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Fundamental, Ciências Naturais",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Naturais",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/fundamental/ensino_fundamental_ciencias_naturais_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/fundamental/Gabarito_Brasil_Fundamental_CN_Nacional.pdf",
+    "chave": "BCCDCCAADBDBABBDBADCCBCADCBDAA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática"
+ },
+ {
+  "id": "encceja-2018-fund-historia-e-geografia",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Fundamental, História e Geografia",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "História e Geografia",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/fundamental/ensino_fundamental_historia_e_geografia_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/fundamental/Gabarito_Brasil_Fundamental_HG_Nacional.pdf",
+    "chave": "DBCAAABDABBDADDBBCAAAAABABCBDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Língua Portuguesa"
+ },
+ {
+  "id": "encceja-2018-fund-lingua-portuguesa",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Fundamental, Língua Portuguesa",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Língua Portuguesa",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/fundamental/ensino_fundamental_lingua_portuguesa_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/fundamental/Gabarito_Brasil_Fundamental_LC_Nacional.pdf",
+    "chave": "ACBBDBACBABAACDAAACCCDCDDDCDCD"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de História e Geografia e a redação"
+ },
+ {
+  "id": "encceja-2018-fund-matematica",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Fundamental, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/fundamental/ensino_fundamental_matematica_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/fundamental/Gabarito_Brasil_Fundamental_MT_Nacional.pdf",
+    "chave": "BBDBADBACCAAADCDDCBBAADBBACBAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Naturais"
+ },
+ {
+  "id": "encceja-2018-medio-ciencias-da-natureza",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Médio, Ciências da Natureza",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/medio/ensino_medio_ciencias_da_natureza_e_suas_tecnologias_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/medio/Gabarito_Brasil_Medio_CNT_Nacional.pdf",
+    "chave": "CADBABDDABDCABCCCDAABCCADADDBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática"
+ },
+ {
+  "id": "encceja-2018-medio-ciencias-humanas",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Médio, Ciências Humanas",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/medio/ensino_medio_ciencias_humanas_e_suas_tecnologias_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/medio/Gabarito_Brasil_Medio_CHT_Nacional.pdf",
+    "chave": "DCCDABBCBBBAABACADADCADBDCDABB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Linguagens"
+ },
+ {
+  "id": "encceja-2018-medio-linguagens",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Médio, Linguagens",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/medio/ensino_medio_linguagens_codigos_e_suas_tecnologias_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/medio/Gabarito_Brasil_Medio_LCT_Nacional.pdf",
+    "chave": "DCBBDCCDAACCABABADDBDCADBBBACC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Humanas e a redação"
+ },
+ {
+  "id": "encceja-2018-medio-matematica",
+  "banca": "encceja",
+  "ano": 2018,
+  "nome": "Ensino Médio, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2018/medio/ensino_medio_matematica_e_suas_tecnologias_aplicacao_regular.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2018/medio/Gabarito_Brasil_Medio_MTT_Nacional.pdf",
+    "chave": "ACDACCBBAACBBAADCDDCDDCDCDCACC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências da Natureza"
+ },
+ {
+  "id": "encceja-2017-fund-ciencias-naturais",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Fundamental, Ciências Naturais",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Naturais",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/fundamental/FUND_Ciencias_Naturais.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/fundamental/Gabarito_Fundamental_I_Rosa.pdf",
+    "chave": "ADBDDAACBCCDBDBDDBBABCDABCDDBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de História e Geografia"
+ },
+ {
+  "id": "encceja-2017-fund-historia-e-geografia",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Fundamental, História e Geografia",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "História e Geografia",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/fundamental/FUND_Historia_e_Geografia.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/fundamental/Gabarito_Fundamental_II_Azul.pdf",
+    "chave": "DBBCAAACCCADDDCCBBBDDDABCBDACA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Naturais"
+ },
+ {
+  "id": "encceja-2017-fund-lingua-portuguesa",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Fundamental, Língua Portuguesa",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Língua Portuguesa",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/fundamental/FUND_Lingua_Portuguesa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/fundamental/Gabarito_Fundamental_III_Cinza.pdf",
+    "chave": "ABDBDBDCBDABBCDDADDBBDDCADBBAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática e a redação"
+ },
+ {
+  "id": "encceja-2017-fund-matematica",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Fundamental, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/fundamental/FUND_Matematica.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/fundamental/Gabarito_Fundamental_IV_Amarelo.pdf",
+    "chave": "CCAADDADDBABDBDCBCCCDBBDADBAAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Língua Portuguesa"
+ },
+ {
+  "id": "encceja-2017-medio-ciencias-da-natureza",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Médio, Ciências da Natureza",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/medio/MEDIO_Ciencias_da_Natureza.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/medio/Gabarito_Medio_I_Rosa.pdf",
+    "chave": "BDCBACDAAADBBDDAADBBDCCDBCCBDC"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências Humanas"
+ },
+ {
+  "id": "encceja-2017-medio-ciencias-humanas",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Médio, Ciências Humanas",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/medio/MEDIO_Ciencias_Humanas.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/medio/Gabarito_Medio_II_Azul.pdf",
+    "chave": "ABCDDAABCDBCCDBACADCADDCCBDADA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Ciências da Natureza"
+ },
+ {
+  "id": "encceja-2017-medio-linguagens",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Médio, Linguagens",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 30
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/medio/MEDIO_Linguagens.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/medio/Gabarito_Medio_III_Branca.pdf",
+    "chave": "BBBCABCBBBBCABDADBCBBBCCDADCAA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Matemática e a redação"
+ },
+ {
+  "id": "encceja-2017-medio-matematica",
+  "banca": "encceja",
+  "ano": 2017,
+  "nome": "Ensino Médio, Matemática",
+  "de": 31,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://download.inep.gov.br/educacao_basica/encceja/provas/brasil/2017/medio/MEDIO_Matematica.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/encceja/gabaritos/brasil/2017/medio/Gabarito_Medio_IV_Amarela.pdf",
+    "chave": "CCCDDBBBCDABCCCADDACDDCBADDCDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23",
+  "dividido": "a redação e a prova de Linguagens"
+ }
+]

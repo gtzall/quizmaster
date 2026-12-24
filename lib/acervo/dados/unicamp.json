@@ -1,0 +1,353 @@
+[
+ {
+  "id": "unicamp-2027-fase1",
+  "banca": "unicamp",
+  "ano": 2027,
+  "nome": "1ª fase",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 300,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/ingresso-2027/vestibular-2027/provas-e-gabaritos-vestibular-2027/",
+  "versoes": [
+   {
+    "nome": "Q e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2027/F1/F1_2027_Q_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2026/10/gabarito_2027_QY.pdf",
+    "chave": "BCCCBBAABDCCDBADBCDCABCDDADBDACBCDCDBCBDCACBCBDCDBAAACABACBCDDABDCBBDDCA"
+   },
+   {
+    "nome": "R e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2027/F1/F1_2027_R_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2026/10/gabarito_2027_RZ.pdf",
+    "chave": "BACBCDDABDCBBDDCABCCCBBAABDCCDBBDCACBCBDCDBAAACAADBCDCABCDDADBDACBCDCDBC"
+   },
+   {
+    "nome": "S e W",
+    "prova": "https://www.comvest.unicamp.br/vest2027/F1/F1_2027_S_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2026/10/gabarito_2027_SW.pdf",
+    "chave": "BDCACBCBDCDBAAACAADBCDCABCDDADBDACBCDCDBCBACBCDDABDCBBDDCABCCCBBAABDCCDB"
+   },
+   {
+    "nome": "T e X",
+    "prova": "https://www.comvest.unicamp.br/vest2027/F1/F1_2027_T_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2026/10/gabarito_2027_TX.pdf",
+    "chave": "BCCCBBAABDCCDBBACBCDDABDCBBDDCAADBCDCABCDDADBDACBCDCDBCBDCACBCBDCDBAAACA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2026-fase1",
+  "banca": "unicamp",
+  "ano": 2026,
+  "nome": "1ª fase",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 300,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/ingresso-2026/vestibular-2026/provas-e-gabaritos-vestibular-2026/",
+  "versoes": [
+   {
+    "nome": "Q e X",
+    "prova": "https://www.comvest.unicamp.br/vest2026/F1/f12026Q_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2025/10/Q_X-gabarito.pdf",
+    "chave": "CBCBDCDDCBCAABACDDAABDDCCDBCBBCABBADCCBDCCADBCDCBACBABACADCBDABCCDBCBAAD"
+   },
+   {
+    "nome": "R e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2026/F1/f12026R_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2025/10/R_Y-gabarito.pdf",
+    "chave": "DDCCDBCBBCABBBACADCBDABCCDBCBAADADCCBDCCADBCDCBACBACBCBDCDDCBCAABACDDAAB"
+   },
+   {
+    "nome": "S e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2026/F1/f12026S_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2025/10/S_Z-gabarito.pdf",
+    "chave": "BACADCBDABCCDBCBAADADCCBDCCADBCDCBACBACBCBDCDDCBCAABACDDAABDDCCDBCBBCABB"
+   },
+   {
+    "nome": "T e W",
+    "prova": "https://www.comvest.unicamp.br/vest2026/F1/f12026T_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2025/10/T_W-gabarito.pdf",
+    "chave": "ADCCBDCCADBCDCBACBABACADCBDABCCDBCBAADDDCCDBCBBCABBCBCBDCDDCBCAABACDDAAB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2025-fase1",
+  "banca": "unicamp",
+  "ano": 2025,
+  "nome": "1ª fase",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 300,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/ingresso-2025/vestibular-2025/area-doa-candidatoa/",
+  "versoes": [
+   {
+    "nome": "Q e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2025/F1/f12025Q_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2024/10/QZ_gabarito_2025_FINAL_site.pdf",
+    "chave": "BBACDBDDBABBABBDCDABDCDBDDBDADBDBABCDADBDCDACCAABAAC*BBBDABADBBDCACCABBD"
+   },
+   {
+    "nome": "R e W",
+    "prova": "https://www.comvest.unicamp.br/vest2025/F1/f12025R_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2024/10/RW_gabarito_2025_FINAL_site.pdf",
+    "chave": "CDBDDBDADBDBABCDADBDCDACCAABAAC*BBBDABADBBDCACCABBDBBACDBDDBABBABBDCDABD"
+   },
+   {
+    "nome": "S e X",
+    "prova": "https://www.comvest.unicamp.br/vest2025/F1/f12025S_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2024/10/SX_gabarito_2025_FINAL_site.pdf",
+    "chave": "BCDADBDCDACCAABAAC*BBBDABADBBDCACCABBDBBACDBDDBABBABBDCDABDCDBDDBDADBDBA"
+   },
+   {
+    "nome": "T e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2025/F1/f12025T_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2024/10/TY_gabarito_2025_FINAL_site.pdf",
+    "chave": "BADBBDCACCABBDBCDADBDCDACCAABAAC*BBBDACDBDDBDADBDBABBACDBDDBABBABBDCDABD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2024-fase1",
+  "banca": "unicamp",
+  "ano": 2024,
+  "nome": "1ª fase",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 300,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/ingresso-2024/vestibular-2024-2/area-doa-candidatoa/",
+  "versoes": [
+   {
+    "nome": "Q e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2024/F1/f12024Q_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2023/10/Q_Y.pdf",
+    "chave": "BACADDCCDBCCAABCCDCCDADCBAACDCBACABCABDBDBACBBADCBDCCCDBCCCBBBDCCCDDCBAC"
+   },
+   {
+    "nome": "R e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2024/F1/f12024R_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2023/10/R_Z.pdf",
+    "chave": "CDADCBAACDCBACABCABDBDBACBBADCBDCCCDBCCCBBBDCCCDDCBACBACADDCCDBCCAABCCDC"
+   },
+   {
+    "nome": "S e W",
+    "prova": "https://www.comvest.unicamp.br/vest2024/F1/f12024S_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2023/10/S_W.pdf",
+    "chave": "BACADDCCDBCCAABCCDCABCABDBDBACBBACDADCBAACDCBACDCBDCCCDBCCCBBBDCCCDDCBAC"
+   },
+   {
+    "nome": "T e X",
+    "prova": "https://www.comvest.unicamp.br/vest2024/F1/f12024T_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2023/10/T_X.pdf",
+    "chave": "DCBDCCCDBCCCBBBDCCCDDCBACABCABDBDBACBBACDADCBAACDCBACBACADDCCDBCCAABCCDC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2022-fase1",
+  "banca": "unicamp",
+  "ano": 2022,
+  "nome": "1ª fase",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/ingresso-2022/vestibular-2022/provas/",
+  "versoes": [
+   {
+    "nome": "Q e X",
+    "prova": "https://www.comvest.unicamp.br/vest2022/F1/f12022Q_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/11/gabarito_2022_DIVULGA.pdf",
+    "chave": "DABDDCCDBDCADBDACBBCDBACADBBDCAAABACDADBB*DCABCCDAABCCCBCBBCCDBCCCBADCDA"
+   },
+   {
+    "nome": "R e W",
+    "prova": "https://www.comvest.unicamp.br/vest2022/F1/f12022R_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/11/gabarito_2022_DIVULGA.pdf",
+    "chave": "B*DCABCCDAABCCCBCBBCCDBCCCBADCDADABDDCCDBDCADBDACBBCDBACADBBDCAAABACDADB"
+   },
+   {
+    "nome": "S e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2022/F1/f12022S_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/11/gabarito_2022_DIVULGA.pdf",
+    "chave": "ADBBDCAAABACDADBDABDDCCDBDCADBDACBBCDBACCBBCCDBCCCBADCDAB*DCABCCDAABCCCB"
+   },
+   {
+    "nome": "T e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2022/F1/f12022T_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/11/gabarito_2022_DIVULGA.pdf",
+    "chave": "DABDDCCDBDCADBDACBBCDBACB*DCABCCDAABCCCBADBBDCAAABACDADBCBBCCDBCCCBADCDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2021-dia1",
+  "banca": "unicamp",
+  "ano": 2021,
+  "nome": "1ª fase, Humanas, Artes, Exatas e Tecnológicas",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/ingresso-2021-comvest/vestibular-2021/provas/",
+  "versoes": [
+   {
+    "nome": "E e G",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021E_G.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA1_gabarito_2021.pdf",
+    "chave": "BBDCAACDCACDBAAAABDCCDACDBACBBACCBDCACADDBDCACABAABBDCDDCCACDAABCDCAABCD"
+   },
+   {
+    "nome": "F e H",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021F_H.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA1_gabarito_2021.pdf",
+    "chave": "CDACDBACBBACCBDCACADBBDCAACDCACDBAAAABDCCCACDAABCDCAABCDDBDCACABAABBDCDD"
+   },
+   {
+    "nome": "J e L",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021J_L.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA1_gabarito_2021.pdf",
+    "chave": "CCACDAABCDCAABCDBBDCAACDCACDBAAAABDCCDACDBACBBACCBDCACADDBDCACABAABBDCDD"
+   },
+   {
+    "nome": "K e M",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021K_M.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA1_gabarito_2021.pdf",
+    "chave": "BBDCAACDCACDBAAAABDCCCACDAABCDCAABCDDBDCACABAABBDCDDCDACDBACBBACCBDCACAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2021-dia2",
+  "banca": "unicamp",
+  "ano": 2021,
+  "nome": "1ª fase, Biológicas e Saúde",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/ingresso-2021-comvest/vestibular-2021/provas/",
+  "versoes": [
+   {
+    "nome": "Q e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021Q_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA2_gabarito_2020.pdf",
+    "chave": "CBDBBBDABACBCDDBBCAACBADBCBBBCCACDBCCACBBCCDBAD*DACBBCBDACBDBACBCCCBDCBA"
+   },
+   {
+    "nome": "R e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021R_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA2_gabarito_2020.pdf",
+    "chave": "CBADBCBBBCCACDBCCACBBCCDBAD*DACBBCBDACBDBACBCCCBDCBACBDBBBDABACBCDDBBCAA"
+   },
+   {
+    "nome": "S e X",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021S_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA2_gabarito_2020.pdf",
+    "chave": "BCCACDBCCBADBCBBACBDBACBCCCBDCBACACBBCCDBAD*DACBBCBDCBDBBBDABACBCDDBBCAA"
+   },
+   {
+    "nome": "T e W",
+    "prova": "https://www.comvest.unicamp.br/vest2021/F1/f12021T_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2021/01/DIA2_gabarito_2020.pdf",
+    "chave": "ACBDBACBCCCBDCBACBADBCBBBCCACDBCCBDBBBDABACBCDDBBCAACACBBCCDBAD*DACBBCBD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2020-fase1",
+  "banca": "unicamp",
+  "ano": 2020,
+  "nome": "1ª fase",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 300,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/vestibular-2020/provas/",
+  "versoes": [
+   {
+    "nome": "Q e X",
+    "prova": "https://www.comvest.unicamp.br/vest2020/F1/f12020Q_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2019/11/gabarito2020.pdf",
+    "chave": "DAABCDCDDDADBBCBDACABBADDDCABBCCBCADCABABCDCDBDCBACACABDCDBCDBCDACBBAADBBADCCABDABDBADCCDB"
+   },
+   {
+    "nome": "R e W",
+    "prova": "https://www.comvest.unicamp.br/vest2020/F1/f12020R_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2019/11/gabarito2020.pdf",
+    "chave": "ABBADDDCABBCCBCADCABABCDCDBDCBACACABDCDBCDBCDACBBAADBBADCCABDABDBADCCDBDAABCDCDDDADBBCBDAC"
+   },
+   {
+    "nome": "S e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2020/F1/f12020S_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2019/11/gabarito2020.pdf",
+    "chave": "DBDCBACACABDCDBCDBCDACBBAABBADDDCABBCCBCADCABABCDCDAABCDCDDDADBBCBDACADBBADCCABDABDBADCCDB"
+   },
+   {
+    "nome": "T e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2020/F1/f12020T_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2019/11/gabarito2020.pdf",
+    "chave": "DAABCDCDDDADBBCBDACDBDCBACACABDCDBCDBCDACBBAABBADDDCABBCCBCADCABABCDCADBBADCCABDABDBADCCDB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "unicamp-2019-fase1",
+  "banca": "unicamp",
+  "ano": 2019,
+  "nome": "1ª fase",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 300,
+  "anulada": "certa",
+  "pagina": "https://www.comvest.unicamp.br/vestibular-2019/provas/",
+  "versoes": [
+   {
+    "nome": "Q e X",
+    "prova": "https://www.comvest.unicamp.br/vest2019/F1/f12019Q_X.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2018/11/gabarito_2019-F1.pdf",
+    "chave": "CDDBDCCDBBDADCDCABADABCCBCDCDDACCBBADDBBDABAAAACBCDCCDBBCDB*CBBBCCADCDCDBBCAACBDAACCCBDCBB"
+   },
+   {
+    "nome": "R e Z",
+    "prova": "https://www.comvest.unicamp.br/vest2019/F1/f12019R_Z.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2018/11/gabarito_2019-F1.pdf",
+    "chave": "CDCDDACCBBADDBBDABAAAACBCDCCDBBCDB*CBBBCCADCDCDBBCAACBDAACCCBDCBBCDDBDCCDBBDADCDCABADABCCB"
+   },
+   {
+    "nome": "S e Y",
+    "prova": "https://www.comvest.unicamp.br/vest2019/F1/f12019S_Y.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2018/11/gabarito_2019-F1.pdf",
+    "chave": "ACBCDCCDBBCDB*CBBBCCADCDCCDCDDACCBBADDBBDABAAACDDBDCCDBBDADCDCABADABCCBDBBCAACBDAACCCBDCBB"
+   },
+   {
+    "nome": "T e W",
+    "prova": "https://www.comvest.unicamp.br/vest2019/F1/f12019T_W.pdf",
+    "gabarito": "https://www.comvest.unicamp.br/wp-content/uploads/2018/11/gabarito_2019-F1.pdf",
+    "chave": "DBBCAACBDAACCCBDCBBACBCDCCDBBCDB*CBBBCCADCDCCDCDDACCBBADDBBDABAAACDDBDCCDBBDADCDCABADABCCB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ }
+]

@@ -67,6 +67,21 @@
   color: var(--mut);
   font-size: 15px;
 }
+@property --anel-f {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --anel-e {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --anel-a {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
 .ring {
   --b: 210px;
   position: relative;
@@ -89,9 +104,35 @@
   width: var(--b);
   margin: calc(var(--b) / -2) 0 0 calc(var(--b) / -2);
   line-height: 0;
-  transform: translateX(calc(var(--d) * var(--b) * 0.8)) rotateY(calc(var(--d) * -34deg)) scale(calc(1 - var(--a) * 0.36));
-  opacity: calc(2.4 - var(--a));
+  /* Where it stands: 0 in the middle, 1 for the next, and all between while the finger moves. */
+  --anel-e: calc(var(--d) + var(--anel-f, 0));
+  --anel-a: max(var(--anel-e), -1 * var(--anel-e));
+  transform: translateX(calc(var(--anel-e) * var(--b) * 0.8)) rotateY(calc(var(--anel-e) * -46deg)) scale(calc(1 - var(--anel-a) * 0.36));
+  opacity: calc(2.4 - var(--anel-a));
   transition: transform 620ms var(--spring), opacity 200ms;
+  /* Drawn once and then only moved: the relief is costly to paint. The ones too far to be seen are hidden, so the glide redraws few. */
+  will-change: transform;
+}
+.ring[data-held] {
+  cursor: grabbing;
+}
+.ring[data-held] > span {
+  transition: none;
+}
+.ring > span > span {
+  display: block;
+  transition: transform 260ms var(--ease);
+}
+/* The one in the middle turns to the mouse, and the light slides over it the other way. */
+.ring [data-p='luz'] {
+  transition: transform 260ms var(--ease);
+}
+.ring[data-held] [data-p='luz'] {
+  transition: none;
+}
+.ring > span,
+.ring > span > span {
+  transform-style: preserve-3d;
 }
 .ring[data-loose='true'] {
   cursor: default;

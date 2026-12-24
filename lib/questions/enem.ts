@@ -163,5 +163,7 @@ export async function fetchEnemYear(year: number): Promise<Question[]> {
     }
     if (data.metadata?.hasMore !== true) break;
   }
-  return [...out.values()];
+  // Loaded here so the table stays out of the browser, which reads other things from this file.
+  const { comInep } = await import('./niveis');
+  return [...out.values()].map(comInep);
 }

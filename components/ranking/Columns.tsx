@@ -42,11 +42,12 @@ export function Columns({ seats, centre, onCentre, label, ref, className = '' }:
   const track = useRef<HTMLDivElement>(null);
   /** How many columns the width holds, which the CSS decides. Always odd. */
   const fits = () => Number(getComputedStyle(track.current!).getPropertyValue('--fit')) || 3;
-  const step = () => box.current!.clientWidth / fits();
+  const step = () => (few ? track.current!.firstElementChild!.clientWidth * 1.22 : box.current!.clientWidth / fits());
   const put = (at: number) => box.current!.style.setProperty('--at', String(at));
   /** The first paint guesses a phone. */
   const [fit, setFit] = useState(3);
   const n = seats.length;
+  const few = n < fit;
   /** Nobody stands beside an empty space: at the ends the group moves over. */
   const half = Math.min((n - 1) / 2, (fit - 1) / 2);
   const rest = (i: number) => Math.max(half, Math.min(n - 1 - half, i));
@@ -124,6 +125,8 @@ export function Columns({ seats, centre, onCentre, label, ref, className = '' }:
       ref={box}
       className={`${s.box} ${className}`}
       data-held={held}
+      data-few={few}
+      style={{ '--n': n } as CSSProperties}
       data-live={!!onCentre}
       role={onCentre ? 'group' : undefined}
       aria-roledescription={onCentre ? 'carrossel' : undefined}
@@ -139,7 +142,7 @@ export function Columns({ seats, centre, onCentre, label, ref, className = '' }:
       <div ref={track} className={s.track} aria-hidden='true'>
         {order.map(({ p, i }) =>
           Math.abs(i - centre) <= DRAWN ? (
-            <div key={p.key} className={s.rider} data-centre={i === centre} data-empty={p.position === null} style={at(i, p)}>
+            <div key={p.key} className={s.rider} data-centre={i === centre} data-far={Math.abs(i - centre) > 3 || undefined} data-empty={p.position === null} style={at(i, p)}>
               <Character
                 id={p.look}
                 worn={p.worn}

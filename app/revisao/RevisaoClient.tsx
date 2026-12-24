@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
 import { Host, Setup } from '@/components/quiz/Setup';
 import { Lost } from '@/components/site/Lost';
+import { AoVoltar } from '@/lib/client/online';
 import { useMe } from '@/lib/client/useMe';
 import { useSession } from '@/lib/client/useSession';
 import { dayOf, shiftDay } from '@/lib/game/ranking';
@@ -48,6 +49,7 @@ export function RevisaoClient() {
       setup={
         failed ? (
           <Lost alert who='tilt' state='wrong' title='A revisão não abriu.' actions={<button className='btn' onClick={reload}>Tentar de novo</button>}>
+            <AoVoltar faz={reload} />
             Confira a internet. As suas questões continuam guardadas.
           </Lost>
         ) : !me ? (

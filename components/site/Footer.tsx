@@ -11,6 +11,12 @@ export function Footer() {
       <nav aria-label='Rodapé'>
         <ul>
           <li>
+            <Link href='/provas'>Provas</Link>
+          </li>
+          <li>
+            <Link href='/favoritos'>Favoritos</Link>
+          </li>
+          <li>
             <Link href='/turmas'>Turmas</Link>
           </li>
           <li>

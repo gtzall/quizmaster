@@ -26,6 +26,24 @@ interface AccountState {
   signOut: () => Promise<void>;
 }
 
+/** Who was here last. Used only while the server cannot be asked, so nobody looks signed out for lack of internet. */
+const LAST_KEY = 'qm.conta.v1';
+const remember = (u: SessionUser | null) => {
+  try {
+    if (u) localStorage.setItem(LAST_KEY, JSON.stringify({ id: u.id, name: u.name, email: '' }));
+    else localStorage.removeItem(LAST_KEY);
+  } catch {
+    // Storage blocked: only the name without internet is lost.
+  }
+};
+const lastOne = (): SessionUser | null => {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_KEY) ?? 'null') as SessionUser | null;
+  } catch {
+    return null;
+  }
+};
+
 const LOCAL_KEY = 'qm.guest-history.v1';
 const Ctx = createContext<AccountState | null>(null);
 
@@ -61,10 +79,10 @@ async function postAttempts(attempts: Attempt[]): Promise<boolean> {
 /** What only this browser knows goes to the account. Runs at sign-in, and on each visit in case the connection had dropped. */
 async function bringAlong(): Promise<number> {
   await handOver().catch(() => undefined);
-  for (const { slot, ticket, receipts, answers, mode } of readUnsent())
+  for (const { slot, at, ticket, receipts, answers, mode } of readUnsent())
     await api<Outcome>('/api/rodadas/entregar', { body: { ticket, receipts, answers: mode === 'prova' ? answers : undefined } }).then(
       // No score: the round is of someone else who uses this browser.
-      o => o.score && dropRound(slot),
+      o => o.score && dropRound(slot, at),
       () => undefined
     );
   const local = readLocalHistory();
@@ -78,14 +96,22 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    fetch('/api/auth/me')
-      .then(r => r.json() as Promise<{ user: SessionUser | null }>)
-      .then(d => {
-        setUser(d.user);
-        if (d.user) void bringAlong();
-      })
-      .catch(() => setUser(null))
-      .finally(() => setReady(true));
+    const ask = () =>
+      fetch('/api/auth/me')
+        .then(r => r.json() as Promise<{ user: SessionUser | null }>)
+        .then(d => {
+          window.removeEventListener('online', ask);
+          setUser(d.user);
+          remember(d.user);
+          if (d.user) void bringAlong();
+        })
+        .catch(() => {
+          setUser(lastOne());
+          window.addEventListener('online', ask);
+        })
+        .finally(() => setReady(true));
+    void ask();
+    return () => window.removeEventListener('online', ask);
   }, []);
 
   const record = useCallback<AccountState['record']>(
@@ -99,6 +125,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
 
   const signedIn = useCallback<AccountState['signedIn']>(async u => {
     setUser(u);
+    remember(u);
     // The character chosen in the account comes along.
     await api<{ me: OwnView }>('/api/perfil').then(d => d.me.nick && setLook(d.me.look), () => undefined);
     return bringAlong();
@@ -107,6 +134,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const signOut = useCallback(async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
     setUser(null);
+    remember(null);
   }, []);
 
   const value = useMemo(() => ({ user, ready, record, signedIn, signOut }), [user, ready, record, signedIn, signOut]);

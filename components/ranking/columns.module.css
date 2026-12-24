@@ -224,6 +224,12 @@
     font-size: 16px;
   }
 }
+/* A phone shows three: the others wait without being drawn. */
+@container (max-width: 559px) {
+  .rider[data-far] {
+    display: none;
+  }
+}
 @container (min-width: 560px) {
   .track {
     --fit: 5;
@@ -242,6 +248,14 @@
 @container (min-width: 1760px) {
   .track {
     --fit: 11;
+  }
+}
+/* Fewer people than the width holds: they come closer and grow, and the stage is still full. */
+@container (min-width: 900px) {
+  .box[data-few='true'] .track {
+    --cap: 560px;
+    --w: min(100cqw / var(--n) * 0.76, 27cqh, 240px);
+    --step: calc(var(--w) * 1.22);
   }
 }
 @media (prefers-reduced-motion: reduce) {

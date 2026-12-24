@@ -178,9 +178,7 @@ export function DuelGame({ initial, difficulty, onAgain, onExit }: { initial: Sa
             onSelect={c => void lock(c)}
             extra={i =>
               shown && now.bot.choice === i ? (
-                <span className={s.rival}>
-                  <Character id={bot.look} size={38} label={`${bot.name} marcou esta`} />
-                </span>
+                <Character id={bot.look} size={38} label={`${bot.name} marcou esta`} />
               ) : null
             }
           />

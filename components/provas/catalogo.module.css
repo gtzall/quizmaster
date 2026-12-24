@@ -1,0 +1,469 @@
+.atalhos {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.atalhos a {
+  padding: 16px 20px;
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--shade);
+  font: 800 21px/1.15 var(--display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.atalhos small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mut);
+  font: 400 15px/1.35 var(--text);
+  letter-spacing: 0;
+}
+.busca {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.busca > input {
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* The words are ours and the list is the browser's: a select cuts what does not fit, this grows. */
+.filtro {
+  position: relative;
+  flex: 1 1 auto;
+}
+.filtro select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  font-size: 16px;
+  opacity: 0;
+  cursor: pointer;
+}
+.filtro > [aria-hidden] {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 24px;
+  background-color: var(--seg);
+  font-weight: 600;
+  line-height: 1.2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23676471' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  padding-right: 40px;
+}
+.filtro:has(:focus-visible) > [aria-hidden] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.filtro[data-on='true'] > [aria-hidden] {
+  background-color: var(--ink);
+  color: #fff;
+}
+.filtro option {
+  background: #fff;
+  color: var(--ink);
+}
+.filtro option:disabled {
+  color: #8b8894;
+}
+.conta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.achadas {
+  margin-bottom: 40px;
+}
+.achadas h2,
+.anos h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.mais {
+  margin-top: 16px;
+}
+/* The ribbon is beside the link, not inside it. */
+.caixa {
+  position: relative;
+  height: 100%;
+}
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 190px;
+  padding: 16px 16px 14px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shade);
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform 200ms var(--ease);
+}
+.cartao:active {
+  transform: scale(0.97);
+}
+.ano {
+  color: color-mix(in oklab, var(--c), #17131c 48%);
+  font: 800 40px/1 var(--display);
+  letter-spacing: -0.04em;
+}
+.ano small {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 16px/1.2 var(--text);
+  letter-spacing: 0;
+}
+.nome {
+  margin-top: 8px;
+  font-weight: 700;
+}
+.nome small,
+.fatos {
+  display: block;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 400;
+}
+.jeito {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.jeito[data-feita='true'] {
+  color: var(--go-deep);
+}
+.estante {
+  margin-bottom: 30px;
+}
+.dona {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 122px;
+  padding-left: 10px;
+  text-decoration: none;
+}
+.dona::before {
+  content: '';
+  position: absolute;
+  inset: 30px 0 -40px;
+  border-radius: 34px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.quem {
+  position: relative;
+  width: 118px;
+  line-height: 0;
+  transition: transform 420ms var(--spring);
+}
+.placa {
+  position: relative;
+  align-self: center;
+  padding: 30px 14px 0 10px;
+}
+.placa h2 {
+  font-size: 30px;
+}
+.placa small {
+  display: block;
+  color: #2d2838;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.fila {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 158px;
+  grid-auto-flow: column;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0 10px 10px;
+  border-radius: 0 0 34px 34px;
+  background: color-mix(in oklab, var(--c), #fff 70%);
+  scroll-padding: 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  /* The eight shelves have seventy exams. The ones below the screen are laid out when they come near. */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 190px;
+}
+.fila li {
+  scroll-snap-align: start;
+}
+.todas {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 190px;
+  border-radius: 28px;
+  background: #ffffff8c;
+  font: 800 21px/1.1 var(--display);
+  text-decoration: none;
+}
+.anos {
+  margin-top: 30px;
+}
+.rodape {
+  max-width: 70ch;
+  margin-top: 36px;
+  color: var(--mut);
+  font-size: 15px;
+}
+@media (hover: hover) {
+  .cartao:hover {
+    transform: translateY(-4px);
+  }
+  .dona:hover .quem {
+    transform: translateY(-6px);
+  }
+}
+@media (min-width: 720px) {
+  .atalhos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .busca {
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 1.9fr);
+  }
+  .filtros {
+    align-items: center;
+  }
+  .estante {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: stretch;
+    padding-top: 26px;
+  }
+  .dona {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: auto;
+    padding: 0;
+  }
+  .dona::before {
+    inset: 0;
+    border-radius: 34px 0 0 34px;
+    background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 62%));
+  }
+  .quem {
+    width: 172px;
+    margin-top: -40px;
+  }
+  .placa {
+    align-self: stretch;
+    margin: -8px 8px 8px;
+    padding: 12px 16px 14px;
+    border-radius: 27px;
+    background: #fff;
+  }
+  .fila {
+    padding: 10px;
+    border-radius: 0 34px 34px 0;
+    background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 62%));
+  }
+}
+.banca {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: 60px;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.retrato {
+  width: 190px;
+  margin: -74px 0 -14px;
+  line-height: 0;
+  clip-path: inset(-20% -30% 14px);
+}
+.fala {
+  position: relative;
+  width: calc(100% - 20px);
+  margin: 0 10px 10px;
+  padding: 24px 22px;
+  border-radius: 28px;
+  background: var(--card);
+}
+.fala h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.fala p {
+  margin-top: 10px;
+}
+.fala p + p {
+  color: var(--mut);
+}
+@media (min-width: 900px) {
+  .banca {
+    grid-template-columns: 1fr 340px;
+    align-items: end;
+  }
+  .retrato {
+    grid-column: 2;
+    grid-row: 1;
+    width: 300px;
+    margin: -50px 0 -14px;
+  }
+  .fala {
+    width: auto;
+    margin: 14px 0 14px 14px;
+    padding: 34px 36px;
+  }
+}
+/* A year as one card: its exams are lines of an answer sheet, with a bubble each. */
+.porAno {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.porAno > li {
+  padding: 8px;
+  border-radius: 34px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 32%), color-mix(in oklab, var(--c), #fff 74%));
+}
+.porAno h3 {
+  padding: 10px 14px 8px;
+  color: color-mix(in oklab, var(--c), #17131c 56%);
+  font: 800 42px/1 var(--display);
+  letter-spacing: -0.045em;
+}
+.porAno ul {
+  padding: 4px 6px 4px 0;
+  border-radius: 27px;
+  background: var(--card);
+}
+.porAno li li {
+  display: flex;
+  align-items: center;
+}
+.porAno a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 7px 4px 7px 16px;
+  border-radius: 23px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.porAno a > i {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--c), #fff 74%);
+}
+.porAno [data-e='meio'] {
+  background: linear-gradient(90deg, var(--ink) 50%, color-mix(in oklab, var(--c), #fff 74%) 50%);
+}
+.porAno [data-e='feita'] {
+  background: var(--ink);
+}
+.porAno a > span {
+  min-width: 0;
+  font-weight: 700;
+}
+.porAno small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 400;
+}
+.porAno em {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: 14px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.porAno [data-e='feita'] ~ em,
+.porAno [data-e='meio'] ~ em {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .porAno a:hover {
+    background: var(--ground);
+  }
+}
+/* Every year in one line, always within reach on a long list. */
+.irpara {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  margin: 12px calc(var(--edge) * -1) 0;
+  padding: 8px var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* The ground of the page itself, and the list fades under it instead of being cut. */
+  background: linear-gradient(var(--ground-top), var(--ground-end)) fixed;
+  mask-image: linear-gradient(#000 calc(100% - 8px), #0000);
+}
+.irpara a {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 22px;
+  color: var(--mut);
+  font: 800 18px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: background-color 150ms, color 150ms;
+}
+.irpara a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+.irpara a:focus-visible {
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .irpara a:not([aria-current]):hover {
+    background: var(--seg);
+    color: var(--ink);
+  }
+}
+.anos li[id] {
+  scroll-margin-top: 72px;
+}
+.porAno > li:target,
+.grade > li:target > * {
+  outline: 3px solid color-mix(in oklab, var(--c), #17131c 30%);
+  outline-offset: 2px;
+  border-radius: 34px;
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Lost } from '@/components/site/Lost';
-import { matches } from '@/lib/search';
+import { search as find } from '@/lib/search';
 import type { QuizSummary } from '@/lib/server/quizzes';
 import s from './list.module.css';
 import { QuizList } from './QuizList';
@@ -16,7 +16,8 @@ export function QuizShelf({ quizzes }: { quizzes: QuizSummary[] }) {
     setQuery(q);
     window.history.replaceState(null, '', q.trim() ? `?busca=${encodeURIComponent(q.trim())}` : window.location.pathname);
   };
-  const found = quizzes.filter(q => matches(`${q.title} ${q.subject}`, query));
+  const has = find(quizzes.map(q => `${q.title} ${q.subject}`), query);
+  const found = quizzes.filter((_, i) => has[i]);
   return (
     <>
       <div className={s.search} role='search'>

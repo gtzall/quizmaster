@@ -14,7 +14,7 @@ export interface Explanation {
 }
 
 /**
- * Forty real questions with an explanation written for this site. The INEP
+ * Real questions with an explanation written for this site. The INEP
  * publishes only the key. The file keeps question and explanation together; what
  * the owner changes in /admin/explicacoes is stored apart and wins over it.
  * Server only: it is too much text for the browser.
@@ -33,5 +33,7 @@ export const WRITTEN: ReadonlyMap<string, Explanation> = new Map(
 export const tell = (e: Explanation, marked: string | null): string => [...e.passos, (marked && e.erradas[marked]) || e.erradas[e.engana]].filter(Boolean).join('\n');
 
 const PART = 10;
+/** After these the file goes on with the rest of the duel, which no longer mixes the areas. */
+const FIRST = 4;
 /** The first rounds of a newcomer: ten questions, in the order of the file, which mixes the areas. */
-export const explainedPart = (n: number): Question[] => EXPLAINED.slice(n * PART, (n + 1) * PART);
+export const explainedPart = (n: number): Question[] => n < FIRST ? EXPLAINED.slice(n * PART, (n + 1) * PART) : [];

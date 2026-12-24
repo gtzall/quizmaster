@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Character, toCharacter } from '@/components/cast';
 import { knownChallenges } from '@/components/quiz/Result';
+import { useGo } from '@/lib/client/going';
 import { api } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
@@ -21,7 +21,7 @@ interface Row {
 const SHOWN = 6;
 
 export function DesafiosClient() {
-  const router = useRouter();
+  const go = useGo();
   const look = useLook();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [bad, setBad] = useState(false);
@@ -54,7 +54,7 @@ export function DesafiosClient() {
     const raw = String(new FormData(e.currentTarget).get('link')).trim().toLowerCase();
     const code = /([2-9a-hjkmnp-z]{10})\/?$/.exec(raw.replace(/[\s-]/g, ''))?.[1];
     if (!code) return setBad(true);
-    router.push(`/desafio/${code}`);
+    go(`/desafio/${code}`);
   }
 
   return (

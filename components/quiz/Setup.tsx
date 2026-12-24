@@ -41,7 +41,7 @@ export function Go({ chosen, facts, action, onStart, waiting, onResume }: GoProp
           </button>
         )}
         <button className={waiting ? 'btn soft wide' : 'btn wide'} onClick={onStart}>
-          {waiting ? 'Largar essa e começar outra' : action}
+          {waiting ? 'Começar outra' : action}
         </button>
       </div>
     </div>

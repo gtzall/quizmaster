@@ -7,14 +7,14 @@ import type { Comparison } from '../server/challenges';
 import type { OwnView } from '../server/players';
 import { api } from './api';
 import { getLook } from './look';
-import { follow, isSlot, keepHere, saveRound, type SavedRound } from './saved';
+import { follow, isShared, keepHere, saveRound, type SavedRound } from './saved';
 
 /** What /api/rodadas/entregar says about a finished round. */
 export interface Outcome {
   correct: number;
   total: number;
   proof: string | null;
-  keys?: { correct: number; explanation: string | null }[];
+  keys?: { correct: number; explanation: string | null; review?: boolean }[];
   /** Exam: the answer card that counted, the first one handed in. */
   answers?: (number | null)[];
   score?: { gained: number; before: number; badges: BadgeId[]; counted: boolean; repeated: number; free: boolean; me: OwnView } | null;
@@ -25,6 +25,7 @@ export interface Checked {
   choice: number | null;
   correct: number;
   explanation: string | null;
+  review?: boolean;
   receipt: string;
   robot?: BotMove;
 }
@@ -47,7 +48,7 @@ export function useRound(initial: SavedRound) {
   // Two tabs on the same round show the same answers.
   useEffect(() => {
     const on = (e: StorageEvent) => {
-      if (e.storageArea !== window.localStorage || !isSlot(e.key, now.current.slot)) return;
+      if (e.storageArea !== window.localStorage || !isShared(e.key, now.current)) return;
       const next = follow(now.current, e.newValue);
       if (!next) return;
       now.current = next;
@@ -69,7 +70,7 @@ export function useRound(initial: SavedRound) {
       if (now.current.revealed[index]) return res;
       change(r => ({
         ...r,
-        questions: at(r.questions, { ...r.questions[index], correct: res.correct, explanation: res.explanation }),
+        questions: at(r.questions, { ...r.questions[index], correct: res.correct, explanation: res.explanation, review: res.review }),
         answers: at(r.answers, res.choice),
         revealed: at(r.revealed, true),
         receipts: res.receipt ? [...r.receipts, res.receipt] : r.receipts,
@@ -80,12 +81,13 @@ export function useRound(initial: SavedRound) {
     [change]
   );
 
-  /** Hands the round in. An exam sends its answers and gets its key back. */
-  const hand = useCallback(async (): Promise<Outcome | null> => {
+  /** Hands the round in. An exam sends its answers and gets its key back, which shows after `before`. */
+  const hand = useCallback(async (before?: Promise<void>): Promise<Outcome | null> => {
     const { ticket, receipts, answers, mode } = now.current;
     if (!ticket) return null;
     const out = await api<Outcome>('/api/rodadas/entregar', { body: { ticket, receipts, answers: mode === 'prova' ? answers : undefined, look: getLook() } });
     const { keys } = out;
+    await before;
     if (keys)
       change(r => {
         const counted = out.answers ?? r.answers;

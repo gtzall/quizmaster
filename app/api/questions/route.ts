@@ -1,6 +1,8 @@
 import { BOT_PROFILES } from '@/lib/game/bot';
 import { dueNow, SLIP_ID } from '@/lib/game/review';
 import { dayOf } from '@/lib/game/ranking';
+import { KNOWN_YEARS } from '@/lib/questions/enem';
+import { isNivel, NOME_NIVEL } from '@/lib/questions/nivel';
 import { topicById } from '@/lib/questions/topics';
 import { currentUser } from '@/lib/server/auth';
 import { getChallenge } from '@/lib/server/challenges';
@@ -40,11 +42,21 @@ export async function GET(req: Request) {
     const topic = topicById(p.get('topic') ?? undefined);
     if (!topic) return fail('Assunto inválido.', 400);
     request = { source, topic, count };
+  } else if (source === 'nivel') {
+    const level = p.get('nivel');
+    const area = p.get('area') ?? 'todas';
+    const year = p.get('year') ?? 'any';
+    if (!isNivel(level) || (area !== 'todas' && !isEnemArea(area)) || (year !== 'any' && !KNOWN_YEARS.includes(Number(year)))) return fail('Filtro inválido.', 400);
+    request = { source, level, area, topic: topicById(p.get('topic') ?? undefined), year: year === 'any' ? year : Number(year), count };
   } else if (source === 'revisao') {
     // Without a list, the account's own notebook says what is due today.
     const asked = p.get('ids')?.split(',').filter(id => SLIP_ID.test(id)).slice(0, 20);
     const ids = asked ?? (uid ? dueNow((await getPlayer(uid)).slips ?? {}, dayOf(Date.now())) : []);
     if (!ids.length) return fail('Nada para revisar agora.', 404);
+    request = { source, ids, count };
+  } else if (source === 'favoritas') {
+    const ids = (p.get('ids') ?? '').split(',').filter(id => SLIP_ID.test(id)).slice(0, 45);
+    if (!ids.length) return fail('Nenhuma questão favorita para responder.', 404);
     request = { source, ids, count };
   } else if (source === 'duelo') {
     const area = p.get('area') ?? 'todas';
@@ -69,7 +81,7 @@ export async function GET(req: Request) {
     : request.source === 'primeiras'
     ? 'Treino do ENEM, todas as áreas'
     : `${mode === 'prova' ? 'Prova' : mode === 'estudo' ? 'Estudo' : 'Treino'}${request.source === 'enem' ? ' do ENEM' : ''}${request.source === 'enem' && request.year !== 'any' ? ` ${request.year}` : ''}, ${area}`;
-  const named = request.source === 'revisao' ? 'Revisão das erradas' : request.source === 'assunto' ? `Treino, ${request.topic.label}` : label;
+  const named = request.source === 'revisao' ? 'Revisão das erradas' : request.source === 'favoritas' ? 'Suas favoritas' : request.source === 'assunto' ? `Treino, ${request.topic.label}` : request.source === 'nivel' ? `Treino ${NOME_NIVEL[request.level].toLowerCase()}, ${request.topic?.label ?? (request.area === 'todas' ? 'todas as áreas' : AREA_LABEL[request.area])}` : label;
   const set = await loadQuestions(request);
-  return json({ ...openRound({ uid, mode, label: named, questions: set.questions, robot, dev: await markDevice(), free: request.source === 'revisao' }), notice: set.notice });
+  return json({ ...openRound({ uid, mode, label: named, questions: set.questions, robot, dev: await markDevice(), free: request.source === 'revisao' || request.source === 'favoritas' }), notice: set.notice });
 }

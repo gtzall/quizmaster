@@ -69,6 +69,7 @@ export type Mode = (typeof MODES)[number];
 const areaStats = z.object({
   correct: z.number().int().min(0).max(200),
   total: z.number().int().min(1).max(200),
+  blank: z.number().int().min(0).max(200).optional(),
 });
 
 export const attemptSchema = z
@@ -151,7 +152,7 @@ export const explanationSchema = z.object({
   change: z.discriminatedUnion('action', [
     z.object({ action: z.literal('read'), seen: z.object(written) }),
     z.object({ action: z.literal('edit'), ...written }),
-    z.object({ action: z.enum(['unread', 'hide', 'show', 'restore']) }),
+    z.object({ action: z.enum(['unread', 'hide', 'show', 'restore', 'mine']) }),
   ]),
 });
 

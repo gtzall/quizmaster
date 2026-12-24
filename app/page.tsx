@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { Colecao } from '@/components/home/Colecao';
 import { Crowd } from '@/components/home/Crowd';
 import s from '@/components/home/home.module.css';
+import { Warm } from '@/components/home/Warm';
 import { TryOne } from '@/components/home/TryOne';
 import { LOCAL_QUESTIONS } from '@/lib/questions/local';
 import { shownCount } from '@/lib/server/explanations';
@@ -23,7 +25,7 @@ export default async function Home() {
           <br />é melhor com a turma.
         </h1>
         <p className={s.lead} style={{ maxWidth: 'none' }}>
-          Questões reais de 2009 a 2023. Escolha quem você é, responda e chame a turma.
+          Questões reais, provas oficiais e o relógio correndo. Escolha quem você é, responda e chame a turma.
         </p>
         <div className={s.buttons}>
           <Link className='btn' href='/treino?ja=1'>
@@ -36,7 +38,9 @@ export default async function Home() {
         <Crowd />
       </section>
 
-      <section className={`wrap ${s.try}`}>
+      <Colecao />
+
+      <section className={`wrap ${s.try}`} data-warm>
         <div>
           <h2>Errou? Ela volta amanhã.</h2>
           <p>Cada erro entra na revisão e reaparece no dia certo, até ficar fácil. Experimente com esta.</p>
@@ -44,7 +48,7 @@ export default async function Home() {
         <TryOne questions={TRY} />
       </section>
 
-      <section className={`wrap ${s.facts}`}>
+      <section className={`wrap ${s.facts}`} data-warm>
         <h2>Bom saber</h2>
         <dl>
           <div>
@@ -71,6 +75,7 @@ export default async function Home() {
           </div>
         </dl>
       </section>
+      <Warm />
     </>
   );
 }

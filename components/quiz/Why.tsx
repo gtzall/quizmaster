@@ -3,7 +3,13 @@ import s from './question.module.css';
 
 /** The explanation, one step per paragraph, and who wrote it. */
 export function Why({ question: q }: { question: Question }) {
-  if (!q.explanation) return null;
+  if (!q.explanation)
+    return q.review ? (
+      <div className={s.why}>
+        <p>A explicação desta questão está escrita e em revisão. Ela aparece aqui depois que uma pessoa ler e aprovar.</p>
+        <small>O gabarito é o oficial, do INEP.</small>
+      </div>
+    ) : null;
   return (
     <div className={s.why}>
       {q.explanation.split('\n').map((line, i) => (

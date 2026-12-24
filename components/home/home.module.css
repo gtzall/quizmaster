@@ -113,6 +113,28 @@
   color: var(--mut);
   font-size: clamp(17px, 1.4vw, 20px);
 }
+/* Not drawn with the first screen. The guesses are the measured heights, so nothing moves when it is. */
+.try,
+.facts {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 660px;
+}
+.facts {
+  contain-intrinsic-size: auto 940px;
+}
+@media (min-width: 600px) {
+  .facts {
+    contain-intrinsic-size: auto 700px;
+  }
+}
+@media (min-width: 900px) {
+  .try {
+    contain-intrinsic-size: auto 730px;
+  }
+  .facts {
+    contain-intrinsic-size: auto 540px;
+  }
+}
 .after {
   display: grid;
   gap: 14px;

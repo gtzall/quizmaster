@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "ime-2026-linguas",
+  "banca": "ime",
+  "ano": 2026,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Prova_LINGUAS_CFG25_26%201.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Gabarito_DEFINITIVO_LINGUAS_CFG25_26.pdf",
+    "chave": "BCDBACEDCDCBDACBCCCEBBCBBCBCAABADCBEDDCA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2026-objetiva",
+  "banca": "ime",
+  "ano": 2026,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Prova1fase2025OBJETIVA.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2025-2026/Gabarito_FINAL_2025-2026OBJETIVA.pdf",
+    "chave": "DDCCDEDAACCAACDACDABCBAECCBEDECEBCDEAAD*"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2025-linguas",
+  "banca": "ime",
+  "ano": 2025,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_-_Portugues_e_Ingles2024.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2024-2025/Gabarito_FINAL_Port_CFRG20242025.pdf",
+    "chave": "BCEDBBCBBCEADBCECBCECACEABCDE*AEBEBDABED"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2025-objetiva",
+  "banca": "ime",
+  "ano": 2025,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2024-2025/CFG_Objetiva_24_25.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2024-2025/GabaritoFINAL20242025.pdf",
+    "chave": "CEBCDEDDABCBADEACDBAAEBEDDACDCDCACDDEBBE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2024-linguas",
+  "banca": "ime",
+  "ano": 2024,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2023-2024/CFG_Portugues_Ingles.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2023-2024/CFG_Gabarito_Final_Portugues_Ingles.pdf",
+    "chave": "BEAEBECCDDDCABECDCBEEBADCAEBAACDCDCDCDCB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2024-objetiva",
+  "banca": "ime",
+  "ano": 2024,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2023-2024/Prova_Objetiva_1_FASE.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2023-2024/Gabarito_Prova_Objetiva_1_FASE.pdf",
+    "chave": "AAEBDEB*CDDCACEECCEDDDABCBADBEADDCEEBABE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2023-linguas",
+  "banca": "ime",
+  "ano": 2023,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provaportuguesingles.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provaportuguesinglesgabaritodefinitivo.pdf",
+    "chave": "BDABCEDCCECCCCCADBDDDBAEBDCECACCCAECBB*E"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2023-objetiva",
+  "banca": "ime",
+  "ano": 2023,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2022-2023/provaobjetiva2022.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2022-2023/gabaritooficialbjetiva20222023.pdf",
+    "chave": "BBDDDAEBABBCABAECCCBBADBEBBCD*DCDEECBAE*"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2022-linguas",
+  "banca": "ime",
+  "ano": 2022,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG2021_portugues_ingles.pdf",
+    "gabarito": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG2021gabaritoportIng.pdf",
+    "chave": "EEDBCCABADAAABBBEDBEDEACECBADCEBCBDCDBEE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2022-objetiva",
+  "banca": "ime",
+  "ano": 2022,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2021-2022/CFG1fase2021.pdf",
+    "gabarito": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2021-2022/GabaritoDEFINITIVO.pdf",
+    "chave": "*BAECCADBADBEEDBDDECEACEBDEE*DDBBEDCDDBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2021-linguas",
+  "banca": "ime",
+  "ano": 2021,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_Portugues_Ingles.pdf",
+    "gabarito": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Gabarito_Portugues_Ingles.pdf",
+    "chave": "ECDBACADEABDDAEEBCBCABCDEABEBDCCEDACBAED"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2021-objetiva",
+  "banca": "ime",
+  "ano": 2021,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Prova_Objetiva_1_FASE.pdf",
+    "gabarito": "http://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2020-2021/Gabarito_Prova_Objetiva_1_FASE.pdf",
+    "chave": "CBCDBABADECEEDACECBDCAABCBEEEDBCDDBEDEDD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2020-objetiva",
+  "banca": "ime",
+  "ano": 2020,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_PROVA_OBJETIVA_2019_20.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2019-2020/CFG_GABARITO_DEFINITIVO_PROVA_OBJETIVA_2019_20.pdf",
+    "chave": "ECDAABBDECCDA*EADBBBEBBBDEB*BEBEBECDDEEA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2019-linguas",
+  "banca": "ime",
+  "ano": 2019,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Linguas_2018_2019.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Gabarito_Linguas_2018_2019.pdf",
+    "chave": "EACBAAECBEDACDBEACDEEBDAEDEBBABADCBADCEE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2019-objetiva",
+  "banca": "ime",
+  "ano": 2019,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Prova_Objetiva_2018_2019.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/2018-2019/CFG_Gabarito_Objetiva_2018_2019.pdf",
+    "chave": "DDEBCCEEBDAAEBDADBADADBCCABCACEECCDBABDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2018-linguas",
+  "banca": "ime",
+  "ano": 2018,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/CFG_Linguas_2017_2018.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/CFG_Gabarito_Linguas_2017_2018.pdf",
+    "chave": "CEABECEECCDEAADCDAACCEAECDEBBAACBEEBDADA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2018-objetiva",
+  "banca": "ime",
+  "ano": 2018,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/CFG_Prova_Objetiva_2017_2018.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/images/arquivos/admissao/cfg/provas-anteriores/CFG_Gabarito_Objetiva_2017_2018.pdf",
+    "chave": "BEDBCCEBADADEACCADCBDEBCBEDDCEACEBDDBEDC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2017-linguas",
+  "banca": "ime",
+  "ano": 2017,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 20
+   },
+   {
+    "nome": "Inglês",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas16_17/CA_Linguas_2016-2017.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas16_17/GABARITO_IME_Port_Ingl_2016-2017.pdf",
+    "chave": "ABCCDBEAABCCBEDEADCBDBACCBEACEEBADEEBCAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2017-objetiva",
+  "banca": "ime",
+  "ano": 2017,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas16_17/CFG-Objetiva-2016-2017.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas16_17/CFG-Objetiva-2016-2017-Gabarito.pdf",
+    "chave": "CDCEBDABBDACAEECC*CABCAEDEACCBCBDEACADCB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2016-linguas",
+  "banca": "ime",
+  "ano": 2016,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Inglês",
+    "de": 16,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas15_16/CFG-Portugues_Ingles-2015-2016.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas15_16/CFG-Portugues_Ingles-2015-2016-Gabarito.pdf",
+    "chave": "CADEECADBCACBDEECBADAECDBCAEDDBBECBADBCD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2016-objetiva",
+  "banca": "ime",
+  "ano": 2016,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas15_16/CFG-Objetiva-2015-2016.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas15_16/CFG-Objetiva-2015-2016-Gabarito.pdf",
+    "chave": "CAEADEDBECAECDDEBCBBDDCADDDEACCDE*BEACBD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2015-linguas",
+  "banca": "ime",
+  "ano": 2015,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas14_15/2014_Port_Ingl_IME.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas14_15/2014_Port_Ingl_IME_Gabarito.pdf",
+    "chave": "DBCEADBEADEBCDACDABEAACBEDBDBDEBCEADDECA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2015-objetiva",
+  "banca": "ime",
+  "ano": 2015,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas14_15/CFG-Objetiva-2014-2015.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas14_15/gab_def_1f_2014_2015.pdf",
+    "chave": "BABAADDCAEDCCDC**BBAEABCEDB*CADEBCBDEAAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2014-linguas",
+  "banca": "ime",
+  "ano": 2014,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas13_14/CFG_CFrm_Portugues_Ingles_2013_2014.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas13_14/Gabarito_Retificado_CFG_CFrm_Portugues_Ingles_2013_2014.pdf",
+    "chave": "CEDBCEAAEAEDBACEDACDADCBDCACDEBACAACEDAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2014-objetiva",
+  "banca": "ime",
+  "ano": 2014,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas13_14/CFG-Objetiva-2013-2014.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas13_14/CFG-Objetiva-2013-2014-Gabarito.pdf",
+    "chave": "C*CBDEBBDCDBAEACDEEBBEEBCDEBCAABCDADECBE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2013-linguas",
+  "banca": "ime",
+  "ano": 2013,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Inglês",
+    "de": 16,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas12_13/port_ingl_CFG_2012_2013.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas12_13/gabarito_objetiva_linguas_2012_2013.pdf",
+    "chave": "AEBAAEDCBBEBCECECDADBADADECEAACDBCCBDBDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2013-objetiva",
+  "banca": "ime",
+  "ano": 2013,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas12_13/Provas_Objetivas_CFG.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas12_13/Gabarito_CFG-Objetiva-Definitivo.pdf",
+    "chave": "BBCBDABCDCACAEECEDEBDDDBDADEBEDDAEBECDBC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2012-linguas",
+  "banca": "ime",
+  "ano": 2012,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Inglês",
+    "de": 16,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas11_12/Port_Ingl.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas11_12/gabarito_objetiva_linguas_2011.pdf",
+    "chave": "CEBDDBCBDCBADECDEACBDEADBDBDCDACEBEDCBEA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2012-objetiva",
+  "banca": "ime",
+  "ano": 2012,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas11_12/ProvaObjetiva_CA_CFG_2011_2012.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Resultados/2011-2012/Gabarito_Definitivo_Prova_Objetiva_CA_CFG_2011_2012.pdf",
+    "chave": "*DCCEBADDACACC*AEACBABBDAB*CCBDACEEDBACC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2011-objetiva",
+  "banca": "ime",
+  "ano": 2011,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas10_11/Objetiva.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Resultados/2010-2011/GABARITO_Prova_Objetiva_2010_final.pdf",
+    "chave": "ADAECDBCCBEDDBBADADBAD*EBDCCCBDBCCBAECDE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2010-linguas",
+  "banca": "ime",
+  "ano": 2010,
+  "nome": "2ª fase, Português e Inglês",
+  "de": 1,
+  "letras": 5,
+  "blocos": [],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas09_10/PortIng_CFG_2009.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Resultados/2009-2010/Gabarito_definitivo_Port_Ing_2009.pdf",
+    "chave": "B*C*DBDBCDAAEACBCCAEAAEBDCDCEDBDCACEDCED"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2010-objetiva",
+  "banca": "ime",
+  "ano": 2010,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas09_10/Objetiva_Final_Formato_A3_02-10.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Resultados/2009-2010/Gabarito_definitivo_objetiva_2009.pdf",
+    "chave": "DC*D*CDCAEEDEDEBAACCDCCECCDECACADBDEBCEA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2009-objetiva",
+  "banca": "ime",
+  "ano": 2009,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas08_09/Objetiva_CFG_2008.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas08_09/Gabarito_Objetiva_CFG_2008.pdf",
+    "chave": "AAEBCBCDED*CADECDABBDCCABDCACCDDBCDACBDE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ime-2008-objetiva",
+  "banca": "ime",
+  "ano": 2008,
+  "nome": "1ª fase, objetiva",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Física",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Química",
+    "de": 31,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "anulada": "fora",
+  "pagina": "https://www.ime.eb.mil.br/vestibular-e-concursos/cfg-ensino-medio/provas-anteriores-cfg",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas07_08/provaobj_2007-2008.pdf",
+    "gabarito": "https://www.ime.eb.mil.br/arquivos/Admissao/Vestibular_CFG/Provas_Anteriores/provas07_08/gabaritodefinitivo_2007-2008.pdf",
+    "chave": "*BCECCDCDDDDBCCDCECCEBBEBA*BCACBBDEACDDE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ }
+]

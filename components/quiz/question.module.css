@@ -2,6 +2,11 @@
   min-width: 0;
 }
 .meta {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin: -10px 0;
   color: var(--mut);
   font: 600 15px/1.4 var(--text);
   letter-spacing: 0;
@@ -16,6 +21,15 @@
 .context p {
   max-width: 66ch;
 }
+.context ul {
+  display: grid;
+  gap: 0.35em;
+  max-width: 66ch;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.context ul + *,
+.context * + ul,
 .context p + p,
 .context p + figure,
 .context figure + p {
@@ -31,6 +45,8 @@
 }
 .prompt {
   margin-top: 9px;
+  hyphens: auto;
+  hyphenate-limit-chars: 14 6 5;
   overflow-wrap: anywhere;
 }
 .context + .prompt {
@@ -112,7 +128,8 @@
   gap: 11px;
 }
 .options[data-short='true'] {
-  grid-template-columns: 1fr 1fr;
+  /* Two by two while the longest word fits beside its letter; otherwise one under the other. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(50% - 5.5px, 80px + var(--longest) * 12.5px)), 1fr));
 }
 .options[data-short='true'][data-odd='true'] li:last-child {
   grid-column: 1 / -1;
@@ -137,7 +154,7 @@
   transition: background-color 150ms, color 150ms, transform 180ms var(--ease), box-shadow 150ms, opacity 150ms;
 }
 .options[data-short='true'] .option {
-  min-height: 84px;
+  min-height: 76px;
   font-size: 20px;
   font-weight: 700;
 }
@@ -205,14 +222,30 @@
 .option[data-is='rest'] {
   box-shadow: none;
 }
+/* Who marked it stands in a strip kept free at the right, never over the words. */
+.options:not([data-short='true']) .option {
+  padding-right: 42px;
+}
+.option:has(.marker, .rival) {
+  z-index: 1;
+}
+.rival {
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+}
 .marker {
   position: absolute;
   right: -7px;
-  top: -16px;
+  top: -20px;
+}
+.marker,
+.rival {
   transition: transform 420ms var(--spring);
 }
 @starting-style {
-  .marker {
+  .marker,
+  .rival {
     transform: translateY(14px) scale(0.3);
   }
 }

@@ -1,0 +1,374 @@
+.escolhas {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.trocar {
+  margin-top: 44px;
+}
+.trocar h2 {
+  margin-bottom: 18px;
+  font-size: clamp(25px, 3vw, 34px);
+}
+/* On a phone the goals are one line that slides, so the plan shows on the first screen. */
+@media (max-width: 699px) {
+  .escolhas {
+    margin-inline: calc(var(--edge) * -1);
+  }
+  .escolhas legend {
+    padding-left: var(--edge);
+  }
+  .escolhas fieldset > div {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: -4px 0;
+    padding: 4px var(--edge);
+    scroll-padding: var(--edge);
+    scrollbar-width: none;
+  }
+  .escolhas label {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* The whole plan at a glance: weeks are the columns, tasks are the bubbles. */
+.capa {
+  display: grid;
+  gap: 8px;
+  padding: 26px 20px 16px;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.capa h2 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.capa p {
+  margin-top: 8px;
+  color: #2d2838;
+}
+.tempo {
+  /* This week is as wide as so many others. */
+  --larga: min(4.4, var(--n) / 3);
+  container-type: inline-size;
+}
+.fila {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding-top: clamp(70px, 23cqw, 136px);
+}
+.fila > span:not(.quem) {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 3px 2px;
+  border-radius: 14px;
+  background: #ffffff5c;
+}
+.fila i,
+.no i {
+  display: block;
+  width: 100%;
+  max-width: 22px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffffb8;
+}
+.fila i[data-f='true'],
+.no i[data-f='true'] {
+  background: color-mix(in oklab, var(--c), #17131c 52%);
+}
+.fila > span[data-quando='antes'] {
+  background: #ffffff2e;
+}
+.fila > span[data-quando='agora'] {
+  z-index: 1;
+  flex-grow: var(--larga);
+  padding: 7px 4px;
+  border-radius: 18px;
+  background: var(--ink);
+}
+.fila > [data-quando='agora'] i {
+  background: #ffffff54;
+}
+.fila > [data-quando='agora'] i[data-f='true'] {
+  background: #fff;
+}
+/* She keeps inside the panel at both ends of the plan. */
+.fila > .quem {
+  --head: clamp(84px, 26cqw, 150px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--head);
+  line-height: 0;
+  height: clamp(70px, 23cqw, 136px);
+  overflow: clip;
+  overflow-clip-margin: 40px;
+  clip-path: inset(-60px -60px 0);
+  transform: translateX(clamp(-10px, (var(--i) + var(--larga) / 2) * 100cqw / (var(--n) - 1 + var(--larga)) - var(--head) / 2, 100cqw - var(--head) + 10px));
+  transition: transform 700ms var(--spring);
+}
+.pontas {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  min-height: 21px;
+  color: #2d2838;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.meio {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.agora h2 {
+  font-size: clamp(27px, 3vw, 38px);
+}
+.tarefas {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+}
+.tarefas a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 18px 10px 14px;
+  border-radius: 26px;
+  background: var(--ground);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 150ms, transform 160ms var(--ease);
+}
+.tarefas a:active {
+  transform: scale(0.98);
+}
+.tarefas i {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--c), #fff 66%);
+}
+.tarefas [data-f='true'] i {
+  background: var(--ink);
+}
+.tarefas small,
+.semana li small {
+  flex: none;
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--go), #fff 62%);
+  color: var(--go-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.agora :global(.note) {
+  margin-top: 18px;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 18px;
+}
+.acoes :global(.link) {
+  min-height: 44px;
+  color: var(--mut);
+}
+.pronta {
+  font: 800 21px/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.erros p {
+  margin-top: 6px;
+  color: var(--mut);
+}
+.erros ul {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.erros li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.erros i {
+  flex-basis: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(var(--c), var(--c)) 0 / calc(var(--v) * 100%) 100% no-repeat var(--ground);
+}
+.erros small {
+  color: var(--mut);
+  font-size: 14px;
+}
+
+/* One line through all the weeks. What is over is small, this week is big, what comes is quiet. */
+.caminho {
+  margin-top: 44px;
+}
+.caminho > h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+.caminho > ol {
+  position: relative;
+  margin-top: 8px;
+}
+.caminho > ol > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 0 16px;
+  padding: 7px 0;
+  /* Up to 26 weeks: each is laid out when it comes near the screen. The margin keeps its shadow. */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 200px;
+  overflow-clip-margin: 40px;
+}
+.caminho > ol > li::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: color-mix(in oklab, var(--c), #fff 72%);
+}
+.caminho > ol > li:last-child::before {
+  border-radius: 0 0 3px 3px;
+}
+.caminho > ol > [data-quando='antes']::before {
+  background: var(--c);
+}
+.mes {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 12px 0 10px;
+  padding: 5px 16px 6px;
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--c), #fff 72%);
+  font: 800 21px/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+.mes::first-letter {
+  text-transform: uppercase;
+}
+.no {
+  position: relative;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 5px 0;
+  border-radius: 17px;
+  background: color-mix(in oklab, var(--c), #fff 62%);
+}
+.no i {
+  width: 18px;
+}
+.semana {
+  padding: 14px 20px;
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.semana h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  font-size: 21px;
+}
+.semana h3 small {
+  color: var(--mut);
+  font: 500 15px/1.4 var(--text);
+  letter-spacing: 0;
+}
+.semana li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mut);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.semana li[data-prova='true'] {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+.semana a {
+  display: inline-block;
+  padding: 7px 0;
+  text-decoration-color: #b9b8c4;
+}
+[data-quando='antes'] > .semana {
+  background: none;
+  box-shadow: none;
+}
+[data-quando='agora'] > .no {
+  background: var(--ink);
+}
+[data-quando='agora'] > .no i:not([data-f='true']) {
+  background: #ffffff54;
+}
+[data-quando='agora'] > .no i[data-f='true'] {
+  background: #fff;
+}
+[data-quando='agora'] > .semana {
+  box-shadow: 0 0 0 3px var(--ink), var(--shade);
+}
+.aviso {
+  max-width: 66ch;
+  margin-top: 28px;
+  color: var(--mut);
+}
+@media (hover: hover) {
+  .tarefas a:hover {
+    background: var(--seg);
+  }
+}
+@media (min-width: 900px) {
+  .capa {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    padding: 30px 34px 22px 40px;
+  }
+  .meio {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .semana {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding: 12px 24px;
+  }
+  .semana h3 {
+    display: block;
+    padding-top: 5px;
+  }
+  .semana h3 small {
+    display: block;
+  }
+}

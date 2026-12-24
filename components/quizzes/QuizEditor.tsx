@@ -36,15 +36,23 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
     initial?.questions.map(q => ({ ...q, explanation: q.explanation ?? '' })) ?? [emptyQuestion(), emptyQuestion(), emptyQuestion()]
   );
   const [error, setError] = useState<string | null>(null);
-  /** Where the error is: `p0` for a question's text, `a0` for its options, null for the foot of the page. */
+  /** Where the error is: `title` for that field, `p0` for a question's text, `a0` for its options, null for the foot of the page. */
   const [spot, setSpot] = useState<string | null>(null);
-  const [gone, setGone] = useState<{ q: Draft; at: number } | null>(null);
+  const [gone, setGone] = useState<{ at: number; q: Draft } | { at: number; j: number; text: string; correct: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [back, setBack] = useState(false);
+  const [back, setBack] = useState<'here' | QuizInput | null>(null);
   const [out, setOut] = useState(false);
   const key = id ? `qm.rascunho.${id}` : 'qm.rascunho.v1';
   /** What the quiz was when it opened. A draft of an older version is not brought back over a newer one. */
   const [from] = useState(() => JSON.stringify(initial ?? null));
+
+  const fill = (d: QuizInput) => {
+    setTitle(d.title);
+    setSubject(d.subject);
+    setDescription(d.description);
+    setVisibility(d.visibility);
+    setQuestions(d.questions.map(q => ({ ...q, explanation: q.explanation ?? '' })));
+  };
 
   // Writing a quiz takes a while: it is kept here until it is saved.
   const read = useRef(false);
@@ -56,12 +64,8 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
         const d = readDraft(key);
         if (!d || !Array.isArray(d.questions) || !d.questions.length || (id && d.from !== from)) return;
         // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after mount
-        setBack(true);
-        setTitle(d.title);
-        setSubject(d.subject);
-        setDescription(d.description);
-        setVisibility(d.visibility);
-        setQuestions(d.questions.map(q => ({ ...q, explanation: q.explanation ?? '' })));
+        setBack('here');
+        fill(d);
       } catch {
         // An unreadable draft is no draft.
       }
@@ -86,6 +90,15 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
 
   const ready = questions.map(q => quizQuestionSchema.safeParse(q).success);
 
+  /** The message under the field it talks about, so it is on screen when the field gets the focus. */
+  const beside = (id: string) =>
+    error &&
+    spot === id && (
+      <p className='error' id={`erro-${id}`} role='alert' ref={bringUp}>
+        {error}
+      </p>
+    );
+
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
@@ -95,6 +108,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
       setError(firstIssue(parsed.error));
       const [part, i, field] = parsed.error.issues[0].path;
       let place = String(part);
+      if (place === 'title' || place === 'subject' || place === 'description') setSpot(place);
       if (part === 'questions' && typeof i === 'number') {
         setSpot(`${field === 'prompt' ? 'p' : 'a'}${i}`);
         const { alternatives, correct } = questions[i];
@@ -110,7 +124,7 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(parsed.data),
     }).catch(() => null);
-    const data = res ? ((await res.json()) as { quiz?: { id: string }; error?: string }) : null;
+    const data = res ? ((await res.json().catch(() => null)) as { quiz?: { id: string }; error?: string }) : null;
     if (!res?.ok || !data?.quiz) {
       setOut(res?.status === 401);
       setError(data?.error ?? 'Não deu para salvar. Confira a conexão.');
@@ -129,32 +143,37 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
   return (
     <form className={s.form} onSubmit={submit} noValidate>
       {back && (
-        <p className='note'>
-          Trouxemos de volta o que você não tinha salvado.{' '}
+        <p className='note' role='status'>
+          {back === 'here' ? 'Trouxemos de volta o que você não tinha salvado.' : 'Rascunho descartado.'}{' '}
           <button
             type='button'
             className='link'
             onClick={() => {
-              putDraft(key, null);
-              window.location.reload();
+              const mine = back === 'here';
+              fill(mine ? (JSON.parse(first.current) as QuizInput) : back);
+              setBack(mine ? { title, subject, description, visibility, questions } : 'here');
+              setGone(null);
             }}
           >
-            Descartar
+            {back === 'here' ? 'Descartar' : 'Desfazer'}
           </button>
         </p>
       )}
       <section className='card'>
       <div className='field'>
         <label htmlFor='title'>Título</label>
-        <input className='input' id='title' value={title} onChange={e => setTitle(e.target.value)} required minLength={3} maxLength={90} />
+        <input className='input' id='title' value={title} onChange={e => setTitle(e.target.value)} required minLength={3} maxLength={90} aria-describedby={spot === 'title' ? 'erro-title' : undefined} />
+        {beside('title')}
       </div>
       <div className='field'>
         <label htmlFor='subject'>Matéria</label>
-        <input className='input' id='subject' value={subject} onChange={e => setSubject(e.target.value)} required minLength={2} maxLength={40} placeholder='Ex.: Biologia' />
+        <input className='input' id='subject' value={subject} onChange={e => setSubject(e.target.value)} required minLength={2} maxLength={40} placeholder='Ex.: Biologia' aria-describedby={spot === 'subject' ? 'erro-subject' : undefined} />
+        {beside('subject')}
       </div>
       <div className='field'>
         <label htmlFor='description'>Descrição (opcional)</label>
-        <textarea className='input' id='description' value={description} onChange={e => setDescription(e.target.value)} maxLength={300} />
+        <textarea className='input' id='description' value={description} onChange={e => setDescription(e.target.value)} maxLength={300} aria-describedby={spot === 'description' ? 'erro-description' : undefined} />
+        {beside('description')}
       </div>
       <Choices name='visibility' legend='Quem pode abrir' options={VIS.map(v => ({ value: v.value, label: v.label }))} value={visibility} onChange={setVisibility} />
       <p className='hint' style={{ marginTop: 10 }}>
@@ -214,7 +233,10 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
                   type='button'
                   className={s.minus}
                   aria-label={`Tirar a alternativa ${LETTERS[j]}`}
-                  onClick={() => update(i, { alternatives: q.alternatives.filter((_, k) => k !== j), correct: q.correct === j ? -1 : q.correct > j ? q.correct - 1 : q.correct })}
+                  onClick={() => {
+                    if (a.trim()) setGone({ at: i, j, text: a, correct: q.correct === j });
+                    update(i, { alternatives: q.alternatives.filter((_, k) => k !== j), correct: q.correct === j ? -1 : q.correct > j ? q.correct - 1 : q.correct });
+                  }}
                 >
                   Tirar
                 </button>
@@ -242,12 +264,16 @@ export function QuizEditor({ id, initial }: { id?: string; initial?: QuizInput }
 
       {gone && (
         <p className={`note ${s.gone}`} role='status'>
-          Você removeu a questão {gone.at + 1}.{' '}
+          {'q' in gone ? `Você removeu a questão ${gone.at + 1}.` : `Você tirou uma alternativa da questão ${gone.at + 1}.`}{' '}
           <button
             type='button'
             className='link'
             onClick={() => {
-              setQuestions(qs => [...qs.slice(0, gone.at), gone.q, ...qs.slice(gone.at)]);
+              if ('q' in gone) setQuestions(qs => [...qs.slice(0, gone.at), gone.q, ...qs.slice(gone.at)]);
+              else {
+                const { alternatives, correct } = questions[gone.at];
+                update(gone.at, { alternatives: alternatives.toSpliced(gone.j, 0, gone.text).slice(0, 5), correct: gone.correct ? gone.j : correct >= gone.j ? correct + 1 : correct });
+              }
               setGone(null);
             }}
           >

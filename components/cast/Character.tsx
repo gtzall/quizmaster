@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect, useId, useRef, type CSSProperties } from 'react';
+import { memo, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { BadgeArt } from './Badge';
 import type { BadgeId } from './data';
 import { watch } from './gaze';
@@ -18,6 +18,19 @@ const cutFilter = (id: string, merge: boolean) =>
   `<filter id="${id}" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feComponentTransfer result="a"><feFuncA type="linear" slope="14" intercept="-.6"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="a" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="5" stdDeviation="5" flood-color="#1b1430" flood-opacity=".2" result="s"/>${merge ? '<feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>' : ''}</filter>`;
 
 const safe = (id: string) => `c${id.replace(/[^a-z0-9]/gi, '')}`;
+
+const never = () => () => undefined;
+/**
+ * What the server drew is already in the page and React does not touch it while it wakes up. Drawing it
+ * again only to throw it away was most of the first long task, so the drawing is made only when it changes.
+ */
+function useDrawn(id: string) {
+  const waking = useSyncExternalStore(never, () => false, () => typeof window !== 'undefined');
+  const [kept, setKept] = useState(waking ? id : null);
+  // Once replaced it is gone, even if the same character comes back.
+  if (kept !== null && kept !== id) setKept(null);
+  return kept === id;
+}
 
 export interface CharacterProps {
   id: CharacterId;
@@ -46,6 +59,8 @@ export const Character = memo(function Character({ id: asked, state = 'idle', si
   const ref = useRef<HTMLSpanElement>(null);
   const flat = still ?? (typeof size === 'number' && size < STILL_UNDER);
   const draw = DRAWINGS[id];
+  const drawn = useDrawn(`${id} ${flat}`);
+  const html = (make: () => string) => ({ __html: drawn ? '' : make() });
 
   useEffect(() => (flat ? undefined : watch(ref.current!, follow)), [flat, follow]);
 
@@ -62,18 +77,18 @@ export const Character = memo(function Character({ id: asked, state = 'idle', si
   if (flat)
     return (
       <span className={`${s.c} ${className}`} style={style} {...a11y}>
-        <svg viewBox={BOX} dangerouslySetInnerHTML={{ __html: `${cutFilter(`${uid}f`, true)}<g filter="url(#${uid}f)">${artOf(id, uid)}</g>` }} />
+        <svg viewBox={BOX} suppressHydrationWarning dangerouslySetInnerHTML={html(() => `${cutFilter(`${uid}f`, true)}<g filter="url(#${uid}f)">${artOf(id, uid)}</g>`)} />
       </span>
     );
 
-  const edge = draw(kit(`${uid}e`, true));
-  const art = draw(kit(uid, false));
+  const edge = drawn ? null : draw(kit(`${uid}e`, true));
+  const art = drawn ? null : draw(kit(uid, false));
   return (
     <span ref={ref} className={`${s.c} ${className}`} style={style} data-state={state} data-who={id} {...a11y}>
-      <svg viewBox={BOX} className={s.head} dangerouslySetInnerHTML={{ __html: `${cutFilter(`${uid}h`, false)}<g filter="url(#${uid}h)">${edge.head}</g>` }} />
-      <svg viewBox={BOX} className={s.body} dangerouslySetInnerHTML={{ __html: `${cutFilter(`${uid}b`, false)}<g filter="url(#${uid}b)">${edge.body}</g>` }} />
-      <svg viewBox={BOX} className={s.body} dangerouslySetInnerHTML={{ __html: art.body }} />
-      <svg viewBox={BOX} className={s.head} dangerouslySetInnerHTML={{ __html: art.head }} />
+      <svg viewBox={BOX} className={s.head} suppressHydrationWarning dangerouslySetInnerHTML={html(() => `${cutFilter(`${uid}h`, false)}<g filter="url(#${uid}h)">${edge!.head}</g>`)} />
+      <svg viewBox={BOX} className={s.body} suppressHydrationWarning dangerouslySetInnerHTML={html(() => `${cutFilter(`${uid}b`, false)}<g filter="url(#${uid}b)">${edge!.body}</g>`)} />
+      <svg viewBox={BOX} className={s.body} suppressHydrationWarning dangerouslySetInnerHTML={html(() => art!.body)} />
+      <svg viewBox={BOX} className={s.head} suppressHydrationWarning dangerouslySetInnerHTML={html(() => art!.head)} />
       {worn && (
         <span className={s.worn}>
           <BadgeArt id={worn} />

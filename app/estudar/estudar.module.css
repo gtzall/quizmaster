@@ -31,8 +31,10 @@
 }
 .say :global(.btn) {
   flex: 1;
+  padding-inline: 16px;
+  white-space: nowrap;
 }
-.clear {
+.say .clear {
   background: var(--seg);
   color: var(--ink);
 }
@@ -41,6 +43,12 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 16px;
+}
+.facts li:last-child {
+  grid-column: 1 / -1;
+}
+.facts li:last-child small {
+  min-height: 0;
 }
 .facts li {
   position: relative;
@@ -181,11 +189,18 @@
   .say :global(.btn) {
     flex: none;
   }
-  .clear {
+  .say .clear {
     background: #ffffffc4;
   }
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .facts li:last-child {
+    grid-column: auto;
+  }
   .modes {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
   .label {

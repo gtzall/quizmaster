@@ -1,12 +1,12 @@
 import duel from '@/lib/questions/duel-enem.json';
 import { EXPLAINED, explainedPart, tell, WRITTEN } from '@/lib/questions/explicadas';
+import { PROVAS } from '@/lib/acervo/provas';
 import raw from '@/lib/questions/explicadas.json';
 
 /** `certa` was worked out from the question; `correctAlternative` came from the INEP. */
 describe('explained questions', () => {
   it('agree with the official key and explain a different, existing option', () => {
-    expect(raw).toHaveLength(40);
-    expect(new Set(EXPLAINED.map(q => q.id)).size).toBe(40);
+    expect(new Set(EXPLAINED.map(q => q.id)).size).toBe(raw.length);
     for (const [i, q] of raw.entries()) {
       const { certa, engana, passos } = q.explicacao;
       const erradas = WRITTEN.get(EXPLAINED[i].id)!.erradas;
@@ -22,6 +22,15 @@ describe('explained questions', () => {
       const same = duel.find(d => d.year === q.year && d.index === q.index);
       if (same) expect(same.correctAlternative).toBe(certa);
     }
+  });
+  it('agree with the key read from the PDF of the INEP', () => {
+    for (const q of raw) {
+      const p = PROVAS.find(p => p.id === `enem-${q.year}-dia${q.index <= 90 ? 1 : 2}`)!;
+      expect([q.year, q.index, p.versoes.find(v => v.nome === 'Azul')!.chave[q.index - p.de]]).toEqual([q.year, q.index, q.explicacao.certa]);
+    }
+  });
+  it('cover every real question of the duel, the ones that come up most', () => {
+    expect(duel.filter(d => !WRITTEN.has(`enem-${d.year}-${d.index}`))).toEqual([]);
   });
   it('spread each first round over the four areas', () => {
     for (const n of [0, 1, 2, 3]) {

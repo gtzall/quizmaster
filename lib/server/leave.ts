@@ -4,6 +4,8 @@ import { getClass, leaveClass } from './classes';
 import { erasePlayer, getPlayer, memberPrefix } from './players';
 import { eraseHistory, getHistory } from './progress';
 import { deleteQuiz, listByOwner } from './quizzes';
+import { chaveDosFavoritos, favoritosDe } from './favoritos';
+import { chaveDasFolhas, folhasDe, sairDosDesafios } from './folhas';
 import { del, list, updateJSON } from './store';
 
 /**
@@ -23,6 +25,9 @@ export async function deleteAccount(user: UserRecord): Promise<void> {
   // A challenge they sent stays open for whoever got the link, without saying who sent it.
   for (const key of await list('desafios/')) await updateJSON<Challenge>(key, c => (c?.by.userId === user.id ? { ...c, by: { ...c.by, nick: null, userId: null } } : null), { ttlDays: TTL_DAYS });
   for (const q of await listByOwner(user.id)) await deleteQuiz(q);
+  await sairDosDesafios(user.id);
+  await del(chaveDasFolhas(user.id));
+  await del(chaveDosFavoritos(user.id));
   await eraseHistory(user.id);
   await erasePlayer(user.id);
   await eraseUser(user);
@@ -35,6 +40,8 @@ export async function everythingOf(user: UserRecord) {
     // Ids are of no use outside: undefined leaves them out of the file.
     jogador: { ...(await getPlayer(user.id)), userId: undefined },
     historico: await getHistory(user.id),
+    provas: await folhasDe(user.id),
+    favoritos: await favoritosDe(user.id),
     quizzes: (await listByOwner(user.id)).map(q => ({ ...q, ownerId: undefined })),
   };
 }

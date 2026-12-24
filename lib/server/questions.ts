@@ -3,6 +3,7 @@ import { fetchEnemYear, KNOWN_YEARS } from '../questions/enem';
 import { EXPLAINED, explainedPart } from '../questions/explicadas';
 import { LOCAL_QUESTIONS } from '../questions/local';
 import { sample, sampleEvenly } from '../questions/sample';
+import { NOME_NIVEL, type Nivel } from '../questions/nivel';
 import type { Topic } from '../questions/topics';
 import { topicOf } from '../questions/topicOf';
 import { fetchTriviaPool } from '../questions/trivia';
@@ -16,8 +17,10 @@ export type SourceRequest =
       count: number;
     }
   | { source: 'assunto'; topic: Topic; count: number }
+  | { source: 'nivel'; level: Nivel; area: EnemArea | 'todas'; topic?: Topic; year: number | 'any'; count: number }
   | { source: 'primeiras'; part: number; count: number }
   | { source: 'revisao'; ids: string[]; count: number }
+  | { source: 'favoritas'; ids: string[]; count: number }
   | { source: 'duelo'; area: EnemArea | 'todas'; count: number }
   | { source: 'opentdb'; count: number }
   | { source: 'local'; count: number };
@@ -68,12 +71,21 @@ export async function loadQuestions(req: SourceRequest): Promise<QuestionSet> {
 
   if (req.source === 'primeiras') return { questions: explainedPart(req.part).slice(0, count), notice: null };
 
-  if (req.source === 'revisao') return { questions: (await questionsById(req.ids)).slice(0, count), notice: null };
+  if (req.source === 'revisao' || req.source === 'favoritas') return { questions: (await questionsById(req.ids)).slice(0, count), notice: null };
 
   if (req.source === 'assunto') {
     const questions = await topicQuestions(req.topic, count);
     const on = questions.filter(q => topicOf(q)?.id === req.topic.id).length;
     return { questions, notice: on < questions.length ? `Achamos ${on} sobre este assunto. As outras são da mesma área.` : null };
+  }
+
+  if (req.source === 'nivel') {
+    const years = req.year === 'any' ? sample(KNOWN_YEARS, req.topic ? 8 : 5) : [req.year];
+    const exams = await Promise.all(years.map(y => fetchEnemYear(y).catch(() => [])));
+    if (!exams.some(e => e.length)) return { questions: [], notice: null };
+    const pool = exams.flat().filter(q => q.level === req.level && (req.area === 'todas' || q.area === req.area) && (!req.topic || topicOf(q)?.id === req.topic.id));
+    const questions = req.area === 'todas' ? sampleEvenly(pool, q => q.area, count) : sample(pool, count);
+    return { questions, notice: questions.length < count ? `Com esse filtro achamos ${questions.length} de nível ${NOME_NIVEL[req.level].toLowerCase()}.` : null };
   }
 
   if (req.source === 'duelo')

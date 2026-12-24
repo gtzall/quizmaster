@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { revalidateTag, unstable_cache } from 'next/cache';
 import { tell, WRITTEN, type Explanation } from '../questions/explicadas';
-import { LETTERS } from '../questions/types';
+import { LETTERS, type Question } from '../questions/types';
 import { getJSON, updateJSON } from './store';
 
 /**
@@ -12,6 +12,8 @@ import { getJSON, updateJSON } from './store';
 interface Stored {
   /** The owner's version, which wins over the file. */
   texto?: Pick<Explanation, 'passos' | 'erradas'>;
+  /** The owner's version put aside when the original came back. */
+  guardado?: Stored['texto'];
   escondida?: true;
   lida?: string;
 }
@@ -30,13 +32,16 @@ const current = (id: string, s?: Stored): Explanation | null => {
 const isRead = (e: Explanation, s?: Stored) => s?.lida === print(e);
 const shows = (e: Explanation, s?: Stored) => !s?.escondida && (isRead(e, s) || process.env.NODE_ENV !== 'production');
 
-/** Finds what to tell each student, or null when only the key can be told. */
-export async function teller(): Promise<(id: string, choice: number | null) => string | null> {
+export type Told = Pick<Question, 'explanation' | 'review'>;
+
+/** Finds what to tell each student. Without a text to show, says whether there is one waiting for the owner. */
+export async function teller(): Promise<(id: string, choice: number | null) => Told> {
   // Without the marks nobody knows what was read, so nothing counts as read.
   const all = await shelf().catch((): Shelf => ({}));
   return (id, choice) => {
     const e = current(id, all[id]);
-    return e && shows(e, all[id]) ? tell(e, choice === null ? null : LETTERS[choice]) : null;
+    if (e && shows(e, all[id])) return { explanation: tell(e, choice === null ? null : LETTERS[choice]) };
+    return { explanation: null, ...(e && !all[id]?.escondida ? { review: true } : {}) };
   };
 }
 
@@ -51,10 +56,12 @@ export interface Reading extends Explanation {
   hidden: boolean;
   /** The owner's own version is in use. */
   own: boolean;
+  /** There is one put aside. */
+  kept: boolean;
 }
 const view = (id: string, s?: Stored): Reading => {
   const e = current(id, s)!;
-  return { ...e, id, read: isRead(e, s), hidden: !!s?.escondida, own: !!s?.texto };
+  return { ...e, id, read: isRead(e, s), hidden: !!s?.escondida, own: !!s?.texto, kept: !!s?.guardado };
 };
 
 /** For the owner, always fresh. */
@@ -65,7 +72,7 @@ export async function readings(): Promise<Reading[]> {
 
 export type ExplanationAction =
   | { action: 'read'; seen: Pick<Explanation, 'passos' | 'erradas'> }
-  | { action: 'unread' | 'hide' | 'show' | 'restore' }
+  | { action: 'unread' | 'hide' | 'show' | 'restore' | 'mine' }
   | { action: 'edit'; passos: string[]; erradas: Record<string, string> };
 
 /** Returns the new state, or a message for the page. */
@@ -77,7 +84,13 @@ export async function changeExplanation(id: string, a: ExplanationAction): Promi
   const next = await updateJSON<Shelf>(KEY, all => {
     const s: Stored = { ...all?.[id] };
     if (a.action === 'edit') s.texto = { passos: a.passos, erradas: a.erradas };
-    else if (a.action === 'restore') delete s.texto;
+    else if (a.action === 'restore') {
+      s.guardado = s.texto ?? s.guardado;
+      delete s.texto;
+    } else if (a.action === 'mine') {
+      s.texto = s.guardado ?? s.texto;
+      delete s.guardado;
+    }
     else if (a.action === 'hide') s.escondida = true;
     else if (a.action === 'show') delete s.escondida;
     else if (a.action === 'unread') delete s.lida;

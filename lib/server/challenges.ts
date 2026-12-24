@@ -101,7 +101,7 @@ export async function comparison(c: Challenge, me: string | null, myRound: strin
   const why = await teller();
   return {
     label: c.label,
-    questions: c.questions.map((q, i) => ({ ...q, explanation: q.explanation ?? why(q.id, mine[i] ?? null) })),
+    questions: c.questions.map((q, i) => ({ ...q, ...(q.explanation ? {} : why(q.id, mine[i] ?? null)) })),
     by: { nick: c.by.nick, look: c.by.look, answers: c.answers, you: !!me && me === c.by.userId },
     replies: replies.map(r => {
       const you = r.id === myRound || (!!me && me === r.userId);

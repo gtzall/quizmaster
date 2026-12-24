@@ -5,6 +5,8 @@ export type Answers = ReadonlyArray<number | null>;
 export interface AreaScore {
   correct: number;
   total: number;
+  /** Left without an answer, inside `total`. Missing when there was none. */
+  blank?: number;
 }
 
 export interface ExamResult {
@@ -25,7 +27,10 @@ export function scoreExam(
     const a = answers[i] ?? null;
     const slot = (byArea[q.area] ??= { correct: 0, total: 0 });
     slot.total++;
-    if (a === null) unanswered++;
+    if (a === null) {
+      unanswered++;
+      slot.blank = (slot.blank ?? 0) + 1;
+    }
     else if (a === q.correct) {
       correct++;
       slot.correct++;

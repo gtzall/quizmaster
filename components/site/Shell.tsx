@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, type CSSProperties } from 'react';
 import { Character } from '@/components/cast';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { useGoing } from '@/lib/client/going';
 import { useAccount } from '@/lib/client/account';
 import { useLook } from '@/lib/client/look';
 import { Logo } from './Logo';
@@ -12,7 +13,9 @@ import s from './shell.module.css';
 
 /** Which place of the site each path belongs to. */
 const PLACES = {
+  provas: ['/provas'],
   estudar: ['/estudar', '/prova', '/treino', '/estudo', '/revisao', '/quizzes', '/meus-quizzes'],
+  favoritos: ['/favoritos'],
   ranking: ['/ranking'],
   desafios: ['/desafios', '/desafio', '/duelo'],
   turmas: ['/turmas'],
@@ -23,12 +26,14 @@ const placeOf = (path: string) => (Object.keys(PLACES) as Place[]).find(p => PLA
 
 const LINKS: { place: Place; href: string; label: string }[] = [
   { place: 'estudar', href: '/estudar', label: 'Estudar' },
+  { place: 'provas', href: '/provas', label: 'Provas' },
   { place: 'ranking', href: '/ranking', label: 'Ranking' },
   { place: 'desafios', href: '/desafios', label: 'Desafios' },
   { place: 'turmas', href: '/turmas', label: 'Turmas' },
 ];
 const TABS: { place: Place; href: string; label: string; icon: IconName }[] = [
   { place: 'estudar', href: '/estudar', label: 'Estudar', icon: 'livro' },
+  { place: 'provas', href: '/provas', label: 'Provas', icon: 'prova' },
   { place: 'ranking', href: '/ranking', label: 'Ranking', icon: 'rank' },
   { place: 'desafios', href: '/desafios', label: 'Desafios', icon: 'raio' },
   { place: 'conta', href: '/conta', label: 'Você', icon: 'eu' },
@@ -50,17 +55,20 @@ export function TopBar() {
         ))}
       </nav>
       <div className={s.account} data-ready={ready}>
+        <Link href='/favoritos' className={s.fita} aria-label='Favoritos' title='Favoritos' aria-current={here === 'favoritos' ? 'page' : undefined}>
+          <Icon name='fita' />
+        </Link>
         {user ? (
           <Link href='/conta' className={s.me} aria-current={here === 'conta' ? 'page' : undefined}>
             <Character id={look} size={50} />
-            Você
+            <span>Você</span>
           </Link>
         ) : (
           <>
             <Link href='/entrar' className={s.enter}>
               Entrar
             </Link>
-            <Link href='/comecar' className='btn small'>
+            <Link href='/comecar' className={`btn small ${s.begin}`}>
               Começar
             </Link>
           </>
@@ -71,9 +79,11 @@ export function TopBar() {
 }
 
 export function TabBar() {
-  const here = placeOf(usePathname());
+  const path = usePathname();
+  // The pill goes with the tap, not with the page.
+  const here = placeOf(useGoing() ?? path);
   // On a phone the classes live beside the ranking.
-  const on = TABS.findIndex(t => t.place === (here === 'turmas' ? 'ranking' : here));
+  const on = TABS.findIndex(t => t.place === (here === 'turmas' ? 'ranking' : here === 'favoritos' ? 'conta' : here));
   return (
     <nav className={`shell-tabs ${s.tabs}`} aria-label='Principal' style={{ '--i': Math.max(0, on) } as CSSProperties} data-on={on >= 0}>
       <span className={s.pill} aria-hidden='true' />

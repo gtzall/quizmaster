@@ -1,0 +1,209 @@
+.cartao {
+  --f: 19px;
+  display: grid;
+  grid-template-columns: repeat(var(--p), minmax(0, 1fr));
+  gap: 4px 10px;
+  max-width: 560px;
+  margin: 18px 0 10px;
+}
+.cartao[data-cheio='true'] {
+  --f: 14px;
+  gap: 2px 5px;
+}
+.cartao li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.cartao b {
+  display: grid;
+  width: 100%;
+  max-width: 48px;
+  aspect-ratio: 1;
+}
+.cartao b > span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 700 var(--f) / 1 var(--text);
+}
+.cartao [data-vazia='true'] b > span {
+  background: none;
+  box-shadow: inset 0 0 0 2px #c9cad6;
+}
+/* The right letter has its room from the start: nothing moves when it shows up. */
+.cartao em {
+  height: 22px;
+  color: var(--go-ink);
+  font: 700 15px/22px var(--text);
+}
+.cartao[data-cheio='true'] em {
+  height: 19px;
+  line-height: 19px;
+}
+.cartao [data-como='certa'] b > span {
+  background: var(--go);
+  color: var(--ink);
+}
+.cartao [data-como='errada'] b > span {
+  background: var(--no-soft);
+  box-shadow: inset 0 0 0 2px var(--no);
+  color: var(--no-ink);
+  transform: rotate(-13deg);
+}
+.cartao [data-como='branco'] em {
+  color: var(--mut);
+}
+.cartao [data-como='anulada'] b > span {
+  background: var(--seg);
+  box-shadow: none;
+  color: var(--mut);
+}
+.cartao button {
+  position: absolute;
+  inset: 0 -2px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+}
+
+/* Until its turn a bubble is as it was handed in. The turn is given one by one, so few move at a time. */
+.cartao[data-corrige='true'] li:not([data-vai], [data-vazia='true']) b > span {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+  transform: none;
+}
+.cartao[data-corrige='true'] li:not([data-vai]) em {
+  opacity: 0;
+}
+/* The pen comes down, the colour takes, the bubble springs back. */
+.cartao[data-corrige='true'] [data-vai] b > span {
+  animation: 520ms both;
+}
+.cartao[data-corrige='true'] [data-vai][data-como='certa'] b > span {
+  animation-name: certa;
+}
+.cartao[data-corrige='true'] [data-vai][data-como='errada'] b > span {
+  animation-name: errada;
+}
+.cartao[data-corrige='true'] [data-vai][data-como='anulada'] b > span {
+  animation-name: anulada;
+}
+.cartao[data-corrige='true'] [data-vai][data-como='branco'] b > span {
+  animation-name: branco;
+}
+.cartao[data-corrige='true'] [data-vai] em {
+  animation: letra 360ms 210ms both var(--spring);
+}
+/* The last one weighs more. */
+.cartao[data-corrige='true'] [data-vai]:last-child b > span {
+  --alto: 1.38;
+  animation-duration: 640ms;
+}
+@keyframes certa {
+  0% {
+    background: var(--ink);
+    color: #fff;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.2);
+  }
+  24% {
+    background: var(--ink);
+    color: #fff;
+    transform: scale(0.8);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
+  }
+  26% {
+    background: var(--go);
+    color: var(--ink);
+  }
+  54% {
+    transform: scale(var(--alto, 1.18));
+    animation-timing-function: ease-in-out;
+  }
+  78% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes errada {
+  0% {
+    background: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--ink);
+    color: #fff;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.2);
+  }
+  24% {
+    background: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--ink);
+    color: #fff;
+    transform: scale(0.8);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
+  }
+  26% {
+    background: var(--no-soft);
+    box-shadow: inset 0 0 0 2px var(--no);
+    color: var(--no-ink);
+  }
+  52% {
+    transform: scale(1.04) rotate(-24deg);
+    animation-timing-function: ease-in-out;
+  }
+  76% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(-13deg);
+  }
+}
+@keyframes anulada {
+  0%,
+  24% {
+    background: var(--ink);
+    color: #fff;
+  }
+  24% {
+    transform: scale(0.88);
+  }
+}
+@keyframes branco {
+  24% {
+    transform: scale(0.88);
+  }
+}
+@keyframes letra {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .placar[data-fim='true'] {
+    animation: pousa 460ms var(--ease);
+  }
+}
+.placar {
+  transform-origin: 50% 100%;
+}
+@keyframes pousa {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-10px) scale(1.09);
+  }
+  62% {
+    transform: scale(1.05, 0.93);
+  }
+}
+@media (min-width: 720px) {
+  .cartao {
+    grid-template-columns: repeat(var(--g), minmax(0, 1fr));
+  }
+}

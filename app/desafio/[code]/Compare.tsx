@@ -151,7 +151,7 @@ export function Compare({ code, data, known, sender, onReload }: { code: string;
                 </span>
               )}
             />
-            {questions[opened].explanation && (
+            {(questions[opened].explanation || questions[opened].review) && (
               <div className='note'>
                 <Why question={questions[opened]} />
               </div>

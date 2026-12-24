@@ -1,3 +1,5 @@
+import type { Nivel } from './nivel';
+
 export const ENEM_AREAS = [
   'linguagens',
   'ciencias-humanas',
@@ -41,8 +43,12 @@ export interface Question {
   /** Index into alternatives. */
   correct: number;
   explanation: string | null;
+  /** There is an explanation written, and the owner has not read it yet. */
+  review?: boolean;
   /** Topic id from topics.ts, filled in when a round opens. */
   topic?: string;
+  /** ENEM only, from INEP's statistics. */
+  level?: Nivel;
 }
 
 export function isEnemArea(value: string): value is EnemArea {

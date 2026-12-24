@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { CAST, Character } from '@/components/cast';
 import { ProfileForm } from '@/components/ranking/ProfileForm';
 import { Choices } from '@/components/ui/Segmented';
 import { Sheet } from '@/components/ui/Sheet';
+import { useGo } from '@/lib/client/going';
 import { api, messageOf } from '@/lib/client/api';
 import { CLASS_NAMES } from '@/lib/game/classes';
 import type { OwnView } from '@/lib/server/players';
@@ -15,7 +15,7 @@ import s from './turmas.module.css';
 const NAMES = CLASS_NAMES.map((label, i) => ({ value: String(i), label }));
 
 export function TurmasClient({ me, classes }: { me: OwnView | null; classes: { code: string; name: string; owner: boolean }[] }) {
-  const router = useRouter();
+  const go = useGo();
   const [making, setMaking] = useState(false);
   const [name, setName] = useState('0');
   const [named, setNamed] = useState(!!me?.nick);
@@ -28,7 +28,7 @@ export function TurmasClient({ me, classes }: { me: OwnView | null; classes: { c
     setProblem(null);
     try {
       const made = await api<{ code: string }>('/api/turmas', { body: { name: Number(name) } });
-      router.push(`/turmas/${made.code}`);
+      go(`/turmas/${made.code}`);
     } catch (e) {
       setProblem(messageOf(e));
       setBusy(false);
@@ -38,7 +38,7 @@ export function TurmasClient({ me, classes }: { me: OwnView | null; classes: { c
     e.preventDefault();
     const code = /([2-9a-hjkmnp-z]{10})\/?$/.exec(String(new FormData(e.currentTarget).get('codigo')).toLowerCase().replace(/[\s-]/g, ''))?.[1];
     if (!code) return setBad(true);
-    router.push(`/turmas/${code}`);
+    go(`/turmas/${code}`);
   }
 
   return (

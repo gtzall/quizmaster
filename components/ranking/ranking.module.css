@@ -33,6 +33,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  max-width: 172px;
   min-height: 52px;
   padding: 0 16px 0 6px;
   border: 0;
@@ -44,6 +45,17 @@
   line-height: 1.2;
   text-align: left;
   transition: transform 160ms var(--ease);
+}
+/* The title goes round the leader, however long it is. */
+.top:has(.leader) h1 {
+  margin-right: 152px;
+}
+.leader b {
+  display: block;
+  overflow: hidden;
+  max-width: 94px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .leader:active {
   transform: scale(0.96);
@@ -79,6 +91,8 @@
   align-items: center;
   gap: 12px;
   min-height: 60px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60px;
   padding: 6px 10px;
   border-radius: 22px;
   line-height: 1.25;
@@ -236,7 +250,14 @@
   }
   .leader {
     position: static;
+    max-width: none;
     margin-top: 14px;
+  }
+  .leader b {
+    max-width: none;
+  }
+  .top:has(.leader) h1 {
+    margin-right: 0;
   }
   .leader[data-near='true'] {
     display: none;

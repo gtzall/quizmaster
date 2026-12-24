@@ -1,0 +1,1856 @@
+[
+ {
+  "id": "ita-2026-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 12
+   },
+   {
+    "nome": "Física",
+    "de": 13,
+    "ate": 24
+   },
+   {
+    "nome": "Química",
+    "de": 25,
+    "ate": 36
+   },
+   {
+    "nome": "Inglês",
+    "de": 37,
+    "ate": 48
+   }
+  ],
+  "minutos": 300,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2026_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2026.pdf",
+    "chave": "DBECD*ABDEABBADCAEBCDECCAEDBEBEABAACDCCBADCBBBDC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2026,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2025-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 12
+   },
+   {
+    "nome": "Física",
+    "de": 13,
+    "ate": 24
+   },
+   {
+    "nome": "Química",
+    "de": 25,
+    "ate": 36
+   },
+   {
+    "nome": "Inglês",
+    "de": 37,
+    "ate": 48
+   }
+  ],
+  "minutos": 300,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2025_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2025.pdf",
+    "chave": "BECDDBAE*DACBABDB*CDABCEBABCBDBACDECCBDBDACEEBCE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2025,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2024-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 12
+   },
+   {
+    "nome": "Português",
+    "de": 13,
+    "ate": 24
+   },
+   {
+    "nome": "Inglês",
+    "de": 25,
+    "ate": 36
+   },
+   {
+    "nome": "Matemática",
+    "de": 37,
+    "ate": 48
+   },
+   {
+    "nome": "Química",
+    "de": 49,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2024_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2024.pdf",
+    "chave": "DDCBBBEAE*CCEDDBBBDCDDDCBADCEDECDCABBEABDCEDCDACCCEEDAABCBDB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2024,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2023-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 12
+   },
+   {
+    "nome": "Português",
+    "de": 13,
+    "ate": 24
+   },
+   {
+    "nome": "Inglês",
+    "de": 25,
+    "ate": 36
+   },
+   {
+    "nome": "Matemática",
+    "de": 37,
+    "ate": 48
+   },
+   {
+    "nome": "Química",
+    "de": 49,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2023_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2023.pdf",
+    "chave": "DEECC*BCEEBDEBBEA*BDBEACADDBBEDBBBDCCEBCBDDABEACECBDDAACEBAB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2023,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2022-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Português",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Inglês",
+    "de": 31,
+    "ate": 40
+   },
+   {
+    "nome": "Matemática",
+    "de": 41,
+    "ate": 55
+   },
+   {
+    "nome": "Química",
+    "de": 56,
+    "ate": 70
+   }
+  ],
+  "minutos": 300,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2022_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2022.pdf",
+    "chave": "BD*ACCE*ABEACABCEAEEBBB*CADDCECABCBCDBEABECADEDCDACACCCDDBA*BDBADEBBEA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2022,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2021-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Português",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Inglês",
+    "de": 31,
+    "ate": 40
+   },
+   {
+    "nome": "Matemática",
+    "de": 41,
+    "ate": 55
+   },
+   {
+    "nome": "Química",
+    "de": 56,
+    "ate": 70
+   }
+  ],
+  "minutos": 300,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2021_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2021.pdf",
+    "chave": "BDBBCCECBEE*DAEDBDCECAEDACBCDBBC*EEBEADCDDEDDBCABEABBECDBDEDBEACCAEEAC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2021,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2020-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 15
+   },
+   {
+    "nome": "Português",
+    "de": 16,
+    "ate": 30
+   },
+   {
+    "nome": "Inglês",
+    "de": 31,
+    "ate": 40
+   },
+   {
+    "nome": "Matemática",
+    "de": 41,
+    "ate": 55
+   },
+   {
+    "nome": "Química",
+    "de": 56,
+    "ate": 70
+   }
+  ],
+  "minutos": 300,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2020_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2020.pdf",
+    "chave": "BECACDBABEC*CEECBBDABEDADEBADED*BEDADEDCADACCBEBEDCCBABDAED*BDEDAECEBA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2020,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2019-fase1",
+  "nome": "1ª fase",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 12
+   },
+   {
+    "nome": "Português",
+    "de": 13,
+    "ate": 24
+   },
+   {
+    "nome": "Inglês",
+    "de": 25,
+    "ate": 36
+   },
+   {
+    "nome": "Matemática",
+    "de": 37,
+    "ate": 48
+   },
+   {
+    "nome": "Química",
+    "de": 49,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/2019_fase1.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2019.pdf",
+    "chave": "CABDCEBCDECBBEAACCDCEDCBDEBDABCCDBEACAADBECBABBEADCDCBBAEECD"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2019,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2018-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2018.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2018.pdf",
+    "chave": "ECCBACBEEDEDDBCABAAC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2018,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2018-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2018.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2018.pdf",
+    "chave": "BDCBCCDDAECAEDBAEBDE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2018,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2018-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2018.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2018.pdf",
+    "chave": "ACBABECDECDBEBDDAAEE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2018,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2018-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2018.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2018.pdf",
+    "chave": "BDEEBDCECECAECADBBAE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2018,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2018-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2018.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2018.pdf",
+    "chave": "CEA*DCDCEEABCCAEBDDB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2018,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2017-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2017.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2017.pdf",
+    "chave": "AADEBE*DDBCCCBADABE*"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2017,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2017-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2017.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2017.pdf",
+    "chave": "CADCADCABEDDBEABDBEC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2017,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2017-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2017.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2017.pdf",
+    "chave": "AADBCCCEACAEABDADBEE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2017,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2017-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2017.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2017.pdf",
+    "chave": "EEDACACECEACBAEBCDEE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2017,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2017-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": 240,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2017.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2017.pdf",
+    "chave": "ABDDADCAEEECEDCDABCB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2017,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23",
+  "dividido": "dez questões escritas"
+ },
+ {
+  "id": "ita-2016-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2016.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2016.pdf",
+    "chave": "ECD*ACDACDDCCACDCCAE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2016,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2016-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2016.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2016.pdf",
+    "chave": "ECBCEACCABCADDDEBEBA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2016,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2016-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2016.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2016.pdf",
+    "chave": "BD*BDDBAADCBEDCABEED"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2016,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2016-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2016.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2016.pdf",
+    "chave": "BDECACDBADBCAEEBDECC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2016,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2016-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2016.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2016.pdf",
+    "chave": "AE*ECCDDDBAACDECBBD*"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2016,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2015-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2015.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2015.pdf",
+    "chave": "CDCCCBBACEABBADACCED"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2015,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2015-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2015.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2015.pdf",
+    "chave": "CDEEAADA*CCDAEBCEEBC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2015,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2015-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2015.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2015.pdf",
+    "chave": "DCDEDEBBCABECDEAEAAC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2015,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2015-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2015.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2015.pdf",
+    "chave": "DEDADCBAABCDCBECEAEA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2015,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2015-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2015.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2015.pdf",
+    "chave": "AECDEBEBDCEDDCDBBBCC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2015,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2014-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2014.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2014.pdf",
+    "chave": "DCEBADBCD*CDEAEDECAB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2014,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2014-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2014.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2014.pdf",
+    "chave": "AEABBAEEEDCBDCCACBDE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2014,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2014-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2014.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2014.pdf",
+    "chave": "EEDAECDCBABAECDABCDC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2014,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2014-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2014.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2014.pdf",
+    "chave": "BCADA*BEDECBAADCDBEE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2014,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2014-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2014.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2014.pdf",
+    "chave": "BEBDCDADEBDCAABDDC*B"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2014,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2013-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2013.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2013.pdf",
+    "chave": "CBAAADACCBEDBBEDCEDA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2013,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2013-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2013.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2013.pdf",
+    "chave": "CAABCDCDEBADDCABEBCE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2013,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2013-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2013.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2013.pdf",
+    "chave": "CCBDAEACDBEDCEABBDAB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2013,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2013-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2013.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2013.pdf",
+    "chave": "EBCAECBDABECCDADEADB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2013,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2013-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2013.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2013.pdf",
+    "chave": "DBADDCCAAAAECBCDED*A"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2013,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2012-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2012.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2012.pdf",
+    "chave": "BBCADCECDBBEEDEADCDA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2012,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2012-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2012.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2012.pdf",
+    "chave": "CBEBDBDCAABEAACEEBBB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2012,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2012-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2012.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2012.pdf",
+    "chave": "DDBEECACABDECACBBEDA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2012,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2012-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2012.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2012.pdf",
+    "chave": "ABDCDACDEBCABCBEAEDD"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2012,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2012-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2012.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2012.pdf",
+    "chave": "DBDBDBCDECCAABCEBEEA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2012,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2011-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2011.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2011.pdf",
+    "chave": "CECBEBCBECCBBDDEEBCC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2011,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2011-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2011.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2011.pdf",
+    "chave": "*BBCBEABDADDDCCDADEE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2011,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2011-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2011.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2011.pdf",
+    "chave": "BCE*ABECAADEDCDCBAEC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2011,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2011-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2011.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2011.pdf",
+    "chave": "EEDBADCECEDBAECEDEAC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2011,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2011-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2011.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2011.pdf",
+    "chave": "BEDBCCABBEEAAADDDCDE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2011,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2010-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2010.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2010.pdf",
+    "chave": "EDAACECBDBCCAAEDBBEC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2010,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2010-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": 240,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2010.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2010.pdf",
+    "chave": "AEAC*DEADEDCDBDBCBDA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2010,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Português"
+ },
+ {
+  "id": "ita-2010-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2010.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2010.pdf",
+    "chave": "ECECDDBCAEBADCABADEB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2010,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2010-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": 240,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2010.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2010.pdf",
+    "chave": "ADECBEEBDCADBCABECAE"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2010,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23",
+  "dividido": "a prova de Inglês"
+ },
+ {
+  "id": "ita-2010-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2010.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2010.pdf",
+    "chave": "EABEDCBDCEEDDCDBBEBA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2010,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2009-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2009.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2009.pdf",
+    "chave": "DEBACCBDCEAABEDDCBAC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2009,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2009-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2009.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2009.pdf",
+    "chave": "DEBBCDADEDACBABEACBA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2009,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2009-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2009.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2009.pdf",
+    "chave": "CBEBECABEDABEDDEABAC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2009,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2009-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2009.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2009.pdf",
+    "chave": "BBEABCAADDECEDDAEACB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2009,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2009-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2009.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2009.pdf",
+    "chave": "CCBDBEDAEAEBBEEDACDD"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2009,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2008-fisica",
+  "nome": "Física",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Física",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/fisica_2008.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2008.pdf",
+    "chave": "EDBCADEACBEBDCAADBAC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2008,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2008-ingles",
+  "nome": "Inglês",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Inglês",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/ingles_2008.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2008.pdf",
+    "chave": "ABCDCDDD*ABEDAEEEBDA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2008,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2008-matematica",
+  "nome": "Matemática",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/matematica_2008.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2008.pdf",
+    "chave": "ABADBEDACEBECDCEADCB"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2008,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2008-portugues",
+  "nome": "Português",
+  "de": 21,
+  "blocos": [
+   {
+    "nome": "Português",
+    "de": 21,
+    "ate": 40
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/portugues_2008.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2008.pdf",
+    "chave": "CCDB*BCDCDAEEDEAACEC"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2008,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "ita-2008-quimica",
+  "nome": "Química",
+  "de": 1,
+  "blocos": [
+   {
+    "nome": "Química",
+    "de": 1,
+    "ate": 20
+   }
+  ],
+  "minutos": null,
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.ita.br/provas/quimica_2008.pdf",
+    "gabarito": "https://www.vestibular.ita.br/provas/gabarito_2008.pdf",
+    "chave": "EBBECBCBEDDCCAAADEDA"
+   }
+  ],
+  "banca": "ita",
+  "ano": 2008,
+  "letras": 5,
+  "anulada": "certa",
+  "pagina": "https://www.vestibular.ita.br/provas.htm",
+  "conferidoEm": "2026-12-23"
+ }
+]

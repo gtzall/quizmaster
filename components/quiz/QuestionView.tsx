@@ -1,7 +1,10 @@
 'use client';
 
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { Character } from '@/components/cast';
+import { Favoritar } from '@/components/favoritos/Favoritar';
+import { chaveDe } from '@/lib/favoritos';
+import { canKeep } from '@/lib/client/notebook';
 import { useLook } from '@/lib/client/look';
 import type { Question } from '@/lib/questions/types';
 import { AREA_LABEL } from '@/lib/questions/types';
@@ -13,16 +16,26 @@ export const isLong = (q: Question) => q.context.length + q.prompt.length > 260 
 
 export const metaOf = (q: Question) => (q.source === 'enem' ? `${AREA_LABEL[q.area]}, ENEM ${q.year}` : q.source === 'local' ? `${AREA_LABEL[q.area]}, questão nossa` : q.sourceLabel);
 
+/**
+ * The API sometimes sends the text and the question as one long block. The
+ * question is its last paragraph, or its last sentence, and only that is bold.
+ */
+export function textAndQuestion(q: Question): [context: string, asked: string] {
+  if (q.context) return q.prompt ? [q.context, q.prompt] : isLong(q) ? [q.context, ''] : ['', q.context];
+  if (q.prompt.length <= 260) return ['', q.prompt];
+  const cut = [q.prompt.lastIndexOf('\n') + 1, ...[...q.prompt.matchAll(/[.!?]["”)]? +(?=[A-ZÀ-Ý])/g)].map(m => m.index + m[0].length).reverse()].find(at => at >= 80 && q.prompt.length - at >= 25);
+  return cut ? [q.prompt.slice(0, cut).trim(), q.prompt.slice(cut).trim()] : ['', q.prompt];
+}
+
 /** The text and the question itself. */
 export function Reading({ question: q, index, heading: H = 'h2' }: { question: Question; index: number; heading?: 'h2' | 'h3' }) {
-  // Many ENEM items have no separate question line: the text is all there is.
-  const asked = q.prompt || (isLong(q) ? '' : q.context);
-  const context = asked === q.context ? '' : q.context;
+  const [context, asked] = textAndQuestion(q);
   return (
     <div className={s.reading} lang={q.lang === 'en' ? 'en' : undefined}>
       <H className={s.meta} id={`q-${q.id}`} lang='pt-BR'>
         <span className='sr-only'>Questão {index + 1}. </span>
         {metaOf(q)}
+        {canKeep(q) && <Favoritar k={chaveDe('questao', q.id)} nome={`a questão ${index + 1}`} jeito='linha' />}
       </H>
       {context && <Markdown text={context} className={s.context} />}
       {asked && (
@@ -36,6 +49,9 @@ export function Reading({ question: q, index, heading: H = 'h2' }: { question: Q
 
 /** Options of a word or two go in a grid. */
 export const isShort = (q: Question) => q.alternatives.every(a => !a.image && a.text.length <= 16);
+
+/** Letters in the longest piece that must stay in one line. "R$ 680" counts as one piece. */
+export const longestOf = (q: Question) => Math.max(...q.alternatives.flatMap(a => (a.text.length <= 8 ? [a.text] : a.text.split(/\s+/))).map(w => w.length));
 
 const KEYS = ['1', '2', '3', '4', '5'];
 
@@ -84,10 +100,11 @@ export function Options({ question: q, selected, reveal, onSelect, disabled = fa
   const short = isShort(q);
   return (
     <>
-      <ol className={s.options} data-short={short} data-odd={n % 2 === 1} aria-label='Alternativas' lang={q.lang === 'en' ? 'en' : undefined}>
+      <ol className={s.options} data-short={short} data-odd={n % 2 === 1} style={short ? ({ '--longest': longestOf(q) } as CSSProperties) : undefined} aria-label='Alternativas' lang={q.lang === 'en' ? 'en' : undefined}>
         {q.alternatives.map((alt, i) => {
           const right = reveal && i === q.correct;
           const wrong = reveal && i === selected && i !== q.correct;
+          const rival = extra?.(i);
           return (
             <li key={alt.letter}>
               <button
@@ -118,7 +135,7 @@ export function Options({ question: q, selected, reveal, onSelect, disabled = fa
                     <Character id={look} size={38} />
                   </span>
                 )}
-                {extra?.(i)}
+                {rival && <span className={s.rival}>{rival}</span>}
               </button>
             </li>
           );

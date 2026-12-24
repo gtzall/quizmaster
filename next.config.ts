@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
+import { MOLDURAS } from './lib/acervo/molduras';
 
+const booklets = MOLDURAS.map(h => `https://${h}`).join(' ');
 const csp = [
   "default-src 'self'",
   // Next injects inline bootstrap scripts; dev needs eval for fast refresh.
@@ -7,7 +9,10 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://enem.dev https://*.enem.dev",
   "font-src 'self'",
-  "connect-src 'self'",
+  // The answer sheet asks the same hosts whether the booklet is there, before showing it.
+  `connect-src 'self' ${booklets}`,
+  // Official booklets that their sites let others show, beside the answer sheet. See lib/acervo/molduras.ts.
+  `frame-src 'self' ${booklets}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -18,7 +23,10 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   turbopack: { root: process.cwd() },
   async headers() {
-    return [{ source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: csp }] }];
+    return [
+      { source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+    ];
   },
 };
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Gabarito } from 'next/font/google';
 import { Footer } from '@/components/site/Footer';
+import { Pulse } from '@/components/site/Pulse';
 import { TabBar, TopBar } from '@/components/site/Shell';
 import { AccountProvider } from '@/lib/client/account';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Pular para o conteúdo
         </a>
         <AccountProvider>
+          <Pulse />
           <TopBar />
           <main id='conteudo'>{children}</main>
           <Footer />

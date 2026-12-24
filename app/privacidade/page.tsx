@@ -11,8 +11,9 @@ export default function PrivacidadePage() {
       <article className={s.doc}>
         <h2>O que guardamos</h2>
         <ul>
-          <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), os códigos de recuperação também em hash, seus resultados e os quizzes que você criar.</li>
-          <li>Sem conta: os resultados ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
+          <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), os códigos de recuperação também em hash, seus resultados, as provas oficiais que você corrigiu aqui (quais, quantas acertou e em quais errou), o que você marcou como favorito e os quizzes que você criar.</li>
+          <li>Sem conta: os resultados e os favoritos ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
+          <li>Num desafio de prova oficial: o apelido, se houver, o personagem, os acertos e o tempo de quem fez, por 60 dias. Só vê quem também entregou a prova.</li>
           <li>Na competição, se você entrar: apelido, personagem, conquistas, questões na sua revisão, pontos por dia e em quais turmas está.</li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
           <li>Um cookie com um número sorteado para este navegador, por 8 dias. Serve só para a mesma resposta não valer ponto duas vezes: ele não diz quem você é.</li>

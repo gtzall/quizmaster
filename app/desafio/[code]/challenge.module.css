@@ -68,9 +68,6 @@
   font-size: 15px;
 }
 .marks {
-  position: absolute;
-  right: -6px;
-  top: -16px;
   display: flex;
 }
 @media (min-width: 900px) {

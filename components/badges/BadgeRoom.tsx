@@ -1,15 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
-import { Badge, BADGES, Character, patchSvg, type BadgeId, type BadgeInfo } from '@/components/cast';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { flushSync } from 'react-dom';
+import { Badge, BADGES, Character, medalhaSvg, type BadgeId, type BadgeInfo } from '@/components/cast';
 import { api, messageOf } from '@/lib/client/api';
+import { girar } from '@/lib/client/girar';
 import { useLook } from '@/lib/client/look';
 import { calm } from '@/lib/client/motion';
 import { sharePicture } from '@/lib/client/share';
 import type { OwnView } from '@/lib/server/players';
 import s from './badges.module.css';
 
+/** Pixels of the finger from one medal to the next. */
+const STEP = 150;
 /** Where to go to earn each one. */
 const WAY: Record<BadgeId, [href: string, label: string]> = {
   'dez-seguidas': ['/treino', 'Fazer um treino'],
@@ -29,18 +33,27 @@ const when = (iso: string) => {
   return `Ganha ${/^(sábado|domingo)/.test(d) ? 'no' : 'na'} ${d.replace('-feira', '')}`;
 };
 
-/** The collection: a carousel you can throw, or every patch loose on the table. One can be worn. */
-export function BadgeRoom({ me, list, start, onWorn }: { me: OwnView | null; list: BadgeInfo[]; start: BadgeId; onWorn?: (id: BadgeId | null) => void }) {
+/** The collection: a carousel that follows the finger, or every medal loose on the table. One can be worn. `nova`: the first one was just won. */
+export function BadgeRoom({ me, list, start, nova = false, onWorn }: { me: OwnView | null; list: BadgeInfo[]; start: BadgeId; nova?: boolean; onWorn?: (id: BadgeId | null) => void }) {
   const own = useLook();
   const got = me?.badges ?? {};
   const [at, setAt] = useState(() => Math.max(0, list.findIndex(b => b.id === start)));
+  /** The medals are drawn from the middle outwards, one at a time, so neither opening nor dragging waits for a drawing. */
+  const [first] = useState(at);
+  const [drawn, setDrawn] = useState(2);
+  useEffect(() => {
+    if (drawn >= list.length) return;
+    const id = window.setTimeout(() => setDrawn(drawn + 1), drawn === 2 ? 520 : 70);
+    return () => window.clearTimeout(id);
+  }, [drawn, list.length]);
   const [loose, setLoose] = useState(false);
   const [worn, setWorn] = useState<BadgeId | null>(me?.worn ?? null);
   const [happy, setHappy] = useState(false);
   const [said, setSaid] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const room = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; from: number; moved: boolean } | null>(null);
+  const ring = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; from: number; moved: boolean; last: number; t: number; v: number } | null>(null);
   const b = list[at];
   const mine = b.id in got;
 
@@ -49,27 +62,71 @@ export function BadgeRoom({ me, list, start, onWorn }: { me: OwnView | null; lis
     setSaid(null);
     setProblem(null);
   };
+  const flick = () => {
+    const el = ring.current?.querySelector<HTMLElement>('[data-on="true"] > span');
+    if (el && mine) girar(el, b.material);
+  };
+  /** How far between two medals the finger is, and where the mouse looks at the one in the middle. */
+  const lean = ({ f = 0, x = 0, y = 0 }) => {
+    // Written on the elements that move and nowhere else: inherited, it would restyle every line of ten drawings.
+    for (const e of ring.current?.children ?? []) {
+      const one = e as HTMLElement;
+      one.style.setProperty('--anel-f', f.toFixed(3));
+      const medal = one.firstElementChild as HTMLElement | null;
+      if (!medal) continue;
+      const on = one.dataset.on === 'true';
+      medal.style.transform = on && (x || y) ? `rotateY(${(x * 24).toFixed(1)}deg) rotateX(${(y * -15).toFixed(1)}deg)` : '';
+      const light = medal.querySelector<SVGElement>('[data-p="luz"]');
+      if (light) light.style.transform = on && (f || x) ? `translateX(${(f * -240 + x * 90).toFixed(1)}px)` : '';
+    }
+  };
   const onKey = (e: KeyboardEvent) => {
+    if ((e.key === 'Enter' || e.key === ' ') && !loose) {
+      e.preventDefault();
+      flick();
+      return;
+    }
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!d) return;
     e.preventDefault();
     to(at + d);
   };
   const down = (e: PointerEvent) => {
-    if (!loose) drag.current = { x: e.clientX, from: at, moved: false };
+    if (!loose) drag.current = { x: e.clientX, from: at, moved: false, last: e.clientX, t: e.timeStamp, v: 0 };
   };
   const move = (e: PointerEvent) => {
     const d = drag.current;
-    if (!d) return;
+    if (!d) {
+      if (e.pointerType !== 'mouse' || loose || calm()) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      return lean({ x: ((e.clientX - r.left) / r.width - 0.5) * 2, y: ((e.clientY - r.top) / r.height - 0.5) * 2 });
+    }
     const by = e.clientX - d.x;
     if (!d.moved && Math.abs(by) < 6) return;
-    if (!d.moved) e.currentTarget.setPointerCapture(e.pointerId);
+    if (!d.moved) {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      ring.current!.dataset.held = '';
+    }
     d.moved = true;
-    const i = Math.max(0, Math.min(list.length - 1, d.from - Math.round(by / 110)));
-    if (i !== at) to(i);
+    const i = Math.max(0, Math.min(list.length - 1, d.from - Math.round(by / STEP)));
+    // The medals change places in the same frame as the finger moves.
+    if (i !== at) flushSync(() => to(i));
+    d.v = d.v * 0.6 + ((e.clientX - d.last) / Math.max(1, e.timeStamp - d.t)) * 0.4;
+    [d.last, d.t] = [e.clientX, e.timeStamp];
+    // Past the first or the last it gives a little and holds.
+    const f = by / STEP + i - d.from;
+    lean({ f: Math.abs(f) > 0.5 ? Math.sign(f) * (0.8 - 0.15 / Math.abs(f)) : f });
+  };
+  const up = () => {
+    const d = drag.current;
+    // A short quick push is enough to pass one.
+    if (d?.moved && at === d.from && Math.abs(d.v) > 0.35) to(at - Math.sign(d.v));
+    delete ring.current!.dataset.held;
+    lean({});
+    window.setTimeout(() => (drag.current = null));
   };
 
-  /** The patch flies onto the character, and the character likes it. */
+  /** The medal flies onto the character, and the character likes it. */
   async function wear(id: BadgeId | null) {
     setProblem(null);
     const before = worn;
@@ -78,7 +135,7 @@ export function BadgeRoom({ me, list, start, onWorn }: { me: OwnView | null; lis
     if (id && from && target && !calm()) {
       const el = document.createElement('div');
       el.className = s.flying;
-      el.innerHTML = `<svg viewBox="-12 -12 224 224">${patchSvg(id, 'voando')}</svg>`;
+      el.innerHTML = `<svg viewBox="-12 -12 224 224">${medalhaSvg(id, 'voando')}</svg>`;
       const w = target.width * 0.27;
       Object.assign(el.style, { left: `${target.right - target.width * 0.09 - w}px`, top: `${target.bottom - target.height * 0.03 - w}px`, width: `${w}px` });
       room.current!.closest('dialog')!.append(el);
@@ -108,7 +165,7 @@ export function BadgeRoom({ me, list, start, onWorn }: { me: OwnView | null; lis
   }
 
   async function show() {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-12 -12 224 224">${patchSvg(b.id, 'foto')}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-12 -12 224 224">${medalhaSvg(b.id, 'foto')}</svg>`;
     const done = await sharePicture(svg, b.name, b.rule).catch(() => null);
     setSaid(done === 'saved' ? 'Imagem salva' : done === 'shared' ? 'Mandada' : null);
     if (!done) setProblem('Não deu para montar a imagem neste navegador.');
@@ -129,17 +186,19 @@ export function BadgeRoom({ me, list, start, onWorn }: { me: OwnView | null; lis
       </header>
 
       <div
+        ref={ring}
         className={s.ring}
         data-loose={loose}
         role='group'
         aria-roledescription='carrossel'
-        aria-label='Suas conquistas. Setas para os lados trocam.'
+        aria-label='Suas conquistas. Setas para os lados trocam, Enter gira a que está no meio.'
         tabIndex={0}
         onKeyDown={onKey}
         onPointerDown={down}
         onPointerMove={move}
-        onPointerUp={() => window.setTimeout(() => (drag.current = null))}
-        onPointerCancel={() => (drag.current = null)}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onPointerLeave={() => !drag.current && lean({})}
       >
         {list.map((x, i) => {
           const d = i - at;
@@ -149,14 +208,15 @@ export function BadgeRoom({ me, list, start, onWorn }: { me: OwnView | null; lis
               data-badge={x.id}
               data-on={i === at}
               aria-hidden='true'
-              style={{ '--d': Math.max(-3, Math.min(3, d)), '--a': Math.min(3, Math.abs(d)), '--col': i % 4, '--line': Math.floor(i / 4), '--tilt': `${((i * 37) % 17) - 8}deg`, zIndex: 9 - Math.abs(d) } as CSSProperties}
+              style={{ visibility: Math.abs(d) > 2 && !loose ? 'hidden' : undefined, '--d': Math.max(-3, Math.min(3, d)), '--col': i % 4, '--line': Math.floor(i / 4), '--tilt': `${((i * 37) % 17) - 8}deg`, zIndex: 9 - Math.abs(d) } as CSSProperties}
               onClick={() => {
                 if (drag.current?.moved) return;
+                if (i === at && !loose) return flick();
                 to(i);
                 setLoose(false);
               }}
             >
-              <Badge id={x.id} size='100%' locked={!(x.id in got)} />
+              {(Math.abs(i - first) < drawn || loose) && <Badge id={x.id} size='100%' locked={!(x.id in got)} nova={nova && x.id === start} viva />}
             </span>
           );
         })}

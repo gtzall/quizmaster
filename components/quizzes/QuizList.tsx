@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Favoritar } from '@/components/favoritos/Favoritar';
+import { chaveDe } from '@/lib/favoritos';
 import type { QuizSummary } from '@/lib/server/quizzes';
 import s from './list.module.css';
 
@@ -19,6 +21,7 @@ export function QuizList({ quizzes, owner = false, actions }: { quizzes: QuizSum
           <Link href={`/quizzes/${q.id}`} className={s.title}>
             {q.title}
           </Link>
+          <Favoritar k={chaveDe('quiz', q.id)} nome={q.title} />
           <div className={s.about}>
             <span>
               {q.subject}, {q.count} questões{owner ? `, ${VIS[q.visibility]}${STATUS[q.status] ? `, ${STATUS[q.status]}` : ''}` : q.by ? `, por ${q.by}` : ''}

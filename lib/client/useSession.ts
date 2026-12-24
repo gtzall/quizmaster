@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Difficulty } from '../game/bot';
+import type { Nivel } from '../questions/nivel';
 import type { Question } from '../questions/types';
 import { api, messageOf } from './api';
-import { dropRound, readHere, readWaiting, saveRound, type SavedRound } from './saved';
+import { dropRound, forgetHere, readHere, readWaiting, saveRound, tidyRounds, type SavedRound } from './saved';
 
 export type QuestionQuery =
   | { source: 'enem'; mode: 'prova' | 'treino' | 'estudo'; year: number | 'any'; area: string; count: number }
@@ -12,7 +13,8 @@ export type QuestionQuery =
   | { source: 'opentdb'; mode: 'treino' | 'duelo'; robo?: Difficulty; count: number }
   | { source: 'primeiras'; mode: 'treino'; parte: number; count: number }
   | { source: 'assunto'; mode: 'treino'; topic: string; count: number }
-  | { source: 'revisao'; mode: 'treino'; ids?: string; count: number }
+  | { source: 'revisao' | 'favoritas'; mode: 'treino'; ids?: string; count: number }
+  | { source: 'nivel'; mode: 'treino'; nivel: Nivel; area: string; topic?: string; year: number | 'any'; count: number }
   | { source: 'desafio'; code: string };
 
 const search = (q: QuestionQuery) => new URLSearchParams(Object.entries(q).flatMap(([k, v]) => (v === undefined ? [] : [[k, String(v)]]))).toString();
@@ -46,6 +48,7 @@ export function useSession(slot: string, resume = true) {
 
   const play = useCallback((round: SavedRound) => {
     asked.current?.abort();
+    tidyRounds();
     saveRound(round);
     setWaiting(null);
     setSession({ status: 'playing', run: ++runs.current, round });
@@ -109,18 +112,14 @@ export function useSession(slot: string, resume = true) {
   }, [slot]);
 
   const retry = useCallback(() => last.current?.(), []);
-  /** Back to the choices. The round is thrown away only when it is over. */
+  /** Back to the choices. The round is thrown away only when it is over, or when nothing was answered. */
   const leave = useCallback(
     (drop: boolean) => {
       asked.current?.abort();
       const here = readHere(slot);
-      if (drop || !here?.answers.some(a => a !== null)) dropRound(slot);
-      try {
-        sessionStorage.removeItem(`qm.rodada.${slot}`);
-      } catch {
-        // Nothing kept, nothing to forget.
-      }
-      setWaiting(drop ? null : (readWaiting().find(r => r.slot === slot) ?? null));
+      if (here && (drop || !here.answers.some(a => a !== null))) dropRound(slot, here.at);
+      forgetHere(slot);
+      setWaiting(readWaiting().find(r => r.slot === slot) ?? null);
       setSession({ status: 'setup' });
     },
     [slot]

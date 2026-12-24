@@ -11,7 +11,9 @@ import { Sheet } from '@/components/ui/Sheet';
 import { readLocalHistory, useAccount } from '@/lib/client/account';
 import { api } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
+import { useFavoritos } from '@/lib/client/favoritos';
 import { setLook, useLook } from '@/lib/client/look';
+import { AoVoltar } from '@/lib/client/online';
 import { useMe } from '@/lib/client/useMe';
 import { formatClock, percent } from '@/lib/game/scoring';
 import { computeStats, type Stats } from '@/lib/game/stats';
@@ -28,6 +30,7 @@ export function AccountClient() {
   const router = useRouter();
   const look = useLook();
   const { me, reload } = useMe();
+  const { lista: favoritos } = useFavoritos();
   const [data, setData] = useState<Data>({ status: 'loading' });
   const [editing, setEditing] = useState(false);
   const [worn, setWorn] = useState<BadgeId | null | undefined>(undefined);
@@ -74,7 +77,8 @@ export function AccountClient() {
           </button>
         }
       >
-        Ele está guardado na sua conta. Confira a internet.
+        <AoVoltar faz={() => window.location.reload()} />
+        Ele está guardado na sua conta. Confira a internet: quando ela voltar, ele abre sozinho.
       </Lost>
     );
 
@@ -134,6 +138,16 @@ export function AccountClient() {
         <div className={s.badges}>
           <BadgeStrip key={view ? Object.keys(view.badges).length : 'v'} me={view} onWorn={setWorn} />
         </div>
+
+        <section className={`card ${s.fitas}`} aria-labelledby='fitas'>
+          <h2 id='fitas'>Favoritos</h2>
+          <p className='muted'>
+            {!favoritos ? 'Abrindo.' : favoritos.length ? `${favoritos.length} com a sua fita, entre provas, questões e quizzes.` : 'Toque na fita de uma prova, de uma questão ou de um quiz e ela fica guardada aqui.'}
+          </p>
+          <Link className='btn soft' href='/favoritos'>
+            Abrir os favoritos
+          </Link>
+        </section>
 
         <section className='card' aria-labelledby='areas'>
           <h2 id='areas'>Por área</h2>

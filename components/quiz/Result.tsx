@@ -22,6 +22,7 @@ import { formatClock, scoreExam } from '@/lib/game/scoring';
 import { topicById } from '@/lib/questions/topics';
 import { AREA_LABEL, type Area } from '@/lib/questions/types';
 import type { RankingView } from '@/lib/server/players';
+import { Cartao, Corretor, focar, useCorrecao, type Bolha } from './Cartao';
 import { Options, Reading } from './QuestionView';
 import s from './result.module.css';
 import { Rolling } from './Rolling';
@@ -39,6 +40,8 @@ interface Props {
   onAgain?: () => void;
   againLabel?: string;
   onOutcome?: (o: Outcome) => void;
+  /** The exam: its sheet is corrected here, all at once. */
+  prova?: boolean;
   /** Replaces the score panel: the duel and the challenge show two people. */
   versus?: React.ReactNode;
 }
@@ -46,7 +49,7 @@ interface Props {
 type Sent = Outcome | 'waiting' | 'failed' | null;
 
 /** The end of a round: the score, your column growing, what was won and what to study next. */
-export function Result({ round, change, hand, study = false, account, title, onExit, exitLabel = 'Voltar', onAgain, againLabel = 'Mais dez questões', onOutcome, versus }: Props) {
+export function Result({ round, change, hand, study = false, account, title, onExit, exitLabel = 'Voltar', onAgain, againLabel = 'Mais dez questões', onOutcome, prova = false, versus }: Props) {
   const { ready, record } = useAccount();
   const look = useLook();
   const { questions, answers } = round;
@@ -57,6 +60,8 @@ export function Result({ round, change, hand, study = false, account, title, onE
   const [opened, setOpened] = useState<number | null>(null);
   const [won, setWon] = useState<BadgeId | null>(null);
   const once = useRef(false);
+  const bolhas = useMemo(() => (prova ? bolhasDe(round) : []), [prova, round]);
+  const correcao = useCorrecao(prova ? idDe(round) : null, questions.length);
 
   const send = useCallback(async () => {
     setSent('waiting');
@@ -66,11 +71,11 @@ export function Result({ round, change, hand, study = false, account, title, onE
       if (out) onOutcome?.(out);
       // Points already with the account: nothing left to keep. A visitor's round
       // stays, so signing up right now still counts it.
-      if (out?.score) dropRound(round.slot);
+      if (out?.score) dropRound(round.slot, round.at);
     } catch {
       setSent('failed');
     }
-  }, [hand, onOutcome, round.slot]);
+  }, [hand, onOutcome, round.at, round.slot]);
 
   useEffect(() => {
     if (!ready || once.current) return;
@@ -99,7 +104,7 @@ export function Result({ round, change, hand, study = false, account, title, onE
     const id = window.setTimeout(() => setCount(calm() ? r.correct : count + 1), calm() ? 0 : count ? Math.min(140, 1100 / r.correct) : 380);
     return () => window.clearTimeout(id);
   }, [count, r.correct]);
-  const over = count >= r.correct;
+  const over = prova ? correcao.fim : count >= r.correct;
 
   const rate = r.correct / total;
   const heading = title ?? (r.correct === total ? 'Gabaritou.' : rate >= 0.7 ? 'Mandou bem.' : rate >= 0.4 ? 'No caminho.' : 'Hoje foi difícil.');
@@ -113,9 +118,11 @@ export function Result({ round, change, hand, study = false, account, title, onE
   const score = sent && typeof sent === 'object' ? sent.score : null;
 
   return (
-    <div className={`wrap ${s.page}`} style={paint(look)}>
+    <div className={`wrap ${s.page}`} style={paint(look)} data-corrigindo={prova && !over}>
       <div className={s.peak}>
-        {versus ?? (
+        {prova ? (
+          <Corretor look={look} bolhas={bolhas} tempos={correcao.tempos} certas={r.correct} total={total} state={r.correct === total ? 'winner' : rate >= 0.4 ? 'right' : 'wrong'} worn={score?.me.worn} />
+        ) : versus ?? (
           <div className={s.panel}>
             <div className={s.who}>
               <Character id={look} size='100%' state={!over ? 'waiting' : r.correct === total ? 'winner' : rate >= 0.4 ? 'right' : 'wrong'} look={over ? undefined : { x: 0, y: 1 }} worn={score?.me.worn} />
@@ -128,12 +135,19 @@ export function Result({ round, change, hand, study = false, account, title, onE
           </div>
         )}
         <section className={s.sheet} aria-labelledby='resultado'>
-          <h1 id='resultado'>{heading}</h1>
-          <p className='muted'>
+          <h1 id='resultado' ref={correcao.chegou ? focar : undefined} tabIndex={-1}>
+            {over ? heading : 'Corrigindo.'}
+          </h1>
+          <p className={prova ? `muted ${s.fato}` : 'muted'}>
             {round.label}
             {round.ms !== undefined && `, em ${formatClock(round.ms / 1000)}`}. Toque numa questão para rever.
           </p>
-          <Dots round={round} onOpen={setOpened} upTo={over ? questions.length : 0} />
+          {prova && (
+            <span className='sr-only' role='status'>
+              {over && `${heading} ${r.correct} de ${total}.`}
+            </span>
+          )}
+          {prova ? <Cartao id={idDe(round)} bolhas={bolhas} tempos={correcao.tempos} onAbrir={setOpened} /> : <Dots round={round} onOpen={setOpened} upTo={over ? questions.length : 0} />}
 
           {(round.elsewhere || round.late) && <p className='note'>{round.elsewhere ? 'Esta prova já tinha sido entregue em outra aba. Valem as respostas de lá.' : 'O tempo acabou e a prova foi entregue com o que estava marcado.'}</p>}
 
@@ -146,22 +160,9 @@ export function Result({ round, change, hand, study = false, account, title, onE
               </button>
             </p>
           )}
-          {score && score.counted && (score.free || score.repeated > 0) && (
-            <p className='note'>
-              {score.free
-                ? 'Revisão não soma pontos no ranking, mas conta como dia de estudo.'
-                : `${score.repeated === 1 ? 'Um acerto não somou' : `${score.repeated} acertos não somaram`} pontos: a resposta já tinha aparecido para você nesta semana.`}
-            </p>
-          )}
-          {!account && ready && round.ticket && round.mode !== 'desafio' && round.slot !== 'revisao' && r.correct > 0 && (
-            <p className='note'>
-              Estes acertos ainda não estão no ranking.{' '}
-              <Link href={`/cadastro?volta=${encodeURIComponent(window.location.pathname)}`}>Crie uma conta</Link> e eles entram, esta rodada também.
-            </p>
-          )}
-          {score?.badges.map(id => (
+          {over && score?.badges.map(id => (
             <button key={id} className={s.won} onClick={() => setWon(id)}>
-              <Badge id={id} size={84} />
+              <Badge id={id} size={112} nova />
               <span>
                 <small>Conquista nova</small>
                 {badgeById(id)?.name}
@@ -180,6 +181,19 @@ export function Result({ round, change, hand, study = false, account, title, onE
               {exitLabel}
             </button>
           </div>
+          {score && score.counted && (score.free || score.repeated > 0) && (
+            <p className='note'>
+              {score.free
+                ? `${round.slot === 'favoritas' ? 'Rever as favoritas' : 'Revisão'} não soma pontos no ranking, mas conta como dia de estudo.`
+                : `${score.repeated === 1 ? 'Um acerto não somou' : `${score.repeated} acertos não somaram`} pontos: a resposta já tinha aparecido para você nesta semana.`}
+            </p>
+          )}
+          {!account && ready && round.ticket && round.mode !== 'desafio' && round.slot !== 'revisao' && round.slot !== 'favoritas' && r.correct > 0 && (
+            <p className='note'>
+              Estes acertos ainda não estão no ranking.{' '}
+              <Link href={`/cadastro?volta=${encodeURIComponent(window.location.pathname)}`}>Crie uma conta</Link> e eles entram, esta rodada também.
+            </p>
+          )}
         </section>
       </div>
 
@@ -231,7 +245,7 @@ export function Result({ round, change, hand, study = false, account, title, onE
           <div className={s.review}>
             <Reading question={questions[opened]} index={opened} />
             <Options question={questions[opened]} selected={answers[opened]} reveal onSelect={() => undefined} keyboard={false} />
-            {questions[opened].explanation && (
+            {(questions[opened].explanation || questions[opened].review) && (
               <div className='note'>
                 <Why question={questions[opened]} />
               </div>
@@ -248,11 +262,20 @@ export function Result({ round, change, hand, study = false, account, title, onE
         )}
       </Sheet>
       <Sheet open={won !== null} onClose={() => setWon(null)} label='Conquista nova' tall>
-        {won && score && <BadgeRoom me={score.me} list={inOrder(score.me.badges)} start={won} />}
+        {won && score && <BadgeRoom me={score.me} list={inOrder(score.me.badges)} start={won} nova />}
       </Sheet>
     </div>
   );
 }
+
+export const idDe = (r: SavedRound) => `${r.slot} ${r.at}`;
+/** The sheet of an exam: the letters marked and, once the key is here, how each one went. */
+export const bolhasDe = ({ questions, answers, revealed }: SavedRound): Bolha[] =>
+  questions.map((q, i) => ({
+    n: i + 1,
+    marca: answers[i] === null ? null : q.alternatives[answers[i]].letter,
+    ...(revealed[i] ? { como: answers[i] === null ? 'branco' : answers[i] === q.correct ? 'certa' : 'errada', vale: answers[i] === q.correct, certa: q.alternatives[q.correct]?.letter } : {}),
+  }));
 
 /** One mark per question. Each opens its question. */
 export function Dots({ round, onOpen, upTo, answers = round.answers, name }: { round: Pick<SavedRound, 'questions' | 'answers'>; onOpen?: (i: number) => void; upTo: number; answers?: (number | null)[]; name?: string }) {

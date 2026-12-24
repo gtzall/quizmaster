@@ -1760,5 +1760,1457 @@
         "E": "A letra E fala de doenças do lugar. O que é do lugar são as palavras, e não as doenças."
       }
     }
+  },
+  {
+    "year": 2012,
+    "index": 57,
+    "discipline": "ciencias-natureza",
+    "context": "Muitas espécies de plantas lenhosas são encontradas no cerrado brasileiro. Para a sobrevivência nas condições de longos períodos de seca e queimadas periódicas, próprias desse ecossistema, essas plantas desenvolveram estruturas muito peculiares.",
+    "alternativesIntroduction": "As estruturas adaptativas mais apropriadas para a sobrevivência desse grupo de plantas nas condições ambientais do referido ecossistema são:",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Cascas finas e sem sulcos ou fendas."
+      },
+      {
+        "letter": "B",
+        "text": "Caules estreitos e retilíneos."
+      },
+      {
+        "letter": "C",
+        "text": "Folhas estreitas e membranosas."
+      },
+      {
+        "letter": "D",
+        "text": "Gemas apicais com densa pilosidade."
+      },
+      {
+        "letter": "E",
+        "text": "Raízes superficiais, em geral, aéreas."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "O texto dá as duas ameaças: seca longa e fogo. A estrutura certa precisa defender a planta das duas.",
+        "A gema apical é a ponta do ramo, de onde sai o crescimento novo. Coberta por muitos pelos, ela perde menos água e fica protegida do calor, e a planta volta a brotar depois da queimada."
+      ],
+      "engana": "A",
+      "erradas": {
+        "A": "A letra A descreve o contrário do cerrado: ali as cascas são grossas e cheias de fendas, e é essa camada que isola o tronco do fogo.",
+        "B": "A letra B não combina com o cerrado, onde os caules costumam ser tortos. E ser estreito e reto não protege nem da seca nem do fogo.",
+        "C": "A letra C fala de folha membranosa, que é fina e perde água fácil. No cerrado são comuns as folhas duras e grossas.",
+        "E": "A letra E deixaria a planta sem água na seca. Muitas lenhosas do cerrado têm raízes profundas, que chegam à água guardada no fundo do solo."
+      }
+    }
+  },
+  {
+    "year": 2013,
+    "index": 75,
+    "discipline": "ciencias-natureza",
+    "context": "O chuveiro elétrico é um dispositivo capaz de transformar energia elétrica em energia térmica, o que possibilita a elevação da temperatura da água. Um chuveiro projetado para funcionar em 110 V pode ser adaptado para funcionar em 220 V, de modo a manter inalterada sua potência.",
+    "alternativesIntroduction": "Uma das maneiras de fazer essa adaptação é trocar a resistência do chuveiro por outra, de mesmo material e com o(a)",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Dobro do comprimento do fio."
+      },
+      {
+        "letter": "B",
+        "text": "Metade do comprimento do fio."
+      },
+      {
+        "letter": "C",
+        "text": "Metade da área da seção reta do fio."
+      },
+      {
+        "letter": "D",
+        "text": "Quádruplo da área da seção reta do fio."
+      },
+      {
+        "letter": "E",
+        "text": "Quarta parte da área da seção reta do fio."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "A potência é P = U² ÷ R. A tensão dobra, de 110 V para 220 V, então U² fica 4 vezes maior. Para P não mudar, R também precisa ficar 4 vezes maior.",
+        "A resistência do fio é R = ρ × L ÷ A. Com o mesmo material e o mesmo comprimento, R fica 4 vezes maior quando a área A cai para a quarta parte."
+      ],
+      "engana": "C",
+      "erradas": {
+        "A": "A letra A só dobra a resistência, porque R cresce junto com o comprimento. A tensão está ao quadrado, então era preciso multiplicar por 4.",
+        "B": "A letra B diminui a resistência pela metade. Em 220 V o chuveiro ficaria 8 vezes mais potente, e não igual.",
+        "C": "A letra C vai no sentido certo, mas para no meio: metade da área só dobra a resistência, e era preciso multiplicar por 4.",
+        "D": "A letra D inverte a conta: fio com área 4 vezes maior tem resistência 4 vezes menor."
+      }
+    }
+  },
+  {
+    "year": 2013,
+    "index": 81,
+    "discipline": "ciencias-natureza",
+    "context": "Entre as substâncias usadas para o tratamento de água está o sulfato de alumínio que, em meio alcalino, forma partículas em suspensão na água, às quais as impurezas presentes no meio se aderem.",
+    "alternativesIntroduction": "O método de separação comumente usado para retirar o sulfato de alumínio com as impurezas aderidas é a",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Flotação."
+      },
+      {
+        "letter": "B",
+        "text": "Levigação."
+      },
+      {
+        "letter": "C",
+        "text": "Ventilação."
+      },
+      {
+        "letter": "D",
+        "text": "Peneiração."
+      },
+      {
+        "letter": "E",
+        "text": "Centrifugação."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "O sulfato de alumínio forma flocos na água, e a sujeira gruda neles. Falta tirar esses flocos de um volume enorme de água.",
+        "Na flotação, bolhas de ar grudam nos flocos e levam tudo para a superfície, de onde a camada é raspada. É um método usado em estação de tratamento."
+      ],
+      "engana": "E",
+      "erradas": {
+        "B": "A letra B serve para sólidos misturados: na levigação a água corrente arrasta o mais leve e deixa o mais denso, como areia e ouro.",
+        "C": "A letra C também separa sólidos secos: na ventilação uma corrente de ar leva o mais leve, como a casca de um grão.",
+        "D": "A letra D separa grãos pelo tamanho. Os flocos são pequenos e moles, e passariam pela peneira ou se desmanchariam nela.",
+        "E": "A letra E até separaria os flocos num tubo de laboratório, mas girar a água de uma cidade inteira numa centrífuga não é o método comum."
+      }
+    }
+  },
+  {
+    "year": 2014,
+    "index": 53,
+    "discipline": "ciencias-natureza",
+    "context": "Embora seja um conceito fundamental da Biologia, o termo “evolução” pode adquirir significados diferentes no senso comum. A ideia de que a espécie humana é o ápice do processo evolutivo é amplamente difundida, mas não é compartilhada por muitos cientistas.",
+    "alternativesIntroduction": "Para esses cientistas, a compreensão do processo citado baseia-se na ideia de que os seres vivos, ao longo do tempo, passam por",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Modificação de características."
+      },
+      {
+        "letter": "B",
+        "text": "Incremento no tamanho corporal."
+      },
+      {
+        "letter": "C",
+        "text": "Complexificação de seus sistemas."
+      },
+      {
+        "letter": "D",
+        "text": "Melhoria de processos e estruturas."
+      },
+      {
+        "letter": "E",
+        "text": "Especialização para uma determinada finalidade."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "O texto diz que muitos cientistas não veem o ser humano como o topo da evolução. Para eles, evoluir não é subir uma escada.",
+        "Sem escada, sobra a ideia de mudança: ao longo das gerações as características das populações se modificam, sem um rumo marcado."
+      ],
+      "engana": "C",
+      "erradas": {
+        "B": "A letra B toma um caso por regra. Há linhagens que aumentaram de tamanho e outras que diminuíram.",
+        "C": "A letra C é a ideia da escada, do simples ao complexo. Há seres que ficaram mais simples, como parasitas que perderam órgãos, e as bactérias seguem muito bem.",
+        "D": "A letra D põe a evolução como melhoria. O que ajuda num ambiente pode atrapalhar em outro, então não existe um melhor para tudo.",
+        "E": "A letra E supõe um objetivo. A evolução não planeja: as variações surgem, e as que ajudam naquele ambiente se espalham."
+      }
+    }
+  },
+  {
+    "year": 2014,
+    "index": 84,
+    "discipline": "ciencias-natureza",
+    "context": "Ao sintonizarmos uma estação de rádio ou um canal de TV em um aparelho, estamos alterando algumas características elétricas de seu circuito receptor. Das inúmeras ondas eletromagnéticas que chegam simultaneamente ao receptor, somente aquelas que oscilam com determinada frequência resultarão em máxima absorção de energia.",
+    "alternativesIntroduction": "O fenômeno descrito é a",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Difração."
+      },
+      {
+        "letter": "B",
+        "text": "Refração."
+      },
+      {
+        "letter": "C",
+        "text": "Polarização."
+      },
+      {
+        "letter": "D",
+        "text": "Interferência."
+      },
+      {
+        "letter": "E",
+        "text": "Ressonância."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "Muitas ondas chegam ao aparelho, mas só as de uma certa frequência são absorvidas ao máximo. A pista é a frequência certa com energia máxima.",
+        "Isso é ressonância: o circuito tem uma frequência própria, e a onda que oscila junto com ela entrega mais energia. Sintonizar é mudar essa frequência própria."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A é a onda que contorna um obstáculo ou se espalha ao passar por uma fenda. Não tem a ver com escolher a frequência.",
+        "B": "A letra B é a mudança de velocidade da onda quando ela troca de meio, como a luz que entra na água.",
+        "C": "A letra C trata da direção em que a onda oscila, e o texto fala da frequência.",
+        "D": "A letra D é o encontro de ondas, que se somam ou se anulam. Aqui é o circuito que responde a uma frequência, e não uma onda que mexe com a outra."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 56,
+    "discipline": "ciencias-natureza",
+    "context": "Algumas raças de cães domésticos não conseguem copular entre si devido à grande diferença em seus tamanhos corporais. Ainda assim, tal dificuldade reprodutiva não ocasiona a formação de novas espécies (especiação).",
+    "alternativesIntroduction": "Essa especiação não ocorre devido ao(à)",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Oscilação genética das raças."
+      },
+      {
+        "letter": "B",
+        "text": "Convergência adaptativa das raças."
+      },
+      {
+        "letter": "C",
+        "text": "Isolamento geógrafico entre as raças."
+      },
+      {
+        "letter": "D",
+        "text": "Seleção natural que ocorre entre as raças."
+      },
+      {
+        "letter": "E",
+        "text": "Manutenção do fluxo gênico entre as raças."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "Um cão muito pequeno não cruza com um muito grande, mas os dois cruzam com raças de tamanho médio, e estas cruzam entre si.",
+        "Assim os genes continuam passando de uma raça para outra. Enquanto houver esse fluxo gênico, elas seguem sendo uma espécie só."
+      ],
+      "engana": "C",
+      "erradas": {
+        "A": "A letra A fala de mudanças ao acaso nos genes, que tendem a deixar os grupos diferentes. Não é isso que mantém as raças unidas.",
+        "B": "A letra B é quando espécies de origens diferentes ficam parecidas por viver em ambientes parecidos, como o tubarão e o golfinho.",
+        "C": "A letra C faria o contrário: separar os grupos por uma barreira corta a troca de genes e pode levar a espécies novas. E as raças convivem nos mesmos lugares.",
+        "D": "A letra D também favoreceria a diferença entre os grupos. Além disso, quem escolheu as características das raças foram as pessoas, na criação."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 80,
+    "discipline": "ciencias-natureza",
+    "context": "Pesticidas são substâncias utilizadas para promover o controle de pragas. No entanto, após sua aplicação em ambientes abertos, alguns pesticidas organoclorados são arrastados pela água até lagos e rios e, ao passar pelas guelras dos peixes, podem difundir-se para seus tecidos lipídicos e lá se acumularem.",
+    "alternativesIntroduction": "A característica desses compostos, responsável pelo processo descrito no texto, é o(a)",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Baixa polaridade."
+      },
+      {
+        "letter": "B",
+        "text": "Baixa massa molecular."
+      },
+      {
+        "letter": "C",
+        "text": "Ocorrência de halogênios."
+      },
+      {
+        "letter": "D",
+        "text": "Tamanho pequeno das moléculas."
+      },
+      {
+        "letter": "E",
+        "text": "Presença de hidroxilas nas cadeias."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "O pesticida sai da água e se acumula nos tecidos lipídicos, que são gordura. Então ele se dissolve melhor em gordura do que em água.",
+        "Semelhante dissolve semelhante: a gordura é apolar e a água é polar. Quem se acumula na gordura tem baixa polaridade."
+      ],
+      "engana": "C",
+      "erradas": {
+        "B": "A letra B não explica a preferência pela gordura. E os organoclorados costumam ter massa molecular alta, porque o cloro é um átomo pesado.",
+        "C": "A letra C é verdadeira, porque há cloro na molécula, mas ter halogênio não basta: o que decide se ela vai para a gordura é a polaridade do conjunto.",
+        "D": "A letra D poderia ajudar a atravessar a membrana, mas não diz por que a substância fica guardada na gordura.",
+        "E": "A letra E faria o contrário: a hidroxila deixa a molécula mais polar e mais amiga da água."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 87,
+    "discipline": "ciencias-natureza",
+    "context": "O formato das células de organismos pluricelulares é extremamente variado. Existem células discoides, como é o caso das hemácias, as que lembram uma estrela, como os neurônios, e ainda algumas alongadas, como as musculares.",
+    "alternativesIntroduction": "Em um mesmo organismo, a diferenciação dessas células ocorre por",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Produzirem mutações específicas."
+      },
+      {
+        "letter": "B",
+        "text": "Possuírem DNA mitocondrial diferentes."
+      },
+      {
+        "letter": "C",
+        "text": "Apresentarem conjunto de genes distintos."
+      },
+      {
+        "letter": "D",
+        "text": "Expressarem porções distintas do genoma."
+      },
+      {
+        "letter": "E",
+        "text": "Terem um número distinto de cromossomos."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Todas as células do corpo vêm do zigoto por mitose, então carregam praticamente o mesmo DNA. A diferença entre elas não está em ter genes diferentes.",
+        "O que muda é quais genes estão ligados. Cada tipo de célula expressa uma parte do genoma, produz as proteínas daquela parte e ganha sua forma e função."
+      ],
+      "engana": "C",
+      "erradas": {
+        "A": "A letra A trocaria um processo organizado por um acaso. Mutação é um erro raro, e não o caminho normal para formar neurônio ou músculo.",
+        "B": "A letra B não serve porque o DNA mitocondrial de um organismo vem todo do óvulo, e é ele que está nas células do corpo.",
+        "C": "A letra C é a confusão mais comum: os genes são os mesmos em todas. O que muda é quais deles funcionam em cada célula.",
+        "E": "A letra E erra porque as células do corpo têm, em geral, o mesmo número de cromossomos, 46 no ser humano."
+      }
+    }
+  },
+  {
+    "year": 2017,
+    "index": 92,
+    "discipline": "ciencias-natureza",
+    "context": "Os medicamentos são rotineiramente utilizados pelo ser humano com o intuito de diminuir ou, por muitas vezes, curar possíveis transtornos de saúde. Os antibióticos são grupos de fármacos inseridos no tratamento de doenças causadas por bactérias.",
+    "alternativesIntroduction": "Na terapêutica das doenças mencionadas, alguns desses fármacos atuam",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Ativando o sistema imunológico do hospedeiro."
+      },
+      {
+        "letter": "B",
+        "text": "Interferindo na cascata bioquímica da inflamação."
+      },
+      {
+        "letter": "C",
+        "text": "Removendo as toxinas sintetizadas pelas bactérias"
+      },
+      {
+        "letter": "D",
+        "text": "Combatendo as células hospedeiras das bactérias."
+      },
+      {
+        "letter": "E",
+        "text": "Danificando estruturas específicas da célula bacteriana."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "A doença é causada por bactérias, e o antibiótico precisa atacar a bactéria sem atacar a pessoa.",
+        "Para isso, alguns deles danificam partes que a bactéria tem e a nossa célula não tem, como a parede celular, que é o alvo da penicilina."
+      ],
+      "engana": "A",
+      "erradas": {
+        "A": "A letra A lembra a vacina, que prepara a defesa do corpo. O antibiótico age direto na bactéria.",
+        "B": "A letra B é o trabalho dos anti-inflamatórios, que aliviam a reação do corpo e não eliminam a bactéria.",
+        "C": "A letra C lembra o soro, que tem anticorpos prontos contra toxinas. O antibiótico mira a célula que produz a toxina.",
+        "D": "A letra D atacaria o próprio paciente: as células hospedeiras são as nossas."
+      }
+    }
+  },
+  {
+    "year": 2017,
+    "index": 123,
+    "discipline": "ciencias-natureza",
+    "context": "A Mata Atlântica caracteriza-se por uma grande diversidade de epífitas, como as bromélias. Essas plantas estão adaptadas a esse ecossistema e conseguem captar luz, água e nutrientes mesmo vivendo sobre as árvores.",
+    "alternativesIntroduction": "Essas espécies captam água do(a)",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Organismo das plantas vizinhas"
+      },
+      {
+        "letter": "B",
+        "text": "Solo através de suas longas raízes."
+      },
+      {
+        "letter": "C",
+        "text": "Chuva acumulada entre suas folhas."
+      },
+      {
+        "letter": "D",
+        "text": "Seiva bruta das plantas hospedeiras."
+      },
+      {
+        "letter": "E",
+        "text": "Comunidade que vive em seu interior."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Epífita é a planta que vive apoiada em outra, sem tirar alimento dela. No alto da árvore, ela não alcança a água do solo.",
+        "As folhas da bromélia se encaixam e formam um copo. A água da chuva fica ali, e a planta absorve pelas próprias folhas."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A faria da bromélia uma parasita. Ela só usa a outra planta como apoio, para ficar mais perto da luz.",
+        "B": "A letra B não funciona para quem vive no alto: as raízes da epífita servem principalmente para prender a planta no galho e não chegam ao solo.",
+        "D": "A letra D é o que faz uma parasita como a erva-de-passarinho, que tira seiva da hospedeira. A bromélia não faz isso.",
+        "E": "A letra E inverte a relação: são os animais e as larvas que usam a água guardada na bromélia. Eles deixam nutrientes, não água."
+      }
+    }
+  },
+  {
+    "year": 2017,
+    "index": 135,
+    "discipline": "ciencias-natureza",
+    "context": "A terapia celular tem sido amplamente divulgada como revolucionária, por permitir a regeneração de tecidos a partir de células novas. Entretanto, a técnica de se introduzirem novas células em um tecido, para o tratamento de enfermidades em indivíduos, já era aplicada rotineiramente em hospitais.",
+    "alternativesIntroduction": "A que técnica refere-se o texto?",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Vacina."
+      },
+      {
+        "letter": "B",
+        "text": "Biópsia."
+      },
+      {
+        "letter": "C",
+        "text": "Hemodiálise."
+      },
+      {
+        "letter": "D",
+        "text": "Quimioterapia."
+      },
+      {
+        "letter": "E",
+        "text": "Transfusão de sangue."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "Procure a técnica que coloca células novas dentro de um tecido do paciente e que já era rotina nos hospitais.",
+        "O sangue é um tecido. Na transfusão, a pessoa recebe células de um doador, como as hemácias, para repor as que faltam."
+      ],
+      "engana": "A",
+      "erradas": {
+        "A": "A letra A coloca no corpo um microrganismo enfraquecido, morto ou partes dele, para treinar a defesa. Não repõe as células de um tecido.",
+        "B": "A letra B faz o caminho contrário: retira um pedacinho de tecido para exame.",
+        "C": "A letra C filtra o sangue da própria pessoa numa máquina, no lugar dos rins. Não entram células novas.",
+        "D": "A letra D usa remédios para destruir células que se multiplicam demais, como as do câncer."
+      }
+    }
+  },
+  {
+    "year": 2018,
+    "index": 96,
+    "discipline": "ciencias-natureza",
+    "context": "Para serem absorvidos pelas células do intestino humano, os lipídios ingeridos precisam ser primeiramente emulsificados. Nessa etapa da digestão, torna-se necessária a ação dos ácidos biliares, visto que os lipídios apresentam uma natureza apolar e são insolúveis em água.",
+    "alternativesIntroduction": "Esses ácidos atuam no processo de modo a",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Hidrolisar os lipídios."
+      },
+      {
+        "letter": "B",
+        "text": "Agir como detergentes."
+      },
+      {
+        "letter": "C",
+        "text": "Tornar os lipídios anfifílicos."
+      },
+      {
+        "letter": "D",
+        "text": "Promover a secreção de lipases."
+      },
+      {
+        "letter": "E",
+        "text": "Estimular o trânsito intestinal dos lipídios."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Os lipídios são apolares e não se misturam com a água do intestino. Emulsificar é quebrar a gordura em gotinhas que ficam espalhadas na água.",
+        "Os ácidos biliares têm uma parte que se liga à gordura e outra que se liga à água. É assim que o detergente age na louça."
+      ],
+      "engana": "A",
+      "erradas": {
+        "A": "A letra A é o passo seguinte. Quem quebra a molécula do lipídio são as enzimas lipases; a bile só separa a gordura em gotas menores.",
+        "C": "A letra C troca quem é quem: anfifílico é o ácido biliar, com um lado para a água e outro para a gordura. O lipídio não vira outra substância.",
+        "D": "A letra D fala de liberar enzimas, que é tarefa do pâncreas, comandada por hormônios. O texto fala de misturar gordura e água.",
+        "E": "A letra E trata do movimento do intestino, que empurra o alimento. Isso não ajuda a gordura a se misturar com a água."
+      }
+    }
+  },
+  {
+    "year": 2018,
+    "index": 101,
+    "discipline": "ciencias-natureza",
+    "context": "O deserto é um bioma que se localiza em regiões de pouca umidade. A fauna é, predominantemente, composta por animais roedores, aves, répteis e artrópodes.",
+    "alternativesIntroduction": "Uma adaptação, associada a esse bioma, presente nos seres vivos dos grupos citados é o(a)",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Existência de numerosas glândulas sudoríparas na epiderme."
+      },
+      {
+        "letter": "B",
+        "text": "Eliminação de excretas nitrogenadas de forma concentrada."
+      },
+      {
+        "letter": "C",
+        "text": "Desenvolvimento do embrião no interior de ovo com casca."
+      },
+      {
+        "letter": "D",
+        "text": "Capacidade de controlar a temperatura corporal."
+      },
+      {
+        "letter": "E",
+        "text": "Respiração realizada por pulmões foliáceos."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "No deserto falta água, então a adaptação precisa economizar água. E ela tem que valer para roedores, aves, répteis e artrópodes.",
+        "Todos eles eliminam os restos de nitrogênio com pouca água: roedores do deserto fazem urina muito concentrada, e aves, répteis e insetos eliminam ácido úrico quase seco."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A gastaria água em vez de poupar. E aves, répteis e artrópodes não têm glândulas sudoríparas numerosas.",
+        "C": "A letra C deixa os roedores de fora: o filhote deles se desenvolve dentro do corpo da mãe.",
+        "D": "A letra D vale para roedores e aves, que mantêm a temperatura pelo próprio metabolismo. Répteis e artrópodes dependem do calor do ambiente.",
+        "E": "A letra E só aparece em alguns aracnídeos, como aranhas e escorpiões. Aves, roedores e répteis têm outro tipo de pulmão."
+      }
+    }
+  },
+  {
+    "year": 2018,
+    "index": 111,
+    "discipline": "ciencias-natureza",
+    "context": "A polinização, que viabiliza o transporte do grão de pólen de uma planta até o estigma de outra, pode ser realizada biótica ou abioticamente. Nos processos abióticos, as plantas dependem de fatores como o vento e a água.",
+    "alternativesIntroduction": "A estratégia evolutiva que resulta em polinização mais eficiente quando esta depende do vento é o(a)",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Diminuição do cálice."
+      },
+      {
+        "letter": "B",
+        "text": "Alongamento do ovário."
+      },
+      {
+        "letter": "C",
+        "text": "Disponibilização do néctar."
+      },
+      {
+        "letter": "D",
+        "text": "Intensificação da cor das pétalas."
+      },
+      {
+        "letter": "E",
+        "text": "Aumento do número de estames."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "O vento não escolhe para onde leva o pólen, e a maior parte se perde. Para dar certo, a planta precisa soltar muito pólen.",
+        "O pólen é feito nos estames. Mais estames, mais pólen no ar e mais chance de um grão chegar ao estigma de outra flor."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A até deixa a flor mais aberta, mas não aumenta a quantidade de pólen, que é o que mais pesa quando o transporte é ao acaso.",
+        "B": "A letra B mexe no ovário, onde ficam os óvulos. Quem recebe o pólen é o estigma, e quem produz é o estame.",
+        "C": "A letra C serve para atrair animais, como abelhas e beija-flores. O vento não procura néctar.",
+        "D": "A letra D também é convite para animais, que enxergam a cor. Para o vento, pétala colorida não faz diferença."
+      }
+    }
+  },
+  {
+    "year": 2018,
+    "index": 119,
+    "discipline": "ciencias-natureza",
+    "context": "A utilização de extratos de origem natural tem recebido a atenção de pesquisadores em todo o mundo, principalmente nos países em desenvolvimento que são altamente acometidos por doenças infecciosas e parasitárias. Um bom exemplo dessa utilização são os produtos de origem botânica que combatem insetos.",
+    "alternativesIntroduction": "O uso desses produtos pode auxiliar no controle da",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Esquistossomose."
+      },
+      {
+        "letter": "B",
+        "text": "Leptospirose."
+      },
+      {
+        "letter": "C",
+        "text": "Leishmaniose."
+      },
+      {
+        "letter": "D",
+        "text": "Hanseníase."
+      },
+      {
+        "letter": "E",
+        "text": "Aids."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Os produtos do texto combatem insetos. Então procure a doença que precisa de um inseto para passar de um ser para outro.",
+        "A leishmaniose é transmitida pela picada do mosquito-palha. Com menos insetos, há menos transmissão."
+      ],
+      "engana": "A",
+      "erradas": {
+        "A": "A letra A também depende de um animal, mas é o caramujo, que é um molusco. O verme sai dele e entra pela pele de quem está na água.",
+        "B": "A letra B é causada por uma bactéria que está na urina de ratos e chega às pessoas pela água e pela lama, como nas enchentes.",
+        "D": "A letra D é causada por um bacilo que passa de pessoa para pessoa pelas vias respiratórias, no convívio próximo e prolongado.",
+        "E": "A letra E é causada por um vírus que passa por relação sexual sem proteção, pelo sangue e de mãe para filho. Insetos não transmitem."
+      }
+    }
+  },
+  {
+    "year": 2021,
+    "index": 123,
+    "discipline": "ciencias-natureza",
+    "context": "O plantio por estaquia é um método de propagação de plantas no qual partes de um espécime são colocadas no solo para produzir novas gerações. Na floricultura, é comum utilizar o caule das roseiras para estaquia, pois a propagação da planta é positiva em razão da aplicação de auxinas na porção inferior do caule.",
+    "alternativesIntroduction": "A utilização de auxinas no método de estaquia das roseiras contribui para",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Floração da planta."
+      },
+      {
+        "letter": "B",
+        "text": "Produção de gemas laterais."
+      },
+      {
+        "letter": "C",
+        "text": "Formação de folhas maiores."
+      },
+      {
+        "letter": "D",
+        "text": "Formação de raízes adventícias."
+      },
+      {
+        "letter": "E",
+        "text": "Produção de compostos energéticos."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Na estaquia, um pedaço de caule vai para o solo sem raiz nenhuma. Para virar uma planta inteira, a primeira coisa de que ele precisa é raiz.",
+        "A auxina aplicada na parte de baixo do caule estimula justamente isso. Raiz que nasce do caule, e não de outra raiz, se chama adventícia."
+      ],
+      "engana": "B",
+      "erradas": {
+        "A": "A letra A vem bem depois. Antes de florir, a estaca precisa de raízes para absorver água e sais.",
+        "B": "A letra B vai contra o efeito conhecido da auxina: a que é produzida na ponta do caule inibe as gemas laterais, e por isso a poda faz a planta ramificar.",
+        "C": "A letra C não combina com o lugar da aplicação: o hormônio foi colocado na parte de baixo, que fica enterrada.",
+        "E": "A letra E é resultado da fotossíntese. A auxina é um hormônio: regula o crescimento, e não serve de fonte de energia."
+      }
+    }
+  },
+  {
+    "year": 2021,
+    "index": 129,
+    "discipline": "ciencias-natureza",
+    "context": "Nas angiospermas, além da fertilização da oosfera, existe uma segunda fertilização que resulta num tecido triploide.",
+    "alternativesIntroduction": "Essa segunda fertilização foi importante evolutivamente, pois viabilizou a formação de um tecido de",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Nutrição para o fruto."
+      },
+      {
+        "letter": "B",
+        "text": "Reserva para o embrião."
+      },
+      {
+        "letter": "C",
+        "text": "Revestimento para a semente."
+      },
+      {
+        "letter": "D",
+        "text": "Proteção para o megagametófito."
+      },
+      {
+        "letter": "E",
+        "text": "Vascularização para a planta jovem."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Nas angiospermas, um gameta masculino fecunda a oosfera e forma o embrião. O outro se junta a dois núcleos polares e forma um tecido triploide, o endosperma.",
+        "O endosperma guarda alimento, como o amido do milho. O embrião usa essa reserva para crescer até conseguir fazer fotossíntese."
+      ],
+      "engana": "A",
+      "erradas": {
+        "A": "A letra A troca quem é alimentado: a reserva é para o embrião. O fruto se forma do ovário e recebe alimento da planta-mãe.",
+        "C": "A letra C fala da casca da semente, que vem dos tegumentos do óvulo, um tecido que já era da planta-mãe.",
+        "D": "A letra D cita o megagametófito, que é o saco embrionário. Ele existe antes da fecundação, e é dentro dele que ela acontece.",
+        "E": "A letra E trata dos vasos que levam seiva, formados a partir do próprio embrião quando a planta cresce."
+      }
+    }
+  },
+  {
+    "year": 2023,
+    "index": 92,
+    "discipline": "ciencias-natureza",
+    "context": "Os mais antigos cozinhavam o feijão na panela de ferro a fim de acabar com a palidez de seus filhos. Alguns chegavam até a colocar um prego enferrujado nesse cozimento para liberar o ferro contido nele. Sabe-se que esse elemento pode ser encontrado na sua forma metálica ou iônica, sendo essencial para a manutenção da vida humana.",
+    "alternativesIntroduction": "As estratégias citadas eram utilizadas com o objetivo de",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Tratar a diarreia."
+      },
+      {
+        "letter": "B",
+        "text": "Prevenir a anemia."
+      },
+      {
+        "letter": "C",
+        "text": "Evitar as verminoses."
+      },
+      {
+        "letter": "D",
+        "text": "Remediar o raquitismo"
+      },
+      {
+        "letter": "E",
+        "text": "Combater a febre amarela."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "As pistas são a palidez dos filhos e o ferro que a panela e o prego soltavam na comida.",
+        "O ferro faz parte da hemoglobina, que leva oxigênio no sangue e dá a cor dele. Falta de ferro causa anemia, e a palidez é um dos sinais."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A pede principalmente repor água e sais. O ferro da panela não ajuda nisso.",
+        "C": "A letra C se evita com saneamento, higiene e comida bem lavada. Alguns vermes até causam anemia, mas o ferro não impede que eles entrem.",
+        "D": "A letra D também é uma carência, mas de vitamina D e cálcio, e aparece nos ossos, não na palidez.",
+        "E": "A letra E é causada por um vírus transmitido por mosquito. A prevenção é a vacina e o combate ao inseto."
+      }
+    }
+  },
+  {
+    "year": 2023,
+    "index": 95,
+    "discipline": "ciencias-natureza",
+    "context": "As aves apresentam dois tipos de músculos em seus corpos: vermelhos e brancos. Aves migratórias como garças, gansos e patos selvagens têm os músculos vermelhos bem desenvolvidos, com ampla rede de vasos sanguíneos.",
+    "alternativesIntroduction": "Nas viagens por grandes distâncias, tais músculos são fundamentais, pois favorecem o(a)",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Execução de manobras."
+      },
+      {
+        "letter": "B",
+        "text": "Metabolismo corpóreo elevado."
+      },
+      {
+        "letter": "C",
+        "text": "Manutenção da aerodinâmica."
+      },
+      {
+        "letter": "D",
+        "text": "Deslocamento a grandes velocidades."
+      },
+      {
+        "letter": "E",
+        "text": "Capacidade de voo em grandes altitudes."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "A pista é a ampla rede de vasos nos músculos vermelhos. Mais sangue quer dizer mais oxigênio chegando o tempo todo.",
+        "Com bastante oxigênio, as células fazem respiração aeróbica sem parar e mantêm um metabolismo alto por horas. É disso que uma viagem longa precisa."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A pede contrações rápidas e curtas, que são o forte dos músculos brancos.",
+        "C": "A letra C depende do formato do corpo, das asas e das penas, não do tipo de músculo.",
+        "D": "A letra D confunde velocidade com resistência. O arranque rápido é dos músculos brancos, que cansam logo; os vermelhos aguentam muito tempo.",
+        "E": "A letra E não é o que a questão pergunta: ela fala de distância. Voar muito alto depende também de como o corpo capta o pouco oxigênio que há lá em cima."
+      }
+    }
+  },
+  {
+    "year": 2013,
+    "index": 173,
+    "discipline": "matematica",
+    "context": "O ciclo de atividade magnética do Sol tem um período de 11 anos. O início do primeiro ciclo registrado se deu no começo de 1755 e se estendeu até o final de 1765. Desde então, todos os ciclos de atividade magnética do Sol têm sido registrados.",
+    "alternativesIntroduction": "No ano de 2101, o Sol estará no ciclo de atividade magnética de número",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "32"
+      },
+      {
+        "letter": "B",
+        "text": "34"
+      },
+      {
+        "letter": "C",
+        "text": "33"
+      },
+      {
+        "letter": "D",
+        "text": "35"
+      },
+      {
+        "letter": "E",
+        "text": "31"
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "De 1755 até 2101 passam 2101 − 1755 = 346 anos. Cada ciclo dura 11 anos, e 346 ÷ 11 dá 31 e sobram 5.",
+        "São 31 ciclos completos, e os 5 anos que sobram já estão no seguinte. O ano de 2101 fica no ciclo 32, que vai de 2096 a 2106."
+      ],
+      "engana": "E",
+      "erradas": {
+        "B": "A letra B passa do ponto: o ciclo 34 só começa em 1755 + 33 × 11 = 2118.",
+        "C": "A letra C passa por um: o ciclo 33 começa em 1755 + 32 × 11 = 2107, e 2101 vem antes.",
+        "D": "A letra D passa do ponto: o ciclo 35 só começa em 1755 + 34 × 11 = 2129.",
+        "E": "A letra E conta só os ciclos completos. O de número 31 termina em 2095, e em 2101 já está correndo o próximo."
+      }
+    }
+  },
+  {
+    "year": 2017,
+    "index": 146,
+    "discipline": "matematica",
+    "context": "Em um teleférico turístico, bondinhos saem de estações ao nível do mar e do topo de uma montanha. A travessia dura 1,5 minuto e ambos os bondinhos se deslocam à mesma velocidade. Quarenta segundos após o bondinho A partir da estação ao nível do mar, ele cruza com o bondinho B, que havia saído do topo da montanha.",
+    "alternativesIntroduction": "Quantos segundos após a partida do bondinho B partiu o bondinho A?",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "5."
+      },
+      {
+        "letter": "B",
+        "text": "10."
+      },
+      {
+        "letter": "C",
+        "text": "15."
+      },
+      {
+        "letter": "D",
+        "text": "20."
+      },
+      {
+        "letter": "E",
+        "text": "25."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "A travessia inteira leva 1,5 minuto, ou 90 segundos. Os bondinhos têm a mesma velocidade e, quando se cruzam, os dois juntos percorreram o caminho todo.",
+        "O bondinho A andou 40 segundos, então o B andou 90 − 40 = 50 segundos. O B saiu 50 − 40 = 10 segundos antes do A."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A daria 45 segundos para o B. Com os 40 do A são 85, e o caminho todo pede 90.",
+        "C": "A letra C daria 55 segundos para o B. Com os 40 do A são 95, mais do que os 90 do caminho.",
+        "D": "A letra D daria 60 segundos para o B. Com os 40 do A são 100, mais do que os 90 do caminho.",
+        "E": "A letra E daria 65 segundos para o B. Com os 40 do A são 105, mais do que os 90 do caminho."
+      }
+    }
+  },
+  {
+    "year": 2019,
+    "index": 13,
+    "discipline": "linguagens",
+    "context": "HELOÍSA: Faz versos?\n\nPINOTE: Sendo preciso… Quadrinhas… Acrósticos… Sonetos… Reclames.\n\nHELOÍSA: Futuristas?\n\nPINOTE: Não senhora! Eu já fui futurista. Cheguei a acreditar na independência… Mas foi uma tragédia! Começaram a me tratar de maluco. A me olhar de esguelha. A não me receber mais. As crianças choravam em casa. Tenho três filhos. No jornal também não pagavam, devido à crise. Precisei viver de bicos. Ah! Reneguei tudo. Arranjei aquele instrumento (Mostra a faca) e fiquei passadista.\n\nANDRADE, O. **O rei da vela**. São Paulo: Globo, 2003.",
+    "alternativesIntroduction": "O fragmento da peça teatral de Oswald de Andrade ironiza a reação da sociedade brasileira dos anos 1930 diante de determinada vanguarda europeia. Nessa visão, atribui-se ao público leitor uma postura",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Preconceituosa, ao evitar formas poéticas simplificadas."
+      },
+      {
+        "letter": "B",
+        "text": "Conservadora, ao optar por modelos consagrados."
+      },
+      {
+        "letter": "C",
+        "text": "Preciosista, ao preferir modelos literários eruditos."
+      },
+      {
+        "letter": "D",
+        "text": "Nacionalista, ao negar modelos estrangeiros."
+      },
+      {
+        "letter": "E",
+        "text": "Eclética, ao aceitar diversos estilos poéticos."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "Pinote conta que já foi futurista, ou seja, seguiu uma arte que rompia com o passado. O resultado: foi tratado de maluco, deixou de ser recebido e perdeu o sustento.",
+        "Para voltar a ser aceito, ele largou o futurismo e conclui: “fiquei passadista”. O público que recusa o novo e só recebe bem o que já conhece é conservador."
+      ],
+      "engana": "C",
+      "erradas": {
+        "A": "A letra A inverte: as formas simples são aceitas. Quadrinhas e reclames continuam na lista do que Pinote faz.",
+        "C": "A letra C engana porque o soneto está na lista. Mas ali também há quadrinhas e reclames, nada eruditos. O que o público recusa é a novidade.",
+        "D": "A letra D liga a recusa ao fato de a vanguarda ser estrangeira. Na fala de Pinote ninguém reclama disso: ele é tratado de maluco por ser diferente.",
+        "E": "A letra E é o oposto da cena. Se o público aceitasse vários estilos, Pinote não teria precisado renegar o seu."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 26,
+    "discipline": "ciencias-humanas",
+    "context": "A natureza fez os homens tão iguais, quanto às faculdades do corpo e do espírito, que, embora por vezes se encontre um homem manifestamente mais forte de corpo, ou de espírito mais vivo do que outro, mesmo assim, quando se considera tudo isto em conjunto, a diferença entre um e outro homem não é suficientemente considerável para que um deles possa com base nela reclamar algum benefício a que outro não possa igualmente aspirar.\n\nHOBBES, T. **Leviatã**. São Paulo: Martins Fontes, 2003.",
+    "alternativesIntroduction": "Para Hobbes, antes da constituição da sociedade civil, quando dois homens desejavam o mesmo objeto, eles",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Entravam em conflito."
+      },
+      {
+        "letter": "B",
+        "text": "Recorriam aos clérigos."
+      },
+      {
+        "letter": "C",
+        "text": "Consultavam os anciãos."
+      },
+      {
+        "letter": "D",
+        "text": "Apelavam aos governantes."
+      },
+      {
+        "letter": "E",
+        "text": "Exerciam a solidariedade."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "Hobbes diz que os homens são quase iguais em força e em inteligência. Por isso, o que um deseja o outro também se acha capaz de conseguir.",
+        "Antes da sociedade civil não existe governo nem lei para decidir quem fica com o quê. Dois iguais querendo a mesma coisa, sem juiz, entram em conflito."
+      ],
+      "engana": "D",
+      "erradas": {
+        "B": "A letra B precisa de uma autoridade religiosa que todos aceitem. Nesse estado, ninguém tem autoridade sobre o outro.",
+        "C": "A letra C supõe um respeito aos mais velhos que o texto não traz. Ele insiste na igualdade: ninguém está acima.",
+        "D": "A letra D esquece o “antes” da pergunta. Governante só aparece com a sociedade civil, criada justamente para conter essa briga.",
+        "E": "A letra E não sai do texto: a igualdade de que Hobbes fala faz cada um reclamar o mesmo benefício, e não dividir."
+      }
+    }
+  },
+  {
+    "year": 2020,
+    "index": 29,
+    "discipline": "linguagens",
+    "context": "**Seu delegado**\n\nEu sou viúvo e tenho um filho homem\n\nArrumei uma viúva e fui me casar\n\nA minha sogra era muito teimosa\n\nCom o meu filho foi se matrimoniar\n\nDesse matrimônio nasceu um garoto\n\nDesde esse dia que eu ando é louco\n\nEsse garoto é filho do meu filho\n\nE o filho da minha sogra é irmão da minha mulher\n\nEle é meu neto e eu sou cunhado dele\n\nA minha nora é minha sogra\n\nMeu filho meu sogro é\n\nNessa confusão já nem sei quem sou\n\nAcaba esse garoto sendo meu avô.\n\nTRIO FORROZÃO. Agitando a rapaziada. Rio de Janeiro. Natasha Records. 2009.",
+    "alternativesIntroduction": "Nessa letra da canção, a suposição do último verso sinaliza a intenção do autor de",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Ironizar as relações familiares modernas."
+      },
+      {
+        "letter": "B",
+        "text": "Reforçar o humor da situação representada."
+      },
+      {
+        "letter": "C",
+        "text": "Expressar perplexidade em relação ao parente."
+      },
+      {
+        "letter": "D",
+        "text": "Atribuir à criança a causa da dúvida existencial."
+      },
+      {
+        "letter": "E",
+        "text": "Questionar os lugares predeterminados da família."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "A confusão é montada de propósito: o pai casa com a viúva e o filho casa com a mãe dela. Assim o garoto é neto e cunhado do mesmo homem, e o filho vira sogro do pai.",
+        "O último verso dá um passo além, até o absurdo: o garoto acabaria sendo avô dele. O exagero no fim serve para fazer rir ainda mais."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A vê uma crítica à família de hoje. A letra brinca com um caso inventado, sem julgar costume nenhum.",
+        "C": "A letra C leva a sério a surpresa do personagem. Ele se diz confuso, mas a pergunta é sobre a intenção do autor, que é fazer graça.",
+        "D": "A letra D engana porque ele diz “já nem sei quem sou”. A frase é parte da piada, e a causa da confusão são os dois casamentos, não o garoto.",
+        "E": "A letra E transforma a brincadeira em debate. O texto não discute quem manda ou qual é o papel de cada um na família."
+      }
+    }
+  },
+  {
+    "year": 2020,
+    "index": 78,
+    "discipline": "ciencias-humanas",
+    "context": "O toyotismo, a partir dos anos 1970, teve grande impacto no mundo ocidental, quando se mostrou para os países avançados como uma opção possível para a superação de uma crise de acumulação.\n\nANTUNES, R. **Os sentidos do trabalho**: ensaio sobre a afirmação e a negação do trabalho. São Paulo: Boitempo, 2009 (adaptado).",
+    "alternativesIntroduction": "A característica organizacional do modelo em questão, requerida no contexto de crise, foi o(a)",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Expansão dos grandes estoques."
+      },
+      {
+        "letter": "B",
+        "text": "Incremento da fabricação em massa."
+      },
+      {
+        "letter": "C",
+        "text": "Adequação da produção à demanda."
+      },
+      {
+        "letter": "D",
+        "text": "Aumento da mecanização do trabalho."
+      },
+      {
+        "letter": "E",
+        "text": "Centralização das etapas de planejamento."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "Nos anos 1970, as fábricas produziam muito e não conseguiam vender tudo. O estoque parado virou prejuízo: era a crise.",
+        "O toyotismo inverte a ordem: primeiro vem o pedido, depois a produção. Fabrica-se o que a demanda pede, na hora certa e com estoque mínimo."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A é o que o toyotismo quis evitar. Estoque grande é dinheiro parado, e o modelo trabalha com o mínimo.",
+        "B": "A letra B descreve o fordismo, que fazia o mesmo produto em grande quantidade. Foi esse modelo que entrou em crise.",
+        "D": "A letra D engana porque há mesmo muita máquina no toyotismo. Mas o fordismo também já era mecanizado; a novidade na organização foi seguir a demanda.",
+        "E": "A letra E lembra o taylorismo, em que poucos planejam e os outros só executam. No toyotismo, a equipe participa e cuida da qualidade."
+      }
+    }
+  },
+  {
+    "year": 2021,
+    "index": 11,
+    "discipline": "linguagens",
+    "context": "**Sinhá**\n\nSe a dona se banhou\nEu não estava lá\nPor Deus Nosso Senhor\nEu não olhei Sinhá\nEstava lá na roça\nSou de olhar ninguém\nNão tenho mais cobiça\nNem enxergo bem\n\nPara que me pôr no tronco\nPara que me aleijar\nEu juro a vosmecê\nQue nunca vi Sinhá\n\\[…\\]\nPor que talhar meu corpo\nEu não olhei Sinhá\nPara que que vosmincê\nMeus olhos vai furar\nEu choro em iorubá\nMas oro por Jesus\nPara que que vassuncê\nMe tira a luz.\n\nCHICO BUARQUE; JOÃO BOSCO. **Chico**. Rio de Janeiro: Biscoito Fino, 2011 (fragmento).",
+    "alternativesIntroduction": "No fragmento da letra da canção, o vocabulário empregado e a situação retratada são relevantes para o patrimônio linguístico e identitário do país, na medida em que",
+    "correctAlternative": "A",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Remetem à violência física e simbólica contra os povos escravizados."
+      },
+      {
+        "letter": "B",
+        "text": "Valorizam as influências da cultura africana sobre a música nacional."
+      },
+      {
+        "letter": "C",
+        "text": "Relativizam o sincretismo constitutivo das práticas religiosas brasileiras."
+      },
+      {
+        "letter": "D",
+        "text": "Narram os infortúnios da relação amorosa entre membros de classes sociais diferentes."
+      },
+      {
+        "letter": "E",
+        "text": "Problematizam as diferentes visões de mundo na sociedade durante o período colonial."
+      }
+    ],
+    "explicacao": {
+      "certa": "A",
+      "passos": [
+        "Quem fala é um homem escravizado, acusado de ter olhado a Sinhá. “Tronco”, “aleijar”, “talhar meu corpo” e “meus olhos vai furar” são castigos: a violência física.",
+        "A outra violência está na língua e na fé. Ele chora em iorubá, a língua dele, mas ora por Jesus, a religião do senhor, e implora chamando-o de “vosmecê”. Essa é a violência simbólica."
+      ],
+      "engana": "E",
+      "erradas": {
+        "B": "A letra B fala de música, e a letra da canção não trata disso. O iorubá aparece como a língua do choro.",
+        "C": "A letra C enfraquece o que o trecho mostra. As duas crenças aparecem juntas porque uma foi imposta, e isso não é relativizado.",
+        "D": "A letra D supõe um amor que não está ali. Ele jura que nem olhou, e o que conta é o medo do castigo.",
+        "E": "A letra E engana porque o cenário é mesmo o da escravidão. Mas só uma voz fala, a de quem sofre: não há um debate entre visões de mundo."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 30,
+    "discipline": "ciencias-humanas",
+    "context": "Os movimentos de massa constituem-se no deslocamento de material (solo e rocha) vertente abaixo pela influência da gravidade. As condições que favorecem os movimentos de massa dependem principalmente da estrutura geológica, da declividade da vertente, do regime de chuvas, da perda de vegetação e da atividade antrópica.\n\nBIGARELLA, J. J. **Estrutura e origem das paisagens tropicais e subtropicais**. Florianópolis: UFSC, 2003 (adaptado).",
+    "alternativesIntroduction": "Em relação ao processo descrito, sua ocorrência é minimizada em locais onde há",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Exposição do solo."
+      },
+      {
+        "letter": "B",
+        "text": "Drenagem eficiente."
+      },
+      {
+        "letter": "C",
+        "text": "Rocha matriz resistente."
+      },
+      {
+        "letter": "D",
+        "text": "Agricultura mecanizada."
+      },
+      {
+        "letter": "E",
+        "text": "Média pluviométrica elevada."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "O texto explica que a terra desce a encosta puxada pela gravidade, e que a chuva ajuda. A água entra no solo, deixa tudo mais pesado e solta os grãos.",
+        "A pergunta quer o que diminui o risco. Se a drenagem é boa, a água vai embora antes de encharcar a encosta, e o solo fica firme."
+      ],
+      "engana": "C",
+      "erradas": {
+        "A": "A letra A aumenta o risco: solo exposto é solo sem vegetação, e a perda de vegetação está na lista do texto.",
+        "C": "A letra C engana porque rocha dura parece segurança. O que costuma descer é o solo que está por cima dela, e ele escorrega se ficar encharcado.",
+        "D": "A letra D traz a ação humana que o texto aponta como causa: a lavoura tira a mata, e as máquinas mexem no solo.",
+        "E": "A letra E coloca mais chuva na encosta. O regime de chuvas é uma das condições que favorecem o deslizamento."
+      }
+    }
+  },
+  {
+    "year": 2023,
+    "index": 31,
+    "discipline": "linguagens",
+    "context": "**Migalhas**\n\nEntre a toalha branca e um bule de café\n\nseria inapropriado dizer\n\neu não te amo mais.\n\nEra necessário algo mais solene,\n\num jardim japonês para as perdas pensadas,\n\num noturno de tempestade para arrebentar de dor,\n\numa praia de pedras para chorar em silêncio,\n\numa cama alta para o incenso da despedida,\n\numa janela dando para o abismo.\n\nNo entanto você abaixa os olhos\n\ne recolhe lentamente as migalhas de pão\n\nsobre a mesa posta para dois.\n\nMARQUES, A. M. **A vida submarina**. São Paulo: Cia. das Letras, 2021.",
+    "alternativesIntroduction": "Nesse poema, a representação do sentimento amoroso recupera a tradição lírica, mas se ajusta à visão contemporânea ao",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Invocar o interlocutor para uma tomada de posição."
+      },
+      {
+        "letter": "B",
+        "text": "Questionar a validade do envolvimento romântico."
+      },
+      {
+        "letter": "C",
+        "text": "Diluir em banalidade a comoção de um amor frustrado."
+      },
+      {
+        "letter": "D",
+        "text": "Transformar em paz as emoções conflituosas do casal."
+      },
+      {
+        "letter": "E",
+        "text": "Condicionar a existência da paixão a espaços idealizados."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "O poema imagina cenários grandiosos para o fim do amor: jardim japonês, noturno de tempestade, uma janela para o abismo. É assim que a tradição lírica costuma tratar a dor.",
+        "Só que nada disso acontece. O amor acaba na mesa do café, com alguém recolhendo “as migalhas de pão”. A grande emoção fica diluída num gesto banal."
+      ],
+      "engana": "E",
+      "erradas": {
+        "A": "A letra A espera um pedido ao outro. O “você” só abaixa os olhos e recolhe as migalhas, sem ser chamado a decidir nada.",
+        "B": "A letra B é ampla demais. O poema conta o fim de um amor, e não duvida de que amar valha a pena.",
+        "D": "A letra D confunde silêncio com paz. A dor continua ali, só não é dita em voz alta.",
+        "E": "A letra E engana por causa da lista de lugares. Eles seriam o cenário da despedida, não uma condição para amar, e nenhum deles se realiza."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 20,
+    "discipline": "ciencias-humanas",
+    "context": "Bandeira do Brasil, és hoje a única. Hasteada a esta hora em todo o território nacional, única e só, não há lugar no coração do Brasil para outras flâmulas, outras bandeiras, outros símbolos. Os brasileiros se reuniram em torno do Brasil e decretaram desta vez com determinação de não consentir que a discórdia volte novamente a dividi-lo!\n\nDiscurso do Ministro da Justiça Francisco Campos na cerimônia da festa da bandeira, em novembro de 1937. Apud OLIVEN, G. R. **A parte e o todo**: a diversidade cultural do Brasil Nação. Petrópolis: Vozes, 1992.",
+    "alternativesIntroduction": "O discurso proferido em uma celebração em que as bandeiras estaduais eram queimadas diante da bandeira nacional revela o pacto nacional proposto pelo Estado Novo, que se associa à",
+    "correctAlternative": "C",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Supressão das diferenças socioeconômicas entre as regiões do Brasil, priorizando as regiões estaduais carentes."
+      },
+      {
+        "letter": "B",
+        "text": "Orientação do regime quanto ao reforço do federalismo, espelhando-se na experiência política norte-americana."
+      },
+      {
+        "letter": "C",
+        "text": "Adoção de práticas políticas autoritárias, considerando a contenção dos interesses regionais dispersivos."
+      },
+      {
+        "letter": "D",
+        "text": "Propagação de uma cultura política avessa aos ritos cívicos, cultivados pela cultura regional brasileira."
+      },
+      {
+        "letter": "E",
+        "text": "Defesa da unidade do território nacional, ameaçado por movimentos separatistas contrários à política varguista."
+      }
+    ],
+    "explicacao": {
+      "certa": "C",
+      "passos": [
+        "A cena é de novembro de 1937, começo do Estado Novo: as bandeiras dos estados são queimadas e só a do Brasil fica. O ministro diz que “não há lugar” para outros símbolos.",
+        "Proibir os símbolos dos estados é um jeito de calar os interesses de cada região e juntar o poder no governo central. Isso é prática autoritária."
+      ],
+      "engana": "E",
+      "erradas": {
+        "A": "A letra A fala de ajudar as regiões carentes. O discurso trata de símbolos e de obediência, sem uma palavra sobre economia.",
+        "B": "A letra B diz o contrário do que se vê. Federalismo dá autonomia aos estados, e ali a bandeira deles vai para o fogo.",
+        "D": "A letra D não combina com a cena: a queima das bandeiras é, ela mesma, um rito cívico, feito na festa da bandeira.",
+        "E": "A letra E engana porque o ministro fala em discórdia. Mas ele não cita nenhum estado querendo se separar: o alvo é a força política das regiões."
+      }
+    }
+  },
+  {
+    "year": 2020,
+    "index": 27,
+    "discipline": "linguagens",
+    "context": "Caminhando contra o vento,\n\nSem lenço e sem documento\n\nNo sol de quase dezembro\n\nEu vou\n\nO sol se reparte em crimes\n\nEspaçonaves, guerrilhas\n\nEm cardinales bonitas\n\nEu vou\n\nEm caras de presidentes\n\nEm grandes beijos de amor\n\nEm dentes, pernas, bandeiras\n\nBombas e Brigitte Bardot\n\nO sol nas bancas de revista\n\nMe enche de alegria e preguiça\n\nQuem lê tanta notícia\n\nEu vou\n\nVELOSO, C. Alegria, alegria. In: **Caetano Veloso**. São Paulo: Phillips, 1967 (fragmento).",
+    "alternativesIntroduction": "É comum coexistirem sequências tipológicas em um mesmo gênero textual. Nesse fragmento, os tipos textuais que se destacam na organização temática são",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Descritivo e argumentativo, pois o enunciador detalha cada lugar por onde passa, argumentando contra a violência urbana."
+      },
+      {
+        "letter": "B",
+        "text": "Dissertativo e argumentativo, pois o enunciador apresenta seu ponto de vista sobre as notícias relativas à cidade."
+      },
+      {
+        "letter": "C",
+        "text": "Expositivo e injuntivo, pois o enunciador fala de seus estados físicos e psicológicos e interage com a mulher amada."
+      },
+      {
+        "letter": "D",
+        "text": "Narrativo e descritivo, pois o enunciador conta sobre suas andanças pelas ruas da cidade ao mesmo tempo que a descreve."
+      },
+      {
+        "letter": "E",
+        "text": "Narrativo e injuntivo, pois o enunciador ensina o interlocutor como andar pelas ruas da cidade contando sobre sua própria experiência."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Há alguém que anda e conta o caminho: “caminhando contra o vento”, “eu vou”. Uma ação que avança é narração.",
+        "No caminho, ele mostra o que vê: o sol, as bancas de revista, as fotos de presidentes e de Brigitte Bardot. Mostrar como é o lugar é descrição."
+      ],
+      "engana": "A",
+      "erradas": {
+        "A": "A letra A acerta na descrição e escorrega no resto. As palavras “crimes” e “guerrilhas” aparecem como notícias na banca, e ele não defende uma ideia contra a violência.",
+        "B": "A letra B pede opinião defendida com razões. Ele só pergunta “quem lê tanta notícia” e segue andando.",
+        "C": "A letra C fala em injunção, que é dar ordem ou instrução. Não há nenhuma, e nenhuma mulher amada responde nesse trecho.",
+        "E": "A letra E começa certa, com a narração. Mas ninguém ensina a andar pela cidade: ele conta o próprio passeio."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 29,
+    "discipline": "ciencias-humanas",
+    "context": "No final do século XX e em razão dos avanços da ciência, produziu-se um sistema presidido pelas técnicas da informação, que passaram a exercer um papel de elo entre as demais, unindo-as e assegurando ao novo sistema uma presença planetária. Um mercado que utiliza esse sistema de técnicas avançadas resulta nessa globalização perversa.\n\nSANTOS, M. **Por uma outra globalização**. Rio de Janeiro: Record, 2008 (adaptado).",
+    "alternativesIntroduction": "Uma consequência para o setor produtivo e outra para o mundo do trabalho advindas das transformações citadas no texto estão presentes, respectivamente, em:",
+    "correctAlternative": "E",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Eliminação das vantagens locacionais e ampliação da legislação laboral."
+      },
+      {
+        "letter": "B",
+        "text": "Limitação dos fluxos logísticos e fortalecimento de associações sindicais."
+      },
+      {
+        "letter": "C",
+        "text": "Diminuição dos investimentos industriais e desvalorização dos postos qualificados."
+      },
+      {
+        "letter": "D",
+        "text": "Concentração das áreas manufatureiras e redução da jornada semanal."
+      },
+      {
+        "letter": "E",
+        "text": "Automatização dos processos fabris e aumento dos níveis de desemprego."
+      }
+    ],
+    "explicacao": {
+      "certa": "E",
+      "passos": [
+        "O texto fala de técnicas da informação que ligam todas as outras no mundo inteiro. Na fábrica, elas permitem que máquinas e programas façam o que antes pedia muita gente: é a automatização.",
+        "Com menos gente na produção, sobra mão de obra e o desemprego sobe. É uma das razões para Milton Santos chamar essa globalização de “perversa”."
+      ],
+      "engana": "C",
+      "erradas": {
+        "A": "A letra A erra nas duas partes. As empresas continuam escolhendo o lugar que dá mais vantagem, e a tendência foi afrouxar as leis do trabalho.",
+        "B": "A letra B contraria o texto: as técnicas unem o planeta, então os fluxos aumentam. E os sindicatos perderam força com o emprego instável.",
+        "C": "A letra C engana porque também soa negativa. Só que a técnica avançada atrai investimento e valoriza quem tem qualificação; quem perde é o posto simples.",
+        "D": "A letra D não combina com a rede mundial, que espalha as fábricas por vários países. E a semana de trabalho não encolheu por causa dela."
+      }
+    }
+  },
+  {
+    "year": 2018,
+    "index": 38,
+    "discipline": "linguagens",
+    "context": "Certa vez minha mãe surrou-me com uma corda nodosa que me pintou as costas de manchas sangrentas. Moído, virando a cabeça com dificuldade, eu distinguia nas costelas grandes lanhos vermelhos. Deitaram-me, enrolaram-me em panos molhados com água de sal – e houve uma discussão na família. Minha avó, que nos visitava, condenou o procedimento da filha e esta afligiu-se. Irritada,  ferira-me ã toa, sem querer. Não guardei ódio a minha mãe: o culpado era o nó.\n\nRAMOS, G. **Infância**. Rio de Janeiro: Record, 1998.",
+    "alternativesIntroduction": "Num texto narrativo, a sequência dos fatos contribui para a progressão temática. No fragmento, esse processo é indicado pela",
+    "correctAlternative": "B",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Alternância das pessoas do discurso que determinam o foco narrativo."
+      },
+      {
+        "letter": "B",
+        "text": "Utilização de formas verbais que marcam tempos narrativos variados."
+      },
+      {
+        "letter": "C",
+        "text": "Indeterminação dos sujeitos de ações que caracterizam os eventos narrados."
+      },
+      {
+        "letter": "D",
+        "text": "Justaposição de frases que relacionam semanticamente os acontecimentos narrados."
+      },
+      {
+        "letter": "E",
+        "text": "Recorrência de expressões adverbiais que organizam temporalmente a narrativa."
+      }
+    ],
+    "explicacao": {
+      "certa": "B",
+      "passos": [
+        "“Surrou-me” e “deitaram-me” contam ações que terminaram. “Distinguia” mostra o que o menino via enquanto a dor durava.",
+        "Depois vem “ferira-me”, um passado mais antigo que a discussão da família. É a troca dos tempos verbais que diz o que veio antes, o que durava e o que veio depois."
+      ],
+      "engana": "D",
+      "erradas": {
+        "A": "A letra A não acontece: quem conta é sempre o menino, em primeira pessoa. Falar da mãe e da avó não muda o narrador.",
+        "C": "A letra C só serve para “deitaram-me” e “enrolaram-me”. Nas ações principais o sujeito está claro: a mãe surrou, a avó condenou.",
+        "D": "A letra D engana porque há frases curtas lado a lado. Mas é o verbo “ferira”, e não a posição da frase, que mostra o que veio antes da discussão.",
+        "E": "A letra E pede repetição, e o trecho só tem uma expressão desse tipo, “certa vez”, logo no começo."
+      }
+    }
+  },
+  {
+    "year": 2015,
+    "index": 13,
+    "discipline": "ciencias-humanas",
+    "context": "Trasímaco estava impaciente porque Sócrates e os seus amigos presumiam que a justiça era algo real e importante. Trasímaco negava isso. Em seu entender, as pessoas acreditavam no certo e no errado apenas por terem sido ensinadas a obedecer às regras da sua sociedade. No entanto, essas regras não passavam de invenções humanas.\n\nRACHELS, J. **Problemas da Filosofia**. Lisboa: Gradiva, 2009.",
+    "alternativesIntroduction": "O sofista Trasímaco, personagem imortalizado no diálogo A República, de Platão, sustentava que a correlação entre justiça e ética é resultado de",
+    "correctAlternative": "D",
+    "alternatives": [
+      {
+        "letter": "A",
+        "text": "Determinações biológicas impregnadas na natureza humana."
+      },
+      {
+        "letter": "B",
+        "text": "Verdades objetivas com fundamento anterior aos interesses sociais."
+      },
+      {
+        "letter": "C",
+        "text": "Mandamentos divinos inquestionáveis legados das tradições antigas."
+      },
+      {
+        "letter": "D",
+        "text": "Convenções sociais resultantes de interesses humanos contingentes."
+      },
+      {
+        "letter": "E",
+        "text": "Sentimentos experimentados diante de determinadas atitudes humanas."
+      }
+    ],
+    "explicacao": {
+      "certa": "D",
+      "passos": [
+        "Para Trasímaco, ninguém nasce sabendo o que é certo. As pessoas acreditam no certo e no errado porque foram “ensinadas a obedecer às regras”.",
+        "E as regras, diz o texto, são “invenções humanas”. Uma regra criada por um grupo, que podia ter sido outra, é uma convenção social."
+      ],
+      "engana": "B",
+      "erradas": {
+        "A": "A letra A fala de algo que nasce com a pessoa. No texto, o certo e o errado são aprendidos.",
+        "B": "A letra B é a posição do outro lado: Sócrates e os amigos é que tratavam a justiça como algo real. Trasímaco negava isso.",
+        "C": "A letra C põe a origem nos deuses. O texto diz que as regras são invenções humanas.",
+        "E": "A letra E troca regra por sentimento. O que pesa, para Trasímaco, é ter sido ensinado a obedecer, e não o que cada um sente."
+      }
+    }
   }
 ]

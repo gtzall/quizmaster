@@ -1,0 +1,280 @@
+.mesa {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--ground-top);
+  box-shadow: 0 1px 0 var(--line);
+}
+.sair {
+  min-height: 44px;
+  margin-left: -8px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  font-weight: 600;
+}
+.nome {
+  flex: 1;
+  min-width: 0;
+  font: 800 17px/1.15 var(--display);
+  letter-spacing: -0.02em;
+}
+.nome small,
+.relogio small {
+  display: block;
+  color: var(--mut);
+  font: 400 14px/1.3 var(--text);
+  letter-spacing: 0;
+}
+.relogio {
+  min-width: 104px;
+  min-height: 52px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--seg);
+  font: 800 21px/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.relogio[data-fim='true'] {
+  background: var(--no-soft);
+  color: var(--no-ink);
+}
+.relogio[data-fim='true'] small {
+  color: inherit;
+}
+.lado {
+  padding: 16px 16px 0;
+}
+.abrir {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.abrir p,
+.dica {
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.dica + .dica {
+  margin-top: 6px;
+}
+.teclas,
+.troca {
+  display: none;
+}
+.bloco {
+  margin-top: 18px;
+}
+.bloco h2 {
+  margin-bottom: 8px;
+  font-size: 23px;
+}
+.bloco h2 small {
+  color: var(--mut);
+  font: 400 15px var(--text);
+  letter-spacing: 0;
+}
+.linhas {
+  padding: 8px 10px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.linha {
+  display: grid;
+  grid-template-columns: 48px repeat(auto-fit, minmax(44px, 1fr));
+  align-items: center;
+  break-inside: avoid;
+  /* A long sheet draws only what is near the screen. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 50px;
+}
+.linha > button {
+  justify-self: start;
+}
+.numero {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font: 800 18px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.numero[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--c), #fff 55%);
+}
+.linha label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  cursor: pointer;
+}
+.linha input {
+  position: absolute;
+  opacity: 0;
+}
+.linha span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--seg);
+  color: var(--mut);
+  font-weight: 700;
+  transition: transform 160ms var(--ease), background-color 120ms;
+}
+.linha label:active span {
+  transform: scale(0.9);
+}
+.linha [data-on='true'] span {
+  background: var(--ink);
+  color: #fff;
+}
+.linha label:has(:focus-visible) span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.pe {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px -16px 0;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  background: var(--card);
+  box-shadow: var(--lift);
+}
+.pe b {
+  font: 800 24px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.pausa {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.pausa {
+  min-height: 60dvh;
+}
+.pausa h2 {
+  font-size: 32px;
+}
+@media (min-width: 720px) {
+  .linhas {
+    columns: 2;
+    column-gap: 28px;
+    padding: 12px 18px;
+  }
+}
+@media (min-width: 1000px) {
+  .topo {
+    /* The bar runs to both edges of the window while its content stays in the column. */
+    box-shadow: 0 0 0 100vmax var(--ground-top);
+    clip-path: inset(0 -100vmax);
+    padding-inline: 24px;
+  }
+  .lado {
+    padding-inline: 24px;
+  }
+  .abrir {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .troca {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 8px;
+  }
+  .troca a {
+    font-weight: 700;
+  }
+  .pe {
+    margin-inline: 0;
+    border-radius: 28px 28px 0 0;
+    padding-inline: 24px;
+  }
+  /* The booklet and the sheet, side by side, each with its own scroll. */
+  .mesa[data-moldura='true'] {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 392px;
+    max-width: none;
+    height: 100dvh;
+  }
+  .mesa[data-moldura='true'] .topo {
+    grid-column: 1 / -1;
+  }
+  .mesa[data-moldura='true'] .lado {
+    overflow: auto;
+    padding-inline: 18px;
+  }
+  .mesa[data-moldura='true'] .linhas {
+    columns: 1;
+    padding: 8px 10px;
+  }
+  .mesa[data-moldura='true'] .pe {
+    margin-inline: -18px;
+    border-radius: 0;
+  }
+}
+@media (min-width: 1000px) and (hover: hover) {
+  .teclas {
+    display: inline;
+  }
+  .linha label:hover:not([data-on='true']) span {
+    background: #d9dae3;
+  }
+}
+/* A short window, or the page at 200%: the last line of the sheet is not covered. */
+@media (max-height: 520px) {
+  .mesa:not([data-moldura='true']) .pe {
+    position: static;
+  }
+}
+.semCaderno {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px;
+  overflow: auto;
+  text-align: center;
+}
+.semCaderno h2 {
+  margin-top: 10px;
+  font-size: clamp(28px, 3.4vw, 44px);
+}
+.semCaderno p {
+  max-width: 44ch;
+  margin-bottom: 14px;
+  color: var(--mut);
+}
+.caderno {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #d5d6dd;
+}

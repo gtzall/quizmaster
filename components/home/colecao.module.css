@@ -1,0 +1,208 @@
+.cena {
+  padding-top: clamp(20px, 4vw, 48px);
+  overflow: hidden;
+}
+.fala {
+  display: grid;
+  gap: 16px;
+}
+.fala h2 {
+  max-width: 13ch;
+  font-size: clamp(38px, 6.4vw, 92px);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+.fala p {
+  max-width: 46ch;
+  margin-bottom: 20px;
+  color: var(--mut);
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+.colunas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px 8px;
+  align-items: end;
+  padding: 36px 12px 0;
+}
+.colunas a {
+  display: grid;
+  justify-items: center;
+  text-decoration: none;
+}
+/* Drawn when they come near, one by one, and not all with the first screen. */
+.colunas li {
+  content-visibility: auto;
+  /* As measured: two rows on a phone, one on a wide screen. */
+  contain-intrinsic-size: auto 84vw;
+  overflow-clip-margin: 24px;
+}
+@media (max-width: 899px) {
+  .colunas li {
+    order: calc(var(--n) * -1);
+  }
+  /* The keyboard goes in the order that is seen. */
+  .colunas {
+    reading-flow: grid-order;
+  }
+}
+.quem {
+  position: relative;
+  width: 104%;
+  margin-bottom: -5px;
+  line-height: 0;
+  transition: transform 420ms var(--spring);
+}
+.coluna {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 24px 7px 9px;
+  border-radius: 20px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 28%), color-mix(in oklab, var(--c), #fff 62%));
+}
+.placa {
+  position: absolute;
+  top: -12px;
+  padding: 3px 9px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px #0000001f;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.coluna b {
+  color: color-mix(in oklab, var(--c), #17131c 52%);
+  font: 800 32px/1 var(--display);
+  letter-spacing: -0.04em;
+}
+/* One drawing for all the bubbles, five in a row. The last row is cut where the exams end. */
+.bolhas {
+  --gap: 3px;
+  container-type: inline-size;
+  width: 100%;
+  margin-top: 9px;
+}
+.bolhas i {
+  --p: calc((100cqw + var(--gap)) / 5);
+  --fim: calc(var(--p) * var(--cheias));
+  position: relative;
+  display: block;
+  width: calc(100% + var(--gap));
+  height: calc(var(--p) * (var(--cheias) + min(1, var(--resto))));
+  margin: 0 calc(var(--gap) * -1) calc(var(--gap) * -1) 0;
+  clip-path: polygon(0 0, 100% 0, 100% var(--fim), calc(var(--p) * var(--resto)) var(--fim), calc(var(--p) * var(--resto)) 100%, 0 100%);
+}
+.bolhas i::before,
+.bolhas i::after {
+  --cor: #ffffffa8;
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle calc((var(--p) - var(--gap)) / 2), var(--cor) calc(100% - 0.7px), #fff0) calc(var(--gap) / -2) calc(var(--gap) / -2) / var(--p) var(--p);
+}
+.bolhas i::after {
+  --cor: color-mix(in oklab, var(--c), #17131c 42%);
+  opacity: 0;
+  transition: opacity 200ms;
+}
+@media (hover: hover) {
+  .colunas a:hover .quem {
+    transform: translateY(-9px);
+  }
+  .colunas a:hover .bolhas i::after {
+    opacity: 1;
+  }
+}
+/* The bubbles are filled in row by row as the columns come into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bolhas {
+      animation: marcar linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+@keyframes marcar {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+}
+@media (max-width: 340px) {
+  .placa {
+    padding-inline: 6px;
+    font-size: 12.5px;
+  }
+}
+@media (min-width: 600px) {
+  .colunas {
+    gap: 40px 14px;
+    padding-inline: 28px;
+  }
+  .coluna {
+    padding: 32px 14px 14px;
+    border-radius: 28px;
+  }
+  .coluna b {
+    font-size: 50px;
+  }
+  .placa {
+    top: -14px;
+    padding: 5px 15px;
+    font-size: 16px;
+  }
+}
+@media (min-width: 900px) {
+  .colunas li {
+    contain-intrinsic-size: auto min(46vw, 690px);
+  }
+  /* The words take the corner the short columns leave empty. */
+  .cena {
+    position: relative;
+    display: grid;
+  }
+  .fala {
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-content: start;
+    justify-items: start;
+    pointer-events: none;
+  }
+  .fala > * {
+    max-width: 50%;
+  }
+  .fala > div {
+    pointer-events: auto;
+  }
+  .fala h2 {
+    font-size: clamp(48px, 5.4vw, 84px);
+  }
+  .colunas {
+    grid-area: 1 / 1;
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+    max-width: 1500px;
+    margin-inline: auto;
+    padding: clamp(110px, 9vw, 150px) 40px 0;
+  }
+  .quem {
+    width: 100%;
+    max-width: 150px;
+  }
+  .coluna {
+    padding: 34px 14px 0;
+    border-radius: 28px 28px 0 0;
+    background: linear-gradient(color-mix(in oklab, var(--c), #fff 28%), color-mix(in oklab, var(--c), #fff 60%));
+  }
+  .coluna::after {
+    content: '';
+    height: 26px;
+  }
+  .bolhas {
+    --gap: 5px;
+    max-width: 150px;
+  }
+}

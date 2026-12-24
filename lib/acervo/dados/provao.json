@@ -1,0 +1,1864 @@
+[
+ {
+  "id": "provao-2026-101",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "1ª série, 1º dia",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD01_PROVA-1b3fae1b17b349bcb6e82edfe959cdf6.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD01_GABARITO-0039acd891654b369465c755bd15bd18.pdf",
+    "chave": "CBAEDACBADEBACDCAEABECDDBEAEBDCACBECBADEACBDAECD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD02_PROVA-8af5afd6a19f4d598e56a0f6a0848de4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD02_GABARITO-16d1c86f62a04c9fb2c32b1173da1ae9.pdf",
+    "chave": "DCDEACDBBACEDBAECCADEBCEABDECABEDEBADCABDEEACCDE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD03_PROVA-a6876e3891334da38fa89e1f8bb8c1ff.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD03_GABARITO-ab77dc2d0ccd4c83816e2c5c0296849c.pdf",
+    "chave": "BABCCDEBEDAACDCBEDCCAEBBCDADECEDABCEBDCAEBDCDAED"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD04_PROVA-7aa6157058a04f47a078ea24b279209e.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_101_1EM_CAD04_GABARITO-67cbdfbbd1af429998334d4936d1d40e.pdf",
+    "chave": "AECDBEACDECBDAEACBDACAEBECDAAEDBBCABEDECBDAEEBAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-111",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "1ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD01_PROVA-45392d59db3c4b1cadc7742d56ca2532.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD01_GABARITO-0ba15ebe90e34bbb8206affb6f50c007.pdf",
+    "chave": "DEBCADABECDAABBCECDBEACEBDABEDACEEDBCEADBDCAEEDA"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD02_PROVA-c7364884052642019c6048b0b9240179.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD02_GABARITO-a3ebaeb73ecd407c956accc27a1ac1b6.pdf",
+    "chave": "ADDEBCBACDECEBCDAEEDBCACDAEBACEADCBDEACADEABDCBC"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD03_PROVA-e701733dfda24850a2a3385a28e8b5a6.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD03_GABARITO-7511ef1c866649c4a093a3048c7d26f1.pdf",
+    "chave": "BAECDAEDBCCDBACEBADCCEBADCEBBACECDBADBEBCAEDBAED"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD04_PROVA-bbbcc5cb2f4e45e2a250ea5e2968559a.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_111_1EM_CAD04_GABARITO-13d13d020f7d4c92b2d504bdf81ce428.pdf",
+    "chave": "CACDEBCEAEABDCAECBDADEECDBBEDABCBAECBDACEBBECDAE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-151",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "1ª série, 2º dia",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD01_PROVA-09bd1d5b75d64c50a2d03feef1c71a04.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD01_GABARITO-3ab1d338649346e499c66b2a88379ea3.pdf",
+    "chave": "CAEEABACDBDECEBBAECDBCAECDDBACECDBABDEACEB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD02_PROVA-1f0897730e53424d95e9ebd53db43232.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD02_GABARITO-7c6373827cac421aa971270b9fbd1f5a.pdf",
+    "chave": "DBCBDCEABDCBDEAEBACDAEBBACEADBCEAEDBACCEDA"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD03_PROVA-32c46ada48fd44019c0cfdd6633f6305.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD03_GABARITO-2ba113ff53874b1284bb8863cc70ebbf.pdf",
+    "chave": "EEADEACBAEBDACDABCEADDEBCBACEDBCBAECDABDCD"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD04_PROVA-2fdcf3ce398a48c18357a71edcf3ab79.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_151_1EM_CAD04_GABARITO-76cf35bc799f4c6ca3336da677d5da85.pdf",
+    "chave": "BCDAEDBECAADBCEDADEBECADBECDCAABEDCAEBDABC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-161",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "1ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD01_PROVA-b1081e4b8b9e435d86dedf0e56d81228.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD01_GABARITO-4b216644ac1946d9832f3b957e68aadc.pdf",
+    "chave": "ECAEBDDACCEBDCCABAEDBCEBCDAEBDABCEBAEDCABD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD02_PROVA-bb488a4190eb48f9b0046cabd03f3160.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD02_GABARITO-6c4262e053c84a3cacb07a00de5c3534.pdf",
+    "chave": "CADCEABDECBDAAEBDCBEAEDCAEBAECBDDACECBADCB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD03_PROVA-df68bf71df0b4d90a71e2d5b47e15a87.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD03_GABARITO-1c08d4c053794d5aa90afe7024006a2e.pdf",
+    "chave": "CDBADBCEABADCEBDCBDAECAEBDACDBECEADBCEEBAE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD04_PROVA-356f50ec23694acfa66bc4cefe118924.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_161_1EM_CAD04_GABARITO-6d21e189735c498aa05180e5007e8829.pdf",
+    "chave": "DBEBDEACBEDACDAACDEBCBCADCEBABDEACEDACBCEB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-201",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "2ª série, 1º dia",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD01_PROVA-3bed51ef4cf349dc812414fe4a525242.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD01_GABARITO-a87d1a9e465c4df1be2a0474522b0fc7.pdf",
+    "chave": "DBCDACDEBCABDCECDEABEADCAECABDAEECBACDCEACBDEBAB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD02_PROVA-ce876690e79d455c869bd2e1cc384279.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD02_GABARITO-b2a428d13a7c4b74b9007dc3046513d0.pdf",
+    "chave": "BCEADDABCEBCDACEEABCADEEBCAEDBBDCEACADEBADCABECE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD03_PROVA-1f26c489bdbc4ff99cec2c25cd7812ea.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD03_GABARITO-ae1b88695c054ccb8e9106e1e0215d08.pdf",
+    "chave": "BDDCAABCEDDACBEBADEEACCBDAEBACDABCEBDABCEDBCCABD"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD04_PROVA-9212b31a58e2471d8f7269430612bc0e.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_201_2EM_CAD04_GABARITO-f76445c453cb407ab2d19d6e3470a26d.pdf",
+    "chave": "CAABCEADDBEDCDAEBCCADEDACBBCBEDBAECDBCADBECBAEDC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-211",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "2ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD01_PROVA-53f2408786cb45109d06eb7cacce5417.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD01_GABARITO-d27c1572485547a1beec3bc976ce42bc.pdf",
+    "chave": "CABEBACDDBEACDBBADCEEDABCBCEDABACEDACBEBDECABECD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD02_PROVA-f695492516e94a60a452dfecaa39eaf8.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD02_GABARITO-9fa806b008ec4f1b8f365a31edf51b2d.pdf",
+    "chave": "DBEDECBAACBDEADCEDBCADECACBDAEEBDCACBEDEABBCAADA"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD03_PROVA-dc26622a2bd948c4906d55c50f14c57b.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD03_GABARITO-ceaa0a4cbe294cec9282e008938228b5.pdf",
+    "chave": "ECAEDBACBDEECBADCBEDACBDDEECADABCAEBBADACDEECDBE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD04_PROVA-29c38045f47f40879054a13fb58a1004.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_211_2EM_CAD04_GABARITO-1c1557dc463941df9cccb54c8d17c18d.pdf",
+    "chave": "AEABCEDCEAABBDCADEBBADCEEBABDCEDADBECABDECABDCAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-251",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "2ª série, 2º dia",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD01_PROVA-96ed928d977d4a62b07d18506820c472.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD01_GABARITO-33682f1815b3425a9d2bd21977d0715b.pdf",
+    "chave": "BAACDAAEBCDDEACBCEEDBACDABEACDEBBCACEDABED"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD02_PROVA-f7efe1dfc0c34a1eac718794647cc2a9.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD02_GABARITO-acaf309954544d83ab88dc593189501b.pdf",
+    "chave": "EBEACBDAECABEBBDCADBEDCABDDECABEDECABBCADC"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD03_PROVA-dca8b287af2c49209425a9b0a79f0e75.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD03_GABARITO-d4ec0867741245d68d7ad5d0646f7e1b.pdf",
+    "chave": "AEBDBECDAEECBDAEDBCADEBBDCBEADCAEBEDACBECA"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD04_PROVA-67f6e90bd38e462797c89a9a3ea2a58d.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_251_2EM_CAD04_GABARITO-8d34e34dfc77419ca267f74432fea1d7.pdf",
+    "chave": "CDDBEAECDABECEDABDBECCADBEACDBEDCABBCAEDBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-261",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "2ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD01_PROVA-11de855df039409e9a9e1761d3b7dbaf.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD01_GABARITO-409039c6afc54c909a8dbf8d4ced831e.pdf",
+    "chave": "AECBADACBEEDACAEBDDCAEADBECADBBCEADCBEDACB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD02_PROVA-1f511d614bcc4cd4824adf93098853e2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD02_GABARITO-f06c91f3182a4b619ac9e38d8f811add.pdf",
+    "chave": "EABACDEBACBECDDAEABDCAEBDACDAECBCDBACEADBC"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD03_PROVA-17dfc74c6467467c9c629fb4ec97411b.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD03_GABARITO-249f183968d94b23a2dd35feabfeb8d5.pdf",
+    "chave": "CDACEEBACADBECBDABCEEBDAECDBCEADBADCEDBBAE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD04_PROVA-e2b63fcc08294fc69b7f8f892dfa00f4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_261_2EM_CAD04_GABARITO-7108fed8f6d6408ba9aa0da88f6bcb87.pdf",
+    "chave": "DCEDBACDEBCCBAEDCEBABEDCABAEDCEABCADABEEDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-301",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "3ª série, 1º dia",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 300,
+  "comRedacao": true,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD01_PROVA-46ea8e4c9b104155a5617bfc27588dbd.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD01_GABARITO-06d21b1b584c4a2a95529be008e774b1.pdf",
+    "chave": "BECDDCABEBCADAEBBCDCAEBDBADCEBACCDEBDAECCEDBBACD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD02_PROVA-d15b015a4d214f1db0c1065e8e66060c.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD02_GABARITO-94fd10556783496aab45355899ad08a8.pdf",
+    "chave": "CAEBAECDAEECBBDADECBDCEADBEACDEAACBDECDEABACDEBA"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD03_PROVA-63a8464debd14091890fbe5dab2b9689.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD03_GABARITO-acf00aa566054e4ab2b22b6ddf27299f.pdf",
+    "chave": "ADAEBABECADECDBECDAEBDCEABCEDACBEADACEABEDBACBDB"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD04_PROVA-c1110ddea0db4bb59aa7f5d3873e75ea.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_301_3EM_CAD04_GABARITO-403afce2f6d64e1da45726bd9b32a3c6.pdf",
+    "chave": "DBDACBECADBDECCDAABAECDBCEADBECDBEADBDCABEDECDAE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-311",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "3ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 300,
+  "comRedacao": true,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD01_PROVA-2b57c039e3c448a2b980cbc25844f9ec.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD01_GABARITO-66d91e2080a248f6959c8386ad55939d.pdf",
+    "chave": "DECEADBCBDAECDBDBAECDABADECBDBCAEBBACDAAECBEADBC"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD02_PROVA-d3f987c449504064aee163162db528e1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD02_GABARITO-95052252cb3f418b94e89764850f7df4.pdf",
+    "chave": "CAEACBDAEBCDABECEDAABDEBCBEACDEBACDCEABBDAECDADB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD03_PROVA-569af9229bdc41a7a45bfc8c2b6e1910.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD03_GABARITO-d2f0fab53dbe4754a11bf5290b574d35.pdf",
+    "chave": "BCAEEBACDEBAECCADBDBEBCCEABDBEACDBEAACDCBEADBCAD"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD04_PROVA-8b359b9deeea4743aabbe72132af2bb2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_311_3EM_CAD04_GABARITO-09ca786ffe314afc8bdd29ce15901046.pdf",
+    "chave": "CEBCDAEBACDBAEABDCBEACDDBCAEDABDCABEDEEDABEACBCD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-351",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "3ª série, 2º dia",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD01_PROVA-acc8481182684982901c40562d720133.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD01_GABARITO-213380a70d594ceeabce5c03d2c56913.pdf",
+    "chave": "CECBADECABECDAACEDBCADEBACEDDBCDAEDCABEBCA"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD02_PROVA-d472c08fe7154ae7a1f997c5a185841d.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD02_GABARITO-02ea329356de41e39ad23b2e0a398f46.pdf",
+    "chave": "EBECDCAAEDBDCEABDECACEDBDEACBAEACDBAEDACBC"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD03_PROVA-fb183f6ae05e499589f1c10b9ecae288.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD03_GABARITO-ae94814c4e4641c2afabe556f08db519.pdf",
+    "chave": "ADBCBECEDACBEDBAACADEBACDEBBADCBEAADECBDCE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD04_PROVA-d5ef3b4347a64917937244509e7f7527.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_351_3EM_CAD04_GABARITO-6d8e4dca174c4a3a99c36fa7fcb2fa92.pdf",
+    "chave": "DCDEEABBDCAAEBDDCBEABCBDEDCABCAEDBCBDECAED"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2026-361",
+  "banca": "provao",
+  "ano": 2026,
+  "nome": "3ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD01_PROVA-c561bb0db04b43a9a9d7e43fa8a19089.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD01_GABARITO-f2405c7a64414f759f22bc7948d00afb.pdf",
+    "chave": "DACECBBADECDEBCBACDEDABEACDECBDCABEAECDAEB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD02_PROVA-9861ece8d21e4841aec318f6ed7944ba.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD02_GABARITO-ee2edb5de53d4b9ea71a6e652115633f.pdf",
+    "chave": "CDEABDCBEAECBDACEBADBCEACDEABDCBEEADBCAEDD"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD03_PROVA-8c4bf003cf3b484c8d07bb9e9a8a5fe9.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD03_GABARITO-98cc096e071943b9a84078c2e21e1ad1.pdf",
+    "chave": "ECBCEADCBDAEAABDCDEACBADEACDBEADDCBECACDBC"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD04_PROVA-758bbb82a6cf4d7cb3ccd79826c48c6a.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2602/SEED2602_361_3EM_CAD04_GABARITO-eaba41866a874bc586f9cc281c11c693.pdf",
+    "chave": "BEABDCAECBDADCDEBACBAECDBBECDABECDDBAEBBCE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-101",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "1ª série, 1º dia",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_1.pdf",
+    "chave": "DECECABDCAEBACDEABCBDEABCCEDBDACABEDBCEEAADBACAE"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_2.pdf",
+    "chave": "EADCBCDBAECDDEBACDEABCCDEBABAECDBCACEBABDCADEBCD"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_3.pdf",
+    "chave": "ACBDAEAECBDACBEADCBDEABCEDDABBECEDCABABCEDBACEDB"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_4.pdf",
+    "chave": "CDEBEBDCADACBDADBEACADBEAECEDABDCABBCEDADBCEDAEA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-111",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "1ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AAserieEM_028_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_1.pdf",
+    "chave": "ACDCEBDBBACEDABEDBECADCBEBCDAAEBCDACBEACBDEEAEBD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AAserieEM_028_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_2.pdf",
+    "chave": "DBCDAECADEBACEAEBDCAEBDACDBAECADBEBCDDBAECABECDA"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AAserieEM_028_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_3.pdf",
+    "chave": "EDABDAECCAEDBDCDAEBCBAECDAEBAEDBCDCEABDCDEBACDEC"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AAserieEM_028_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_4.pdf",
+    "chave": "CEBACABDDCEBACEDBADBECBDBCAEBDACABDECACBECDADBCE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-151",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "1ª série, 2º dia",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_020_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_1.pdf",
+    "chave": "EBADEDCECBACDBECBAEDEBCBDAEBCAEADBCADECBED"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_020_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_2.pdf",
+    "chave": "BDBBCBAAEDDEBCADCBCEDACCBEADCBDECABDCEBADC"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_020_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_3.pdf",
+    "chave": "CEDABCEBDACBEACDBEAEACBDACBEADCBECDBEADCCB"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_020_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_4.pdf",
+    "chave": "AACEDEBCAEBDAECADCBEBCADEADBECBDADECBBADBE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-161",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "1ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AAserieEM_020_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_1.pdf",
+    "chave": "ADBADCDCEABECDBCDAECBDECDBACBEBEADCCBEEAEB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AAserieEM_020_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_2.pdf",
+    "chave": "BEDBCAEDBACADBEABDCEABCEADBDAECCBAEEDBDDCE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AAserieEM_020_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_3.pdf",
+    "chave": "CCAECEADBAACBDEBACBDECAACEBDDCEABDEACDBCAA"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AAserieEM_020_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/1%C2%BA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_4.pdf",
+    "chave": "EBEDADBACBEDACBDCEAACABDEAEBCEADBCADECBCDD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-201",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "2ª série, 1º dia",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_1.pdf",
+    "chave": "CEABBDAECDABECDABAEECDABDAECBCAEDAEBCECDBAAECBDD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_2.pdf",
+    "chave": "ADBADCECBADEADCBDCEACBDBCAEBDECDABCEABDEACEBDACB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_3.pdf",
+    "chave": "BCECAECBDBECEABDACDBEADEACBDAECBDCADEABCEDCDBAEC"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_4.pdf",
+    "chave": "DACDEBDABCCDBEACDEBCABEDADEECABACDBBEDAACBDCECAE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-211",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "2ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_020_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_1.pdf",
+    "chave": "BCEBBADCEBABBCDDEACBEACDDBCEABCEDABCAEBDCADBAEAD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_020_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_2.pdf",
+    "chave": "EECACBDAEABDCEAEBDDCEBBAEDECCDABACCDEBECADEDCDBE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_020_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_3.pdf",
+    "chave": "ADADCEBABDCEABCADEBADCEECBDABEDCEAABEDCEBCAEDBDB"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_020_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_4.pdf",
+    "chave": "DBDEABEDCCABEDECABAEBCDABEADECBDADDCBEAACDCBEACA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-251",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "2ª série, 2º dia",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "nota": "As questões 5 e 34 foram anuladas no edital de recursos. O arquivo do gabarito ainda mostra letra nelas.",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_1.pdf",
+    "chave": "DEEA*BDDAECBCABEDACEBDCAEDBECAADC*DEBACDCE"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_2.pdf",
+    "chave": "ACCB*EBCDBAAEBCDCEABDAEBBCADACEBD*BDECAEBD"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_3.pdf",
+    "chave": "EBDC*ACBEADEBCEADBEADCBDAECAEBDBE*ACAEDCAD"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_4.pdf",
+    "chave": "CDAE*BEABCEDABACEDDBAEDCCAEBBDCAA*CADBEBDB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-261",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "2ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_028_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_1.pdf",
+    "chave": "DBDCAECCBADBEBCEABDCDBEADBADCEADBCAEDDCEAB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_028_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_2.pdf",
+    "chave": "CEADECBACEBEDABCEABDAEABCEDACBDAEEBCCADCBE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_028_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_3.pdf",
+    "chave": "BABECBADBCEDCDABDECAEDBECABEDECBAACDEBBACD"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_028_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_4.pdf",
+    "chave": "ADEBCDDEABCCBADDECEEADCBBCECAABEDCEBACDBEC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-301",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "3ª série, 1º dia",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 300,
+  "comRedacao": true,
+  "anulada": "certa",
+  "nota": "As questões 42 e 47 tiveram recurso aceito no edital. Sobre a 42, o edital não diz se ela foi anulada ou se ganhou outra resposta, e aqui ela conta como anulada.",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_1.pdf",
+    "chave": "AEADCBEBEDACECDBDEABDACBEEADCDBCDAEEABCBD*CCED*C"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_2.pdf",
+    "chave": "DCDEADCCBACEDABCEDBEACBEDDBABECDACDBEABED*ABAC*E"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_3.pdf",
+    "chave": "BBCADABECDEAABDCBCEADDCCBBAEDCACBDAEBDCAA*BDCE*A"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_4.pdf",
+    "chave": "CDECBEADAEDBCEDAABCABEDACCDBAECDBCEBDEACC*EDAB*E"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-311",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "3ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": 300,
+  "comRedacao": true,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_032_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_1.pdf",
+    "chave": "CABECDCABDEDADBBAECEDBCACBEDABECBADBECCADCEBAEDC"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_032_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_2.pdf",
+    "chave": "ECBCABDEDACBEADACCEBADBDAECADBDAEDCABADCEBACBEAD"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_032_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_3.pdf",
+    "chave": "ABEBDCACABDECBAEDCDABAECEDBCEAABDBECABEECDADCBEA"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_032_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_4.pdf",
+    "chave": "DECDEABDECABACEDBACDBEABDCABEDCEACBDDEAABECEDDBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-351",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "3ª série, 2º dia",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_1.pdf",
+    "chave": "DEABECDABADBECCDDABEDECABCADEBCACBDECAACDB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_2.pdf",
+    "chave": "ACEADABECCADDBECAEDBCAEBEBDBACEBDCACECBDBE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_3.pdf",
+    "chave": "EBDCADBEAECCBDABEBCDAADCBEBACDDBAECDADEBCA"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritos/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_4.pdf",
+    "chave": "BDBECEABDBEACAECBDACEBADCAECBEADBACEDBDABC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2025-361",
+  "banca": "provao",
+  "ano": 2025,
+  "nome": "3ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": 240,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_028_1.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_1.pdf",
+    "chave": "CEDBDCABECABDECDBABECADEBBAECDCCBEADBCAEDB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_028_2.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_2.pdf",
+    "chave": "ABAEBBECDACEBDDAAECDBDADECECAEDBCCAEDDBDAB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_028_3.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_3.pdf",
+    "chave": "BDBACEBCABDDECBCEADCDBEBAACDEABEDCEBEADCBD"
+   },
+   {
+    "nome": "4",
+    "prova": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_028_4.pdf",
+    "gabarito": "https://stcdndev.blob.core.windows.net/lib/SEED2503/ProvasGabaritosExtra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_4.pdf",
+    "chave": "ECEDAACEBDBCDAEBCDABEECACDBABCEADBCDCECAEE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-101",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "1ª série, 1º dia",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_1.pdf",
+    "chave": "BECDAEDCEBCADBAECAACDEBADBACDEBDEDBAECDAEBDCACEB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_2.pdf",
+    "chave": "ABAEBCDBDAAECDBEEDCABAEDBCEACBADAECDCEBADACECBBD"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_3.pdf",
+    "chave": "EDBCEDEABDBCEADBABDCEBCBAEBDECADBCAECDABBEABCEDC"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_LT-CNT-1%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_101_Gabarito_4.pdf",
+    "chave": "DAEBBAADCEDABCEDBEDBACDCEADBCAECDBDEACCDCBEAEDAE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-111",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "1ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_1.pdf",
+    "chave": "EBECBAADECDACBADEBDDCADEBAEDCCBECEABDECCBDAEBAEC"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_2.pdf",
+    "chave": "ADAEACEBDEACBEDCACCBADECCBADEBADACEEDBADECBADCBB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_3.pdf",
+    "chave": "CACDEBCABECDDAEBCEBACDBADECADEEBDDCABADECBCBADCE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_LC-CN_1%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_111_Gabarito_4.pdf",
+    "chave": "DBCACEDCADBEACBABDECBACBECDEADCBEABDCEBAEDDCEBAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-151",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "1ª série, 2º dia",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_1.pdf",
+    "chave": "ABAEEBCADBEDBACACDBEABCCDBECABDEBEACDBBECD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_2.pdf",
+    "chave": "CDDABCEDCAABDEABDCEADCBECBAECDECABBDECCDAA"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_3.pdf",
+    "chave": "DEBDACAEBCDACEBDAACBDEEAACBBDECACDEBCAABEE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_MT-CHSA-1%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal/1%C2%BA%20Ano%20EM%20-%20Prova%20Principal_151_Gabarito_4.pdf",
+    "chave": "BAEBDAECADBCAECDBBEDCAADBECDBCAEDCAEBEDABC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-161",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "1ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 1,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AASerieEM_016_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_1.pdf",
+    "chave": "EABCEDBECDACDAEBADCCBAECBDDABECEADECBDABBE"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AASerieEM_016_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_2.pdf",
+    "chave": "ABDCAEEDBDCEACBEBADECECBDAECADDBECCDAEBDEB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AASerieEM_016_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_3.pdf",
+    "chave": "DCAEBBCBADEBCEDAECBDABACECADCBECBABEDCDEAA"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_MT-CH_1%C2%AASerieEM_016_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/1%C2%AA%20ano%20EM%20-%20Prova%20Extra/1%C2%AA%20ano%20EM%20-%20Prova%20Extra_161_Gabarito_4.pdf",
+    "chave": "BEDACCBAEECDBDEACDABECBDABECDAAADBDECBEADD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-201",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "2ª série, 1º dia",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_1.pdf",
+    "chave": "BEACDABEACDBEDABECDBBECADBCEAADCBEAECDBAEADBCEDD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_2.pdf",
+    "chave": "EACBEBDBEACEDBCCDEACABADECBADCBDEAECBBDBAEDCABCC"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_3.pdf",
+    "chave": "ADEDBCEDBCAADEEBCADDCBEBCADECBDAEBCBDAECDBEADCDE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_LT-CNT-2%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_201_Gabarito_4.pdf",
+    "chave": "CBDEADCABEEDACBEDBCAEDBCEDAABCEBACDDAEBDCDAEBABA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-211",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "2ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_1.pdf",
+    "chave": "CDAECBDEAACEBDBAEBDCEBDACABECADABECEBADBCEEAADEC"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_2.pdf",
+    "chave": "BEBCAACDBEEADBCACEADBEACABDACDEBECACABDEACDBDEBE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_3.pdf",
+    "chave": "EADDECABECBDCAEBAACBDECDEDABBDECADABEDACBDAEBCDA"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_LC-CN_2%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_211_Gabarito_4.pdf",
+    "chave": "DBCADEBCDDACEBADBCEACDBEBCADDBAECADBDCEAEABBCDAB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-251",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "2ª série, 2º dia",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_016_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_1.pdf",
+    "chave": "CEADDBECDBEADBBECADBEADCEABCACEDBEADCBEADB"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_016_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_2.pdf",
+    "chave": "ABCBECBDAEACBDEAEDCEACBDAECBDECACDBAECADBA"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_016_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_3.pdf",
+    "chave": "EABECDACEDBBACDEABBADCEABBDECADBECACBEDBAC"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_MT-CHSA-2%C2%AASerieEM_016_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal/2%C2%BA%20Ano%20EM%20-%20Prova%20Principal_251_Gabarito_4.pdf",
+    "chave": "EBDCBEDBAEDCBAADBCECDABECDACDBADEBCADABCED"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-261",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "2ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 2,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_020_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_1.pdf",
+    "chave": "DAEDCEBBADCEABDCDBEACEBDADCECCABDECCAEBDCD"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_020_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_2.pdf",
+    "chave": "ACBBDCEABEACDCEABDDCEDAAEBACDAEBDACBEADABC"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_020_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_3.pdf",
+    "chave": "CBDAEDCADBDECAADCEBEDABECCDAABBECDCABDEADB"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_MT-CH_2%C2%AASerieEM_020_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra/2%C2%BA%20Ano%20EM%20-%20Prova%20Extra_261_Gabarito_4.pdf",
+    "chave": "BEAEDDCBECBAEDEBACBADCECDABEBDCAEBADCCAEAE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-301",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "3ª série, 1º dia",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": null,
+  "comRedacao": true,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_1.pdf",
+    "chave": "AEBBCDABECCBADAAECDEBACDCBEABDECBDACEECACBDEADCA"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_2.pdf",
+    "chave": "EBACECCDABDDEACBADCBEBDCADBECACBDECAABEDEDBCEADB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_3.pdf",
+    "chave": "CDCADEBEDCEBABCEDBDCAEECEBCDAEBDCADEADBEACABDCAE"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_LT-CNT-RD-3%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_301_Gabarito_4.pdf",
+    "chave": "DCDDBAECBDCABEDCAEBECDAEBADCECBAEAEDBCECDACAEBEC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-311",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "3ª série, 1º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 24
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 25,
+    "ate": 48
+   }
+  ],
+  "minutos": null,
+  "comRedacao": true,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_024_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_1.pdf",
+    "chave": "BABADCBEDEADCBEADEABCAEBDCDBAECDBEADCBECDACECBEA"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_024_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_2.pdf",
+    "chave": "CCDBEDACBADEBDBCBAEDCDBAEABDCEDBECAADCABECAEBDBE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_024_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_3.pdf",
+    "chave": "ACBDADBECAEBDCAEEDBCBADCEBACDEBCDABECDAEBBDCAEDC"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_LC-CN-Redacao-3%C2%AASerieEM_024_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_311_Gabarito_4.pdf",
+    "chave": "EDACBEDAACBEAEBDACDEEABCBCDAEBECADCBEABDACBCEACB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-351",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "3ª série, 2º dia",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_016_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_1.pdf",
+    "chave": "DBEEBACDBCEACBDDCABEBDCDBEACDEABCEDAABCCEE"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_016_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_2.pdf",
+    "chave": "AECBDCAAEEBBDCDAEDBCAEDCDBEACDBAECCDBAEECB"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_016_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_3.pdf",
+    "chave": "EDACCBEBDACDABEBDECBDACEEADBECACDAECBEDBAD"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_MT-CHSA-3%C2%AASerieEM_016_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal/3%C2%BA%20Ano%20EM%20-%20Prova%20Principal_351_Gabarito_4.pdf",
+    "chave": "BADDAEDECBACEDBCABAEBDCABCEDCACEBDDEBCAADC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "provao-2024-361",
+  "banca": "provao",
+  "ano": 2024,
+  "nome": "3ª série, 2º dia",
+  "aplicacao": "Aplicação extra",
+  "serie": 3,
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Matemática",
+    "de": 1,
+    "ate": 18
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 19,
+    "ate": 42
+   }
+  ],
+  "minutos": null,
+  "anulada": "certa",
+  "pagina": "https://provaopaulistaseriado.vunesp.com.br/",
+  "versoes": [
+   {
+    "nome": "1",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_020_1.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_1.pdf",
+    "chave": "DAACEBACDEADCBBAEADCEBEACDDEBAECBDBCABEEDC"
+   },
+   {
+    "nome": "2",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_020_2.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_2.pdf",
+    "chave": "CDDECACEBDDABCEEADABCBEDABCBEDCADBEBDCBACE"
+   },
+   {
+    "nome": "3",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_020_3.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_3.pdf",
+    "chave": "AEBBACDAECBEDACBCEBDDACEBCADCEBDACADEADBEA"
+   },
+   {
+    "nome": "4",
+    "prova": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_MT-CH-3%C2%AASerieEM_020_4.pdf",
+    "gabarito": "https://vncdndev.azureedge.net/lib/SEED2405/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra/3%C2%BA%20Ano%20EM%20-%20Prova%20Extra_361_Gabarito_4.pdf",
+    "chave": "EBCAEDEDBAECBADCEBCABDECDABCAEDBCADEBDACAD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ }
+]

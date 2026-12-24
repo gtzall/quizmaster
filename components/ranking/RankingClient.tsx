@@ -67,7 +67,7 @@ export function RankingClient({ view, title, me, inside, outside, badges = true,
           <button className={s.leader} data-near={seats.length - 1 - centre < 4} onClick={() => columns.current?.goTo(seats.length - 1)}>
             <Character id={leader.look} size={46} />
             <span>
-              1º {leader.name}
+              <b>1º {leader.name}</b>
               <small>{leader.hits.toLocaleString('pt-BR')}</small>
             </span>
           </button>

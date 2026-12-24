@@ -2,18 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Character } from '@/components/cast';
-import { Lost } from '@/components/site/Lost';
 import { useFocusMode } from '@/components/site/Shell';
 import { Sheet } from '@/components/ui/Sheet';
 import { useAccount } from '@/lib/client/account';
 import { messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
+import { pausa } from '@/lib/client/motion';
 import type { SavedRound } from '@/lib/client/saved';
 import { useRound, type Outcome } from '@/lib/client/useRound';
 import { examDurationSeconds, formatClock } from '@/lib/game/scoring';
+import { Entregando, guardarBolhas, VOO } from './Cartao';
 import { isLong, isTyping, Options, Reading } from './QuestionView';
-import { Result } from './Result';
+import { bolhasDe, idDe, Result } from './Result';
 import s from './runner.module.css';
 
 /** The exam: one clock, free navigation, and the correction only at the end. */
@@ -33,18 +34,19 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
   useFocusMode(!graded);
 
   const finish = useCallback(async () => {
+    guardarBolhas(idDe(initial));
     setFolha(false);
     setHanding('yes');
     change(r => ({ ...r, done: true, late: r.late ?? since() <= 0, ms: r.ms ?? Math.min(Date.now() - r.at, total * 1000) }));
     try {
-      outcome.current = await hand();
+      outcome.current = await hand(pausa(VOO));
       if (!outcome.current?.keys) throw new Error('A correção não chegou. Tente de novo.');
       setHanding('no');
       window.scrollTo({ top: 0, behavior: 'instant' });
     } catch (e) {
       setHanding({ error: messageOf(e) });
     }
-  }, [change, hand, since, total]);
+  }, [change, hand, initial, since, total]);
 
   // Closed or refreshed before the correction arrived: it goes in now.
   const owed = useRef(initial.done && !initial.revealed.every(Boolean));
@@ -101,15 +103,17 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
 
   if (graded) {
     // Handing in twice is safe: the server counts a round once and gives the same answer.
-    return <Result round={round} change={change} hand={async () => outcome.current ?? hand()} account={!!user} onExit={() => onExit(true)} exitLabel='Fazer outra prova' />;
+    return <Result prova round={round} change={change} hand={async () => outcome.current ?? hand()} account={!!user} onExit={() => onExit(true)} exitLabel='Fazer outra prova' />;
   }
   if (round.done)
     return (
-      <Lost
-        who={look}
-        state={stuck ? 'wrong' : 'thinking'}
-        title={stuck ? 'A prova ainda está com você.' : handing === 'yes' && round.late ? 'O tempo acabou. Corrigindo a sua prova.' : handing === 'yes' ? 'Corrigindo a sua prova.' : 'Falta entregar.'}
-        actions={
+      <Entregando
+        id={idDe(round)}
+        look={look}
+        bolhas={bolhasDe(round)}
+        preso={stuck}
+        titulo={stuck ? 'A prova ainda está com você.' : handing === 'no' ? 'Falta entregar.' : 'Corrigindo.'}
+        acoes={
           handing !== 'yes' && (
             <button className='btn' onClick={() => void finish()}>
               Entregar {stuck ? 'de novo' : 'agora'}
@@ -117,8 +121,8 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
           )
         }
       >
-        {typeof handing === 'object' ? `${handing.error} ` : ''}Suas respostas estão guardadas neste navegador.
-      </Lost>
+        {typeof handing === 'object' ? `${handing.error} ` : round.late ? 'O tempo acabou. ' : ''}Suas respostas estão guardadas neste navegador.
+      </Entregando>
     );
 
   const q = questions[index];
@@ -169,14 +173,14 @@ export function ExamRunner({ initial, onExit }: { initial: SavedRound; onExit: (
         <div style={paint(look)}>
           <h2 style={{ fontSize: 28 }}>Suas respostas</h2>
           <p className='muted' style={{ marginTop: 6 }}>
-            {blank ? `Falta marcar ${blank}. Em branco conta como erro.` : 'Tudo marcado.'}
+            {blank ? `Falta marcar ${blank}. Em branco não soma acerto.` : 'Tudo marcado.'}
           </p>
           <ol className={s.answers}>
             {questions.map((item, i) => {
               const a = answers[i];
               return (
                 <li key={item.id}>
-                  <button data-marked={a !== null} aria-current={i === index} aria-label={`Questão ${i + 1}, ${a === null ? 'em branco' : `marcada ${item.alternatives[a].letter}`}`} onClick={() => go(i)}>
+                  <button data-bolha={i + 1} data-marked={a !== null} aria-current={i === index} aria-label={`Questão ${i + 1}, ${a === null ? 'em branco' : `marcada ${item.alternatives[a].letter}`}`} onClick={() => go(i)}>
                     {a === null ? i + 1 : item.alternatives[a].letter}
                   </button>
                 </li>

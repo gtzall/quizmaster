@@ -36,7 +36,13 @@ export interface SavedRound {
   recorded?: boolean;
 }
 
+/**
+ * This tab keeps one round per mode, under the name of the mode. The shared copy
+ * has the time it opened in its name, so two rounds of the same mode, or a new one
+ * started over one left halfway, never take each other's place.
+ */
 const PREFIX = 'qm.rodada.';
+const shared = (r: Pick<SavedRound, 'slot' | 'at'>) => `${PREFIX}${r.slot}~${r.at}`;
 /** Tickets are good for a day on the server. */
 const MAX_AGE = 23 * 3600_000;
 
@@ -58,7 +64,27 @@ function each(run: (s: Storage) => void) {
     }
 }
 
-export const saveRound = (r: SavedRound) => each(s => s.setItem(PREFIX + r.slot, JSON.stringify(r)));
+export function saveRound(r: SavedRound) {
+  keepHere(r);
+  each(s => {
+    if (s !== window.localStorage) return;
+    // Rounds saved before each one had its own place.
+    if (parse(s.getItem(PREFIX + r.slot))?.at === r.at) s.removeItem(PREFIX + r.slot);
+    s.setItem(shared(r), JSON.stringify(r));
+  });
+}
+/** Finished rounds beyond this many are forgotten, oldest first. */
+const KEEP_DONE = 12;
+/** Makes room: what is too old to be handed in, and the oldest of what is already over. */
+export function tidyRounds() {
+  each(s => {
+    if (s !== window.localStorage) return;
+    const all = sharedKeys().map(k => ({ k, r: parse(s.getItem(k)) }));
+    const over = all.filter(x => x.r?.done).sort((a, b) => b.r!.at - a.r!.at).slice(KEEP_DONE);
+    for (const { k } of [...all.filter(x => !x.r), ...over]) s.removeItem(k);
+  });
+}
+const sharedKeys = () => Object.keys(localStorage).filter(k => k.startsWith(PREFIX));
 /**
  * The same round open in another tab moved on. Returns what this tab should show,
  * or null to stay as it is: a different round, or one that is behind this one.
@@ -79,17 +105,34 @@ export function keepHere(r: SavedRound) {
     // Storage blocked: the round goes on in memory.
   }
 }
-export const isSlot = (key: string | null, slot: string) => key === PREFIX + slot;
+export const isShared = (key: string | null, r: SavedRound) => key === shared(r);
 
-export const dropRound = (slot: string) => each(s => s.removeItem(PREFIX + slot));
+/** Forgets one round, or every round of that mode when `at` is left out. */
+export function dropRound(slot: string, at?: number) {
+  if (at === undefined || readHere(slot)?.at === at) forgetHere(slot);
+  each(s => {
+    if (s !== window.localStorage) return;
+    for (const k of sharedKeys()) {
+      const mine = k === PREFIX + slot || k.startsWith(`${PREFIX}${slot}~`);
+      if (mine && (at === undefined || parse(s.getItem(k))?.at === at)) s.removeItem(k);
+    }
+  });
+}
+/** This tab is no longer in the round; the shared copy stays. */
+export function forgetHere(slot: string) {
+  try {
+    sessionStorage.removeItem(PREFIX + slot);
+  } catch {
+    // Nothing kept, nothing to forget.
+  }
+}
 
 /** Finished rounds the server has not counted yet: the connection dropped, or there was no account. This tab's own is left for the page that shows it. */
 export function readUnsent(): SavedRound[] {
   try {
-    return Object.keys(localStorage)
-      .filter(k => k.startsWith(PREFIX) && !sessionStorage.getItem(k))
+    return sharedKeys()
       .map(k => parse(localStorage.getItem(k)))
-      .filter((r): r is SavedRound => !!r && r.done && !!r.ticket && r.mode !== 'desafio');
+      .filter((r): r is SavedRound => !!r && r.done && !!r.ticket && r.mode !== 'desafio' && readHere(r.slot)?.at !== r.at);
   } catch {
     return [];
   }
@@ -107,8 +150,7 @@ export function readHere(slot: string): SavedRound | null {
 /** Rounds left halfway in this browser, newest first. */
 export function readWaiting(): SavedRound[] {
   try {
-    return Object.keys(localStorage)
-      .filter(k => k.startsWith(PREFIX))
+    return sharedKeys()
       .map(k => parse(localStorage.getItem(k)))
       .filter((r): r is SavedRound => !!r && !r.done && r.answers.some(a => a !== null))
       .sort((a, b) => b.at - a.at);

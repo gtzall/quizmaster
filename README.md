@@ -26,11 +26,17 @@ Existe um único administrador. Na primeira visita a `/admin` aparece "Criar adm
 - **Desafios:** o link repete as mesmas questões por 60 dias e não vale pontos.
 - **Texto entre usuários:** só o apelido, que passa por filtro. O resto é escolhido de listas.
 
+## Favoritos
+
+Provas, questões do ENEM e quizzes podem ser marcados com a fita e ficam em `/favoritos`. Sem conta, a lista fica no navegador (`qm.favoritos.v1`). Ao entrar, ela é somada à da conta (`favoritos/<id>.json`) e sai do navegador. Apagar a conta apaga a lista, e baixar os dados a inclui. Regras em `lib/favoritos.ts`.
+
+A questão guardada abre ali mesmo: o cartão cresce do lugar dele e volta com o dedo, o botão, Esc ou Voltar (`components/ui/Crescer.tsx`). A página pede os cartões ainda no HTML (`/api/favoritos/cartoes`), antes de o React carregar.
+
 ## Explicações
 
-O INEP divulga só o gabarito. Quarenta questões reais têm explicação escrita para o site, em `lib/questions/explicadas.json`, junto do enunciado: os passos até a certa e um motivo para cada alternativa errada. Quem erra lê sobre a que marcou. Nada é gerado na hora.
+O INEP divulga só o gabarito. Sessenta e uma questões reais, entre elas todas as do ENEM que caem no duelo, têm explicação escrita para o site, em `lib/questions/explicadas.json`, junto do enunciado: os passos até a certa e um motivo para cada alternativa errada. Quem erra lê sobre a que marcou. Nada é gerado na hora.
 
-Em `/admin/explicacoes` o administrador lê uma por uma, edita ou esconde. A versão dele fica no armazenamento e vale mais que a do arquivo. **Em produção, o aluno só vê explicação que já foi lida**; se o texto mudar depois, ela volta para a fila. Nas outras aparece que o INEP divulga só o gabarito.
+Em `/admin/explicacoes` o administrador lê uma por uma: um toque aprova e abre a próxima, e dá para desfazer, pular, editar ou esconder. A versão dele fica no armazenamento e vale mais que a do arquivo. **Em produção, o aluno só vê explicação que já foi lida**; se o texto mudar depois, ela volta para a fila. Enquanto uma espera, o aluno lê que a explicação está em revisão. Nas questões sem texto nosso aparece que o INEP divulga só o gabarito.
 
 ## Conta
 
@@ -40,9 +46,22 @@ O site não envia e-mail. No cadastro a pessoa recebe seis códigos de recupera�
 
 Oito personagens (`components/cast/turma.ts`) e três robôs (`robos.ts`), desenhados em SVG. Cada um tem duas camadas, ombros e cabeça, e o CSS move olhos, sobrancelhas, boca e cabeça conforme o estado. Para trocar um desenho, basta mudar a entrada dele: o resto do site só conhece o `id`. Em desenvolvimento, `/elenco` mostra todos (`?quem=bruxa` abre os estados de um, `?figuras=1` as conquistas).
 
+As medalhas são de cinco materiais (`components/cast/medalha.ts`): feltro, cera, aço, esmalte e vidro, escolhidos em `material` no `data.ts`. As partes que se mexem levam `data-p`. `medalha.module.css` tem como cada uma é feita quando a pessoa ganha, e `lib/client/girar.ts` como cada material gira.
+
 ## Nada se perde
 
 A rodada fica guardada no navegador a cada resposta: atualizar a página, perder a conexão ou criar a conta no fim não apaga nada. A questão errada volta em 1, 3 e 7 dias em `/revisao`, com ou sem conta.
+
+## Provas oficiais
+
+`/provas` reúne provas de oito bancas. O texto das questões não é copiado: o caderno abre no site da banca, e aqui ficam o relógio, as marcas e a correção pelo gabarito oficial (`lib/acervo/dados/`, só no servidor). Cada chave guarda o arquivo de onde veio e o dia em que foi lida. Essas provas não dão pontos no ranking, porque o gabarito é público.
+
+Em `/provas/plano`, a ordem das matérias segue o que foi marcado errado (`lib/acervo/plano.ts`). Questão em branco aparece à parte e não conta como erro.
+
+- `ACERVO_FONTES=pasta node scripts/acervo/<banca>.mjs` lê de novo as páginas e os arquivos de uma banca, um pedido por vez. A pasta fica fora do repositório. Depois dele, `tempos.mjs <banca>` lê o tempo oficial na capa dos cadernos.
+- `node scripts/acervo/links.mjs` confere se todos os links abrem e quais sites deixam o caderno aparecer ao lado do cartão. A lista usada na CSP está em `lib/acervo/molduras.ts`.
+- `__tests__/acervo.test.ts` falha com link que falta, número errado de respostas ou letra impossível.
+- O nível das questões do ENEM vem do parâmetro B dos itens, publicado pelo INEP nos microdados (`scripts/acervo/niveis.mjs`). `__tests__/niveis.test.ts` confere a ligação com o gabarito oficial. As faixas estão em `lib/questions/niveis.ts`.
 
 ## Estrutura
 

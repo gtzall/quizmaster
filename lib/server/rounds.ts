@@ -132,6 +132,7 @@ export interface Checked {
   choice: number | null;
   correct: number;
   explanation: string | null;
+  review?: boolean;
   receipt: string;
   robot?: BotMove;
 }
@@ -147,7 +148,7 @@ export async function checkAnswer(round: Round, index: number, choice: number | 
   return {
     choice: counted,
     correct: q.c,
-    explanation: q.x ?? why(q.id, counted),
+    ...(q.x ? { explanation: q.x } : why(q.id, counted)),
     receipt: `${index}.${mark(counted)}.${ms}.${stamp(receiptText(round.id, index, counted, ms))}`,
     ...(move ? { robot: { choice: move[0], timeMs: move[1], correct: move[0] === q.c } } : {}),
   };

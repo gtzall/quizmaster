@@ -7,6 +7,7 @@ import { knownChallenges, rememberChallenge, type KnownChallenge } from '@/compo
 import { Host } from '@/components/quiz/Setup';
 import { Versus } from '@/components/quiz/Versus';
 import { api, messageOf } from '@/lib/client/api';
+import { AoVoltar } from '@/lib/client/online';
 import { avoidLook, useLook } from '@/lib/client/look';
 import { dropRound } from '@/lib/client/saved';
 import type { Outcome } from '@/lib/client/useRound';
@@ -89,6 +90,7 @@ export function ChallengeClient({ code, label, count, by, sender }: Props) {
             </p>
             {problem && (known?.pass || sender) && (
               <p className='error' role='alert'>
+                <AoVoltar faz={() => void load(known)} />
                 {problem}{' '}
                 <button className='link' onClick={() => void load(known)}>
                   Tentar de novo

@@ -1,0 +1,195 @@
+.volta {
+  display: flex;
+  gap: 4px;
+  margin: -14px 0 14px -10px;
+}
+.volta a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.prova {
+  display: grid;
+  gap: 24px;
+}
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.prova > :global(.head) {
+  margin-bottom: 0;
+}
+.painel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.painel::before {
+  content: '';
+  position: absolute;
+  inset: 84px 0 0;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.quem {
+  position: relative;
+  width: 184px;
+  margin-bottom: -14px;
+  line-height: 0;
+}
+.comeco {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: calc(100% - 20px);
+  margin-bottom: 10px;
+  padding: 24px 20px 20px;
+  border-radius: 28px;
+  background: var(--card);
+  text-align: center;
+}
+.comeco h2 {
+  font-size: 32px;
+}
+.comeco p {
+  margin-bottom: 8px;
+  color: var(--mut);
+}
+.comeco .outro {
+  min-height: 44px;
+  margin-top: 14px;
+  color: var(--mut);
+}
+.anterior {
+  margin-bottom: 12px;
+  text-align: left;
+}
+.comeco p.anterior {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+.opcoes,
+.escolhas {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+}
+.escolhas h2 {
+  margin-bottom: 12px;
+  font-size: 25px;
+}
+.ficha {
+  margin: 0;
+  padding: 6px 20px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.ficha > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+}
+.ficha > div + div {
+  border-top: 1px solid var(--line);
+}
+.ficha dt {
+  font-weight: 600;
+}
+.ficha dd {
+  margin: 0;
+  color: var(--mut);
+  text-align: right;
+}
+.fonte {
+  margin-top: 14px;
+  color: var(--mut);
+  font-size: 15px;
+}
+.vezes {
+  display: grid;
+  gap: 8px;
+}
+.vezes li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shade);
+  color: var(--mut);
+}
+.vezes strong {
+  flex: 1;
+  color: var(--ink);
+  font: 800 22px/1.1 var(--display);
+}
+.explica {
+  display: none;
+}
+/* On a phone the button to start is on the first screen, clear of the tab bar. */
+@media (max-width: 899px) {
+  .como {
+    display: none;
+  }
+  .explica {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--mut);
+  }
+  .volta {
+    margin: -22px 0 4px -10px;
+  }
+  .prova {
+    gap: 16px;
+  }
+  .escolhas {
+    order: 2;
+    margin-top: 12px;
+  }
+  .opcoes[data-depois='true'] {
+    order: 1;
+  }
+  .opcoes:empty {
+    display: none;
+  }
+  .quem {
+    width: 132px;
+  }
+  .painel::before {
+    inset: 58px 0 0;
+  }
+  .comeco {
+    padding-top: 18px;
+  }
+  .comeco h2 {
+    font-size: 28px;
+  }
+}
+@media (min-width: 900px) {
+  .prova {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: auto auto 1fr;
+    gap: 36px 72px;
+  }
+  .painel {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+  .quem {
+    width: min(270px, 34svh);
+  }
+  .painel::before {
+    inset: 120px 0 0;
+  }
+}

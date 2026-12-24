@@ -11,7 +11,7 @@ import { BadgeRoom } from './BadgeRoom';
 export const inOrder = (got: OwnView['badges']) =>
   [...BADGES].sort((a, b) => Number(b.id in got) - Number(a.id in got));
 
-/** Five patches on a card. Tap one and the whole collection opens on it. */
+/** Five medals on a card. Tap one and the whole collection opens on it. */
 export function BadgeStrip({
   me,
   onWorn,

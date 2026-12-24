@@ -1,0 +1,85 @@
+.gabarito,
+.placar {
+  margin: 16px 16px 0;
+}
+.gabarito ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+.gabarito li > [aria-hidden] {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 7px 2px 8px;
+  border-radius: 18px;
+  background: var(--seg);
+  line-height: 1.2;
+}
+.gabarito small {
+  color: var(--mut);
+  font-size: 14px;
+}
+.gabarito b {
+  font: 800 20px/1.15 var(--display);
+}
+.gabarito em {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+}
+.gabarito li[data-como='certa'] > [aria-hidden] {
+  background: color-mix(in oklab, var(--go), #fff 62%);
+}
+.gabarito li[data-como='certa'] small {
+  color: var(--go-ink);
+}
+.gabarito li[data-como='errada'] > [aria-hidden] {
+  background: var(--no-soft);
+}
+.gabarito li[data-como='errada'] :is(small, b) {
+  color: var(--no-ink);
+}
+.gabarito b[data-vazia='true'],
+.gabarito li[data-como='anulada'] em {
+  color: var(--mut);
+  font: 400 14px/1.65 var(--text);
+}
+.placar ol {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.placar li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px 0 14px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--c), #fff 72%);
+  line-height: 1.2;
+}
+.placar li > :first-child {
+  flex: none;
+}
+.placar span {
+  flex: 1;
+  font-weight: 700;
+}
+.placar small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+.placar strong {
+  font: 800 24px/1 var(--display);
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .gabarito,
+  .placar {
+    margin-inline: 0;
+  }
+}

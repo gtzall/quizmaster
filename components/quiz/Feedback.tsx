@@ -61,7 +61,7 @@ export function Feedback({ question, open, choice, run, account, onNext, nextLab
         <h3>{heading}</h3>
         <div className={s.why}>
           {text ??
-            (q.explanation ? (
+            (q.explanation || q.review ? (
               <Why question={q} />
             ) : (
               <p>

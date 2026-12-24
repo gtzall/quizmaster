@@ -1,8 +1,10 @@
 'use client';
 
+import { Favoritar } from '@/components/favoritos/Favoritar';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
 import { Host, Setup } from '@/components/quiz/Setup';
 import { useSession } from '@/lib/client/useSession';
+import { chaveDe } from '@/lib/favoritos';
 import type { Question } from '@/lib/questions/types';
 
 /** A quiz someone made. The questions are already here, so it opens at once. */
@@ -15,6 +17,9 @@ export function QuizPlay({ id, questions, title, lead, subject, children }: { id
       {...{ session, retry, leave }}
       setup={
         <Setup title={title} lead={lead} who='estilosa' chosen={subject} facts={[`${questions.length} questões`, 'correção na hora']} action='Começar' onStart={start} waiting={waiting} onResume={play}>
+          <div>
+            <Favoritar k={chaveDe('quiz', id)} nome={title} jeito='botao' />
+          </div>
           {children}
         </Setup>
       }

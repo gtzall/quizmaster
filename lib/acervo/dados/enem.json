@@ -1,0 +1,3954 @@
+[
+ {
+  "id": "enem-2026-dia1",
+  "banca": "enem",
+  "ano": 2026,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2026",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D1_CD1.pdf",
+    "chave": ".....DBCABDBDABEEDBEABCDCECCEAAAADCBABABCDEDECCCDEBEDDDEAECBAADCABBAEABCDEDBEDABDEECBEACAE",
+    "linguas": {
+     "Inglês": "BAEDC",
+     "Espanhol": "AACBD"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D1_CD2.pdf",
+    "chave": ".....EDDDDBABBCBEAEABDBCEDEAAACEAABCECDCBABCDCDECCAECBAADDEBEDDDBEDACAEBAEABDEEBCDECABCBEA",
+    "linguas": {
+     "Inglês": "ECDBA",
+     "Espanhol": "AADBC"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D1_CD3.pdf",
+    "chave": ".....EABBADDBEDDBCBCDBEACEACECEDEAAAABCDABDCBCCDECDEBEDDAADAECBBAEACABCAEBCDECBEABDEEDBEDA",
+    "linguas": {
+     "Inglês": "CBAED",
+     "Espanhol": "CAADB"
+    }
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D1_CD4.pdf",
+    "chave": ".....BEADDBBACEBCDDBCEABAAAEDEEDCABCDDCBCEAABDECCCAADAECBBEDDDECAEDBEDACABCBEABAEABCDEBDEE",
+    "linguas": {
+     "Inglês": "DBCAE",
+     "Espanhol": "BDCAA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2026-dia2",
+  "banca": "enem",
+  "ano": 2026,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2026",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D2_CD5.pdf",
+    "chave": "DECEDECBCCCCCCDAECEEABDBDCBADCEBAABCEAAAEDDCBBEDABAABCDECAEECD*CACCDCDDBDCEDAEEBBBBBEDDAAC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D2_CD6.pdf",
+    "chave": "CBCCCCECEDECEABDEDECCDADDCBBDCBADAAAECEBAABCECDECAEECBAABBEDADDBDCEACCDCD*CBDDAEEDABBBACEB"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D2_CD7.pdf",
+    "chave": "CCCBCCDECECEBDEACCDAEDECBADDDCBBDCEBAABCEAAAEAEECCDECBEDABAABDCEDDBD*CACCDCDDABDAEEACBBBBE"
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D2_CD8.pdf",
+    "chave": "ECEDECCCCBCCEDECCDABDBDAAAEEAABCEDDCBCBADCEBABAABBEDAAEECCDECACCDCD*CDCEDDBEEDADDABEBACBBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2025-dia1",
+  "banca": "enem",
+  "ano": 2025,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D1_CD1.pdf",
+    "chave": ".....ECDCEBCECAECAEBCBCBEBABABDEBCEDABCABADDCEDECADCEEDCADBDEBBACDDECBADABBCABACEEDDBCBCEA",
+    "linguas": {
+     "Inglês": "DDDEA",
+     "Espanhol": "BADDC"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D1_CD2.pdf",
+    "chave": ".....CECEDAECAEBCBEBCECBDEBCEDBABABCDDCCAABBACADEDEADBDECEEDCCDDECCBCEABBACABACEEDDBBADABB",
+    "linguas": {
+     "Inglês": "AEDDD",
+     "Espanhol": "DBACD"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D1_CD3.pdf",
+    "chave": ".....CEEDCAEBCAECBCECBEBCBABACEDBDEBCABADDCABADBDEEDECEEDCCADBADABBCABACBBACDDECCBCEAEEDDB",
+    "linguas": {
+     "Inglês": "EADDD",
+     "Espanhol": "DCBAD"
+    }
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D1_CD4.pdf",
+    "chave": ".....EDCCEBEBCECAEBCAECCEDBABABDEBBCBAABDDCCACEEDCADBDECADEDECABACBADABBCBCEAEEDDBCDDECBBA",
+    "linguas": {
+     "Inglês": "DDADE",
+     "Espanhol": "BDADC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2025-dia1-belem",
+  "banca": "enem",
+  "ano": 2025,
+  "nome": "1º dia",
+  "aplicacao": "Belém, Ananindeua e Marituba",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D3_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D3_CD1.pdf",
+    "chave": ".....EDBBDADECABEABCDADEBAAEBADDDBABECCCABBABDBECBDEBECEDABEADDBCDCDECBBACCBDEAECEEADADBEB",
+    "linguas": {
+     "Inglês": "BEBBE",
+     "Espanhol": "BAEEE"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D3_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D3_CD2.pdf",
+    "chave": ".....DBBEDBCDABEACAADEDDBBADAAEDEBBABCABCCABECEDABEADDBDEBEDBECBDBEBEADAAECECCBDECDCDECBBA",
+    "linguas": {
+     "Inglês": "BEBEB",
+     "Espanhol": "EEEBA"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D3_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D3_CD3.pdf",
+    "chave": ".....DEDBBCAADEBCDABEAAAEDEBDDBBADCCABEBABCABDEBEDBECBADDBCEDABEECBBACDCDEADADBEBAECECCBDE",
+    "linguas": {
+     "Inglês": "BEBEB",
+     "Espanhol": "ABEEE"
+    }
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D3_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D3_CD4.pdf",
+    "chave": ".....BDEDBBEABCDAADECABADDDBDEBAAECABBABABECCADDBCEDABEDBECBDEBEEADADBEBECBBACDCDCCBDEAECE",
+    "linguas": {
+     "Inglês": "BBEBE",
+     "Espanhol": "EEBAE"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2025-dia2",
+  "banca": "enem",
+  "ano": 2025,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D2_CD5.pdf",
+    "chave": "CBDDCDAEAAAECBBCEAEEBDEE*ABBBD*CDCBBBDCEADDCDCECCADDBEBCACECBDDDBADEEABBECCDABEADDEBEAA*CC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D2_CD6.pdf",
+    "chave": "CDAEAACBDDECEEBDEABBCBBD*EE*BBDCDCBAABDDCDCEAADDBBCECECCBDDDECACEABDEBECCDBABEAAA*CCBEADDE"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D2_CD7.pdf",
+    "chave": "DDCDCBDDCDAEAAEAECEEBDBBCCDCBBBD*BBDCEAEE*ABACBECECCADDBECBDDDACBECCDEABBADEDEABEAA*CCBEAD"
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D2_CD8.pdf",
+    "chave": "EEBDECDDCDCBDDEACDAEAAABBCCDCBCEAABBBDBBD*EE*BDDDEBCADDBCECCACECDEBECCDBAEABA*CCBEADDEBEAA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2025-dia2-belem",
+  "banca": "enem",
+  "ano": 2025,
+  "nome": "2º dia",
+  "aplicacao": "Belém, Ananindeua e Marituba",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D4_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D4_CD5.pdf",
+    "chave": "BCBCCDCABCDCCDDAEDBCDECBCBCEBCDDBBEDCECEBBADCDDBBDBEDAAEABBEDACCCABDDADADBCCAECDDABEBEEDBC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D4_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D4_CD6.pdf",
+    "chave": "CDCCDDCABBCCBCCBCEBCDECDAEDBBADCDBBCDBEDCECEBAEDABBDBDDDAACCBBEDEACCADBCABDDAEDBCBEBEDAECD"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D4_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D4_CD7.pdf",
+    "chave": "DCABCDCCDBCBCCBCBCEDAEDBCDECDCBABCDDBCECEBBEDEDAAACCBBDBDDDAEABBEDDBCCAABDDACBEBEEDBCECDDA"
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D4_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D4_CD8.pdf",
+    "chave": "BCCBCCDCCDDCABCDECDAEDBCBCEBDBBCDCECEBBEDDCBABBDBDDAEDABBEDEADAACCCABDDACCADBDAECDEDBCBEBE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2025-dia2-ppl",
+  "banca": "enem",
+  "ano": 2025,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D6_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D6_CD5.pdf",
+    "chave": "CCCEDDDBCABABDDACDBBDBCCDCACEEBDAAAADEDEACDDBADBCDEADADEEBDAACBBDEDBDBADBAACDDBCEDBBCBBEEC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D6_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D6_CD6.pdf",
+    "chave": "ABABDBCEDDDCCCDCACDBCCDBBDACDEACDDBDAEEBAAADEADEDEADCADBDBADCBBDEDBEBDAADDACBAEECBCBBDBBCE"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D6_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D6_CD7.pdf",
+    "chave": "BCABABDCCCEDDDDBCCDCACDACDBBDDBDEACEEBDADEAAADEADADEADBCCBBDEDBDBADEBDADDABAACBCBBEECBCEDB"
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D6_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D6_CD8.pdf",
+    "chave": "EDDDCCCABABDBCDBBDACDCACDBCCDAEEBDEAAADDBDEACCADBEBDADEADADEDBADCBBDEDBACBADDADBBCEEECBCBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2024-dia1",
+  "banca": "enem",
+  "ano": 2024,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2024",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D1_CD1.pdf",
+    "chave": ".....ECBECEDDCBDEDDCECBDCBCEADBBDBDDCBEDADEEBCECEBEBCDBADDEBBABCDCAECEDADBAEABEADCEDADACBC",
+    "linguas": {
+     "Inglês": "CAAAE",
+     "Espanhol": "CDDDA"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D1_CD2.pdf",
+    "chave": ".....DADECBBDBEEBDDECCBEDDCADBBDEBCEBDCECEDDCDADABCDCECEDEBBBEBCDBADACBCADCEBEADBAECAECEDA",
+    "linguas": {
+     "Inglês": "AACEA",
+     "Espanhol": "DDDAC"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D1_CD3.pdf",
+    "chave": ".....DDCBDEECEECBDCDADEEBCBEBADBCEBDBDDDDCECBCAEDBADBEBCCEDADBAEACBCADCEDEBBEBACECEABCDDAD",
+    "linguas": {
+     "Inglês": "EAAAC",
+     "Espanhol": "DDCDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2024-dia1-ppl",
+  "banca": "enem",
+  "ano": 2024,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2024",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D1_CD1.pdf",
+    "chave": ".....DDDAAEECECBEADDBCCAACBEEEAACBAEDECCCDBDABCECDCDEADBACEBDEACAAECCBBDADEADBAEBEDBCBEACD",
+    "linguas": {
+     "Inglês": "DADCB",
+     "Espanhol": "DADCC"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D1_CD2.pdf",
+    "chave": ".....DACBADBCDDAAEECCCDBEDEEADCBADEEEACECBCAAADBAEBEDCDDCDEEADBACEBDBCBEAEACABDADBCECAECCB",
+    "linguas": {
+     "Inglês": "ACDDB",
+     "Espanhol": "ACDCD"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D1_CD3.pdf",
+    "chave": ".....EEEAEADDADECECBEDCBDDADBCCAACCCDBACBAAEECEBDBDADEACABCBEAADBAEACDEBEDBCECAECCBDBADCDE",
+    "linguas": {
+     "Inglês": "DBACD",
+     "Espanhol": "CDADC"
+    }
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D1_CD4.pdf",
+    "chave": ".....CBCAACCDBACBAEEACECBDEAEEDAEADDBCDDAEDECBDADBCBEAAECCBEBEDBCECDCDEDBACDADBAEAEACACEBD",
+    "linguas": {
+     "Inglês": "DABCD",
+     "Espanhol": "CADDC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2024-dia2",
+  "banca": "enem",
+  "ano": 2024,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2024",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD5.pdf",
+    "chave": "CAEDAACCAEE*CBBAEDBBCAACDEDCBCEECAAEDDDEBBDDBCECEBEDADCAADECDBBCEBDCCCACABBABBADDDCEADBBCE"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD6.pdf",
+    "chave": "BBCEDBBAE*CCAEDDBCAEDAACAAEDDDEBBECBCEEDCAACDDBCECEACADABBECBEDADCCDCCABBBCECEBCEADABBADDD"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD7.pdf",
+    "chave": "BCEAACDEDCAAEDDDEBBDDBECCAEDBBAAACCAEE*CBBCEDABBABBADDDBBCECEADCEBCCCDBADCBEDAECADACDBCECE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2024-dia2-ppl",
+  "banca": "enem",
+  "ano": 2024,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2024",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D2_CD5.pdf",
+    "chave": "CEBEAABABCBCEBEDDCDBEABBDBDAACBACEAECABACCBDDBAECDCCBBDBACDDAEBBCBBAECEEDDDBDEECABABCAEBDD"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D2_CD6.pdf",
+    "chave": "CEAEABDDDAABEACBACCBCECEBEAABABEDDCDACCBBBDBBDEEBDDBCAECABABAECDCCDDDBACDDBBDBCBBAEBBEEAEC"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D2_CD7.pdf",
+    "chave": "EDDEACBACCBBDBDAAABBABBEACBCEEDDCDBACCBCEBEAACABADEEAEBBCBBAECEEDDDBBAECDCCBBDBACDDBDDBCAE"
+   },
+   {
+    "nome": "Verde",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_reaplicacao_PPL_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_reaplicacao_PPL_D2_CD8.pdf",
+    "chave": "BABDCDEDCEBEAABCBCEBBDBACCBBEADAAABDDCBACEAECBDDBCAECABADEEDDDBBAECDCCBBDBACDDAEBBCBBAECEE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2023-dia1",
+  "banca": "enem",
+  "ano": 2023,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D1_CD1.pdf",
+    "chave": ".....DACEEDCCDBADBDEDCCEBCACEACAACAACACBBEAAECDAEECABAACEAADECBDAABCDCABADCDEABAABCDDEBADB",
+    "linguas": {
+     "Inglês": "BBDAB",
+     "Espanhol": "AAEBA"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D1_CD2.pdf",
+    "chave": ".....CCEEEDEACBCACAACAACAAAECBBEDBCCADBDEDDACDBAADEADCDCABABCDDEBAEABAECABAACECDAECBDAABCD",
+    "linguas": {
+     "Inglês": "BBBDA",
+     "Espanhol": "ABAEA"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D1_CD3.pdf",
+    "chave": ".....AACDACDEDAACADBADBCCEACCCEAAECBBEBCACEEDACEEABAADCDAADEABCDABCDCABCBDADEBAECABADBCDAE",
+    "linguas": {
+     "Inglês": "DBABB",
+     "Espanhol": "AEBAA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2023-dia1-ppl",
+  "banca": "enem",
+  "ano": 2023,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D1_CD1.pdf",
+    "chave": ".....CBDDEDBECEEDAADDCDACBABABADACEBAECDDEBBDDEBCBBDABCECCBACEACABAADCDABADAEDADEABCACBCBE",
+    "linguas": {
+     "Inglês": "DEECA",
+     "Espanhol": "EDECE"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D1_CD2.pdf",
+    "chave": ".....AADEEDDCDACBABAACBADBBDDEDCBDBECEBAECDDEBDABCECCBCABAAABCACBCBEDEBCBDCDABACEAADAEDADE",
+    "linguas": {
+     "Inglês": "ECAED",
+     "Espanhol": "DEEEC"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D1_CD3.pdf",
+    "chave": ".....ACBBBDACEBAECBDBADCDDEBECEEDDEDAADABADCDDCDADEBCBBACEAEDADEADAECCBDABCBCBEABCACBCABAA",
+    "linguas": {
+     "Inglês": "EAEDC",
+     "Espanhol": "EEDCE"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D1_CD4.pdf",
+    "chave": ".....CDDEEBAEBECDEDCBDBBDACABABADACBDCDEEDAADBCBEABCEDADEACADABDCDACABAABACEAECCBDABCDEBCB",
+    "linguas": {
+     "Inglês": "AEDEC",
+     "Espanhol": "ECDEE"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2023-dia2",
+  "banca": "enem",
+  "ano": 2023,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD5.pdf",
+    "chave": "CAAADCCCCDDDABDCACDBEEEDCEDAEECCDBEABDBABBAEBDCECACCBDECBEEABEABDDAADDABBBCCBCCDDAEBDA*EEB"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD6.pdf",
+    "chave": "CDDDABBABDBEABDECCEEEDCEDAEBABDCCAACCCADACDBEEBDADDAEBEACBEDCECCBEABCADEBCCBCC*EBDDAABBADD"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD7.pdf",
+    "chave": "DBEABDABDCACDBECDDDBCAAABBACCCADEBECCCEDAEEEDBCCDEEABCBEDCEABBEBDABDDADDA*ECAADDCCBEBEABCC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2023-dia2-ppl",
+  "banca": "enem",
+  "ano": 2023,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D2_CD5.pdf",
+    "chave": "BBCDCDBACCACCDAEEAEACCBAEDDCCBDBEACCCEDDDBEBEBADDDEADDACBEDCECCCEBDDBEDBAACCAECBAABEEBBDED"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D2_CD6.pdf",
+    "chave": "BDBEACECBABBCDDDBEBEACCDABACEACEEACCDCDEDDCCCCEBDEABDEDEBAABEECBABADDBEDCCCDDBEECCDBAADDAC"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D2_CD7.pdf",
+    "chave": "CBABDBCEEADDDBBCCBEBEEDDCCDCDEEACCBACEACACCDABDEDAABEEBCCBADDCEBDEAECBECCBEDCDBAADDACDDBEA"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_reaplicacao_PPL_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_reaplicacao_PPL_D2_CD8.pdf",
+    "chave": "ACCDAEACBACCCEEADCDEDDCCBEBEBBCCDDDEABDBCECBADDACDBAAECCDDBECCBEDCBADDECBAAABEEBBDEDDEACEB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2022-dia1",
+  "banca": "enem",
+  "ano": 2022,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D1_CD1.pdf",
+    "chave": ".....EAAACABBDBEBACCBEEECCBBDCAAADCCABEDBDECEDEABEEDAEBAAECBECBABCDDAAADBCEDAEACDBBCDCBECA",
+    "linguas": {
+     "Inglês": "DCBDE",
+     "Espanhol": "EDCAA"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D1_CD2.pdf",
+    "chave": ".....DDBCABEDCAAADCCECEEBABEEAAABDBCCCABEECBBECBABCDDAAECBCBECAEBAEACDEEDABBCDDEABCEDAAADB",
+    "linguas": {
+     "Inglês": "DECDB",
+     "Espanhol": "DCEAA"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "http://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D1_CD3.pdf",
+    "chave": ".....CCCDCCEBACBBAAAEECABABEECEBEEDCADBDBDBAACBECABBCDEACDCEDAAADBCDDAECBABAECBEBAEEDADEAB",
+    "linguas": {
+     "Inglês": "BDECD",
+     "Espanhol": "AADCE"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D1_CD4.pdf",
+    "chave": ".....CAABDBDBDDCABEEECEABECABEEAAACBBEBADCCCCCEDAAADBAECBCDDADEABCBECAEEDAEBABBCDECBABEACD",
+    "linguas": {
+     "Inglês": "CDBED",
+     "Espanhol": "ACDEA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2022-dia1-digital",
+  "banca": "enem",
+  "ano": 2022,
+  "nome": "1º dia",
+  "aplicacao": "Aplicação digital",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Azul, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD1_ingles.pdf",
+    "gabarito": "http://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD1_ingles.pdf",
+    "chave": "DCBDEEAAACABBDBEBACCBEEECCBBDCAAADCCABEDBDECEDEABEEDAEBAAECBECBABCDDAAADBCEDAEACDBBCDCBECA"
+   },
+   {
+    "nome": "Azul, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD1_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD1_espanhol.pdf",
+    "chave": "EDCAAEAAACABBDBEBACCBEEECCBBDCAAADCCABEDBDECEDEABEEDAEBAAECBECBABCDDAAADBCEDAEACDBBCDCBECA"
+   },
+   {
+    "nome": "Amarelo, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD2_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD2_ingles.pdf",
+    "chave": "DECDBDDBCABEDCAAADCCECEEBABEEAAABDBCCCABEECBBECBABCDDAAECBCBECAEBAEACDEEDABBCDDEABCEDAAADB"
+   },
+   {
+    "nome": "Amarelo, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD2_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD2_espanhol.pdf",
+    "chave": "DCEAADDBCABEDCAAADCCECEEBABEEAAABDBCCCABEECBBECBABCDDAAECBCBECAEBAEACDEEDABBCDDEABCEDAAADB"
+   },
+   {
+    "nome": "Branco, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD3_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD3_ingles.pdf",
+    "chave": "BDECDCCCDCCEBACBBAAAEECABABEECEBEEDCADBDBDBAACBECABBCDEACDCEDAAADBCDDAECBABAECBEBAEEDADEAB"
+   },
+   {
+    "nome": "Branco, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD3_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD3_espanhol.pdf",
+    "chave": "AADCECCCDCCEBACBBAAAEECABABEECEBEEDCADBDBDBAACBECABBCDEACDCEDAAADBCDDAECBABAECBEBAEEDADEAB"
+   },
+   {
+    "nome": "Rosa, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD4_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD4_ingles.pdf",
+    "chave": "CDBEDCAABDBDBDDCABEEECEABECABEEAAACBBEBADCCCCCEDAAADBAECBCDDADEABCBECAEEDAEBABBCDECBABEACD"
+   },
+   {
+    "nome": "Rosa, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D1_CD4_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D1_CD4_espanhol.pdf",
+    "chave": "ACDEACAABDBDBDDCABEEECEABECABEEAAACBBEBADCCCCCEDAAADBAECBCDDADEABCBECAEEDAEBABBCDECBABEACD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2022-dia1-ppl",
+  "banca": "enem",
+  "ano": 2022,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D1_CD1.pdf",
+    "chave": ".....BDBAADABCCDCEECBBACDCADDAACABABEBECBAEEAADBABEDBEACBBCBDAADBDCCCABBABBDEDABCECACCCCEA",
+    "linguas": {
+     "Inglês": "ACBAA",
+     "Espanhol": "CCCAB"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D1_CD2.pdf",
+    "chave": ".....AABCADDBEEBCBBCBAABABCCDCEEAADACDDAACEBEABBDCCABBEDABCECACABEDBEACBBADBACCCECBDAADBDC",
+    "linguas": {
+     "Inglês": "AAACB",
+     "Espanhol": "BCACC"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D1_CD3.pdf",
+    "chave": ".....ACBAEBEABABACCADDAEEBACDCBBEECDCABCAADDBACCCEECACEDABCABBDCCABBADBDCCBDAEACBBBEDBADBA",
+    "linguas": {
+     "Inglês": "CAABA",
+     "Espanhol": "CCACB"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D1_CD4.pdf",
+    "chave": ".....CEEBABCADACDCDCEEEBEABCAADDADBACCBAABBABCBDAADBDCEACBBADBABEDBCCCEECACAEDABCCCABBABBD",
+    "linguas": {
+     "Inglês": "BACAA",
+     "Espanhol": "CBCCA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2022-dia2",
+  "banca": "enem",
+  "ano": 2022,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D2_CD5.pdf",
+    "chave": "EACDDEBEACCCDABCEECBBCCAEBEDABEADBADDCBDDAAEBDBAAACEBEDAECCBECDEECBDCABECBEABDDCCDBD*CBAAC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D2_CD6.pdf",
+    "chave": "DDECDBEACCAEBEAEBBCCDDCBDDACBEACEABCEABEDADBABEEDAEABDDCEBDBAAAAAC*CBCCCBCCDBDEECBDCABEECD"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D2_CD7.pdf",
+    "chave": "ADBADABEABCEEEACCBDDADDCBBCCAEBAEBEBEACCCDDDEECDABEBDCEECDBDCCCCBC*CBAACDBAAACEBABDDEDAEBE"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D2_CD8.pdf",
+    "chave": "DDCBBCCDDAADBAABEDABCEEAEBAEBECBDDEBEACCEACCDCCCCB*CBABECBEABDDDBDECDBDCAACEECCEBDBAAAEDAE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2022-dia2-digital",
+  "banca": "enem",
+  "ano": 2022,
+  "nome": "2º dia",
+  "aplicacao": "Aplicação digital",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D2_CD5.pdf",
+    "chave": "EACDDEBEACCCDABCEECBBCCAEBEDABEADBADDCBDDAAEBDBAAACEBEDAECCBECDEECBDCABECBEABDDCCDBD*CBAAC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D2_CD6.pdf",
+    "chave": "DDECDBEACCAEBEAEBBCCDDCBDDACBEACEABCEABEDADBABEEDAEABDDCEBDBAAAAAC*CBCCCBCCDBDEECBDCABEECD"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D2_CD7.pdf",
+    "chave": "ADBADABEABCEEEACCBDDADDCBBCCAEBAEBEBEACCCDDDEECDABEBDCEECDBDCCCCBC*CBAACDBAAACEBABDDEDAEBE"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_digital_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_digital_D2_CD8.pdf",
+    "chave": "DDCBBCCDDAADBAABEDABCEEAEBAEBECBDDEBEACCEACCDCCCCB*CBABECBEABDDDBDECDBDCAACEECCEBDBAAAEDAE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2022-dia2-ppl",
+  "banca": "enem",
+  "ano": 2022,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2022",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D2_CD5.pdf",
+    "chave": "DDEADCDCADCACCDBBBBACBABDBEDEECDCAAACEEBABABDADCBDACDECBDCCBDEDBDEBEDBCBDACBDBABADCEDCBADC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D2_CD6.pdf",
+    "chave": "DCADCABBBCCDBDCEBDDEAACEAABDABAECDCACBABDBEDEDEDBABACBACDECBEDBADCCEDCBDADCBDCBACBDDBDEBDC"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D2_CD7.pdf",
+    "chave": "BDBEDEACBAECDCABABDACEDDEAEBDCCCDBBBBCADCADAABDCDBDECBDDCBACBADBDDCCEADCBEDBACDECACBDBABDE"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_reaplicacao_PPL_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_reaplicacao_PPL_D2_CD8.pdf",
+    "chave": "AAACEDDEAEBBDBEDEECDCCCDBBDACBACADCADDCABABBBCBDCCBDDCBAADDBABCEACBBDCDBDEADCACDECDEBDBEDB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2021-dia1",
+  "banca": "enem",
+  "ano": 2021,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2021",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D1_CD1.pdf",
+    "chave": ".....BDCDEADCEDBEDDDABBBBDEBCEADABDBACACDCDDCBADCBADBCEDDEBBADBCABEECCAEABEBAAECBBABAAEEBB",
+    "linguas": {
+     "Inglês": "CAABB",
+     "Espanhol": "CAEAA"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D1_CD2.pdf",
+    "chave": ".....DDCACDCADABBBBDEBBACEADCEBDDACEEDDDBCDBDBBBAAEECBBABEECEBAAEADBCACAEABEDDEBBBADBCBADC",
+    "linguas": {
+     "Inglês": "ABBCA",
+     "Espanhol": "EAACA"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D1_CD3.pdf",
+    "chave": ".....CDBDDADEBDDCBDCEDBEDDBBBBDCEEAADABACACDCBEECCAEABADBCAEBAAEEDDEBBBADBCBAAEEBBBADCCBBA",
+    "linguas": {
+     "Inglês": "ABBAC",
+     "Espanhol": "AAECA"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D1_CD4.pdf",
+    "chave": ".....DCEADABDACDCEABDDADBEDDDEBBACCDDDCCEBBBBEBAAEADBCACBBABEECBAAEEBBBADCBADBCEDDEBBCAEAB",
+    "linguas": {
+     "Inglês": "ACABB",
+     "Espanhol": "ACAEA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2021-dia1-digital",
+  "banca": "enem",
+  "ano": 2021,
+  "nome": "1º dia",
+  "aplicacao": "Aplicação digital",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2021",
+  "versoes": [
+   {
+    "nome": "Azul, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD1_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD1_ingles.pdf",
+    "chave": "CAABBBDCDEADCEDBEDDDABBBBDEBCEADABDBACACDCDDCBADCBADBCEDDEBBADBCABEECCAEABEBAAECBBABAAEEBB"
+   },
+   {
+    "nome": "Azul, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD1_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD1_espanhol.pdf",
+    "chave": "CAEAABDCDEADCEDBEDDDABBBBDEBCEADABDBACACDCDDCBADCBADBCEDDEBBADBCABEECCAEABEBAAECBBABAAEEBB"
+   },
+   {
+    "nome": "Amarelo, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD2_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD2_ingles.pdf",
+    "chave": "ABBCADDCACDCADABBBBDEBBACEADCEBDDACEEDDDBCDBDBBBAAEECBBABEECEBAAEADBCACAEABEDDEBBBADBCBADC"
+   },
+   {
+    "nome": "Amarelo, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD2_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD2_espanhol.pdf",
+    "chave": "EAACADDCACDCADABBBBDEBBACEADCEBDDACEEDDDBCDBDBBBAAEECBBABEECEBAAEADBCACAEABEDDEBBBADBCBADC"
+   },
+   {
+    "nome": "Branco, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD3_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD3_ingles.pdf",
+    "chave": "ABBACCDBDDADEBDDCBDCEDBEDDBBBBDCEEAADABACACDCBEECCAEABADBCAEBAAEEDDEBBBADBCBAAEEBBBADCCBBA"
+   },
+   {
+    "nome": "Branco, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD3_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD3_espanhol.pdf",
+    "chave": "AAECACDBDDADEBDDCBDCEDBEDDBBBBDCEEAADABACACDCBEECCAEABADBCAEBAAEEDDEBBBADBCBAAEEBBBADCCBBA"
+   },
+   {
+    "nome": "Rosa, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD4_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD4_ingles.pdf",
+    "chave": "ACABBDCEADABDACDCEABDDADBEDDDEBBACCDDDCCEBBBBEBAAEADBCACBBABEECBAAEEBBBADCBADBCEDDEBBCAEAB"
+   },
+   {
+    "nome": "Rosa, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D1_CD4_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D1_CD4_espanhol.pdf",
+    "chave": "ACAEADCEADABDACDCEABDDADBEDDDEBBACCDDDCCEBBBBEBAAEADBCACBBABEECBAAEEBBBADCBADBCEDDEBBCAEAB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2021-dia1-ppl",
+  "banca": "enem",
+  "ano": 2021,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2021",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D1_CD1.pdf",
+    "chave": ".....ACBCEAEDADEBAAEBBCABDABBAAAA*ACCDDABACBEDBDBAEDAEEACAEEBAADEABEBEDACBCBDDBBABBCCBABAB",
+    "linguas": {
+     "Inglês": "DACEC",
+     "Espanhol": "BCBCE"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D1_CD2.pdf",
+    "chave": ".....BECABDDAAEBB*ACCEBAAAADADBACEAEBBABCDAACBABABBBCCDDBBAACBCBEBEDDEABEEBAAACAEDAEEDBDBA",
+    "linguas": {
+     "Inglês": "CECDA",
+     "Espanhol": "BCECB"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D1_CD3.pdf",
+    "chave": ".....DDAEBABACBCACBE*ACCEAEDACABAAABBAAEBBDADACBCBACADEABDBDBABBCCBABABDDBBAEDAEEEEBAAEBED",
+    "linguas": {
+     "Inglês": "ADCEC",
+     "Espanhol": "CBBCE"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D1_CD4.pdf",
+    "chave": ".....EAE*ACCBEACBACEBADADDAAAAAEBBDADCABBBABCEDAEEDBDBABBCCDEABACBCBACABABABEEBAAEBEDDDBBA",
+    "linguas": {
+     "Inglês": "CECAD",
+     "Espanhol": "BCEBC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2021-dia2",
+  "banca": "enem",
+  "ano": 2021,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2021",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD5.pdf",
+    "chave": "ADCDCDBBBECDCCDCBCBDABCAADCBEBABEEBBBCABEDEDEDDCABDCCAEDCEBBDBDAEEBADCAECDBCCCCDDCEEBAB*EE"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD6.pdf",
+    "chave": "CDBBBCABEDEDEAAEBACCCBDABCDCBCBDECDADCDBBEEBBECCCABBDBDDDCEDDCAB*EEEBABEDCEDCCAEBADBCCECDA"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD7.pdf",
+    "chave": "EDECABEDABCBEBACCDCBBEEBBCBDAAECDCBDCDBBBADCDEE*EBABDDCECCBCCECDCAEBADEABBDBDEDCEDCCADDCAB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD8.pdf",
+    "chave": "DABCEDEBEEBBCABEDDCBCBECDADCDAACBDCCCDBBBEBABDCCAEBABDDCABEECCBCCE*ADDCEECDEBADCABBDBDEDCE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2021-dia2-digital",
+  "banca": "enem",
+  "ano": 2021,
+  "nome": "2º dia",
+  "aplicacao": "Aplicação digital",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2021",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D2_CD5.pdf",
+    "chave": "ADCDCDBBBECDCCDCBCBDABCAADCBEBABEEBBBCABEDEDEDDCABDCCAEDCEBBDBDAEEBADCAECDBCCCCDDCEEBAB*EE"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D2_CD6.pdf",
+    "chave": "CDBBBCABEDEDEAAEBACCCBDABCDCBCBDECDADCDBBEEBBECCCABBDBDDDCEDDCAB*EEEBABEDCEDCCAEBADBCCECDA"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D2_CD7.pdf",
+    "chave": "EDECABEDABCBEBACCDCBBEEBBCBDAAECDCBDCDBBBADCDEE*EBABDDCECCBCCECDCAEBADEABBDBDEDCEDCCADDCAB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_digital_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_digital_D2_CD8.pdf",
+    "chave": "DABCEDEBEEBBCABEDDCBCBECDADCDAACBDCCCDBBBEBABDCCAEBABDDCABEECCBCCE*ADDCEECDEBADCABBDBDEDCE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2021-dia2-ppl",
+  "banca": "enem",
+  "ano": 2021,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2021",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D2_CD5.pdf",
+    "chave": "AEEADABABACCBACBACCBEEDAAEDEACDAACDDCCAEBACEEBBCDEDBCBEBDBBEABEDBADBBDCADACBCBDACADBBCCEDE"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D2_CD6.pdf",
+    "chave": "ABACBEEDCDAABACEEAEEACBACBCDDDABAAECCAEACCDEADEADBBCBDACDCADDBAEABEBDBBBCCEACBDBBDBBCDEECB"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D2_CD7.pdf",
+    "chave": "BACEECDDDEABEEDCBACBDABCCAEAAEABACCDAAACCAEEADBDBBDBAACBADBBDECBDBBACEBCBDCCECDEEDCADEABBB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_reaplicacao_PPL_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_reaplicacao_PPL_D2_CD8.pdf",
+    "chave": "CDAAACCAEEADEACBACBDABBACEEBEEDCCAECDDAAEABACACDBBDBBCDEDEACBEBBBDCADCBADBBEDBCCEDBACBDEAB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2020-dia1",
+  "banca": "enem",
+  "ano": 2020,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D1_CD1.pdf",
+    "chave": ".....CEAACBAEBBEDACDBAADADDEBBEBAAADEACAAADBBDABCBDDDAEDBECECBBEDEBDEECBCCCBACDCCADEBDECDD",
+    "linguas": {
+     "Inglês": "AAEDC",
+     "Espanhol": "ACEEE"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D1_CD2.pdf",
+    "chave": ".....BEBADADAAAAACBAEBDEADACDBBDBACECAAADEBBEBDECBCCDEDDAEBDCDDCBBEDABCCBACDBDEECCADEDBECE",
+    "linguas": {
+     "Inglês": "CDEAA",
+     "Espanhol": "CAEEE"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D1_CD3.pdf",
+    "chave": ".....AACBBEBEBAAADBBAEBCEDBAADADDEADEBDACCAAADECCADEBDECBBECDDCBACDBDEEDABCDDAEDBECECBCCBD",
+    "linguas": {
+     "Inglês": "DCEAA",
+     "Espanhol": "EEEAC"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D1_CD4.pdf",
+    "chave": ".....DBBCAAADBADEABEBAAADEBADADAEBDACAACBBECEBDDBECECBACDBDEEBDEDDAECDDCCADECBCCCBBEDABCDE",
+    "linguas": {
+     "Inglês": "AACDE",
+     "Espanhol": "EEECA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2020-dia1-digital",
+  "banca": "enem",
+  "ano": 2020,
+  "nome": "1º dia",
+  "aplicacao": "Aplicação digital",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Azul, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD1_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD1_ingles.pdf",
+    "chave": "CADDEDEBBBBBAADBECBEACCBECEDAEABEECBDCCADAACAEAAADBBEDBDACDBCCDEBDBBCBBADCAECDBABDBCBADEDB"
+   },
+   {
+    "nome": "Azul, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD1_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD1_espanhol.pdf",
+    "chave": "DEBDCDCACBEEDBECEBEAAACBBBACADDCDEBABEBCAECABEAAADBBEDBDACDBCCDEBDBBCBBADCAECDBABDBCBADEDB"
+   },
+   {
+    "nome": "Amarelo, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD2_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD2_ingles.pdf",
+    "chave": "DCEADAADACCCCBBDDCABAECAABBEECBAEDDBBEEBECEABDABCCAECBABECADBDCCABDBCDDAABDBAEBEBBDBDDBDBE"
+   },
+   {
+    "nome": "Amarelo, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD2_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD2_espanhol.pdf",
+    "chave": "BDCEDAEEABCBABBBBDCEEEADCCBECEACBADBCDDBCAEAADABCCAECBABECADBDCCABDBCDDAABDBAEBEBBDBDDBDBE"
+   },
+   {
+    "nome": "Branco, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD3_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD3_ingles.pdf",
+    "chave": "EDACDBEEDBAEDBCECCACCADCEBBCBEABCADAABBAEDBEABCEECDBCCDEBDBBBBEAAAEACBCDDDBDDBABDABDDBAABC"
+   },
+   {
+    "nome": "Branco, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD3_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD3_espanhol.pdf",
+    "chave": "CBDDEDBDBACECABAAAEAECCDCABCBBBBEEDCECAAEBDEBBCEECDBCCDEBDBBBBEAAAEACBCDDDBDDBABDABDDBAABC"
+   },
+   {
+    "nome": "Rosa, Inglês",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD4_ingles.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD4_ingles.pdf",
+    "chave": "EDCDACBEABBDEEDBBDEEAACCAACCABBECCDCBBEDAAEABDBADDCDEEBCABDAEBBBCDABDCBBAAECBEDCBADBBDBDAC"
+   },
+   {
+    "nome": "Rosa, Espanhol",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D1_CD4_espanhol.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D1_CD4_espanhol.pdf",
+    "chave": "ECDBDBDCADAACDAABEBCABEAACBEDBBBEECCBCBECEEADDBADDCDEEBCABDAEBBBCDABDCBBAAECBEDCBADBBDBDAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2020-dia1-ppl",
+  "banca": "enem",
+  "ano": 2020,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D1_CD1.pdf",
+    "chave": ".....DBDBCCCCABCEDDCEBEBBDAEAAAEBADAECDADEAEEDEDCDCBAEACAABEACDEABCEEECDAABCEECBEAEDCDDBDB",
+    "linguas": {
+     "Inglês": "EEBEA",
+     "Espanhol": "DEADD"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D1_CD2.pdf",
+    "chave": ".....ECDCCADDCADEAEEDBDBCCBCEDABDAEAAAEBEBEBADDBDBCEECBAABCDEABCEEAEDCDCBAEDEDCACAABEAEECD",
+    "linguas": {
+     "Inglês": "EEEAB",
+     "Espanhol": "DDAED"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D1_CD3.pdf",
+    "chave": ".....DDCEBEBEAAADBDBCCCCABCEDAEBAEEECDBDAADEACDEEAEDCDEDCDDBDBCEECBAABACAABEAEECDDCBAEABCE",
+    "linguas": {
+     "Inglês": "EEABE",
+     "Espanhol": "EDADD"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D1_CD4.pdf",
+    "chave": ".....EBEBEEECDEAAAEBADDCADEABDABCCDBDDABCECCADCBAEDDBDBCEECBAABACAADEDCBEAEAEDCEECDABCECDE",
+    "linguas": {
+     "Inglês": "ABEEE",
+     "Espanhol": "DDEDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2020-dia2",
+  "banca": "enem",
+  "ano": 2020,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D2_CD5.pdf",
+    "chave": "CEDBDDDCACCBDAEBADCBDCD*AAECEDDDECDDCBDDAEDCCAEBCC*CCCACCDABCCABCABCBAECEDBBDBEEEDBBACCDAC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D2_CD6.pdf",
+    "chave": "CBDDDDCAAECEDDCEDBDDAEDECAEDCCDDDCBDCD*BAACCBCABCAACCACDABEEEBAEC*CCCEEDBACCDBCCABBCCBDDBB"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D2_CD7.pdf",
+    "chave": "DDBACBDDDECDAEDCCCEDBDDCBDDCAAECEDDACCBAEDCD*DABCCAEDBBCCCABCACCBD*CCCBEEEDBBACCDACBAEBAEC"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D2_CD8.pdf",
+    "chave": "DCD*DCCAEBADCBAAEACCBCEDDCBDDDAEDDCDECCEDBDDDBAECDBB*CCCBDBACCDBEEEBCCAABCCACEACCEDBCABCDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2020-dia2-digital",
+  "banca": "enem",
+  "ano": 2020,
+  "nome": "2º dia",
+  "aplicacao": "Aplicação digital",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D2_CD5.pdf",
+    "chave": "BDECCACBEBDEAEDAECCBAEABCCEADDBBCADCBDDEBDBACEBDB*CCDAEECBAABABAEDDEDAECBCDCADEEBBABBACBCA"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D2_CD6.pdf",
+    "chave": "ABBACBCCCDDDDBAEEBECEDACABDCBEDAECDABECCBBADEBBEADECAECBB*CEBADBACAEDACEDADAADCBCCBBDABBEE"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D2_CD7.pdf",
+    "chave": "DEAAECBBCDCBAEBEEBDBCCACECCDACDABDDBADDECBEBABABBDABAEEBACBACDEDEE*CACEBBADCBEABADCBADDCCE"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_digital_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_digital_D2_CD8.pdf",
+    "chave": "ABCEBABCDACCDBBCDABDBEEEBECACCCDAEDBCEADDAEBDDABDBAABBEABDBCCCECADCBAEBACE*BDECEEADCDBAABE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2020-dia2-ppl",
+  "banca": "enem",
+  "ano": 2020,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D2_CD5.pdf",
+    "chave": "DBEADCCCECACCABEEABDDBEACCCDBEEDAAADEEBECDAC*AEBBDBCDBECAADACDBEDADEAAECBADCECBCEBAEDDBAEB"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D2_CD6.pdf",
+    "chave": "AAADECDBEADCCDAC*EDCABEEACCDBCECACEABDEBECDBECDAECAAEBBBCDADEBCECDBEADAADCEAEBDBDBAECBEDBA"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D2_CD7.pdf",
+    "chave": "DBDAC*DBEAAADECECACEACCCDBEEBECCABEADCCEDEABDCDBEAAECBADABCCAEBDBBADEDDBBCEAEBBADCEECADADE"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_reaplicacao_PPL_D2_CD8.pdf",
+    "chave": "EABDEDEBECCABEAAADECECACDBEADCCCDBEEACCDAC*DBDADEADCEAEBDBBAEDAEBBECABCCAECBADABCEDBDACDBE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2019-dia1",
+  "banca": "enem",
+  "ano": 2019,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_1_dia_caderno_1_azul_aplicacao_regular.pdf",
+    "chave": ".....BCBAADDBECDAAECDAECBECBCCDEEAAADDBBCDCEBBACCCBABBADCBCEEEBCACACEEDBCCADBEADBADBBBACDB",
+    "linguas": {
+     "Inglês": "BDABE",
+     "Espanhol": "ABCAD"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_1_dia_caderno_2_amarelo_aplicacao_regular.pdf",
+    "chave": ".....CBABAECBBCCADCEBDBBCDDEEAAADDBECDECAAECDCBABADBBCEEEBCBADCBEEDBBEADBBACDBBACCCCADACAC",
+    "linguas": {
+     "Inglês": "BBEDA",
+     "Espanhol": "BDACA"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_1_dia_caderno_3_branco_aplicacao_regular.pdf",
+    "chave": ".....BACBCEBDEEAAADDBECDECDDBADBCDAAECBCCAECBACACEEBCCBABADBBBACDBBACCCCADCEBADCBEEDBBEADB",
+    "linguas": {
+     "Inglês": "EBBAD",
+     "Espanhol": "CABDA"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_1_dia_caderno_4_rosa_aplicacao_regular.pdf",
+    "chave": ".....ABBCBCDAAECDDDBAAAECADECDCEBDEEAECBDBBCCEEBCEEDBADBBCBABCCADCEBACDBBACCACACBEADBBADCB",
+    "linguas": {
+     "Inglês": "ADBBE",
+     "Espanhol": "DCABA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2019-dia1-ppl",
+  "banca": "enem",
+  "ano": 2019,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_reaplicacao_PPL_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_1_dia_caderno_1_azul_2_aplicacao.pdf",
+    "chave": ".....DBAACEAAECBCBBECDDEADABBEDECECABBDBEAEBCABAEEDEEEBAAEABDDCACBEACEBDEECEDBDBCABCECACBB",
+    "linguas": {
+     "Inglês": "EDABB",
+     "Espanhol": "DAABB"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/provas/BAIXA_PPL_1_DIA_CADERNO_2_AMARELO.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_1_dia_caderno_2_amarelo_2_aplicacao.pdf",
+    "chave": ".....AEBCBEBBDECADECBEDABDEACDBBECBCAAEACEDBACACBBCABCEEDBDBDEECACEBACBEBDDCEAEBAAEDEEABAE",
+    "linguas": {
+     "Inglês": "ABBED",
+     "Espanhol": "ABBDA"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_1_dia_caderno_3_branco_2_aplicacao.pdf",
+    "chave": ".....BBEDABCDDECDBAECAAAEACEBBDBEBEAEBCDEACBCEAACBEBDDCACEBABAEEBAAEDEECACBBCABCEEDBDBDEEC",
+    "linguas": {
+     "Inglês": "BBADE",
+     "Espanhol": "BAABD"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_reaplicacao_PPL_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_1_dia_caderno_4_rosa_2_aplicacao.pdf",
+    "chave": ".....CBCDEABEAEBCBEACEBBDDECECADABDBACDBBEAAEEBAAEDBDBDEECCACBBEACABCEEDEEABAEACEBACBEBDDC",
+    "linguas": {
+     "Inglês": "DBBAE",
+     "Espanhol": "ABBDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2019-dia2",
+  "banca": "enem",
+  "ano": 2019,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_2_dia_caderno_5_amarelo_aplicacao_regular.pdf",
+    "chave": "BEEAAEBEEBADEADDADAEABCEDDDBCBCBCCACBCDADCCEBBEDEEEAADBEBACABCDBABECECACADCBDCCEDCDABECDDD"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_2_dia_caderno_6_cinza_aplicacao_regular.pdf",
+    "chave": "DADCCEBBCCACBEEBEEBACBCDDDDADBCBBCEAEADEADAAEDBEBACABCDBABECEEEDCBDCCEDCDABEDAADDDECACAECB"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_2_dia_caderno_7_azul_aplicacao_regular.pdf",
+    "chave": "AAECACDEADCBCDDDBCBDADAEABCEBABEEBCBEECEBDADCEEEADBEBACABCDBABECECACDCBDCCEDCDABEDECDDDBAA"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_2_dia_caderno_8_rosa_aplicacao_regular.pdf",
+    "chave": "DEADBAAAEBEECEBCBCBCBDADAEABCEDDDDADCBEECACBCAADDDBEEEBEDDBEBACABCDBABECECACAECDCBDCCEDCDA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2019-dia2-ppl",
+  "banca": "enem",
+  "ano": 2019,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2019",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_reaplicacao_PPL_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_2_dia_caderno_5_amarelo_2_aplicacao.pdf",
+    "chave": "CAADAEEDBCECBDDCBACCAADDDEBECBCBCECAECEDDAEDEEBDADCCBCAEBACEDBDACEBCDBCBDEDEACCDCDEDBBBBCA"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_reaplicacao_PPL_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_2_dia_caderno_6_cinza_2_aplicacao.pdf",
+    "chave": "DAEDEECEDCECACBCBEBEDDCAADCADCBBDCECEDBDAECAABCABBBCDEDACCDDEBDEDBCCEBCADBDACEAEBCBCDADCEB"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_reaplicacao_PPL_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_2_dia_caderno_7_azul_2_aplicacao.pdf",
+    "chave": "BDACAADEBEDDDAECAAEDBCECECEDCECADAEDECBCBCDCBDEABDEDBDDADCBCACDEDEBAEBBBBCBCCEBCACEDBCACCD"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_reaplicacao_PPL_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2019/gabaritos/gabarito_2_dia_caderno_8_rosa_2_aplicacao.pdf",
+    "chave": "CECDCBCCBCBDAEDECECAECEDEDBCAADAECAADEBEDDABDACCDDBCEBCEBCBBBAEBACECBCDADCCDEDBCADBDABDEDE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2018-dia1",
+  "banca": "enem",
+  "ano": 2018,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_AZUL.pdf",
+    "chave": ".....CECBABDBEDACDDBBBEADECACEDBEBABCBEAECADACACDDBDDECCEDEEEBCEAEECBBEBEDBEDECBEBDCAABCDE",
+    "linguas": {
+     "Inglês": "BBDEC",
+     "Espanhol": "BBCDB"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_AMARELO.pdf",
+    "chave": ".....BBEADECACEDBEADABEDBABAECCBEABDDBACDCECBAEECDECBEBDCACDEDEEDBDDEBCECDECAABEDBEBBEBECC",
+    "linguas": {
+     "Inglês": "BBEDC",
+     "Espanhol": "CBBDB"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_BRANCO.pdf",
+    "chave": ".....ACDCBEAECBABADBBECECBDBBEABDADACEDECABEDECCBBEBEDBEDBDDAEECDECBECACDEDEECDECAABBDEBCE",
+    "linguas": {
+     "Inglês": "BCDEB",
+     "Espanhol": "DBCBB"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_ROSA.pdf",
+    "chave": ".....ECADBBBECBEAECABDADACDBABCECBBEDADABECEDCDECAABBDDECBEEDBEBBEBEDEEEBCEAEECECCDBDDCACD",
+    "linguas": {
+     "Inglês": "CBEDB",
+     "Espanhol": "BBDCB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2018-dia1-ppl",
+  "banca": "enem",
+  "ano": 2018,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D1_CD13.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_P2_Azul.pdf",
+    "chave": ".....CDDDEBBEECCEEAEAECAEBBECBEABEACECCBDBEEBABDABEEBBBAADBBDDCADDABDEDBADCADADCBBECDECDDD",
+    "linguas": {
+     "Inglês": "BDAAB",
+     "Espanhol": "CAECE"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D1_CD14.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_P2_Amarelo.pdf",
+    "chave": ".....EBCEAEDDAECDEBECCEECBEAAEBBACEBEBEEBCCBDBEEBBBDEABDAAADBABDEADADCDDDCBBECADDBDDCDBADC",
+    "linguas": {
+     "Inglês": "BBAAD",
+     "Espanhol": "ACEEC"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D1_CD15.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_P2_branco.pdf",
+    "chave": ".....BCCBDBEEBACEAECAEBBEACEECBECCEDEBDDEAEBEDECDDDADDDBADCADADCBBECABDEBDDCAADBABDABBBEEB",
+    "linguas": {
+     "Inglês": "BBAAD",
+     "Espanhol": "EACEC"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D1_CD16.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_1_P2_Rosa.pdf",
+    "chave": ".....EBEEBACECCBDAEBBECBBEAECEAEACBEECCEDEBDDCDDDBDDCADDDEABDECBBECADADAADBDBADCBBBEEBABDA",
+    "linguas": {
+     "Inglês": "BDAAB",
+     "Espanhol": "ECAEC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2018-dia2",
+  "banca": "enem",
+  "ano": 2018,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2DIA_05_AMARELO_BAIXA.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_AMARELO.pdf",
+    "chave": "BCACEEBBBDACEDECAADDDABDBCCACDCBCEDEDABEBEAEAADAEDABBCAADBE*EBBDEEADCCCCDACEDDABCBCAAEBBDD"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_AZUL.pdf",
+    "chave": "BDDEDBCACEBCCACDCDDAECAADBDBCEEAEAABEBEBBACEDACEADCEBBDADAAEBBDDEDABADBE*CCCDBCAEEACBCDDAB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_ROSA.pdf",
+    "chave": "ACEDEAEAEBECAADABBDBCEDEDDCDDABCCACBCACEBDEBBEBBDEECCCDACEADCBCAAEBBCBCADAEDABADDADDABDBE*"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2018-dia2-ppl",
+  "banca": "enem",
+  "ano": 2018,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 300,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2018",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D2_CD17.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_P2_Amarelo.pdf",
+    "chave": "CACBEDCADBCEECCEDEDAACEBDDAADEEECAEBBDBCDABBCDCEBABEBCCEBBCCCDDAEEEABCBDBDEDDDDBEBDACCCEAB"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D2_CD18.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_P2_Cinza.pdf",
+    "chave": "EDCADBBCCACBCDABADEBDDAAACEEECAEBEDCEECBDBCEDBABEBDCEBBDDACCECCCEABCEEDEDDCCABEBDABDBDDBCE"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D2_CD19.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_P2_Azul.pdf",
+    "chave": "CDABBCCEECBDBEBAACEADEEECABDDAEDDBCACBCEDEDCAABCECCEABCDEDDDDAEECCCEBDADDBBDBBBCCEDCEBABEB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2018/2018_PV_reaplicacao_PPL_D2_CD20.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_P2_Rosa.pdf",
+    "chave": "BCCDABBDBEBAACEBDDAEECAADEEDDBEDCACEDCEECCACBCECCABDEDDCCCEEEABCDDABDBEBDADDBCCEEBBABBBDCE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2017-dia1",
+  "banca": "enem",
+  "ano": 2017,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_1_gabarito_azul_5112017.pdf",
+    "chave": ".....BDAEDAABCECDAEBADEDEDBBBDEABBCCABAAEDDCBCDDECADBEABDBEDAECAEBDAEBAEDBDBBAECDAEBCCCCDE",
+    "linguas": {
+     "Inglês": "DDCDE",
+     "Espanhol": "EDBEE"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/cad_2_prova_amarelo_5112017.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_2_gabarito_amarelo_5112017.pdf",
+    "chave": ".....CCEBDAEDAEDAABEDBBADEDEDDABAABBDCBEABBCCCDEAEECAEBDBDBBAECDAEBCCCDAEBEABDBEDAADBCDDEC",
+    "linguas": {
+     "Inglês": "EDDCD",
+     "Espanhol": "BEEDE"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_3_gabarito_branco_5112017.pdf",
+    "chave": ".....CEBADEDEABEDBBBDBCCABAAAABCBDAEDEDDBCDAEECAEBCDDECADBEABDDBDBDAEBCCCCDEAEDAEBBEDABAEC",
+    "linguas": {
+     "Inglês": "DDCDE",
+     "Espanhol": "EDBEE"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_4_gabarito_rosa_5112017.pdf",
+    "chave": ".....ECABAAEDDCBDEDBAEABBBDEDBBCCDAEBCAABDAEDDAEBEABDBEDACDDECADBCCCAECDEECAEBDBDBBAECDAEB",
+    "linguas": {
+     "Inglês": "DEDCD",
+     "Espanhol": "BEEDE"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2017-dia1-ppl",
+  "banca": "enem",
+  "ano": 2017,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/P2_01_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/gab_enem2017_2_dia1_Azul.pdf",
+    "chave": ".....BBAEECDAAAEEBABAAEDACCADCEDDDEBAADCCADCEDCBCCCBCABCAACAEEEADEDCCAAACBACCBEDACAABAABCD",
+    "linguas": {
+     "Inglês": "BAACB",
+     "Espanhol": "EBBDC"
+    }
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/provas/P2_02_AMARELO.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_1_Amarelo_cad_2.pdf",
+    "chave": ".....ABDCEDCCADDEBAACEDADBABACCAAEDAABEECDAEEBCDABAADACACCBEDCCAAACBEADEACAEEBCABCADCBCCCA",
+    "linguas": {
+     "Inglês": "ABCBA",
+     "Espanhol": "DBCEB"
+    }
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_1_Branco_cad_3.pdf",
+    "chave": ".....BDACCDCEECCACEDBAADDECDAAEDBABEEAEBADAAACCACAEEDCBCDACABCABCAABCDCCBEDCCAABAAEADEAACB",
+    "linguas": {
+     "Inglês": "CABAB",
+     "Espanhol": "BDEBC"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_reaplicacao_PPL_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_1_Rosa_cad_4.pdf",
+    "chave": ".....BBADAAEDDCEBAAABBCEDACCDCCAEEDDEAAAAEECDEADEAACBBCDABAADACAACCBCABCADCBCACAEECCBEDCCA",
+    "linguas": {
+     "Inglês": "ACBBA",
+     "Espanhol": "CBBDE"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2017-dia2",
+  "banca": "enem",
+  "ano": 2017,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_5_gabarito_amarelo_12112017.pdf",
+    "chave": "BCBBEBAAEDDCBDADEEBADECDCBCDAAEABCEEAAECDCCDACCECEECDADBBDBBDBAEBDDABECBDCCDEDBBACAEADAEAC"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_6_gabarito_cinza_12112017.pdf",
+    "chave": "CCDACDEEAAEABCDAAECDCBADECDEEBDACBEDDBCBBEBAAEECDCCECBDBBDBAEBADBECBDDABDEDEAADCCDAEACBBAC"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_7_gabarito_azul_12112017.pdf",
+    "chave": "DEEBDABCBBEDDCBABCADECEBAADAAECDCBCCDACDEEAAEADBCCECBBDBAEBBDDDABDCCDEDECBEACDAEAABBACEECD"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_8_gabarito_rosa_12112017.pdf",
+    "chave": "EEAAECDCCDADAADECDCBCDAAEDEEBABCEDDCBEBAABCBBBBDBADBEECDCCECAEBBDDEDDCCBBACADAEACEADABDECB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2017-dia2-ppl",
+  "banca": "enem",
+  "ano": 2017,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2017",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/provas/P2_05_AMARELO.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_2_Amarelo_cad_5.pdf",
+    "chave": "EAEEBDEEEACACBDDCCEBADECDBCBBDCCCEBCDDBEABDDDCBDADADEDBEDEAEABBEECCACBCEDDBBDDADABCCBDBECE"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/provas/P2_06_CINZA.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_2_Cinza_cad_6.pdf",
+    "chave": "EBCDBDDDCEBEEEADCCCEAECBCBBADEEBDCDDDCACBDBEABCECBDDDBBDDADABEDEEDAEABCEDADACCBDBEECCACBBE"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_reaplicacao_PPL_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_2_Azul_cad-7.pdf",
+    "chave": "CACBDBEAEBDEAEEEEAADEBDDDCEBCDEBCDBCBBDCCCCDDCACEDAEABADADCEDDBBDBEECDADABECBDBBEDEBCECCBD"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_reaplicacao_PPL_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_2_Rosa_cad_8.pdf",
+    "chave": "CEBEEEACACBDBEABDDDEBCDEAEDCCCADECCDEBDDDBCBBBEDECEBEBDEDCBDBCEADADDBBDAEABBDCCDADABEECCAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2016-dia1",
+  "banca": "enem",
+  "ano": 2016,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2016",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_1_01_AZUL.pdf",
+    "chave": "BCBCCADCCBEDDBEEADBDCECCBBECAEEDDADCDDACAADBABCADBCEDCCBADBDCADBEBDBEADCCAEACDBEDBCACAEBEE"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_1_02_AMARELO.pdf",
+    "chave": "EEBCBCEDDBDDACCCBCADADBAADEDDADCECAECBBBADCECDBDCCACADBADBCABDEBEECECDDBCADCCBEBBEDBEAEACA"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_1_03_BRANCO.pdf",
+    "chave": "DCECBAAADCBBECAEDCEDDACCBDDACEDDBADBCADBCBCEEEBEECADBCABECDDBEADCCABDEABEBCADBADDCCCEDBBCA"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_1_04_ROSA.pdf",
+    "chave": "EDDBDDACDCEDDACBBBCBCDCECADBEEBAAADECAECCBCADEADBDCCBADBEBCEBCABDEBEEBECADDBEACACDDBCADCCA"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2016-dia1-segunda",
+  "banca": "enem",
+  "ano": 2016,
+  "nome": "1º dia",
+  "aplicacao": "Segunda aplicação",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2016",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/P2_02_AMARELO_CH_CN_2016_REG.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_1_02_AMARELO_2.pdf",
+    "chave": "EBEADBEDCABDDEBBBBABEDDDECEECCBCABBCEAAEEBDDACACCAC*EBEACDEDBCBDECAADCCAEDABCAEBBACCCDDEBB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/P2_04_ROSA_CH_CN_2016_REG.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_1_04_ROSA_2.pdf",
+    "chave": "ABDDEBBBEDDEDCDBBCCBCAEAAEEBABEBEECBDDAADEECBCCDEDABBCBDACDEDBACCAEBCACCCCADEBBEBEAADEC*AC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2016-dia2",
+  "banca": "enem",
+  "ano": 2016,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2016",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_05_AMARELO.pdf",
+    "chave": ".....DADEBABEAAEDCBCABDCEBADCEBAAECBBCBDABEBBCBAACCEABDDCDBDDCEAECADBECEBACBDABDBEBCDADCEE",
+    "linguas": {
+     "Inglês": "DECEA",
+     "Espanhol": "CCEBB"
+    }
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA.pdf",
+    "chave": ".....DEBBBDABCBBCCEBADCEBAAEAAEDCBCABDBABEADECEECDBDADEBCCEBABECEACBDABDBDDABDDECADCCEACBA",
+    "linguas": {
+     "Inglês": "EDECA",
+     "Espanhol": "CCBBE"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_07_AZUL.pdf",
+    "chave": ".....DBABECABDADEADCEDCBEBBCEBAAEBAAECBBCBDABDADCCECBDECADCBACDBCEEABDDAABDBCEADDBECEBAEBC",
+    "linguas": {
+     "Inglês": "CEDEA",
+     "Espanhol": "CCBEB"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_08_ROSA.pdf",
+    "chave": ".....DAAECBBCBDABBAAEEBBDCBADEBABEADCECEBCABDCCEEBCCEBAABDDECADCEECDBCBDBECBADDACEAABDBDAD",
+    "linguas": {
+     "Inglês": "EECDA",
+     "Espanhol": "BBECC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2016-dia2-segunda",
+  "banca": "enem",
+  "ano": 2016,
+  "nome": "2º dia",
+  "aplicacao": "Segunda aplicação",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2016",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/P2_05_AMARELO_LC_MT_2016_REG.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_05_AMARELO_2.pdf",
+    "chave": ".....DDDBCCECAECDAECADAEBACEEEBDABACDACCCACAEBDDDBDEBBCEBCEACAACEEEEACEDCBADCCDCDCDBABBDBC",
+    "linguas": {
+     "Inglês": "CDDAB",
+     "Espanhol": "BCDAC"
+    }
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/P2_06_CINZA_LC_MT_2016_REG.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_06_CINZA_2.pdf",
+    "chave": ".....ACAEACDACCCCDAAECCECEBDAACEEDAEBECADBBDDBCABBDDBDCDCCCACEDCBADEEEECAACEACEBCBDEBBBDDD",
+    "linguas": {
+     "Inglês": "DDABC",
+     "Espanhol": "CBCDA"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/P2_07_AZUL_LC_MT_2016_REG.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_07_AZUL_2.pdf",
+    "chave": ".....DBDAEBECABACCCDDACEEACAEAECCECCDAEBDAACDBDEBBCAACCBADCCACEDCEBCBDDDEEEEBCEADCDCDBABBD",
+    "linguas": {
+     "Inglês": "ABCDD",
+     "Espanhol": "BCACD"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/P2_08_ROSA_LC_MT_2016_REG.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_08_ROSA_2.pdf",
+    "chave": ".....EBDADDECADBBACEEACDACCCCCECAECDAACAEDAEBCAACDBCEBCBDDDEEEEBCABBDBDEBBEADCDCCCACEDCBAD",
+    "linguas": {
+     "Inglês": "ADBDC",
+     "Espanhol": "CBCAD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2015-dia1",
+  "banca": "enem",
+  "ano": 2015,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2015",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_1_AZUL_SABADO.pdf",
+    "chave": "AEAEADECEADEDBDACBBCEEECBADCEBCEACBBBDADCCABDDCCDBCAAEBECBAADADBDEDEEBBBCABCCEAAEEDCBDDCEA"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_2_AMARELO_SABADO.pdf",
+    "chave": "DADCCABDEACBCEEDECBABBCEBCDECBBEADBDAAEAEADECAEDCADBCABCCBBBBEEDCEAABECBDDCCDEAEEDEDAADBCA"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_3_BRANCO_SABADO.pdf",
+    "chave": "CABDDEDADCBBCEBCEACBCBBECBADBDADCEEEAADECAEAEEADDCCBEEDCEAABBBEEADBCABCDEDAADBECBAEBCACDDC"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_4_ROSA_SABADO.pdf",
+    "chave": "ADECAEAEDBDADEEACEBCECBACBBCEEBBDEACBCABDDADCDDCEEEABBBAADDEDBECBCABCAEDCBCAADBCEAAEEDCBCD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2015-dia1-ppl",
+  "banca": "enem",
+  "ano": 2015,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2015",
+  "versoes": [
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_reaplicacao_PPL_D1_CD9.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2015/GAB_ENEM2015_2aAPLICACAO_DIA1_CADERNO_9.pdf",
+    "chave": "BBDEDAABEEBEADCCBCAAEDCDACDCCDCCEEDEECDDDCABCCDCCDCBCCDCEBECBCDBCCABAABCDECEADBCBBBCDADADD"
+   },
+   {
+    "nome": "Branco 10",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_reaplicacao_PPL_D1_CD10.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2015/GAB_ENEM2015_2aAPLICACAO_DIA1_CADERNO_10.pdf",
+    "chave": "EDABBDEEABEDCDBEADCCBCAACDCCACDCEECDEEDABCDDCCDCCDCDCEBBCCBAAECCABECEBCDBBBCCBCDADBCDADDDA"
+   },
+   {
+    "nome": "Branco 11",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_reaplicacao_PPL_D1_CD11.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2015/GAB_ENEM2015_2aAPLICACAO_DIA1_CADERNO_11.pdf",
+    "chave": "ABCDDCEECDEEDACDCCDCCBEADAAEEEDCDCCBCABBBDEDADADDDABBBCBCECEBCDCBCDBECCABADAADCEBBCCCDCCDC"
+   },
+   {
+    "nome": "Branco 12",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_reaplicacao_PPL_D1_CD12.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2015/GAB_ENEM2015_2aAPLICACAO_DIA1_CADERNO_12.pdf",
+    "chave": "DDCABCBEADABEEEDCDEECDCCBCAACDCCACDCEEDEDABBDDADADDCCABCBCDAABBCCDCEBEBCBBBCBCDECEADCDCCDC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2015-dia2",
+  "banca": "enem",
+  "ano": 2015,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2015",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_5_AMARELO_DOMINGO.pdf",
+    "chave": ".....BDEBECECCDBBEBEABBABDCDADEEDCDAECCABBDCEDBBBADCADAEAEDCADCBECAAEDACCCEBDECABDBEEDEBCC",
+    "linguas": {
+     "Inglês": "CDEAA",
+     "Espanhol": "DCDBA"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_7_AZUL_DOMINGO.pdf",
+    "chave": ".....EBDABBBEDEEBABDCDADBBEBDCDAECCEABDCECECCBADEBCCDACCCACAAECEADCBEDAEAABDEDCBDECDBBBEED",
+    "linguas": {
+     "Inglês": "DEAAC",
+     "Espanhol": "DCBDA"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_8_ROSA_DOMINGO.pdf",
+    "chave": ".....BDEDBDCDDCEDCDABEBAECCEABCECCBABDEEBEABBDAEACAAEBADDBBEBCCCEBEEDCAADCBEDACCEDCABDBDEC",
+    "linguas": {
+     "Inglês": "CEDAA",
+     "Espanhol": "BDACD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2015-dia2-ppl",
+  "banca": "enem",
+  "ano": 2015,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2015",
+  "versoes": [
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_reaplicacao_PPL_D2_CD15.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2015/GAB_ENEM2015_2aAPLICACAO_DIA2_CADERNO_15.pdf",
+    "chave": ".....CDEEABADDBDECBEBAEECBADABDCCEECEBCDBACECDCCABDABCACCCADEDCDBBEDDCBCEDECECBADBCBDEBACE",
+    "linguas": {
+     "Inglês": "DBCBE",
+     "Espanhol": "DDABB"
+    }
+   },
+   {
+    "nome": "Cinza 16",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_reaplicacao_PPL_D2_CD16.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2015/GAB_ENEM2015_2aAPLICACAO_DIA2_CADERNO_16.pdf",
+    "chave": ".....ACECCDBABEECBDECBECEBDCCEEBABADADDEABCDEEBACECBDDEDCABCACCCADBADBCEDEDCBBBEDCECABDDCC",
+    "linguas": {
+     "Inglês": "ECDBB",
+     "Espanhol": "BBDDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2014-dia1",
+  "banca": "enem",
+  "ano": 2014,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2014",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D1_CD1.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_1_AZUL_SABADO.pdf",
+    "chave": "ECBDADADECAABBECBCCEADBABDEECAADECEDCEBDBABCAADBDDADABCDCBDCBEECABAEEDEADDBCBDBEBABEDEACDC"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D1_CD2.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_2_AMARELO_SABADO.pdf",
+    "chave": "AADEAABBEADBABBDADBCCEECCEDECBCABDBACCEDEADECDAEDCDCAEABDBCBDEADCDBEBCBDCBEECABDABADBDEDEA"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_3_BRANCO_SABADO.pdf",
+    "chave": "ADECECBCCECAABBEBCABDBAECCEDEBDADCEDADBABAADEEDEADBCBDADBDCDCDABABEADECBEBCBDCBEABCDAEEDDA"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D1_CD4.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_4_ROSA_SABADO.pdf",
+    "chave": "AABBEAADEADBABCEDBDADDEECECCEADECBDBACBCABCCEAEABEDEABEBCBEECCBDEDEADADBDCDCDABCDDAABDBCBD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2014-dia1-ppl",
+  "banca": "enem",
+  "ano": 2014,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2014",
+  "versoes": [
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PPL_PV_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PPL_GB_D1_CD3.pdf",
+    "chave": "CDEDEAECABDDDAABACCCDCAAEDADACBBCDCDDAAEEBDDBBADCBADAEBBDCCDEEBDABBACECCEBEDEAECCBEADBBECC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2014-dia2",
+  "banca": "enem",
+  "ano": 2014,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2014",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D2_CD5.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_5_AMARELO_DOMINGO.pdf",
+    "chave": ".....BCBCDCBEBCECDEBACAEBDCDEDBCABBCBCDABDADDDDCDEECBBEDBBDABBCCBCCEDEAECAEADDCDAABABDCECA",
+    "linguas": {
+     "Inglês": "CDACA",
+     "Espanhol": "AADEC"
+    }
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_6_CINZA_DOMINGO.pdf",
+    "chave": ".....BDADDDCDCDABEBCBCBECACAEBDEBABEDBCDCBCBCCECACBCABABDBDADCDAEAECBBCAEADBEDBECBDECEDDDC",
+    "linguas": {
+     "Inglês": "ACACD",
+     "Espanhol": "DECAA"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D2_CD7.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_7_AZUL_DOMINGO.pdf",
+    "chave": ".....BEBCDADDDCBBCBEDBCABDEBDCDACAEBECCBCCDABECBDCDADEAEADBEDBBDAEAECCBCBBCCEDDDCCECAABABD",
+    "linguas": {
+     "Inglês": "ACACD",
+     "Espanhol": "DAAEC"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D2_CD8.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_8_ROSA_DOMINGO.pdf",
+    "chave": ".....BDCDCBCACAEBEDBCCDABDCBEBCECABDEBDADDBCBDCDADDCCECADEAEADBEDBBDACEDCBCBBCEAECABABDECB",
+    "linguas": {
+     "Inglês": "CDACA",
+     "Espanhol": "ECAAD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2014-dia2-ppl",
+  "banca": "enem",
+  "ano": 2014,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2014",
+  "versoes": [
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PPL_PV_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PPL_GB_D2_CD6.pdf",
+    "chave": ".....EDEEEEECDCCBADCCDEEACAAECDDACAEDAABCAACACBEDCDADBDEACBAAABBDABBECEAEBCEDADCEADCBBCDCD",
+    "linguas": {
+     "Inglês": "BCBEE",
+     "Espanhol": "BCBEC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2013-dia1",
+  "banca": "enem",
+  "ano": 2013,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2013",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia1_caderno1_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia1_azul.pdf",
+    "chave": "EAEBABBBBCCDEABEDBBCDDBDABCAEECCBCBACCCACACCABBEDABEBDABAAABCBCBCACBECDEACECDBDBAADBAEBDBA"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia1_caderno2_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia1_amarelo.pdf",
+    "chave": "BEDBCCBEAACCACDEABBBCBCDDBDABCAEECCACEBABCBACABAABCBCBEBDBBEDAABCEAEACBECDDBAABCECDDBBDBAA"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia1_caderno3_branco.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia1_branco.pdf",
+    "chave": "CDEABCDDBBBCBDABCAEEBEDBCCBEBABEACBACACCACCACBEBDABCBBACBEDAABECDAAEBCBCDBAABCECDAEBDBAADB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia1_caderno4_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia1_rosa.pdf",
+    "chave": "CBACEBABBDABBBBCCDEAEAACCABCDDCCBCAEEBEDBCCACDBABCECDBDBAAAABEBDEABCBBEDAACBABECDBCBCAAEDB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2013-dia1-ppl",
+  "banca": "enem",
+  "ano": 2013,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2013",
+  "versoes": [
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/2013_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2013/gabarito_enem_ppl_2013_dia1_branca.pdf",
+    "chave": "CCADBCBDACBDAEADDCECADDAAACBAADCBBBEBBBAEBEECCDBABAEDAACBABDBBAACBBDEDDBCBDEEBEEBBBCCECBDE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2013-dia2",
+  "banca": "enem",
+  "ano": 2013,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2013",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia2_caderno5_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia2_amarelo.pdf",
+    "chave": ".....ACAAEACDDBDEBCBCCEECEDDABEDEEACCDABBEDBEEDBCAAECAABBBDCECDDAEBACEBECBDADEDCDCBCBADCDE",
+    "linguas": {
+     "Inglês": "CCABC",
+     "Espanhol": "EABCC"
+    }
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia2_caderno6_cinza.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia2_cinza.pdf",
+    "chave": ".....AEACEBCBDDABDDBDCAAEDECDABBECCEEACDBEECECAACDDAEEBACEDBCAABBEBEDCBBDCECBDADCBADCDEEDC",
+    "linguas": {
+     "Inglês": "ABCCC",
+     "Espanhol": "CEACB"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia2_caderno7_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia2_azul.pdf",
+    "chave": ".....ADDBDECEDBEEACEBCBCAADDABEDECCECDAEACBBEEBACDCDECAACDDAEEDBCAABBBDCEEBECBACBDADEDCDCB",
+    "linguas": {
+     "Inglês": "ABCCC",
+     "Espanhol": "CCAEB"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia2_caderno8_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia2_rosa.pdf",
+    "chave": ".....AEACCCEECEDDABDDBDEACEBCBCAADBEEDEBBECDACDDADCBEDCCAABDCEDCDEEEDBEBACCAABBEBECBACBDAD",
+    "linguas": {
+     "Inglês": "CCBCA",
+     "Espanhol": "BEACC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2013-dia2-ppl",
+  "banca": "enem",
+  "ano": 2013,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2013",
+  "versoes": [
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/2013_PV_reaplicacao_PPL_D1_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2013/gabarito_enem_ppl_2013_dia2_cinza.pdf",
+    "chave": ".....CADBBBCABADDCCBCAEEDCDCBBACACEAEECCBDECEBBACACBCBECEAABCCEADAADCEEDEDBDBDABDBABDEEECB",
+    "linguas": {
+     "Inglês": "EBAEB",
+     "Espanhol": "ACCBD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2012-dia1",
+  "banca": "enem",
+  "ano": 2012,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2012",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia1_caderno1_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia1_azul.pdf",
+    "chave": "EADBAABDCEBDDCEEEECEBCDADCEDAECABEEEAEEECACDABAEBEEDABDDDABCCBAEEACDCDECEACBDACCBEBACEEBEB"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia1_caderno2_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia1_amarelo.pdf",
+    "chave": "CEBECAEAAABDDBCDCEEEEECEBDDCCDAADAEEABEEEDAECCBABDDACEEDABAEBEEAECEACBDDABEBEBBACEBECCCDCD"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia1_caderno3_branco.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia1_branco.pdf",
+    "chave": "AABDEEEEEACEBCEBDBDDCCDDAECABEEECDACEADAEEECAEEDABAEBCBAEEABDCDCDCDDABECEEBEBACBBACEDABECC"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia1_caderno4_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia1_rosa.pdf",
+    "chave": "CEBDDCDAECEAAABDDBABEEEEEEECEBECACDCDAADAEECEDDABECEEBEBCEEDABDDABAEBCBAEEACDCDACBCCBEBACE"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2012-dia1-ppl",
+  "banca": "enem",
+  "ano": 2012,
+  "nome": "1º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2012",
+  "versoes": [
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/2012_PV_reaplicacao_PPL_D1_CD3.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2012/p2_dia1_branco_2012.pdf",
+    "chave": "ADCCDEECADBCBAAEBBEEBADBADCAECABAADCECBDBABACAEDCABCCEBCDECBBDCBCEADCCEEDCEBEDABABDAEDECAC"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2012-dia2",
+  "banca": "enem",
+  "ano": 2012,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2012",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia2_caderno5_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia2_amarelo.pdf",
+    "chave": ".....AAAEBEBEEAEADAABDDCEDECDABEACBDBADEDAADAADEDEABEEECCCBDEDACBDCABADEBDAEEDBDDECDBCBEDB",
+    "linguas": {
+     "Inglês": "DBBAD",
+     "Espanhol": "DAABC"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia2_caderno7_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia2_azul.pdf",
+    "chave": ".....AADAAABAAAEBEDEABEDDCEBEEACBCDDBADEDAEADDEBDDEDAADEDEABEAEEEECCCBCABACBDBEDBDBDDECDBC",
+    "linguas": {
+     "Inglês": "ADDBB",
+     "Espanhol": "ADABC"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia2_caderno8_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia2_rosa.pdf",
+    "chave": ".....AABAADAEBAAAEBEEDDCABEEDECDDBAACBAEADDEDCCCBCABAEABEAEEEEDEDAADEDCBDDEBDECDBCBEDBDBDD",
+    "linguas": {
+     "Inglês": "BDBAD",
+     "Espanhol": "AADCB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2012-dia2-ppl",
+  "banca": "enem",
+  "ano": 2012,
+  "nome": "2º dia",
+  "aplicacao": "Reaplicação e PPL",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2012",
+  "versoes": [
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/2012_PV_reaplicacao_PPL_D2_CD6.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/ppl/2012/p2_dia2_cinza_2012.pdf",
+    "chave": ".....ACBCDAEDABBDBBEAACECCBEADEBCEBBBACCECDACCCCBCCDACCCDAEACBDACCADBCCBBCCBEDADBEACDCDBED",
+    "linguas": {
+     "Inglês": "EADBA",
+     "Espanhol": "EAAEE"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2011-dia1",
+  "banca": "enem",
+  "ano": 2011,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2011",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia1_caderno1_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/01_AZUL_GABARITO.pdf",
+    "chave": "EDEBCEAEDBDAACACECDBBCACEDCDCBAEADADBBDDEAABADCEACDBECBCAEBACBEAECEDEDAABDBEDBBDDDCABCBDCA"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia1_caderno2_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/02_AMARELO_GABARITO.pdf",
+    "chave": "EDEECBDDABAAEABCDECEDCACBBCCDAAEBDDADDBBAEACAADCECDEBABCCEABBCECAEDEABDAEDBBDDBEDCDACBBCAD"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia1_caderno3_branco.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/03_BRANCO_GABARITO.pdf",
+    "chave": "EEDBECEADAABDCACCEDCEDBBACCDECBAADADBDDBAAEABACECDDCABECBECBBACAEEEDABDEDADDBBEBDBCBADCADC"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia1_caderno4_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/04_ROSA_GABARITO.pdf",
+    "chave": "DEECEBABAADDEBAECDCACEDCBBEBCDCAADBADDDBAEACACECDDACBCAEBEBBACEEDCAEBDAEDADBEBBDDADCBCBACD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2011-dia2",
+  "banca": "enem",
+  "ano": 2011,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2011",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia2_caderno5_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/05_AMARELO_GABARITO.pdf",
+    "chave": ".....EDDDACDEBBECAACDABADBAECCEADDCEBCBACBAEEBAEEECCEEEBCBECEBADCBDBEADCDBDCCCBADCAECCCCDD",
+    "linguas": {
+     "Inglês": "EEDBD",
+     "Espanhol": "BDDCA"
+    }
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia2_caderno6_cinza.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/06_CINZA_GABARITO.pdf",
+    "chave": ".....DEDCEDDAAACBEBBADDACCECBAEDCBADEACBBCEAEABEEEBCEEBCECBADECEDBBCDACBEDBADCCDCDDCCECACC",
+    "linguas": {
+     "Inglês": "EDEDB",
+     "Espanhol": "DDBAC"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia2_caderno7_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/07_AZUL_GABARITO.pdf",
+    "chave": ".....EDECDADDCAABBEDACBADECCEABDAEBCDCBABCEAEEEBACBBCEEEECABDEECBCDBACBDEDADCCBCDCCECACCDD",
+    "linguas": {
+     "Inglês": "EEDBD",
+     "Espanhol": "DBDCA"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia2_caderno8_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/08_ROSA_GABARITO.pdf",
+    "chave": ".....DEADDDECBECAABCDADABCCEBEACBDEDACBACBEEAEEABBCECEBCEEEECDABDACBEDDBBCCCADDCBCCDDCCECA",
+    "linguas": {
+     "Inglês": "DEEDB",
+     "Espanhol": "DBDAC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2010-dia1",
+  "banca": "enem",
+  "ano": 2010,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências Humanas",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2010",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno1_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno1_azul_com_gab.pdf",
+    "chave": "ABABDACBAEBCCCBEABCCADBBCCDECEEDBEDBAEAEDECDDBACEADCAECABDDACBABEBDEDAEECDBCDBDEEABDACEDDC"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno2_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno2_amarelo_com_gab.pdf",
+    "chave": "BAABADCBACBECACEBBCCBDCACDCEBDEDBEEEADBEAECDDACAEBCCEADADDBACBEBABDEEADEDDBCBCDDBAEEACDDEC"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno3_branco.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno3_branco_com_gab.pdf",
+    "chave": "AABBDACBCABECCBEBACACDBBCCEDECEBDEDAABEEDDCEDCABEAACDCEBADADCEBBBADDEAEEBDDCCBDBDAEEADCDCE"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno4_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia1_caderno4_rosa_com_gab.pdf",
+    "chave": "AABBBCCBDAEACBCEABCCBDACCBECDEEBDEDBAAEEEDCDDABAECECCDADADABCABBBEDEEAEDBDCCBDDEEADBAECDCD"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2010-dia2",
+  "banca": "enem",
+  "ano": 2010,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2010",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno5_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno5_amarelo_com_gab.pdf",
+    "chave": ".....CEECAECDECDBDABCCEBBEADBACDBCEDDDADBAADACEEBCDABCABAEBBAEDCCDDAECBDDBECBBDBBCDBEBEDDE",
+    "linguas": {
+     "Inglês": "ADECD",
+     "Espanhol": "DDEAD"
+    }
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno6_cinza.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno6_cinza_com_gab.pdf",
+    "chave": ".....CECEEACDECDBDABCCBEBEDABACDBCEDDADDBAAADCEEBDCACBABAEBBAEDCDCDAECBDBDECBBDBBCBDEDEBDE",
+    "linguas": {
+     "Inglês": "DAEDC",
+     "Espanhol": "DDEAD"
+    }
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno7_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno7_azul_com_gab.pdf",
+    "chave": ".....CEECCAEDEDDBBACCCEBBEBDAACDBCDEDADDABADACEEBBDACCABDEBBABDCCADAECEDEBDCBBDBBCBDEBEDDE",
+    "linguas": {
+     "Inglês": "EADCD",
+     "Espanhol": "EDDDA"
+    }
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno8_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/provas/2010/dia2_caderno8_rosa_com_gab.pdf",
+    "chave": ".....CECECEADEDDBBACCCBEBEBDAACDBCDEDDADABAADCEEBADABCCBDEBBABDCCADAECEDDEBCBBDBBCDBEBEDDE",
+    "linguas": {
+     "Inglês": "EDADC",
+     "Espanhol": "DDEDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2009-dia1",
+  "banca": "enem",
+  "ano": 2009,
+  "nome": "1º dia",
+  "de": 1,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Ciências da Natureza",
+    "de": 1,
+    "ate": 45
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 46,
+    "ate": 90
+   }
+  ],
+  "minutos": 270,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2009",
+  "versoes": [
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia1_caderno1_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia1.pdf",
+    "chave": "CDABEDDBDCCADEBDEEDECDEABDDBDDEBCCAEDDBDAEADBAACAAAAEEADDBBEEDEBAEDCEBDADCCCBADBEAECDDBEED"
+   },
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia1_caderno2_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia1.pdf",
+    "chave": "CADBEDDBDCCADEBDEEDEDCEADBDBDBDECCAEDDBADEABDAAACAAEAEADDBBEEDEBAECDEBADDCCCBADBAEECDDBEED"
+   },
+   {
+    "nome": "Branco",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia1_caderno3_branco.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia1.pdf",
+    "chave": "DACEBDDCDCBDAEDBEEDCEDEADBDBDEDBCCEADDBDAAEDBAACAAAAEEADDEBBEEDBEADCEDBDACCCBADBEAECDDBDEE"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia1_caderno4_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia1.pdf",
+    "chave": "BEDDCADBDCCADEDBEEDEDCEABBDDDBDECCAEDDBADAEDBAAEAAAACEADDBBDEEEBCEADEBDADCCCBADEBAECEEDDDB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "enem-2009-dia2",
+  "banca": "enem",
+  "ano": 2009,
+  "nome": "2º dia",
+  "de": 91,
+  "letras": 5,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 91,
+    "ate": 135
+   },
+   {
+    "nome": "Matemática",
+    "de": 136,
+    "ate": 180
+   }
+  ],
+  "minutos": 330,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2009",
+  "versoes": [
+   {
+    "nome": "Amarelo",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia2_caderno5_amarelo.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia2.pdf",
+    "chave": "DAADADDCCC*ECADDBECCDCCDCEDEEDCBBDDDCEECCCDADDECADCEDDCCDAEDADEDDDBAEDDABEBADEDBCCEBBCECBB"
+   },
+   {
+    "nome": "Cinza",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia2_caderno6_cinza.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia2.pdf",
+    "chave": "ADADADCDCCE*CADDEBCCCDCDECEDECDBBDDDCEECCDCADECDADCDEDCCADEDADEDDDBAEDDABEABEDDBCCEBBCCEBB"
+   },
+   {
+    "nome": "Azul",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia2_caderno7_azul.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia2.pdf",
+    "chave": "AADADCDDCE*CCADDEBCCCCDDEEDCECBBDDDDCEECDDCACADECCDEDDCACDEDDEADDABDEDDABEABEDDECCBBCBCEBB"
+   },
+   {
+    "nome": "Rosa",
+    "prova": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia2_caderno8_rosa.pdf",
+    "gabarito": "https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia2.pdf",
+    "chave": "ADAADDCDCE*CCADEBDCCCCDDEDECECBBDDDDCEEDCACDCDACECDDEDACCDEDEDADADBDEDADBEABEDDECCBBEBCCBB"
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ }
+]

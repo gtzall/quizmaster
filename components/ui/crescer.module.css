@@ -1,0 +1,91 @@
+.fundo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+}
+.fundo::backdrop {
+  background: none;
+}
+.veu {
+  position: absolute;
+  inset: 0;
+  background: #e6e7eef2;
+}
+.painel {
+  position: absolute;
+  inset: 14px 0 0;
+  overflow: hidden;
+  border-radius: 34px 34px 0 0;
+  background: var(--card);
+  transform-origin: 0 0;
+  will-change: transform, clip-path;
+}
+.conteudo {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* The place to pull. It lies over the top of the panel, beside the close button. */
+.alca {
+  position: absolute;
+  inset: 0 76px auto 0;
+  height: 34px;
+  cursor: grab;
+}
+.fundo[data-preso] .alca {
+  cursor: grabbing;
+}
+.alca::before {
+  content: '';
+  position: absolute;
+  left: calc(50% + 38px);
+  top: 9px;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: #17131c47;
+}
+.fechar {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: #ffffffd9;
+  box-shadow: var(--shade);
+  transition: transform 160ms var(--ease);
+}
+.fechar:active {
+  transform: scale(0.94);
+}
+.capa {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+@media (min-width: 720px) {
+  .painel {
+    inset: 0;
+    width: min(880px, calc(100vw - 64px));
+    height: min(760px, calc(100dvh - 48px));
+    margin: auto;
+    border-radius: 38px;
+  }
+}

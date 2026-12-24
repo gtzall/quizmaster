@@ -7,6 +7,7 @@ import { CAST_IDS, Character, type CastId, type CharacterState } from '@/compone
 import { lookAt } from '@/components/cast/gaze';
 import { Icon } from '@/components/ui/Icon';
 import { useAccount, type SessionUser } from '@/lib/client/account';
+import { useGo } from '@/lib/client/going';
 import { api, messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
@@ -68,6 +69,7 @@ export function Door() {
   const kind: Kind = path === '/cadastro' ? 'cadastro' : path === '/recuperar' ? 'recuperar' : 'entrar';
   const side = kind === 'entrar' ? 0 : 1;
   const router = useRouter();
+  const push = useGo();
   const { signedIn } = useAccount();
   const look = useLook();
   const text = TEXT[kind];
@@ -148,7 +150,7 @@ export function Door() {
     }
   }
   function go() {
-    router.push(next.current);
+    push(next.current);
     router.refresh();
   }
 

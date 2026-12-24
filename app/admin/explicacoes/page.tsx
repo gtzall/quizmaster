@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 export default async function ExplicacoesPage() {
   if (!(await isAdmin())) redirect('/admin');
   return (
-    <Page narrow title='Explicações' lead='Só aparece para os alunos o que você já leu. No lugar das outras, o site diz que o INEP divulga só o gabarito.'>
+    <Page narrow title='Explicações' lead='O aluno só vê a explicação que você aprovou. Nas outras, o site diz que ela está em revisão.'>
       <ExplanationDesk questions={EXPLAINED} start={await readings()} />
     </Page>
   );

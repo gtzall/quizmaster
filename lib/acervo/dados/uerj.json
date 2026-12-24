@@ -1,0 +1,1461 @@
+[
+ {
+  "id": "uerj-2027-eq1",
+  "banca": "uerj",
+  "ano": 2027,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=16862",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/271/ExamedeQualificacao_2027.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/271/Gabarito_VESTIBULAR_Anulada.pdf",
+    "chave": "DDBADBCADCCADDACDABBCB.....A*DBADCCCABBBCADADDBDCDCBDCADACAB",
+    "linguas": {
+     "Espanhol": "DAABC",
+     "Francês": "DACCB",
+     "Inglês": "BCDAA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2027-eq2",
+  "banca": "uerj",
+  "ano": 2027,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=17124",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/272/prova.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/272/Gabarito_272_09-09-2026.pdf",
+    "chave": "DCACBABDACADBABDDBBCCD.....ABCDAB*BCCCBADDABDAAABACDBACDCCDB",
+    "linguas": {
+     "Espanhol": "BCDAD",
+     "Francês": "ADCBB",
+     "Inglês": "CDBCA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2026-eq1",
+  "banca": "uerj",
+  "ano": 2026,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?p=15701",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/261/prova_261.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/261/gabarito_261.pdf",
+    "chave": "ACBCDADBBDBCDCADAACDBA.....ADCCBBABCA*ACCBDDDAACDADBCBDBCCAB",
+    "linguas": {
+     "Espanhol": "DDCAB",
+     "Francês": "CCDBA",
+     "Inglês": "DCADB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2026-eq2",
+  "banca": "uerj",
+  "ano": 2026,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=15994",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/262/Prova_2_EQ.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/262/Gabarito_VESTIBULAR.pdf",
+    "chave": "ADBACBDCBAACDCABBDCDAB.....BACCADDDCADACDBBCABAADDABCBBDACCD",
+    "linguas": {
+     "Espanhol": "BDBAC",
+     "Francês": "BCABD",
+     "Inglês": "CAABD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2025-eq1",
+  "banca": "uerj",
+  "ano": 2025,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=14486",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/251/01_Exame_Qualificacao.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/251/Gabarito_VESTIBULAR.pdf",
+    "chave": "BDCDAACBADBBAACCDBCDCA.....BCAABDCABCCBDBCADDACDAADBCCBADBAD",
+    "linguas": {
+     "Espanhol": "BDACD",
+     "Francês": "CADDB",
+     "Inglês": "ACBDD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2025-eq2",
+  "banca": "uerj",
+  "ano": 2025,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=14817",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/252/252_prova.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/252/252_gabarito_retificado.pdf",
+    "chave": "ABDCDBACDDCBBABAABBCBB.....CDADACBBBA*ADCABDDCCBCACDBADADBBA",
+    "linguas": {
+     "Espanhol": "ADBCC",
+     "Francês": "DCACB",
+     "Inglês": "DCBCA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2024-eq1",
+  "banca": "uerj",
+  "ano": 2024,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=13475",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/241/prova.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/241/Gabarito_VESTIBULAR_ANULADA.pdf",
+    "chave": "CBDACDABADBDDAABCCBBCB.....DA*DCCBDADABADBDCCCABCBADCBACADAC",
+    "linguas": {
+     "Espanhol": "CCBDA",
+     "Francês": "ADBCA",
+     "Inglês": "CBDDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2024-eq2",
+  "banca": "uerj",
+  "ano": 2024,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 8
+   },
+   {
+    "nome": "Linguagens",
+    "de": 9,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=13774",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/242/2o_EQ_prova.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/242/2o_EQ_gabarito_retificado.pdf",
+    "chave": "DCCAABDBDBACBCCADDCAAB.....AACBDBCACBBCCBDDAADCDBADDCDABAA*A",
+    "linguas": {
+     "Espanhol": "BACDB",
+     "Francês": "BCDAA",
+     "Inglês": "CBDAD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2023-unico",
+  "banca": "uerj",
+  "ano": 2023,
+  "nome": "Exame único",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 4
+   },
+   {
+    "nome": "Linguagens",
+    "de": 5,
+    "ate": 11
+   },
+   {
+    "nome": "Língua estrangeira",
+    "de": 12,
+    "ate": 18
+   },
+   {
+    "nome": "Matemática",
+    "de": 19,
+    "ate": 25
+   },
+   {
+    "nome": "Biologia",
+    "de": 26,
+    "ate": 32
+   },
+   {
+    "nome": "Física",
+    "de": 33,
+    "ate": 39
+   },
+   {
+    "nome": "Química",
+    "de": 40,
+    "ate": 46
+   },
+   {
+    "nome": "Geografia",
+    "de": 47,
+    "ate": 53
+   },
+   {
+    "nome": "História",
+    "de": 54,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=12911",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/233/prova_vetibular_2023.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/233/gabarito_vestibular_2023_retificado.pdf",
+    "chave": "ABDCDADACCB.......ACBADBDBCDCAADD*DCBCADADABCCBADBCCAADCDBAC",
+    "linguas": {
+     "Espanhol": "AADDACC",
+     "Francês": "ABCDADB",
+     "Inglês": "CCAABDB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2022-unico",
+  "banca": "uerj",
+  "ano": 2022,
+  "nome": "Exame único",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 4
+   },
+   {
+    "nome": "Linguagens",
+    "de": 5,
+    "ate": 11
+   },
+   {
+    "nome": "Língua estrangeira",
+    "de": 12,
+    "ate": 18
+   },
+   {
+    "nome": "Matemática",
+    "de": 19,
+    "ate": 25
+   },
+   {
+    "nome": "Biologia",
+    "de": 26,
+    "ate": 32
+   },
+   {
+    "nome": "Física",
+    "de": 33,
+    "ate": 39
+   },
+   {
+    "nome": "Química",
+    "de": 40,
+    "ate": 46
+   },
+   {
+    "nome": "Geografia",
+    "de": 47,
+    "ate": 53
+   },
+   {
+    "nome": "História",
+    "de": 54,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=12028",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/223/prova_2022.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/anexos/223/gabarito_2022.pdf",
+    "chave": "ABCCDDBCCAA.......CBCBDACBCAABDCCBBACCBADBCBCBCDABADBDCCBAAB",
+    "linguas": {
+     "Espanhol": "BACDBCD",
+     "Francês": "ABACDCB",
+     "Inglês": "ADCBDCA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2021-unico",
+  "banca": "uerj",
+  "ano": 2021,
+  "nome": "Exame único",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 4
+   },
+   {
+    "nome": "Linguagens",
+    "de": 5,
+    "ate": 11
+   },
+   {
+    "nome": "Língua estrangeira",
+    "de": 12,
+    "ate": 18
+   },
+   {
+    "nome": "Matemática",
+    "de": 19,
+    "ate": 25
+   },
+   {
+    "nome": "Biologia",
+    "de": 26,
+    "ate": 32
+   },
+   {
+    "nome": "Física",
+    "de": 33,
+    "ate": 39
+   },
+   {
+    "nome": "Química",
+    "de": 40,
+    "ate": 46
+   },
+   {
+    "nome": "Geografia",
+    "de": 47,
+    "ate": 53
+   },
+   {
+    "nome": "História",
+    "de": 54,
+    "ate": 60
+   }
+  ],
+  "minutos": 300,
+  "comRedacao": true,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=11072",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "https://www.vestibular.uerj.br/anexos/Exame_Unico_Objetiva.pdf",
+    "gabarito": "https://www.vestibular.uerj.br/wp-content/uploads/2021/07/Gabarito-Geral_Divulgacao.pdf",
+    "chave": "BCDBCABDDCA.......BDDBCACABDBCCDBCADCACDAABBCCBACCADACBDDDBA",
+    "linguas": {
+     "Espanhol": "BDBCCDA",
+     "Francês": "BDACADB",
+     "Inglês": "ACACDBB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2020-eq1",
+  "banca": "uerj",
+  "ano": 2020,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 9
+   },
+   {
+    "nome": "Linguagens",
+    "de": 10,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7641",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/06/1_Exame_Qualificacao.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/06/Gabarito.pdf",
+    "chave": "DADBBCCDAADCABABDADCBC.....BCDCDABBAAACBDDDBCCACBBBBDCCACADD",
+    "linguas": {
+     "Espanhol": "BABDC",
+     "Francês": "BDACD",
+     "Inglês": "BDCDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2020-eq2",
+  "banca": "uerj",
+  "ano": 2020,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 9
+   },
+   {
+    "nome": "Linguagens",
+    "de": 10,
+    "ate": 27
+   },
+   {
+    "nome": "Matemática",
+    "de": 28,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=8539",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/09/2EQ_2020-p.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/09/Gabarito_2EQ_2020.pdf",
+    "chave": "ABBBCDDCACABDABADBCDBC.....ACCBABDDCABACDABCCBCBABADADCCADBB",
+    "linguas": {
+     "Espanhol": "CBCAD",
+     "Francês": "BDCBA",
+     "Inglês": "CDABA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2019-eq1",
+  "banca": "uerj",
+  "ano": 2019,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 11
+   },
+   {
+    "nome": "Linguagens",
+    "de": 12,
+    "ate": 28
+   },
+   {
+    "nome": "Matemática",
+    "de": 29,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=6445",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/02/2019_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2018/09/2019_1eq_gabarito-1.pdf",
+    "chave": "DCBBDACCADADBBDACCDABAC.....BCAABDCDADCADBBBCACDDABACABBCCBD",
+    "linguas": {
+     "Espanhol": "ACDBC",
+     "Francês": "DACCB",
+     "Inglês": "DDCAB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2019-eq2",
+  "banca": "uerj",
+  "ano": 2019,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 10
+   },
+   {
+    "nome": "Linguagens",
+    "de": 11,
+    "ate": 28
+   },
+   {
+    "nome": "Matemática",
+    "de": 29,
+    "ate": 34
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 35,
+    "ate": 46
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 47,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=6700",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/02/2019_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/02/2019_2eq_gabarito.pdf",
+    "chave": "DBBCACCCABDBCBDABDACAAC.....BAADDCCABADDADBACCBBCACDDCDAABDA",
+    "linguas": {
+     "Espanhol": "ACDBD",
+     "Francês": "DABBB",
+     "Inglês": "BCADD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2018-eq1",
+  "banca": "uerj",
+  "ano": 2018,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 12
+   },
+   {
+    "nome": "Linguagens",
+    "de": 13,
+    "ate": 30
+   },
+   {
+    "nome": "Matemática",
+    "de": 31,
+    "ate": 36
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 37,
+    "ate": 47
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 48,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2018_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2018_1eq_gabarito.pdf",
+    "chave": "BBADBCCADACDDACCDABBBABCD.....CABABDDDABCCABABDCCADABBDACBCD",
+    "linguas": {
+     "Espanhol": "BABDC",
+     "Francês": "DDCAB",
+     "Inglês": "AACBD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2018-eq2",
+  "banca": "uerj",
+  "ano": 2018,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Texto base",
+    "de": 1,
+    "ate": 12
+   },
+   {
+    "nome": "Linguagens",
+    "de": 13,
+    "ate": 29
+   },
+   {
+    "nome": "Matemática",
+    "de": 30,
+    "ate": 35
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 36,
+    "ate": 47
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 48,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2018_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2018_2eq_gabarito.pdf",
+    "chave": "AADCCADBBCBCCDCDAADABABB.....ACCBDDBABBADACDCDCBADCBADCACDBD",
+    "linguas": {
+     "Espanhol": "BDACA",
+     "Francês": "BCADD",
+     "Inglês": "DCBCA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2017-eq1",
+  "banca": "uerj",
+  "ano": 2017,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2017_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2017_1eq_gabarito.pdf",
+    "chave": "DCABCCCBAABDDADB.....CCDDABABAAADBCBCDADCBDDAACCADACBDDBCBDB",
+    "linguas": {
+     "Espanhol": "ADBCD",
+     "Francês": "DBABC",
+     "Inglês": "BCDCA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2017-eq2",
+  "banca": "uerj",
+  "ano": 2017,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2017_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2017_2eq_gabarito_retificado.pdf",
+    "chave": "DBBACDCACBBADADC.....ABBCCDDAACBCC*BBDDACABDCABDAACCBDBDDABC",
+    "linguas": {
+     "Espanhol": "CBDCA",
+     "Francês": "DCABD",
+     "Inglês": "ACDCB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2016-eq1",
+  "banca": "uerj",
+  "ano": 2016,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2016_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2016_1eq_gabarito.pdf",
+    "chave": "CBABBBCADDCCAAAB.....BADBCABBDCCDADCABBACDADDCACDDADCDACCDBA",
+    "linguas": {
+     "Espanhol": "CDBBD",
+     "Francês": "BCBCA",
+     "Inglês": "CCBAB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2016-eq2",
+  "banca": "uerj",
+  "ano": 2016,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2016_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/03/2016_2eq_gabarito.pdf",
+    "chave": "DDBDCDCAACBCBDAB.....ADBCBACCCACABABDCDACBBABBACDCAAABDDBDBC",
+    "linguas": {
+     "Espanhol": "CADDB",
+     "Francês": "BDCAD",
+     "Inglês": "BADAC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2015-eq1",
+  "banca": "uerj",
+  "ano": 2015,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2015_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2015_1eq_gabarito_alterado.pdf",
+    "chave": "BBCCACADDBAABDDD.....ADABDADCDAAABCBCBAC*BCCBDABABADDBBACCDA",
+    "linguas": {
+     "Espanhol": "ABBDA",
+     "Francês": "BBACD",
+     "Inglês": "ABACD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2015-eq2",
+  "banca": "uerj",
+  "ano": 2015,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2015_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2015_2eq_gabarito.pdf",
+    "chave": "CDDACACABDBADBBD.....DCCBBCABBDADCBCBADBCABCDDABDCBDAAABCCDC",
+    "linguas": {
+     "Espanhol": "DCADA",
+     "Francês": "ADBDC",
+     "Inglês": "DCADB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2014-eq1",
+  "banca": "uerj",
+  "ano": 2014,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2014_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2014_1eq_gabarito.pdf",
+    "chave": "DAACBBDCCBBCAABD.....DCCBBABCDBDACABCDDACBAAADADCBCBDACBDADB",
+    "linguas": {
+     "Espanhol": "ABDBC",
+     "Francês": "ACDCA",
+     "Inglês": "ADDCB"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2014-eq2",
+  "banca": "uerj",
+  "ano": 2014,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Matemática",
+    "de": 22,
+    "ate": 29
+   },
+   {
+    "nome": "Ciências da Natureza",
+    "de": 30,
+    "ate": 44
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 45,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2014_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2014_2eq_gabarito.pdf",
+    "chave": "CBDCAAACABDDACDB.....CDABABCDABCCCABDDCBBDCDBCADDAADCABCBABD",
+    "linguas": {
+     "Espanhol": "BBABC",
+     "Francês": "ABCBD",
+     "Inglês": "CBDDA"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2013-eq1",
+  "banca": "uerj",
+  "ano": 2013,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Natureza e Matemática",
+    "de": 22,
+    "ate": 43
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 44,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2013_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2013_1eq_gabarito.pdf",
+    "chave": "CADCDADBACBCBDC......AADCBDDBABCDBCCABBADCCCDABDAADBBCBCCACD",
+    "linguas": {
+     "Espanhol": "ADBCCA",
+     "Francês": "BDDADB",
+     "Inglês": "AADBBC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2013-eq2",
+  "banca": "uerj",
+  "ano": 2013,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [
+   {
+    "nome": "Linguagens",
+    "de": 1,
+    "ate": 21
+   },
+   {
+    "nome": "Natureza e Matemática",
+    "de": 22,
+    "ate": 43
+   },
+   {
+    "nome": "Ciências Humanas",
+    "de": 44,
+    "ate": 60
+   }
+  ],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2013_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2013_2eq_gabarito.pdf",
+    "chave": "CDBBACDACDDABBA......BACCCBABDCBBDCADAADDABBCADBCDAAAADCDCBD",
+    "linguas": {
+     "Espanhol": "BCDADB",
+     "Francês": "ABACBD",
+     "Inglês": "DAACBD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2012-eq1",
+  "banca": "uerj",
+  "ano": 2012,
+  "nome": "1º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2012_1eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2012_1eq_gabarito.pdf",
+    "chave": "BCDABADDACACDAC......ABAACCBDDCACBCABDCDDBBDCCAAADBDDCCABABD",
+    "linguas": {
+     "Espanhol": "DCAACD",
+     "Francês": "ADDCAB",
+     "Inglês": "DCBACC"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ },
+ {
+  "id": "uerj-2012-eq2",
+  "banca": "uerj",
+  "ano": 2012,
+  "nome": "2º exame de qualificação",
+  "de": 1,
+  "letras": 4,
+  "blocos": [],
+  "minutos": 240,
+  "anulada": "fora",
+  "pagina": "https://www.vestibular.uerj.br/?page_id=7069",
+  "versoes": [
+   {
+    "nome": "Única",
+    "prova": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2012_2eq_prova.pdf",
+    "gabarito": "http://www.vestibular.uerj.br/wp-content/uploads/2019/04/2012_2eq_gabarito.pdf",
+    "chave": "BCCABDAACDDBABB......BDBBACBADCBACDBCAADDBBABDCDBADAACACCDDA",
+    "linguas": {
+     "Espanhol": "DCAACB",
+     "Francês": "ADBACD",
+     "Inglês": "CDCBCD"
+    }
+   }
+  ],
+  "conferidoEm": "2026-12-23"
+ }
+]

@@ -1,4 +1,5 @@
 import type { Attempt, Mode } from '../validation';
+import type { AreaScore } from './scoring';
 
 export const MAX_HISTORY = 300;
 
@@ -7,7 +8,7 @@ export interface Stats {
   questions: number;
   correct: number;
   byMode: Partial<Record<Mode, number>>;
-  byArea: Record<string, { correct: number; total: number }>;
+  byArea: Record<string, AreaScore>;
   duels: { win: number; loss: number; draw: number };
 }
 
@@ -29,6 +30,7 @@ export function computeStats(history: readonly Attempt[]): Stats {
       const slot = (s.byArea[area] ??= { correct: 0, total: 0 });
       slot.correct += v.correct;
       slot.total += v.total;
+      if (v.blank) slot.blank = (slot.blank ?? 0) + v.blank;
     }
     if (a.mode === 'duelo' && a.outcome) s.duels[a.outcome]++;
   }

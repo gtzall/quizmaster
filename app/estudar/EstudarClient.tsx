@@ -3,7 +3,11 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Character, type CharacterId } from '@/components/cast';
+import { vezes } from '@/components/provas/texto';
+import { caminho } from '@/lib/acervo/folha';
 import { paint } from '@/lib/client/cast';
+import { abertas, marcadas, type Folha } from '@/lib/client/folhas';
+import { useFavoritos } from '@/lib/client/favoritos';
 import { useLook } from '@/lib/client/look';
 import { readWaiting, type SavedRound } from '@/lib/client/saved';
 import { useMe } from '@/lib/client/useMe';
@@ -11,46 +15,143 @@ import { dayOf } from '@/lib/game/ranking';
 import { topicById } from '@/lib/questions/topics';
 import s from './estudar.module.css';
 
-const MODES: { href: string; who: CharacterId; title: string; line: string }[] = [
-  { href: '/treino', who: 'skatista', title: 'Treino', line: 'Dez questões, por área ou assunto' },
-  { href: '/prova', who: 'nerd', title: 'Prova', line: 'Com o relógio do exame' },
-  { href: '/estudo', who: 'gotica', title: 'Sem relógio', line: 'No seu tempo, com a resposta à mão' },
-  { href: '/quizzes', who: 'estilosa', title: 'Quizzes', line: 'Feitos por quem estuda aqui' },
-];
+const MODES: { href: string; who: CharacterId; title: string; line: string }[] =
+  [
+    {
+      href: '/treino',
+      who: 'skatista',
+      title: 'Treino',
+      line: 'Dez questões, por área ou assunto',
+    },
+    {
+      href: '/provas',
+      who: 'nerd',
+      title: 'Provas',
+      line: 'Fuvest, ITA, Provão, ENEM e mais',
+    },
+    {
+      href: '/prova',
+      who: 'descolado',
+      title: 'Simulado',
+      line: 'ENEM na tela, com relógio',
+    },
+    {
+      href: '/treino/nivel',
+      who: 'bruxa',
+      title: 'Nível',
+      line: 'Da fácil à muito difícil',
+    },
+    {
+      href: '/estudo',
+      who: 'gotica',
+      title: 'Sem relógio',
+      line: 'No seu tempo, com a resposta à mão',
+    },
+    {
+      href: '/quizzes',
+      who: 'estilosa',
+      title: 'Quizzes',
+      line: 'Feitos por quem estuda aqui',
+    },
+  ];
 
-const WHERE: Record<string, string> = { treino: '/treino', estudo: '/estudo', prova: '/prova', duelo: '/duelo', revisao: '/revisao' };
-const pathOf = (r: SavedRound) => WHERE[r.slot] ?? (r.slot.startsWith('desafio-') ? `/desafio/${r.slot.slice(8)}` : r.slot.startsWith('quiz-') ? `/quizzes/${r.slot.slice(5)}` : null);
+const WHERE: Record<string, string> = {
+  treino: '/treino',
+  estudo: '/estudo',
+  prova: '/prova',
+  duelo: '/duelo',
+  revisao: '/revisao',
+  favoritas: '/favoritos',
+};
+const pathOf = (r: SavedRound) =>
+  WHERE[r.slot] ??
+  (r.slot.startsWith('desafio-')
+    ? `/desafio/${r.slot.slice(8)}`
+    : r.slot.startsWith('quiz-')
+      ? `/quizzes/${r.slot.slice(5)}`
+      : null);
 
 export function EstudarClient() {
   const look = useLook();
   const { me } = useMe();
+  const { lista: favoritos } = useFavoritos();
   const [left, setLeft] = useState<SavedRound | null>(null);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after mount
-  useEffect(() => setLeft(readWaiting().find(pathOf) ?? null), []);
+  const [folha, setFolha] = useState<Folha | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after mount
+    setLeft(readWaiting().find(pathOf) ?? null);
+    setFolha(
+      Object.values(abertas()).sort((a, b) => b.aberta - a.aberta)[0] ?? null
+    );
+  }, []);
 
   const today = dayOf(new Date());
   const slips = useMemo(() => Object.values(me?.slips ?? {}), [me]);
   const weak = useMemo(() => {
     const n = new Map<string, number>();
-    for (const x of slips) if (x.topic) n.set(x.topic, (n.get(x.topic) ?? 0) + 1);
-    return [...n].sort((a, b) => b[1] - a[1]).slice(0, 4).flatMap(([id, times]) => (topicById(id) ? [{ ...topicById(id)!, times }] : []));
+    for (const x of slips)
+      if (x.topic) n.set(x.topic, (n.get(x.topic) ?? 0) + 1);
+    return [...n]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .flatMap(([id, times]) =>
+        topicById(id) ? [{ ...topicById(id)!, times }] : []
+      );
   }, [slips]);
   const due = me?.due.length ?? 0;
-  const nextDue = slips.map(x => x.due).filter(d => d > today).sort()[0];
+  const nextDue = slips
+    .map(x => x.due)
+    .filter(d => d > today)
+    .sort()[0];
 
   // The one thing to do now: what was left halfway, then what is due, then ten new ones.
   const now = left
-    ? { title: 'Você parou no meio.', line: `${left.label}: ${left.answers.filter(a => a !== null).length} de ${left.questions.length} respondidas.`, href: pathOf(left)!, action: 'Continuar', state: 'waiting' as const }
-    : due
-      ? { title: due === 1 ? 'Uma questão voltou hoje.' : `${due} questões voltaram hoje.`, line: 'Você errou da outra vez. Vamos ver agora.', href: '/revisao', action: 'Revisar', state: 'thinking' as const }
-      : { title: 'Dez questões agora?', line: 'Um pouco de cada área, com a correção na hora.', href: '/treino?ja=1', action: 'Começar', state: 'idle' as const };
+    ? {
+        title: 'Você parou no meio.',
+        line: `${left.label}: ${left.answers.filter(a => a !== null).length} de ${left.questions.length} respondidas.`,
+        href: pathOf(left)!,
+        action: 'Continuar',
+        state: 'waiting' as const,
+      }
+    : folha
+      ? {
+          title: 'Você parou no meio.',
+          line: `${folha.titulo}: ${vezes(marcadas(folha), 'marcada', 'marcadas')} no cartão.`,
+          href: caminho(folha.prova),
+          action: 'Continuar',
+          state: 'waiting' as const,
+        }
+      : due
+        ? {
+            title:
+              due === 1
+                ? 'Uma questão voltou hoje.'
+                : `${due} questões voltaram hoje.`,
+            line: 'Você errou da outra vez. Vamos ver agora.',
+            href: '/revisao',
+            action: 'Revisar',
+            state: 'thinking' as const,
+          }
+        : {
+            title: 'Dez questões agora?',
+            line: 'Um pouco de cada área, com a correção na hora.',
+            href: '/treino?ja=1',
+            action: 'Começar',
+            state: 'idle' as const,
+          };
 
   return (
     <div className='wrap page'>
       <h1 className='sr-only'>Estudar</h1>
       <section className={s.now} style={paint(look)} aria-busy={!me}>
         <div className={s.who}>
-          <Character id={look} state={now.state} size='100%' follow worn={me?.view?.worn} />
+          <Character
+            id={look}
+            state={now.state}
+            size='100%'
+            follow
+            worn={me?.view?.worn}
+          />
         </div>
         <div className={s.say}>
           <h2>{now.title}</h2>
@@ -72,13 +173,37 @@ export function EstudarClient() {
         <li>
           <b>{me ? me.streak : ''}</b>
           <span>{me?.streak === 1 ? 'dia seguido' : 'dias seguidos'}</span>
-          <small>{!me ? '' : me.streak === 0 ? 'Uma questão hoje já conta.' : me.view && me.view.points.semana === 0 ? 'Responda uma hoje para não parar.' : 'Volte amanhã para continuar.'}</small>
+          <small>
+            {!me
+              ? ''
+              : me.streak === 0
+                ? 'Uma questão hoje já conta.'
+                : me.view && me.view.points.semana === 0
+                  ? 'Responda uma hoje para não parar.'
+                  : 'Volte amanhã para continuar.'}
+          </small>
         </li>
         <li>
           <b>{me ? slips.length : ''}</b>
           <span>na revisão</span>
-          <small>{!me ? '' : slips.length === 0 ? 'O que você errar vem para cá.' : due ? `${due} para hoje.` : nextDue ? 'Em dia. Voltam nos próximos dias.' : ''}</small>
+          <small>
+            {!me
+              ? ''
+              : slips.length === 0
+                ? 'O que você errar vem para cá.'
+                : due
+                  ? `${due} para hoje.`
+                  : nextDue
+                    ? 'Em dia. Voltam nos próximos dias.'
+                    : ''}
+          </small>
           <Link href='/revisao' aria-label='Abrir a revisão' />
+        </li>
+        <li>
+          <b>{favoritos ? favoritos.length : ''}</b>
+          <span>{favoritos?.length === 1 ? 'favorito' : 'favoritos'}</span>
+          <small>Provas, questões e quizzes com a fita.</small>
+          <Link href='/favoritos' aria-label='Abrir os favoritos' />
         </li>
       </ul>
 
@@ -90,7 +215,9 @@ export function EstudarClient() {
               <li key={t.id}>
                 <Link href={`/treino?assunto=${t.id}`}>
                   {t.label}
-                  <small>{t.times === 1 ? 'uma guardada' : `${t.times} guardadas`}</small>
+                  <small>
+                    {t.times === 1 ? 'uma guardada' : `${t.times} guardadas`}
+                  </small>
                 </Link>
               </li>
             ))}

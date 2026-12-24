@@ -109,6 +109,9 @@
   height: 100%;
   box-shadow: var(--shade);
 }
+.fitas p {
+  margin: 6px 0 16px;
+}
 .areas {
   display: grid;
   gap: 16px;
@@ -196,5 +199,10 @@
   }
   .wide {
     grid-column: 1 / -1;
+  }
+  /* The badges and the favourites share a side; the areas stand beside both. */
+  .grid > :nth-child(3) {
+    grid-area: 1 / 2 / span 2;
+    align-self: stretch;
   }
 }
