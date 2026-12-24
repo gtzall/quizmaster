@@ -1,0 +1,156 @@
+.quadro {
+  --edge: clamp(16px, 3vw, 40px);
+}
+.quadro :global(.wrap) {
+  max-width: 1360px;
+}
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--edge);
+  background: var(--ground-top);
+  box-shadow: 0 1px 0 var(--line);
+}
+.sair {
+  min-height: 44px;
+  margin-left: -8px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  font-weight: 600;
+}
+.nome {
+  flex: 1;
+  min-width: 0;
+  font: 800 17px/1.15 var(--display);
+  letter-spacing: -0.02em;
+}
+.nome small {
+  display: block;
+  margin-top: 2px;
+  color: var(--mut);
+  font: 400 14px/1.3 var(--text);
+  letter-spacing: 0;
+}
+.nome small[data-alerta='true'] {
+  color: var(--no-ink);
+  font-weight: 600;
+}
+.relogio {
+  min-width: 104px;
+  min-height: 52px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--seg);
+  font: 800 21px/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.relogio small {
+  display: block;
+  color: var(--mut);
+  font: 400 14px/1.3 var(--text);
+  letter-spacing: 0;
+}
+.relogio[data-fim='true'] {
+  background: var(--no-soft);
+  color: var(--no-ink);
+}
+.relogio[data-fim='true'] small {
+  color: inherit;
+}
+.escrever {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+  padding-top: clamp(20px, 3vw, 40px);
+}
+.pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+}
+.pe p {
+  color: var(--mut);
+  font-size: 16px;
+}
+.agora {
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.honesto {
+  max-width: 62ch;
+  margin: 12px 0 clamp(18px, 3vw, 34px);
+  color: var(--mut);
+}
+.volta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -14px 0 14px -10px;
+}
+.volta a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.abrindo {
+  display: grid;
+  align-content: start;
+  gap: 40px;
+  min-height: 130dvh;
+}
+.abrindo h1 {
+  max-width: 900px;
+  font-size: clamp(26px, 3.6vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.cedo {
+  width: 100%;
+  max-width: 700px;
+  min-height: 60dvh;
+  margin-inline: auto;
+  padding: 13px 18px 13px 46px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 34px #1b14301f;
+  color: #1d2a52;
+  font-size: 18px;
+  line-height: 34px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 599px) {
+  .pe .btn,
+  .pe button {
+    width: 100%;
+  }
+  .relogio {
+    min-width: 92px;
+    padding-inline: 10px;
+  }
+}
+/* A phone with the keyboard open: the bar gives its room to the text. */
+@media (max-height: 460px) {
+  .topo {
+    padding-block: 4px;
+  }
+  .relogio {
+    min-height: 44px;
+  }
+  .relogio small,
+  .nome small:not([data-alerta='true']) {
+    display: none;
+  }
+}

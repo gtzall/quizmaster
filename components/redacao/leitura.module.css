@@ -1,0 +1,100 @@
+.leitor {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.leitor::before {
+  content: '';
+  position: absolute;
+  inset: 74px 0 -14px;
+  border-radius: 34px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.quem {
+  position: relative;
+  width: 168px;
+  margin-bottom: -40px;
+  line-height: 0;
+}
+.folha {
+  position: relative;
+  width: calc(100% - 24px);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 30px #1b14302b;
+  transform-origin: 0 0;
+}
+.texto {
+  overflow: auto;
+  max-height: min(60dvh, 620px);
+  padding: 24px 24px 28px;
+  border-radius: 8px;
+  color: #1d2a52;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.texto p {
+  text-indent: 1.6em;
+  text-wrap: wrap;
+}
+.texto p + p {
+  margin-top: 0.5em;
+}
+.texto .papel {
+  color: var(--ink);
+  text-indent: 0;
+}
+.texto mark {
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--c), #fff 55%);
+  color: var(--ink);
+  box-decoration-break: clone;
+}
+/* While it is read, the sheet shows the pen; then the same sheet shows the words. */
+.risco {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+.risco::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 11%;
+  background: color-mix(in oklab, var(--c), transparent 72%);
+  transform: translateY(calc(var(--lido, -0.2) * 800%));
+}
+.leitor[data-lendo='true'] .folha {
+  z-index: 8;
+}
+.leitor[data-lendo='true'] .texto {
+  overflow: hidden;
+}
+.leitor[data-lendo='false'] .texto {
+  transition: opacity 260ms;
+}
+@starting-style {
+  .leitor[data-lendo='false'] .texto {
+    opacity: 0.2;
+  }
+}
+@media (max-width: 999px) {
+  .quem {
+    width: 116px;
+    margin-bottom: -28px;
+  }
+  .leitor::before {
+    inset: 50px 0 -10px;
+    border-radius: 28px;
+  }
+  .texto {
+    max-height: 27dvh;
+    padding: 16px 16px 18px;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+}

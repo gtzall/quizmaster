@@ -1,0 +1,196 @@
+.pronta {
+  display: grid;
+  gap: 18px;
+}
+.nota,
+.treinar {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 36px;
+}
+.nota {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--c), #fff 45%), color-mix(in oklab, var(--c), #fff 78%));
+}
+.nota h1:focus {
+  outline: none;
+}
+.nota h1 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.nota h1 b {
+  display: block;
+  font-size: clamp(92px, 13vw, 176px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.nota h1 span {
+  display: block;
+  margin-top: 12px;
+}
+.sua {
+  max-width: 52ch;
+  margin-top: 8px;
+  color: #2d2838;
+}
+.zera {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--no-soft);
+  color: var(--no-ink);
+}
+.zera li {
+  margin-top: 4px;
+}
+.barras {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+.barras li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+.barras span {
+  font-weight: 600;
+}
+.barras strong {
+  font: 800 22px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.barras small {
+  color: #3d3a49;
+  font: 400 15px var(--text);
+}
+/* Five steps of 40: the bar shows where each level ends. */
+.barras i {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 14px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--ink) calc(var(--v) * 100%), #ffffffb0 0);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 3px), transparent 0 20%);
+}
+.barras i[data-antes='true'] {
+  height: 20px;
+  background:
+    linear-gradient(90deg, var(--ink) calc(var(--v) * 100%), #ffffffb0 0) 0 0 / 100% 13px no-repeat,
+    linear-gradient(90deg, color-mix(in oklab, var(--c), var(--ink) 25%) calc(var(--a) * 100%), #ffffffb0 0) 0 100% / 100% 5px no-repeat;
+}
+.fatos {
+  margin-top: 22px;
+  color: #3d3a49;
+  font-size: 16px;
+}
+.treinar {
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.treinar h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.treinar ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.treinar li {
+  padding: 14px 18px;
+  border-radius: 6px 20px 20px 6px;
+  background: color-mix(in oklab, var(--c), #fff 82%);
+}
+.treinar p {
+  margin-top: 12px;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.acoes > * {
+  flex: 1 1 auto;
+}
+.texto {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+.texto > h2 {
+  max-width: 24em;
+  font-size: clamp(25px, 3vw, 38px);
+}
+.outras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 18px;
+}
+.outras button {
+  min-height: 44px;
+}
+.duas {
+  display: grid;
+  gap: 16px;
+}
+.duas article {
+  min-width: 0;
+  padding: 20px 22px 24px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 30px #1b14301c;
+}
+.duas h3 {
+  font-size: 22px;
+}
+.duas h3 small {
+  color: var(--mut);
+  font: 400 16px var(--text);
+  letter-spacing: 0;
+}
+.duas article > div {
+  margin-top: 12px;
+  color: #1d2a52;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.duas del {
+  color: var(--no-ink);
+  text-decoration-thickness: 2px;
+}
+.duas ins {
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--c), #fff 55%);
+  color: var(--ink);
+  text-decoration: none;
+  box-decoration-break: clone;
+}
+/* One under the other, the new one comes first. */
+@media (max-width: 899px) {
+  .duas article:last-child {
+    order: -1;
+  }
+}
+@media (min-width: 900px) {
+  .pronta {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .treinar {
+    align-content: center;
+    display: grid;
+  }
+  .texto {
+    grid-column: 1 / -1;
+  }
+  .duas {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

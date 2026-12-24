@@ -1,0 +1,360 @@
+.abre {
+  position: relative;
+  display: grid;
+  border-radius: 38px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+}
+.fala {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 20px);
+  margin: -22px 10px 10px;
+  padding: 24px 22px 20px;
+  border-radius: 28px;
+  background: var(--card);
+}
+.fala h1 {
+  font-size: clamp(46px, 9vw, 128px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.fala p {
+  margin: 14px 0 20px;
+  color: var(--mut);
+}
+.fala :global(.btn) {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.fala .claro {
+  background: var(--seg);
+  color: var(--ink);
+}
+/* The pigeon brings the sheet: the bird behind, the paper in front, held at its top edge. */
+.carta {
+  order: -1;
+  position: relative;
+  justify-self: center;
+  width: 210px;
+  height: 232px;
+  margin-top: 4px;
+}
+.pombo {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 150px;
+  margin-left: -75px;
+  line-height: 0;
+}
+.papel {
+  position: absolute;
+  inset: 96px -30px auto;
+  height: 136px;
+  overflow: hidden;
+  padding: 20px 40px 0;
+}
+.papel svg {
+  filter: drop-shadow(0 -4px 14px #1b14302e);
+}
+.aviso {
+  margin-top: 18px;
+}
+.parte {
+  margin-top: clamp(40px, 6vw, 76px);
+}
+.parte > h2,
+.cabeca h2 {
+  font-size: clamp(30px, 4vw, 52px);
+}
+.cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.treinar {
+  max-width: 62ch;
+  margin-top: 12px;
+  font-size: 18px;
+}
+.caminho {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.caminho > div {
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: color-mix(in oklab, var(--c), #fff 80%);
+}
+.caminho dt {
+  font-weight: 700;
+}
+.caminho dd {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+  margin: 8px 0 0;
+}
+.caminho dd > span:first-child {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100%;
+}
+.caminho i {
+  width: 9px;
+  height: max(4px, calc(var(--v) * 100%));
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--c), #fff 15%);
+}
+.caminho i:last-child {
+  background: var(--ink);
+}
+.caminho b {
+  font: 800 28px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.lista {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 16px;
+}
+.lista li {
+  display: flex;
+  align-items: center;
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.item {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 14px 6px 14px 18px;
+  border-radius: 26px;
+  text-decoration: none;
+}
+.folhinha {
+  filter: drop-shadow(0 2px 5px #1b143030);
+}
+.sobre strong {
+  display: block;
+  font: 800 19px/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+.sobre small,
+.temas small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mut);
+  font: 400 15px/1.35 var(--text);
+  letter-spacing: 0;
+}
+.pontos {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+.pontos b {
+  font: 800 30px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.pontos > span:first-of-type {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+.pontos i {
+  width: 9px;
+  height: max(3px, calc(var(--v) * 100%));
+  border-radius: 3px;
+  background: var(--ink);
+}
+.meio {
+  padding: 5px 13px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--c), #fff 70%);
+  font-weight: 700;
+}
+.apagar {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px 0 12px;
+  color: var(--mut);
+  font-weight: 600;
+}
+
+/* Every theme is a strip cut from the front page of its year. */
+.temas {
+  display: grid;
+  gap: 0;
+  margin-top: 22px;
+}
+.temas li {
+  border-top: 2px solid var(--ink);
+}
+.temas li:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+.temas button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 74px;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.temas b {
+  font: 800 27px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+.temas span {
+  font: 700 20px/1.2 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.temas button:active {
+  background: color-mix(in oklab, var(--c), transparent 80%);
+}
+.fonte {
+  max-width: 78ch;
+  margin-top: 20px;
+  color: var(--mut);
+  font-size: 15px;
+}
+.comecar {
+  display: grid;
+  gap: 18px;
+}
+.comecar h2 {
+  margin-top: -12px;
+  padding-right: 30px;
+  font-size: clamp(26px, 5vw, 36px);
+}
+.proposta {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -8px;
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .caminho {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 8px 18px;
+    border-radius: 24px;
+    background: color-mix(in oklab, var(--c), #fff 80%);
+  }
+  .caminho > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    background: none;
+  }
+  .caminho dd {
+    height: 34px;
+    margin: 0;
+  }
+  .caminho b {
+    min-width: 56px;
+    text-align: right;
+  }
+}
+@media (max-width: 599px) {
+  .item {
+    grid-template-columns: 46px minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .pontos {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .meio {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .lista li {
+    align-items: end;
+  }
+}
+@media (min-width: 900px) {
+  .abre {
+    grid-template-columns: minmax(0, 1fr) 430px;
+    min-height: 480px;
+    margin-top: 34px;
+  }
+  .fala {
+    align-self: center;
+    width: auto;
+    margin: 30px 0 30px 48px;
+    padding: 0;
+    background: none;
+  }
+  .fala p {
+    max-width: 34em;
+    margin: 24px 0 28px;
+    color: #2d2838;
+    font-size: 20px;
+  }
+  .fala :global(.btn) {
+    flex: none;
+  }
+  .fala .claro {
+    background: #ffffffc4;
+  }
+  .carta {
+    order: 0;
+    align-self: stretch;
+    width: 380px;
+    height: auto;
+    margin-top: -62px;
+  }
+  .pombo {
+    width: 270px;
+    margin-left: -135px;
+  }
+  .papel {
+    inset: 184px -30px 0;
+    height: auto;
+    padding: 30px 48px 0;
+  }
+  .temas button {
+    grid-template-columns: 150px minmax(0, 1fr);
+    padding: 20px 0;
+    transition: padding 260ms var(--ease);
+  }
+  .temas b {
+    font-size: 46px;
+  }
+  .temas span {
+    font-size: 27px;
+  }
+}
+@media (min-width: 900px) and (hover: hover) {
+  .temas button:hover {
+    background: color-mix(in oklab, var(--c), transparent 78%);
+    padding-inline: 20px;
+  }
+}

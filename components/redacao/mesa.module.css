@@ -1,0 +1,260 @@
+.tema {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+.tema :is(h1, h2) {
+  font-size: clamp(26px, 3.6vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.tema p {
+  color: var(--mut);
+  font-size: 16px;
+}
+.mesa {
+  display: grid;
+  gap: 18px;
+}
+.modos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.plano,
+.folha,
+.conta {
+  min-width: 0;
+}
+
+/* The plan is a scrap torn from a notebook, under the sheet's corner. */
+.plano {
+  align-content: start;
+  gap: 14px;
+  padding: 20px 18px 18px;
+  border-radius: 6px 26px 26px 6px;
+  background: color-mix(in oklab, var(--c), #fff 80%);
+  box-shadow: var(--shade);
+}
+.plano h2 {
+  font-size: 24px;
+}
+.parte label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.parte textarea {
+  display: block;
+  width: 100%;
+  min-height: 74px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #ffffffb8;
+  line-height: 1.45;
+  resize: none;
+  field-sizing: content;
+}
+.parte textarea::placeholder {
+  color: #555a6b;
+}
+.parte textarea:focus {
+  background: #fff;
+}
+
+/* The sheet: ruled, with a second one under it, and a margin line. */
+.folha {
+  --passo: 34px;
+  position: relative;
+  z-index: 1;
+}
+.folha::before,
+.folha::after {
+  content: '';
+  position: absolute;
+  inset: 5px 4px -7px 6px;
+  z-index: -1;
+  border-radius: 8px;
+  background: #fdfdff;
+  box-shadow: 0 3px 14px #1b143017;
+  transform: rotate(0.55deg);
+}
+.folha::after {
+  inset: 3px 7px -4px 3px;
+  transform: rotate(-0.4deg);
+}
+.escrita,
+.noPapel {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: calc(var(--passo) * 14 + 26px);
+  border: 0;
+  border-radius: 8px;
+  background-color: #fff;
+  background-image: linear-gradient(90deg, transparent 33px, #f3a79c 33px 34.500px, transparent 34.500px), repeating-linear-gradient(transparent 0 calc(var(--passo) - 1px), #d3d9e8 calc(var(--passo) - 1px) var(--passo));
+  background-position:
+    0 0,
+    0 13px;
+  box-shadow:
+    0 0 0 1px #1b143008,
+    0 10px 34px #1b14301f;
+}
+.escrita {
+  padding: 13px 18px 13px 46px;
+  color: #1d2a52;
+  caret-color: var(--ink);
+  font-size: 18px;
+  line-height: var(--passo);
+  resize: none;
+  field-sizing: content;
+}
+.escrita::placeholder {
+  color: #6b7288;
+}
+.escrita:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--c), var(--ink) 35%);
+  outline-offset: 0;
+}
+.noPapel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 34px 24px 24px 52px;
+  background-image: linear-gradient(90deg, transparent 33px, #f3a79c 33px 34.500px, transparent 34.500px);
+  background-position: 0 0;
+}
+.noPapel h2 {
+  font-size: 28px;
+}
+.noPapel label {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.noPapel input {
+  max-width: 160px;
+}
+
+.conta {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-items: start;
+  gap: 18px;
+}
+.mini {
+  filter: drop-shadow(0 6px 14px #1b14302b);
+}
+.quanto {
+  display: grid;
+  gap: 8px;
+}
+.quanto b {
+  font: 800 34px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.estima {
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.estima button {
+  color: var(--ink);
+}
+.aviso {
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--seg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.aviso[data-forte='true'] {
+  background: var(--no-soft);
+  color: var(--no-ink);
+}
+
+.frase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin-top: 16px;
+}
+.frase button {
+  min-width: 34px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  background: none;
+  font-size: 18px;
+}
+.frase button[data-on='true'] {
+  border-color: var(--ink);
+}
+.frase button:disabled {
+  color: var(--mut);
+}
+@media (hover: hover) {
+  .frase button:not(:disabled):hover {
+    background: var(--seg);
+  }
+}
+.letras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.letras button {
+  flex: 1;
+  padding: 0 14px;
+}
+.letras button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* One at a time: a tab for the plan, a tab for the sheet. */
+.mesa[data-lado='folha'] .plano,
+.mesa[data-lado='plano'] .folha {
+  display: none;
+}
+.plano {
+  display: grid;
+}
+@media (min-width: 1000px) {
+  .mesa:not([data-estreita='true']) {
+    grid-template-columns: minmax(230px, 280px) minmax(0, 700px) minmax(190px, 220px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 0 28px;
+  }
+  .mesa:not([data-estreita='true']) .abas,
+  .mesa:not([data-estreita='true']) .modos[data-prova='false'] {
+    display: none;
+  }
+  .mesa:not([data-estreita='true']) .modos {
+    grid-column: 1 / -1;
+    margin-bottom: 18px;
+  }
+  .mesa:not([data-estreita='true']) :is(.plano, .folha) {
+    display: grid;
+  }
+  .mesa:not([data-estreita='true']) .plano {
+    margin-top: 30px;
+  }
+  .mesa:not([data-estreita='true']) .folha {
+    display: block;
+  }
+  .mesa:not([data-estreita='true']) .conta {
+    grid-template-columns: 1fr;
+    position: sticky;
+    top: 92px;
+  }
+  .escrita {
+    padding-right: 30px;
+  }
+}

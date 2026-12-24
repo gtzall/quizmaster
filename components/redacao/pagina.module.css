@@ -1,0 +1,43 @@
+.pagina {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.papel {
+  fill: #fff;
+}
+.regua {
+  fill: none;
+  stroke: #c9d0e0;
+  stroke-width: 0.7;
+}
+.minimo {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.numeros {
+  fill: #9aa1b3;
+  font: 700 5.2px var(--text);
+  text-anchor: middle;
+}
+.numeros [data-cheia='true'] {
+  fill: var(--ink);
+}
+.tinta {
+  fill: none;
+  stroke: #26345f;
+  stroke-width: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tinta[data-passou='true'] {
+  stroke: var(--no);
+}
+.contada {
+  fill: none;
+  stroke: #26345f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.3;
+}

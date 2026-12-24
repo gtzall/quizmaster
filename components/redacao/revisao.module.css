@@ -1,0 +1,253 @@
+.revisao {
+  display: grid;
+  gap: 22px;
+}
+.lado,
+.painel {
+  min-width: 0;
+}
+.lado {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-inline: calc(var(--edge) * -1);
+  padding: 0 var(--edge) 12px;
+  background: linear-gradient(#fbfbfd00, var(--ground-top) 40px 94%, #fbfbfd00);
+}
+.destaque {
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.destaque button {
+  color: var(--ink);
+}
+.passos {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(5, 1fr);
+  gap: 4px;
+}
+.passos button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+  min-height: 54px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--seg);
+  font: 800 18px/1.1 var(--display);
+  transition: background-color 150ms, color 150ms, transform 160ms var(--ease);
+}
+.passos button:active {
+  transform: scale(0.96);
+}
+.passos small {
+  color: var(--mut);
+  font: 600 14px/1.2 var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.passos [data-feito='true'] {
+  background: color-mix(in oklab, var(--c), #fff 65%);
+}
+.passos [data-feito='true'] small {
+  color: var(--ink);
+}
+.passos [aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+.passos [aria-current] small {
+  color: #fff;
+}
+.parte {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.parte h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.parte h2:focus {
+  outline: none;
+}
+.parte h2 small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--mut);
+  font: 600 16px/1.2 var(--text);
+  letter-spacing: 0;
+}
+.oque {
+  max-width: 60ch;
+}
+.perguntas {
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.perguntas li + li {
+  border-top: 1px solid var(--line);
+}
+.contadas {
+  padding: 14px 18px;
+}
+.contadas[data-sim='true'] {
+  background: var(--no-soft);
+  color: var(--no-ink);
+}
+.contadas label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+.marca {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 11px 18px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.marca input {
+  position: absolute;
+  opacity: 0;
+}
+.marca i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #8b8996;
+  border-radius: 9px;
+  transition: background-color 120ms, border-color 120ms;
+}
+.marca svg {
+  width: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+}
+.marca[data-on='true'] i {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.marca[data-on='true'][data-contra='true'] i {
+  border-color: var(--no-ink);
+  background: var(--no-ink);
+}
+.marca[data-on='true'] svg {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 180ms var(--ease);
+}
+.marca:has(:focus-visible),
+.niveis label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+.niveis legend {
+  margin-bottom: 10px;
+  font: 800 22px/1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+.niveis {
+  display: grid;
+  gap: 6px;
+}
+.niveis label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+.niveis input {
+  position: absolute;
+  opacity: 0;
+}
+.niveis b {
+  font: 800 24px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.niveis label[data-on='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+@media (hover: hover) {
+  .niveis label:not([data-on='true']):hover,
+  .marca:hover {
+    background: #f1f2f7;
+  }
+  .passos button:not([aria-current]):hover {
+    background: #dddee6;
+  }
+}
+.zera {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--no-soft);
+  color: var(--no-ink);
+  font-weight: 600;
+}
+.fonte {
+  color: var(--mut);
+  font-size: 15px;
+}
+.voltar {
+  display: block;
+  min-height: 44px;
+  margin: 14px auto 0;
+  color: var(--mut);
+}
+@media (min-width: 1000px) {
+  .revisao {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    align-items: start;
+    gap: 56px;
+  }
+  .lado {
+    top: 84px;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+}
+/* On a phone the sheet stays under the bar and the pigeon hides behind it. What has the focus never stops under them. */
+@media (max-width: 999px) and (min-height: 561px) {
+  .lado {
+    top: -26px;
+  }
+  :global(html):has(.revisao) {
+    scroll-padding-top: calc(27dvh + 150px);
+  }
+}
+@media (min-width: 1000px) {
+  :global(html):has(.revisao) {
+    scroll-padding-top: 96px;
+  }
+}
+/* A short window, or the page at 200%: the text goes up with the page instead of taking half of it. */
+@media (max-height: 560px) {
+  .lado {
+    position: static;
+  }
+}
