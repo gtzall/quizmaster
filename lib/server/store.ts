@@ -148,7 +148,7 @@ export async function list(prefix: string): Promise<string[]> {
     for (const e of entries) {
       const r = rel ? `${rel}/${e.name}` : e.name;
       if (e.isDirectory()) await walk(path.join(dir, e.name), r);
-      else if (r.startsWith(prefix)) out.push(r);
+      else if (e.name.endsWith('.json') && r.startsWith(prefix)) out.push(r);
     }
   }
   await walk(dataDir(), '');

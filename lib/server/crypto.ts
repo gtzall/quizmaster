@@ -9,6 +9,8 @@ import {
   scrypt as scryptCb,
   timingSafeEqual,
 } from 'node:crypto';
+import { linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { promisify } from 'node:util';
 
 const scrypt = promisify(scryptCb) as (
@@ -17,12 +19,39 @@ const scrypt = promisify(scryptCb) as (
   len: number
 ) => Promise<Buffer>;
 
+/**
+ * On a server with its own disk (QM_DATA_DIR on a volume) the secret is drawn once
+ * and stays beside the data. Written aside and linked, so two processes starting
+ * together end up with the same one.
+ */
+let diskSecret: { dir: string; secret: string } | null = null;
+function secretOnDisk(dir: string): string {
+  if (diskSecret?.dir === dir) return diskSecret.secret;
+  const file = path.join(dir, '.secret');
+  const aside = `${file}.${randomBytes(8).toString('hex')}`;
+  mkdirSync(dir, { recursive: true });
+  try {
+    writeFileSync(aside, randomBytes(48).toString('base64url'), { mode: 0o600, flag: 'wx' });
+    linkSync(aside, file);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+  } finally {
+    rmSync(aside, { force: true });
+  }
+  const secret = readFileSync(file, 'utf8').trim();
+  if (secret.length < 32) throw new Error('the secret in QM_DATA_DIR is damaged');
+  diskSecret = { dir, secret };
+  return secret;
+}
+
 function rootSecret(): string {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (token) return token;
   if (process.env.NODE_ENV === 'production' && process.env.VERCEL) {
     throw new Error('BLOB_READ_WRITE_TOKEN is required in production');
   }
+  if (process.env.QM_DATA_DIR) return secretOnDisk(process.env.QM_DATA_DIR);
+  if (process.env.RAILWAY_ENVIRONMENT_ID && process.env.NODE_ENV === 'production') throw new Error('QM_DATA_DIR is required in production');
   // Local development and tests only: data lives in the gitignored .data/ folder.
   return 'quizmaster-local-dev-secret';
 }

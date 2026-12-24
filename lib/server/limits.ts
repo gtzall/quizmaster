@@ -95,9 +95,11 @@ export function overLimit(key: string, max: number, windowMs: number): boolean {
 
 /**
  * x-forwarded-for can be written by the client. Vercel overwrites these headers
- * at its edge, so they are only read there; anywhere else every caller shares one key.
+ * at its edge, and Railway does it with x-real-ip, so they are only read there;
+ * anywhere else every caller shares one key.
  */
 export function clientIp(req: Request): string {
+  if (process.env.RAILWAY_ENVIRONMENT_ID) return req.headers.get('x-real-ip')?.trim() || 'local';
   if (!process.env.VERCEL) return 'local';
   return req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip')?.trim() || 'local';
 }
