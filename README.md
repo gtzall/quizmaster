@@ -63,6 +63,16 @@ Em `/provas/plano`, a ordem das matérias segue o que foi marcado errado (`lib/a
 - `__tests__/acervo.test.ts` falha com link que falta, número errado de respostas ou letra impossível.
 - O nível das questões do ENEM vem do parâmetro B dos itens, publicado pelo INEP nos microdados (`scripts/acervo/niveis.mjs`). `__tests__/niveis.test.ts` confere a ligação com o gabarito oficial. As faixas estão em `lib/questions/niveis.ts`.
 
+## Redação
+
+`/redacao` tem os temas oficiais do ENEM de 2009 a 2026 (`lib/redacao/temas.json`), cada um com o caderno, a página e o dia em que foi lido. Os textos motivadores não são copiados: o link abre o caderno na página. `ACERVO_FONTES=pasta node scripts/acervo/temas.mjs` confere a frase de cada tema com o caderno. Ficam de fora a reaplicação de 2025 e as de 2009 a 2011, que não estão no acervo.
+
+- **Folha:** `/redacao/folha?id=` serve para escrever, revisar e ver o resultado. As linhas são uma estimativa (`lib/redacao/linhas.ts`): o INEP não diz quantas letras cabem numa linha, e o aluno pode acertar pela própria letra.
+- **Revisão:** perguntas e níveis de `lib/redacao/criterios.ts`, resumidos da Cartilha do Participante 2026, com a página de cada um. Não há correção automática. A nota é a que o aluno se dá, e não entra nos acertos nem no ranking.
+- **Com a prova:** no 1º dia do ENEM dá para escolher "Com redação" (tempo oficial inteiro) ou "Só o cartão" (uma hora a menos, conta nossa, a mesma de `/prova`). A redação é uma redação comum com o `id` da prova; a folha só guarda o `id` dela. Em `/prova` ela não entra, porque ali são questões soltas, sem caderno nem tema.
+- **Onde fica:** cada tecla grava no navegador (`qm.redacao.<id>`). Com conta, a cópia vai para `redacoes/<id da conta>.json`, cifrada, até 60 por conta. Se ela mudou em outro aparelho, o aluno escolhe entre as duas ou guarda ambas (`lib/client/redacoes.ts`).
+- **Quem lê:** só quem escreveu. Nenhuma rota devolve a redação de outra pessoa, nem para o administrador. Apagar a conta apaga todas, e baixar os dados as inclui.
+
 ## Estrutura
 
 - `lib/questions`: tipos, normalizadores (ENEM, Open Trivia DB) e o banco local de reserva

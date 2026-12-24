@@ -11,8 +11,14 @@ export default function PrivacidadePage() {
       <article className={s.doc}>
         <h2>O que guardamos</h2>
         <ul>
-          <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), os códigos de recuperação também em hash, seus resultados, as provas oficiais que você corrigiu aqui (quais, quantas acertou e em quais errou), o que você marcou como favorito e os quizzes que você criar.</li>
-          <li>Sem conta: os resultados e os favoritos ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
+          <li>Com conta: nome, e-mail, a senha em forma de hash (scrypt, nunca a senha em si), os códigos de recuperação também em hash, seus resultados, as provas oficiais que você corrigiu aqui (quais, quantas acertou e em quais errou), o que você marcou como favorito, as suas redações e os quizzes que você criar.</li>
+          <li>
+            Suas redações, com o plano, o texto e as notas que você se deu, são só suas. Não existe tela para outra pessoa abrir, nem para o administrador, e
+            ninguém corrige ou lê o texto por aqui. Com conta, elas vão criptografadas para a sua conta enquanto você escreve, e uma cópia fica neste
+            navegador até você sair. Se o texto ainda não tinha chegado à conta quando você saiu, ele espera neste navegador, sem aparecer para mais
+            ninguém no site. Num computador que não é seu, espere aparecer “Guardada na conta” antes de sair.
+          </li>
+          <li>Sem conta: os resultados, os favoritos e as redações ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
           <li>Num desafio de prova oficial: o apelido, se houver, o personagem, os acertos e o tempo de quem fez, por 60 dias. Só vê quem também entregou a prova.</li>
           <li>Na competição, se você entrar: apelido, personagem, conquistas, questões na sua revisão, pontos por dia e em quais turmas está.</li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
@@ -35,8 +41,8 @@ export default function PrivacidadePage() {
         </ul>
         <h2>Onde e como</h2>
         <p>
-          Os dados ficam num armazenamento privado da Vercel, criptografados com AES-256-GCM antes de serem gravados. Ao criar conta, o histórico que
-          estava no seu navegador é enviado para a sua conta.
+          Os dados ficam num armazenamento privado da Vercel, criptografados com AES-256-GCM antes de serem gravados. Ao criar conta ou entrar, o histórico e as
+          redações que estavam no seu navegador vão para a sua conta.
         </p>
         <h2>Com quem compartilhamos</h2>
         <p>
@@ -55,8 +61,8 @@ export default function PrivacidadePage() {
             <strong>Corrigir:</strong> apelido e personagem mudam em “Mudar perfil”. Para trocar o nome ou o e-mail, apague a conta e crie outra.
           </li>
           <li>
-            <strong>Apagar:</strong> “Apagar a conta” pede a sua senha e remove, sem volta, o cadastro, o histórico, os pontos, o apelido, os quizzes e as suas
-            respostas em desafios. Você sai do ranking e das turmas, e as que você criou acabam. Um desafio que você mandou continua abrindo para quem tem o
+            <strong>Apagar:</strong> “Apagar a conta” pede a sua senha e remove, sem volta, o cadastro, o histórico, os pontos, o apelido, os quizzes, as redações e as suas
+            respostas em desafios. Uma redação só também dá para apagar, na lista em <Link href='/redacao'>Redação</Link>. Você sai do ranking e das turmas, e as que você criou acabam. Um desafio que você mandou continua abrindo para quem tem o
             link, sem dizer de quem veio.
           </li>
         </ul>
