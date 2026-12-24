@@ -24,7 +24,7 @@
   margin: 8px 0 16px;
   color: #2d2838;
 }
-@media (min-width: 720px) {
+@media (min-width: 900px) {
   .cartao {
     grid-template-columns: 150px minmax(0, 1fr);
     gap: 40px;
