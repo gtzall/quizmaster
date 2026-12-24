@@ -209,10 +209,6 @@
   height: 100%;
   overflow: visible;
 }
-/* On the drawing and not on its box, so a moving medal is greyed once and not at every frame. */
-.badge[data-locked='true'] svg > g {
-  filter: grayscale(1) contrast(0.55) brightness(1.42);
-}
 .worn {
   position: absolute;
   right: 9%;

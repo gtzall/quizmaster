@@ -46,7 +46,7 @@ O site não envia e-mail. No cadastro a pessoa recebe seis códigos de recupera�
 
 Oito personagens (`components/cast/turma.ts`) e três robôs (`robos.ts`), desenhados em SVG. Cada um tem duas camadas, ombros e cabeça, e o CSS move olhos, sobrancelhas, boca e cabeça conforme o estado. Para trocar um desenho, basta mudar a entrada dele: o resto do site só conhece o `id`. Em desenvolvimento, `/elenco` mostra todos (`?quem=bruxa` abre os estados de um, `?figuras=1` as conquistas).
 
-As medalhas são de cinco materiais (`components/cast/medalha.ts`): feltro, cera, aço, esmalte e vidro, escolhidos em `material` no `data.ts`. As partes que se mexem levam `data-p`. `medalha.module.css` tem como cada uma é feita quando a pessoa ganha, e `lib/client/girar.ts` como cada material gira.
+As medalhas são de cinco materiais (`components/cast/medalha.ts`): feltro, cera, aço, esmalte e vidro, escolhidos em `material` no `data.ts`. São feitas só de cor lisa e degradê curto, sem filtro de SVG, que trava o celular na primeira vez que aparece. As partes que se mexem levam `data-p`. `medalha.module.css` tem como cada uma é feita quando a pessoa ganha, e `lib/client/girar.ts` como cada material gira.
 
 ## Nada se perde
 

@@ -10,6 +10,9 @@
   overflow: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .badge[data-forja] > svg {
+    will-change: transform;
+  }
   .badge[data-forja] [data-p] {
     transform-box: view-box;
     transform-origin: 50% 50%;
@@ -46,9 +49,7 @@
     position: absolute;
     inset: 6%;
     border-radius: 50%;
-    background:
-      radial-gradient(circle at 44% 40%, #fff, #c8cdd8 13%, #858d9c 27%, #5f6776 30%, #5f677600 31%),
-      radial-gradient(circle at 47% 44%, #8a92a1 34%, #b4bac6 38%, #e8ebf1 56%, #aab1be 66%, #7d8594 72%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%237f8797'/%3E%3Ccircle cx='48.500' cy='48' r='47.500' fill='%23a9b0be'/%3E%3Ccircle cx='47.500' cy='46.500' r='45' fill='%23dfe3ea'/%3E%3Ccircle cx='50' cy='50' r='41' fill='%23c3c9d4'/%3E%3Ccircle cx='54' cy='57' r='28' fill='%236b7382' fill-opacity='.2'/%3E%3Ccircle cx='52.500' cy='54' r='27' fill='%236b7382' fill-opacity='.35'/%3E%3Ccircle cx='50' cy='50' r='25' fill='%238e96a5'/%3E%3Ccircle cx='49' cy='48.500' r='23' fill='%23c9ced8'/%3E%3Ccircle cx='46.500' cy='45' r='17' fill='%23e6e9ef'/%3E%3Ccircle cx='44' cy='42' r='9' fill='%23fbfcfe'/%3E%3C/svg%3E") center / 100% 100%;
     box-shadow: 0 14px 22px #1b143042;
     animation: carimbo 1240ms both;
   }
