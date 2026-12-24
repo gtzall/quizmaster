@@ -24,6 +24,12 @@ describe('Markdown', () => {
     for (const [from, to] of cases) expect(html(from)).toBe(to.startsWith('<em>1') ? `<div><figure>${to}</figure></div>` : `<div><p>${to}</p></div>`);
     expect(html('Caixas:\n\n*   A: 4;\n*   \\-B: 3.')).toBe('<div><p>Caixas:</p><ul><li>A: 4;</li><li>B: 3.</li></ul></div>');
   });
+  it('keeps the asterisks that are the text and point to a note, as in ENEM 2012 question 125', () => {
+    const note = String.raw`não é a penúria\*\*, mas a abundância.` + '\n\n' + String.raw`(\*) fome excessiva, desejo descontrolado.  ` + '\n' + String.raw`(\*\*) miséria, pobreza.`;
+    expect(html(note)).toBe('<div><p>não é a penúria**, mas a abundância.</p><p>(*) fome excessiva, desejo descontrolado.  <br/>(**) miséria, pobreza.</p></div>');
+    // Not escaped and never closed: a slip of the source.
+    expect(html('não é a penúria**, mas')).toBe('<div><p>não é a penúria, mas</p></div>');
+  });
   it('only renders images from enem.dev and escapes HTML', () => {
     const out = html('![x](https://enem.dev/a.png)\n\n![y](https://evil.com/a.png) <script>alert(1)</script>');
     expect(out).toContain('<img src="https://enem.dev/a.png"');
