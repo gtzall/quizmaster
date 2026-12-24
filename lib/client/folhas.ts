@@ -33,6 +33,8 @@ export interface Folha {
   /** Time spent, set when it is handed in. */
   ms: number | null;
   desafio?: string;
+  /** The essay done with it, null when the student left it out. Missing in sheets from before 24 December 2026. */
+  redacao?: string | null;
   /** When it was put aside, so the clock does not run meanwhile. */
   largada?: number;
   resposta?: Resposta;
@@ -155,7 +157,7 @@ export function useFolha(prova: string) {
   );
 
   const abrir = useCallback(
-    (nova: Pick<Folha, 'titulo' | 'versao' | 'lingua' | 'so' | 'desafio'> & { questoes: number }) => {
+    (nova: Pick<Folha, 'titulo' | 'versao' | 'lingua' | 'so' | 'desafio' | 'redacao'> & { questoes: number }) => {
       const { questoes, ...resto } = nova;
       const f: Folha = { id: crypto.randomUUID(), prova, ...resto, aberta: Date.now(), pausado: 0, pausaDesde: null, marcas: '.'.repeat(questoes), voltar: [], ms: null };
       guardarAnterior();

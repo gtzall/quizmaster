@@ -11,9 +11,14 @@ import {
 } from 'react';
 import { Character } from '@/components/cast';
 import { Entregando, guardarBolhas, VOO } from '@/components/quiz/Cartao';
+import { Mesa, ondeEsta, TemaDaFolha } from '@/components/redacao/Mesa';
+import { Conflito } from '@/components/redacao/Conflito';
+import { Segmented } from '@/components/ui/Segmented';
 import { useFocusMode } from '@/components/site/Shell';
 import { Sheet } from '@/components/ui/Sheet';
-import { limiteDe, tempo } from '@/lib/acervo/folha';
+import { limiteDaFolha, tempo } from '@/lib/acervo/folha';
+import { useRedacao } from '@/lib/client/redacoes';
+import { quantasLinhas } from '@/lib/redacao/regras';
 import { messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import {
@@ -103,6 +108,11 @@ export function FolhaRunner({
   >('marcando');
   const [agora, setAgora] = useState(() => Date.now());
   const pausada = folha.pausaDesde !== null;
+  const essa = useRedacao(folha.redacao ?? null);
+  const { redacao, mudar: mudarRedacao } = essa;
+  const [vendo, setVendo] = useState<'cartao' | 'redacao'>('cartao');
+  const escrevendo = vendo === 'redacao' && !!redacao && !!prova.tema;
+  const linhas = redacao ? (quantasLinhas(redacao) ?? 0) : 0;
 
   useEffect(() => {
     const id = window.setInterval(() => setAgora(Date.now()), 1000);
@@ -112,6 +122,8 @@ export function FolhaRunner({
   const mandar = useCallback(async () => {
     guardarBolhas(folha.id);
     setFechando(false);
+    // The essay goes in with the sheet. What was left blank stays open, to be written another day.
+    if (linhas) mudarRedacao(r => (r.estado === 'escrevendo' ? { estado: 'revisando' } : {}));
     // The question closes first and the page changes after it: two short steps instead of a long one.
     await pausa(20);
     setEstado('enviando');
@@ -121,15 +133,16 @@ export function FolhaRunner({
     } catch (e) {
       setEstado({ erro: messageOf(e) });
     }
-  }, [entregar, folha.id, prova.titulo]);
+  }, [entregar, folha.id, linhas, mudarRedacao, prova.titulo]);
 
   // Handed in before, and the correction never arrived: closed page or dropped connection.
   const devia = useRef(folha.ms !== null);
+  const redacaoVeio = !folha.redacao || redacao !== undefined;
   useEffect(() => {
-    if (!devia.current) return;
+    if (!devia.current || !redacaoVeio) return;
     devia.current = false;
     void mandar();
-  }, [mandar]);
+  }, [mandar, redacaoVeio]);
   const preso = typeof estado === 'object';
   // The bars come back with the tap that hands it in, not in the middle of the correction.
   useFocusMode(estado === 'marcando');
@@ -173,7 +186,7 @@ export function FolhaRunner({
     );
 
   const passou = Math.floor(gasto(folha, agora) / 1000);
-  const minutos = limiteDe(prova);
+  const minutos = limiteDaFolha(prova, folha.redacao);
   const limite = folha.so || !minutos ? null : minutos * 60;
   const resta = limite === null ? null : limite - passou;
   const numeros =
@@ -218,7 +231,7 @@ export function FolhaRunner({
     ? prova.blocos
     : [{ nome: '', de: prova.de, ate: prova.de + folha.marcas.length - 1 }];
   return (
-    <div className={s.mesa} style={paint(prova.quem)} data-moldura={moldura}>
+    <div className={s.mesa} style={paint(prova.quem)} data-moldura={moldura} data-redacao={escrevendo}>
       <h1 className='sr-only'>Cartão-resposta, {prova.titulo}</h1>
       <div className={s.topo}>
         <button className={s.sair} onClick={onSair}>
@@ -230,11 +243,26 @@ export function FolhaRunner({
             {[
               prova.versoes.length > 1 && `Caderno ${folha.versao}`,
               folha.lingua,
+              escrevendo && ondeEsta[essa.guardado],
             ]
               .filter(Boolean)
               .join(', ')}
           </small>
         </p>
+        {redacao && (
+          <div className={s.lados}>
+            <Segmented
+              name='vendo'
+              legend='Cartão ou redação'
+              options={[
+                { value: 'cartao', label: 'Cartão' },
+                { value: 'redacao', label: 'Redação' },
+              ]}
+              value={vendo}
+              onChange={setVendo}
+            />
+          </div>
+        )}
         <button
           className={s.relogio}
           onClick={pausar}
@@ -318,30 +346,35 @@ export function FolhaRunner({
             )}
           </p>
         )}
-        {limite === null && !folha.so && (
+        {!escrevendo && limite === null && !folha.so && (
           <p className={s.dica}>
             {prova.minutos
               ? `As ${tempo(prova.minutos)} da capa do caderno valiam também para ${prova.dividido}. Por isso o relógio aqui só conta quanto você levou.`
               : 'O caderno desta prova não traz o tempo oficial. Por isso o relógio só conta quanto você levou.'}
           </p>
         )}
-        <p className={s.dica}>
+        {!escrevendo && <p className={s.dica}>
           {folha.so ? `Refaça a ${lista(folha.so)}. ` : ''}Toque de novo na
           letra para apagar. Toque no número para lembrar de voltar nela.
           <span className={s.teclas}>
             {' '}
             No teclado, as letras marcam e passam para a próxima.
           </span>
-        </p>
+        </p>}
 
         {pausada ? (
           <div className={s.pausa}>
             <Character id={look} state='asleep' size={150} />
             <h2>Relógio parado.</h2>
-            <p>As marcas estão guardadas.</p>
+            <p>{redacao ? 'As marcas e a redação estão guardadas.' : 'As marcas estão guardadas.'}</p>
             <button className='btn' onClick={pausar}>
               Continuar
             </button>
+          </div>
+        ) : escrevendo ? (
+          <div className={s.redacao} style={paint('pombo')}>
+            <TemaDaFolha tema={prova.tema!} nivel={2} />
+            <Mesa redacao={redacao} mudar={mudarRedacao} estreita={moldura} naProva />
           </div>
         ) : (
           blocos.map(b => {
@@ -382,6 +415,7 @@ export function FolhaRunner({
         <div className={s.pe}>
           <p>
             <b>{feitas}</b> de {numeros.length} marcadas
+            {redacao && <small>{linhas === 0 ? 'redação em branco' : linhas === 1 ? '1 linha na redação' : `${linhas} linhas na redação`}</small>}
           </p>
           <button className='btn' onClick={() => setFechando(true)}>
             Entregar
@@ -405,6 +439,7 @@ export function FolhaRunner({
             `Falta a ${lista(branco)}. `}
           {folha.voltar.length > 0 &&
             `Você queria voltar na ${lista(folha.voltar)}. `}
+          {redacao && (linhas ? `A redação vai junto, com ${linhas === 1 ? '1 linha' : `${linhas} linhas`}. ` : 'A redação está em branco. ')}
           Depois de entregar, a correção aparece e o cartão não muda mais.
         </p>
         <div className='stack'>
@@ -412,10 +447,11 @@ export function FolhaRunner({
             {branco.length ? 'Entregar assim mesmo' : 'Entregar e corrigir'}
           </button>
           <button className='btn soft wide' onClick={() => setFechando(false)}>
-            Continuar marcando
+            {redacao ? 'Continuar a prova' : 'Continuar marcando'}
           </button>
         </div>
       </Sheet>
+      {redacao && <Conflito redacao={redacao} conflito={essa.conflito} resolver={essa.resolver} />}
     </div>
   );
 }

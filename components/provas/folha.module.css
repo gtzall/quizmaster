@@ -278,3 +278,63 @@
   border: 0;
   background: #d5d6dd;
 }
+
+/* The exam with the essay: two places in the same bar. */
+.lados {
+  flex: none;
+}
+.pe small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+}
+.redacao {
+  display: grid;
+  gap: 20px;
+  padding: 10px 0 14px;
+}
+@media (max-width: 719px) {
+  .topo:has(.lados) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .lados {
+    order: 1;
+    width: 100%;
+  }
+  .lados fieldset {
+    display: grid;
+  }
+}
+/* The keyboard is open: only the clock and the two places stay. */
+@media (max-width: 719px) and (max-height: 460px) {
+  .topo:has(.lados) .nome,
+  .topo:has(.lados) .relogio small {
+    display: none;
+  }
+  .topo:has(.lados) {
+    flex-wrap: nowrap;
+    padding-block: 4px;
+  }
+  .topo:has(.lados) .relogio {
+    min-width: 0;
+    min-height: 44px;
+  }
+  .lados {
+    order: 0;
+    width: auto;
+    flex: 1;
+  }
+  .lados label {
+    padding: 0 6px;
+  }
+}
+@media (min-width: 1000px) {
+  /* Room for the sheet beside the booklet. */
+  .mesa[data-moldura='true'][data-redacao='true'] {
+    grid-template-columns: minmax(0, 1fr) clamp(480px, 46vw, 720px);
+  }
+  .mesa[data-redacao='true']:not([data-moldura='true']) {
+    max-width: 1360px;
+  }
+}

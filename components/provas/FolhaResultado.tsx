@@ -11,7 +11,8 @@ import {
   type Bolha,
 } from '@/components/quiz/Cartao';
 import q from '@/components/quiz/result.module.css';
-import { limiteDe } from '@/lib/acervo/folha';
+import { NaProva } from '@/components/redacao/NaProva';
+import { limiteDaFolha } from '@/lib/acervo/folha';
 import { api, messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { corpo, type Folha, type useFolha } from '@/lib/client/folhas';
@@ -53,7 +54,7 @@ export function FolhaResultado({
   const marcadasErradas = erradas.filter(n => !vazias.includes(n));
   const anuladas = r.itens.filter(i => i.certa === '*').map(i => i.n);
   const tempo = Math.round((folha.ms ?? 0) / 1000);
-  const limite = limiteDe(prova);
+  const limite = limiteDaFolha(prova, folha.redacao);
   const alem = !folha.so && limite ? tempo - limite * 60 : 0;
   const titulo =
     r.certas === r.total
@@ -167,6 +168,7 @@ export function FolhaResultado({
       {/* Everything below waits for the last bubble: it would tell the end, and cost frames. */}
       {fim && (
         <>
+          {folha.redacao && <NaProva id={folha.redacao} />}
           {r.desafio && <Placar folha={folha} />}
 
           <div className={q.next}>

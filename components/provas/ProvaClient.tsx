@@ -5,12 +5,15 @@ import { useEffect, useState } from 'react';
 import { Favoritar } from '@/components/favoritos/Favoritar';
 import { Character, type CharacterId } from '@/components/cast';
 import { toCharacter } from '@/components/cast/types';
-import { Choices } from '@/components/ui/Segmented';
+import { Choices, Segmented } from '@/components/ui/Segmented';
 import type { Ficha } from '@/lib/acervo/folha';
 import { chaveDe } from '@/lib/favoritos';
-import { limiteDe, tempo } from '@/lib/acervo/folha';
+import { limiteDaFolha, tempo } from '@/lib/acervo/folha';
+import { useAccount } from '@/lib/client/account';
+import type { Tema } from '@/lib/redacao/tipos';
 import { api } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
+import { criar } from '@/lib/client/redacoes';
 import { marcadas, useFeitas, useFolha, type Folha } from '@/lib/client/folhas';
 import { formatClock } from '@/lib/game/scoring';
 import { FolhaResultado } from './FolhaResultado';
@@ -21,6 +24,8 @@ import { vezes } from './texto';
 export interface ProvaDaPagina extends Ficha {
   titulo: string;
   sigla: string;
+  /** The essay of this exam, when its theme was confirmed in the booklet. */
+  tema: Tema | null;
   quem: CharacterId;
   anulada: 'certa' | 'fora';
   nota: string | null;
@@ -61,6 +66,10 @@ export function ProvaClient({ prova }: { prova: ProvaDaPagina }) {
   const [linguaPedida, setLingua] = useState<string | null>(null);
   const [aberta, setAberta] = useState(false);
   const [convite, setConvite] = useState<Convite | 'sumiu' | null>(null);
+  const { user } = useAccount();
+  // A challenge compares answer sheets, so it starts without the essay.
+  const [pediu, setComRedacao] = useState<boolean | null>(null);
+  const comRedacao = !!prova.tema && (pediu ?? !convite);
   const v = prova.versoes.find(x => x.nome === versao)!;
   const lingua = v.linguas
     ? v.linguas.includes(linguaPedida ?? '')
@@ -103,6 +112,7 @@ export function ProvaClient({ prova }: { prova: ProvaDaPagina }) {
         versao,
         lingua,
         desafio: convite && convite !== 'sumiu' ? convite.code : undefined,
+        ...(prova.tema && { redacao: comRedacao ? criar({ tema: prova.tema.id, prova: prova.id, limite: 0 }, user?.id ?? null) : null }),
         questoes: prova.questoes,
       });
     setAberta(true);
@@ -147,10 +157,11 @@ export function ProvaClient({ prova }: { prova: ProvaDaPagina }) {
 
   const noMeio = folha && !folha.resposta ? folha : null;
   const daqui = (feitas ?? []).filter(f => f.prova === prova.id);
+  const limite = limiteDaFolha(prova, comRedacao ? '' : null);
   const fatos = [
     `${prova.questoes} questões`,
-    limiteDe(prova)
-      ? `${tempo(prova.minutos!)}${prova.redacao ? ' com a redação' : ''}`
+    limite
+      ? `${tempo(limite)}${comRedacao || (prova.redacao && !prova.tema) ? ' com a redação' : prova.tema ? ', porque tiramos 1 hora da redação' : ''}`
       : 'relógio livre',
   ];
   return (
@@ -228,6 +239,18 @@ export function ProvaClient({ prova }: { prova: ProvaDaPagina }) {
                     ? `Caderno ${versao}`
                     : 'Cartão-resposta'}
             </h2>
+            {!noMeio && prova.tema && (
+              <Segmented
+                name='redacao'
+                legend='Fazer a redação junto'
+                options={[
+                  { value: 'com', label: 'Com redação' },
+                  { value: 'sem', label: 'Só o cartão' },
+                ]}
+                value={comRedacao ? 'com' : 'sem'}
+                onChange={v => setComRedacao(v === 'com')}
+              />
+            )}
             <p>
               {noMeio
                 ? `${prova.versoes.length > 1 ? `Caderno ${noMeio.versao}, ` : ''}${vezes(marcadas(noMeio), 'marcada', 'marcadas')}. O relógio ${noMeio.pausaDesde === null ? 'está correndo' : 'está parado'}.`
@@ -312,6 +335,12 @@ export function ProvaClient({ prova }: { prova: ProvaDaPagina }) {
                 <div>
                   <dt>Matérias</dt>
                   <dd>misturadas, sem divisão oficial</dd>
+                </div>
+              )}
+              {prova.tema && (
+                <div>
+                  <dt>Redação</dt>
+                  <dd>{prova.tema.tema}</dd>
                 </div>
               )}
               <div>

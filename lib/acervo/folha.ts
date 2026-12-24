@@ -42,6 +42,13 @@ export const fichaDe = (p: Prova): Ficha => ({
 export const caminho = (id: string) => `/provas/${id.slice(0, id.indexOf('-'))}/${id.slice(id.indexOf('-') + 1)}`;
 /** Minutes the clock counts down from. None when no official time was found, or when it was shared with something that is not here. */
 export const limiteDe = (p: Pick<Ficha, 'minutos' | 'dividido'>) => (p.dividido ? null : p.minutos);
+/** What the site takes from the official time when the essay stays out. INEP gives one time for both; /prova uses the same hour. */
+const HORA_DA_REDACAO = 60;
+/** `redacao`: the essay of the sheet, null without it, undefined in sheets from before there was a choice. */
+export const limiteDaFolha = (p: Parameters<typeof limiteDe>[0] & { tema: object | null }, redacao: string | null | undefined) => {
+  const m = limiteDe(p);
+  return m && p.tema && redacao === null ? m - HORA_DA_REDACAO : m;
+};
 export const tempo = (min: number) => `${Math.floor(min / 60)}\u00a0h${min % 60 ? `\u00a0${min % 60}\u00a0min` : ''}`;
 
 export interface Item {

@@ -1,4 +1,5 @@
 import type { ProvaDaPagina } from '@/components/provas/ProvaClient';
+import { temaDaProva } from '../redacao/temas';
 import { bancaDe } from './bancas';
 import { fichaDe } from './folha';
 import { podeMostrar } from './molduras';
@@ -13,6 +14,7 @@ export function paraPagina(p: Prova): ProvaDaPagina {
     ...fichaDe(p),
     titulo: tituloDe(p),
     sigla: b.nome,
+    tema: temaDaProva(p.id),
     quem: b.quem,
     blocos: p.blocos,
     anulada: p.anulada,
