@@ -26,7 +26,7 @@ export function NaProva({ id }: { id: string }) {
         <p>
           {branco
             ? 'Na prova, folha em branco é zero. Dá para escrever agora, com o mesmo tema.'
-            : `${n} linhas${r.modo === 'tela' ? ', pela estimativa' : ''}. Ela tem nota própria, dada por você, e não muda os acertos do cartão.`}
+            : `${n} ${n === 1 ? 'linha' : 'linhas'}${r.modo === 'tela' ? ', pela estimativa' : ''}. Ela tem nota própria, dada por você, e não muda os acertos do cartão.`}
         </p>
         <Link className={`btn ${r.estado === 'feita' ? 'soft' : ''}`} href={linkDa(id)}>
           {branco ? 'Escrever agora' : r.estado === 'feita' ? 'Abrir a redação' : 'Revisar a redação'}

@@ -34,7 +34,7 @@ A questão guardada abre ali mesmo: o cartão cresce do lugar dele e volta com o
 
 ## Explicações
 
-O INEP divulga só o gabarito. Sessenta e uma questões reais, entre elas todas as do ENEM que caem no duelo, têm explicação escrita para o site, em `lib/questions/explicadas.json`, junto do enunciado: os passos até a certa e um motivo para cada alternativa errada. Quem erra lê sobre a que marcou. Nada é gerado na hora.
+O INEP divulga só o gabarito. Setenta e três questões reais, entre elas todas as do ENEM que caem no duelo, têm explicação escrita para o site, em `lib/questions/explicadas.json`, junto do enunciado: os passos até a certa e um motivo para cada alternativa errada. Quem erra lê sobre a que marcou. Nada é gerado na hora.
 
 Em `/admin/explicacoes` o administrador lê uma por uma: um toque aprova e abre a próxima, e dá para desfazer, pular, editar ou esconder. A versão dele fica no armazenamento e vale mais que a do arquivo. **Em produção, o aluno só vê explicação que já foi lida**; se o texto mudar depois, ela volta para a fila. Enquanto uma espera, o aluno lê que a explicação está em revisão. Nas questões sem texto nosso aparece que o INEP divulga só o gabarito.
 

@@ -87,6 +87,13 @@ export function FolhaResultado({
     [r.itens]
   );
   const { tempos, fim, chegou } = useCorrecao(folha.id, bolhas.length);
+  /** What is below the sheet comes in parts, one per pause, so the end of the correction does not stop the screen. */
+  const [parte, setParte] = useState(tempos ? 0 : 3);
+  useEffect(() => {
+    if (!fim || parte > 2) return;
+    const id = window.setTimeout(() => setParte(parte + 1), parte ? 120 : 420);
+    return () => window.clearTimeout(id);
+  }, [fim, parte]);
 
   return (
     <div
@@ -166,12 +173,12 @@ export function FolhaResultado({
       </div>
 
       {/* Everything below waits for the last bubble: it would tell the end, and cost frames. */}
-      {fim && (
+      {parte > 0 && (
         <>
           {folha.redacao && <NaProva id={folha.redacao} />}
           {r.desafio && <Placar folha={folha} />}
 
-          <div className={q.next}>
+          {parte > 1 && <div className={q.next}>
             {r.blocos.length > 1 && (
               <section className='card'>
                 <h2>Por matéria</h2>
@@ -216,9 +223,9 @@ export function FolhaResultado({
                 )}
               </section>
             )}
-          </div>
+          </div>}
 
-          <section className={`card ${s.gabarito}`}>
+          {parte > 2 && <section className={`card ${s.gabarito}`}>
             <h2>Gabarito</h2>
             <p className='muted'>
               Lido do{' '}
@@ -254,7 +261,7 @@ export function FolhaResultado({
                 );
               })}
             </ol>
-          </section>
+          </section>}
         </>
       )}
     </div>

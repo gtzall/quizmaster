@@ -154,7 +154,7 @@ export function useCorrecao(id: string | null, n: number) {
 }
 
 /** Whoever goes with you, reading the sheet line by line, and the score that goes up with it. */
-export function Corretor({ look, bolhas, tempos, certas, total, state, worn, somar }: { look: CharacterId; bolhas: Bolha[]; tempos: number[] | null; certas: number; total: number; state: CharacterState; worn?: Parameters<typeof Character>[0]['worn']; somar?: boolean }) {
+export function Corretor({ look, bolhas, tempos, certas, total, state, worn, somar, marcadas }: { look: CharacterId; bolhas: Bolha[]; tempos: number[] | null; certas: number; total: number; state: CharacterState; worn?: Parameters<typeof Character>[0]['worn']; somar?: boolean; marcadas?: boolean }) {
   const [vai, setVai] = useState({ conta: 0, x: 0, y: 0.8 });
   useEffect(() => {
     if (!tempos) return;
@@ -182,7 +182,7 @@ export function Corretor({ look, bolhas, tempos, certas, total, state, worn, som
       <p className={`${r.score} ${s.placar}`} data-fim={!vendo}>
         <Rolling value={vendo ? vai.conta : certas} />
         <span className='sr-only'>{vendo ? '' : certas}</span>
-        <small>de {total}</small>
+        <small>{marcadas ? (certas === 1 ? 'marcada' : 'marcadas') : `de ${total}`}</small>
       </p>
     </div>
   );
@@ -194,7 +194,7 @@ export function Entregando({ id, look, bolhas, titulo, children, preso, acoes }:
   return (
     <div className={`wrap ${r.page}`} style={paint(look)}>
       <div className={r.peak}>
-        <Corretor look={look} bolhas={bolhas} tempos={null} certas={0} total={bolhas.length} state={preso ? 'wrong' : 'waiting'} somar={!preso} />
+        <Corretor look={look} bolhas={bolhas} tempos={null} certas={preso ? bolhas.filter(b => b.marca).length : 0} total={bolhas.length} state='waiting' somar={!preso} marcadas={preso} />
         <section className={r.sheet}>
           <h1 ref={focar} tabIndex={-1}>
             {titulo}

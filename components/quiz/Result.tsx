@@ -160,16 +160,6 @@ export function Result({ round, change, hand, study = false, account, title, onE
               </button>
             </p>
           )}
-          {over && score?.badges.map(id => (
-            <button key={id} className={s.won} onClick={() => setWon(id)}>
-              <Badge id={id} size={112} nova />
-              <span>
-                <small>Conquista nova</small>
-                {badgeById(id)?.name}
-              </span>
-            </button>
-          ))}
-
           <div className={`stack ${s.actions}`}>
             {onAgain && (
               <button className='btn wide' onClick={onAgain}>
@@ -181,6 +171,15 @@ export function Result({ round, change, hand, study = false, account, title, onE
               {exitLabel}
             </button>
           </div>
+          {over && score?.badges.map(id => (
+            <button key={id} className={s.won} onClick={() => setWon(id)}>
+              <Badge id={id} size={112} nova />
+              <span>
+                <small>Conquista nova</small>
+                {badgeById(id)?.name}
+              </span>
+            </button>
+          ))}
           {score && score.counted && (score.free || score.repeated > 0) && (
             <p className='note'>
               {score.free

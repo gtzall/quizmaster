@@ -83,3 +83,9 @@
     margin-inline: 0;
   }
 }
+
+/* Ninety cells below the first screen: drawn when they come near it. */
+.gabarito {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

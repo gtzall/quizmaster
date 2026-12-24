@@ -428,7 +428,7 @@ export function FolhaRunner({
         onClose={() => setFechando(false)}
         label='Entregar o cartão'
       >
-        <h2 style={{ fontSize: 28 }}>
+        <h2 style={{ fontSize: 28, paddingRight: 48 }}>
           {branco.length
             ? vezes(branco.length, 'questão em branco', 'questões em branco')
             : 'Tudo marcado.'}
@@ -436,7 +436,7 @@ export function FolhaRunner({
         <p className='muted' style={{ margin: '8px 0 20px' }}>
           {branco.length > 0 &&
             branco.length <= 12 &&
-            `Falta a ${lista(branco)}. `}
+            `${branco.length === 1 ? 'Falta' : 'Faltam'} a ${lista(branco)}. `}
           {folha.voltar.length > 0 &&
             `Você queria voltar na ${lista(folha.voltar)}. `}
           {redacao && (linhas ? `A redação vai junto, com ${linhas === 1 ? '1 linha' : `${linhas} linhas`}. ` : 'A redação está em branco. ')}

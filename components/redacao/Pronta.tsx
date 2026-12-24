@@ -9,7 +9,7 @@ import { useGo } from '@/lib/client/going';
 import { useAccount } from '@/lib/client/account';
 import { apagarRedacao, criar, useRedacao } from '@/lib/client/redacoes';
 import { COMPETENCIAS } from '@/lib/redacao/criterios';
-import { comparar, pontos, proximo, quantasLinhas, total, zeros } from '@/lib/redacao/regras';
+import { comparar, pontos, proximo, quantasLinhas, total, zeroNaII, zeros } from '@/lib/redacao/regras';
 import { nomeDoTema } from '@/lib/redacao/temas';
 import type { Redacao, Tema } from '@/lib/redacao/tipos';
 import { Leitura } from './Leitura';
@@ -65,6 +65,7 @@ export function Pronta({ redacao: r, tema, onRever }: { redacao: Redacao; tema: 
   const pAntes = antes?.estado === 'feita' ? pontos(antes) : null;
   const t = total(r) ?? 0;
   const zero = zeros(r);
+  const foraDoTema = zeroNaII(r);
   const treinar = proximo(r);
   const n = quantasLinhas(r);
 
@@ -83,13 +84,14 @@ export function Pronta({ redacao: r, tema, onRever }: { redacao: Redacao; tema: 
           <span> de 1000, na sua avaliação</span>
         </h1>
         <p className={s.sua}>Quem deu esta nota foi você. Ela não é do INEP, não entra nos acertos da prova e não vale pontos no ranking.</p>
-        {zero.length > 0 && (
+        {(zero.length > 0 || foraDoTema) && (
           <div className={s.zera}>
             <strong>Zerou porque:</strong>
             <ul>
               {zero.map(z => (
                 <li key={z.id}>{z.texto}</li>
               ))}
+              {foraDoTema && <li>Você marcou nível 0 em {COMPETENCIAS[1].nome}, e isso zera a redação inteira.</li>}
             </ul>
           </div>
         )}
@@ -107,7 +109,7 @@ export function Pronta({ redacao: r, tema, onRever }: { redacao: Redacao; tema: 
         </ol>
         <p className={s.fatos}>
           {nomeDoTema(tema)}, {dia(r.criada)}
-          {n !== null && `, ${n} linhas${r.modo === 'tela' ? ' pela estimativa' : ''}`}
+          {n !== null && `, ${n} ${n === 1 ? 'linha' : 'linhas'}${r.modo === 'tela' ? ' pela estimativa' : ''}`}
           {r.ms >= 60_000 && `, ${Math.round(r.ms / 60_000)} min escrevendo`}.
         </p>
       </section>

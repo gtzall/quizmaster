@@ -58,7 +58,7 @@ export function RedacaoClient() {
           <h1>Redação</h1>
           <p>
             {aberta
-              ? `Você parou em “${temaDe(aberta.tema)?.tema}”, com ${quantasLinhas(aberta) ?? 0} linhas.`
+              ? `Você parou em “${temaDe(aberta.tema)?.tema}”, com ${quantasLinhas(aberta) ?? 0} ${quantasLinhas(aberta) === 1 ? 'linha' : 'linhas'}.`
               : 'Um tema que caiu no ENEM, a folha de 30 linhas e uma revisão pelas cinco competências. Quem dá a nota é você.'}
           </p>
           <div className='row'>

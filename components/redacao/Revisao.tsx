@@ -67,7 +67,7 @@ export function Revisao({ redacao: r, tema, mudar, onVoltar, onPronta }: { redac
                       </label>
                     ) : (
                       <>
-                        <strong>{poucas(r) ? z.texto : `${n} linhas${naTela ? ', pela estimativa' : ''}.`}</strong> {poucas(r) ? `Aqui são ${n}${naTela ? ', pela estimativa' : ''}.` : 'O zero é até 7. Linha copiada dos textos da prova não conta.'}
+                        <strong>{poucas(r) ? z.texto : `${n} ${n === 1 ? 'linha' : 'linhas'}${naTela ? ', pela estimativa' : ''}.`}</strong> {poucas(r) ? `Aqui são ${n}${naTela ? ', pela estimativa' : ''}.` : 'O zero é até 7. Linha copiada dos textos da prova não conta.'}
                       </>
                     )}
                   </li>

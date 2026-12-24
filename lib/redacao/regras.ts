@@ -29,11 +29,14 @@ export const pontos = (r: Redacao): (number | null)[] =>
     if (i === 4 && r.sim.includes('c5-direitos')) return 0;
     return r.sim.includes('c2-tangencia') && [1, 2, 4].includes(i) ? Math.min(n, 40) : n;
   });
+/** Level 0 in II is off the theme or not an argumentative text, and that is a zero for the whole essay. */
+export const zeroNaII = (r: Redacao) => r.notas[1] === 0;
 /** Null until the five are marked. */
 export function total(r: Redacao): number | null {
   if (zeros(r).length) return 0;
   const p = pontos(r);
-  return p.some(n => n === null) ? null : p.reduce<number>((a, n) => a + n!, 0);
+  if (p.some(n => n === null)) return null;
+  return zeroNaII(r) ? 0 : p.reduce<number>((a, n) => a + n!, 0);
 }
 
 /** What to work on next: the competency with fewer points, the first one on a tie, and the questions it still answers with a no. */

@@ -90,6 +90,9 @@ describe('score', () => {
   });
   it('is zero for any official reason, up to seven lines among them', () => {
     expect(total(nova({ sim: ['z-nome'] }))).toBe(0);
+    // Level 0 in II is a zero for the whole essay, once the five are marked.
+    expect(total(nova({ notas: [200, 0, 200, 200, 200] }))).toBe(0);
+    expect(total(nova({ notas: [200, 0, null, 200, 200] }))).toBeNull();
     expect(zeros(nova({ texto: 'curto' })).map(z => z.id)).toEqual(['z-linhas']);
     expect([7, 8].map(n => total(nova({ modo: 'papel', linhasNoPapel: n })))).toEqual([0, 640]);
   });
