@@ -1,0 +1,187 @@
+.pagina {
+  display: grid;
+  gap: 20px;
+}
+.pagina > :global(.head) {
+  margin-bottom: 0;
+}
+/* Four steps of the same height, because the marks of the scale are the same distance apart. */
+.salto {
+  --passo: clamp(50px, 7.8svh, 68px);
+  --base: 34px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  height: calc(var(--passo) * 4 + var(--base));
+}
+.alturas {
+  display: grid;
+  grid-auto-rows: var(--passo);
+  position: relative;
+  z-index: 1;
+}
+.alturas label {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-right: 14px;
+  color: var(--mut);
+  font: 700 19px/1.05 var(--display);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: color 150ms;
+}
+.alturas label[data-on='true'] {
+  color: var(--ink);
+  font-weight: 800;
+}
+.alturas label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+  border-radius: 18px;
+}
+.alturas input {
+  position: absolute;
+  opacity: 0;
+}
+.pista {
+  position: relative;
+}
+.poste {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  border-radius: 7px 7px 0 0;
+  /* A mark every quarter of a point, as on a tape measure. */
+  background: repeating-linear-gradient(#8b90a6 0 2px, #0000 2px calc(var(--passo) / 3)) 7px 0 / 7px 100% no-repeat, #fff;
+  box-shadow: var(--shade);
+}
+.poste::after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  bottom: 0;
+  height: 10px;
+  border-radius: 5px;
+  background: #d5d8e3;
+}
+.poste + .poste {
+  left: auto;
+  right: 34px;
+}
+.poste small {
+  position: absolute;
+  left: 22px;
+  top: calc(var(--passo) * var(--n, 1));
+  color: var(--mut);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  translate: 0 -50%;
+}
+.poste small:nth-child(2) {
+  --n: 2;
+}
+.poste small:nth-child(3) {
+  --n: 3;
+}
+/* It rests in the middle of its step, and slides on the posts to the next. */
+.barra {
+  position: absolute;
+  left: -8px;
+  right: 26px;
+  bottom: calc(var(--base) + var(--passo) / 2 - 6px);
+  height: 12px;
+  border-radius: 6px;
+  --faixa: 24px;
+  background: linear-gradient(90deg, var(--ink) 24px, #0000 0 calc(100% - 24px), var(--ink) 0), repeating-linear-gradient(90deg, #ff6a4d 24px calc(24px + var(--faixa)), #fff 0 calc(24px + var(--faixa) * 2));
+  box-shadow: 0 3px 8px #1b143033;
+  transform: translateY(calc(var(--i) * var(--passo) * -1));
+  transition: transform 620ms var(--spring);
+}
+.voce {
+  position: absolute;
+  left: calc(50% - 10px);
+  bottom: 22px;
+  width: min(176px, 74%);
+  line-height: 0;
+  translate: -50%;
+}
+.colchao {
+  position: absolute;
+  left: 20px;
+  right: 54px;
+  bottom: 0;
+  height: 44px;
+  border-radius: 16px;
+  background: linear-gradient(color-mix(in oklab, var(--c), #fff 24%) 58%, color-mix(in oklab, var(--c), #17131c 12%) 0);
+}
+.pagina .partida > * {
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.escolhas {
+  display: grid;
+  gap: 24px;
+  margin-top: 10px;
+}
+@media (hover: hover) {
+  .alturas label:hover {
+    color: var(--ink);
+  }
+}
+@media (min-width: 600px) {
+  .salto {
+    --passo: 84px;
+  }
+  .alturas label {
+    padding-right: 28px;
+    font-size: 30px;
+    letter-spacing: -0.035em;
+  }
+  .voce {
+    width: 236px;
+  }
+  .barra {
+    --faixa: 46px;
+  }
+}
+@media (min-width: 900px) {
+  .pagina {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 30px 56px;
+  }
+  .pagina > :global(.head),
+  .escolhas {
+    grid-column: 1 / -1;
+  }
+  .salto {
+    --passo: clamp(74px, 11.5svh, 104px);
+  }
+  .alturas label {
+    padding-right: 40px;
+    font-size: 36px;
+  }
+  .voce {
+    width: calc(var(--passo) * 2.9);
+  }
+  .colchao {
+    height: 52px;
+    left: 40px;
+    right: 74px;
+  }
+  .partida {
+    align-self: end;
+  }
+  .escolhas {
+    gap: 30px;
+  }
+}
