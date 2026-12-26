@@ -4,22 +4,22 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { startTransition, useEffect, useState } from 'react';
 import { BadgeStrip } from '@/components/badges/BadgeStrip';
-import { CAST, Character, type BadgeId, type CastId } from '@/components/cast';
+import { CAST, type BadgeId, type CastId } from '@/components/cast';
 import { CastPicker, ProfileForm } from '@/components/ranking/ProfileForm';
 import { Lost } from '@/components/site/Lost';
 import { Sheet } from '@/components/ui/Sheet';
 import { readLocalHistory, useAccount } from '@/lib/client/account';
 import { api } from '@/lib/client/api';
-import { paint } from '@/lib/client/cast';
 import { useFavoritos } from '@/lib/client/favoritos';
 import { setLook, useLook } from '@/lib/client/look';
 import { AoVoltar } from '@/lib/client/online';
 import { useMe } from '@/lib/client/useMe';
 import { formatClock, percent } from '@/lib/game/scoring';
 import { computeStats, type Stats } from '@/lib/game/stats';
-import { AREA_LABEL, type Area } from '@/lib/questions/types';
+import { AREA_LABEL } from '@/lib/questions/types';
 import type { Attempt } from '@/lib/validation';
 import s from './account.module.css';
+import { Mesa, type PorArea } from './Mesa';
 import { Safety } from './Safety';
 
 type Data = { status: 'loading' } | { status: 'error' } | { status: 'ready'; attempts: Attempt[]; stats: Stats };
@@ -78,7 +78,6 @@ export function AccountClient() {
         <div className={s.grid}>
           <div className={`skel ${s.faixa}`} />
           <Fitas />
-          <div className='skel' />
         </div>
       </div>
     );
@@ -102,8 +101,10 @@ export function AccountClient() {
 
   const { attempts, stats } = data;
   const view = me?.view ?? null;
-  const areas = (Object.entries(stats.byArea).filter(([a]) => a in AREA_LABEL) as [Area, { correct: number; total: number }][]).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total);
+  const areas = (Object.entries(stats.byArea).filter(([a]) => a in AREA_LABEL) as PorArea).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total);
   const name = view?.nick ?? (user ? user.name.split(' ')[0] : CAST.find(c => c.id === look)!.name);
+  const hoje = me?.due.length ?? 0;
+  const fraca = areas.find(([a]) => a !== 'geral')?.[0];
 
   return (
     <div className='wrap page'>
@@ -114,43 +115,38 @@ export function AccountClient() {
       )}
       {imported > 0 && <p className={`note ${s.note}`}>{imported === 1 ? 'Um resultado que estava' : `${imported} resultados que estavam`} neste navegador já estão na sua conta.</p>}
 
-      <section className={s.me} style={paint(look)}>
-        <div className={s.who}>
-          <Character id={look} size='100%' follow worn={worn === undefined ? view?.worn : worn} />
-        </div>
-        <div className={s.say}>
+      <Mesa look={look} worn={worn === undefined ? view?.worn : worn} areas={areas} dias={me?.streak ?? null}>
+        <div className={s.placa}>
           <h1>{name}</h1>
-          <p>{user ? (view?.open ? 'Aparece no ranking público' : 'Fora do ranking público') : 'Sem conta, tudo fica só neste navegador'}</p>
-          <div className={s.numbers}>
-            <span>
-              <b>{stats.correct.toLocaleString('pt-BR')}</b>
-              {stats.correct === 1 ? 'acerto' : 'acertos'}
-            </span>
-            <span>
-              <b>{percent(stats.correct, stats.questions)}%</b>de {stats.questions.toLocaleString('pt-BR')}
-            </span>
-            <span>
-              <b>{me?.streak ?? 0}</b>
-              {me?.streak === 1 ? 'dia seguido' : 'dias seguidos'}
-            </span>
-          </div>
-          <div className='row'>
-            {!user && (
-              <Link className='btn' href='/cadastro'>
-                Criar conta
-              </Link>
-            )}
-            <button className={`btn ${user ? '' : s.clear}`} onClick={() => setEditing(true)}>
-              {user ? 'Mudar perfil' : 'Trocar personagem'}
-            </button>
-            {!user && (
-              <Link className={`btn ${s.clear}`} href='/entrar'>
-                Entrar
-              </Link>
-            )}
-          </div>
+          <p>
+            {stats.questions > 0 && `${stats.correct.toLocaleString('pt-BR')} ${stats.correct === 1 ? 'certa' : 'certas'} de ${stats.questions.toLocaleString('pt-BR')}, ${percent(stats.correct, stats.questions)}%. `}
+            {user ? (view?.open ? 'Aparece no ranking público.' : 'Fora do ranking público.') : 'Sem conta, tudo fica só neste navegador.'}
+          </p>
         </div>
-      </section>
+        <div className={`row ${s.fazer}`}>
+          {!user ? (
+            <Link className='btn' href='/cadastro'>
+              Criar conta
+            </Link>
+          ) : hoje ? (
+            <Link className='btn' href='/revisao'>
+              {hoje === 1 ? 'Revisar 1 erro hoje' : `Revisar ${hoje} erros hoje`}
+            </Link>
+          ) : (
+            <Link className='btn' href={fraca ? `/treino/nivel?area=${fraca}` : '/treino?ja=1'}>
+              {fraca ? 'Treinar a mais fraca' : 'Começar'}
+            </Link>
+          )}
+          <button className='btn soft' onClick={() => setEditing(true)}>
+            {user ? 'Mudar perfil' : 'Trocar personagem'}
+          </button>
+          {!user && (
+            <Link className='btn soft' href='/entrar'>
+              Entrar
+            </Link>
+          )}
+        </div>
+      </Mesa>
 
       <div className={s.grid}>
         <div className={s.badges}>
@@ -158,30 +154,6 @@ export function AccountClient() {
         </div>
 
         <Fitas quantas={favoritos?.length} />
-
-        <section className='card' aria-labelledby='areas'>
-          <h2 id='areas'>Por área</h2>
-          {areas.length === 0 ? (
-            <>
-              <p className='muted'>Faça dez questões e o seu acerto em cada área aparece aqui.</p>
-              <Link className='btn' href='/treino?ja=1' style={{ marginTop: 18 }}>
-                Começar
-              </Link>
-            </>
-          ) : (
-            <ul className={s.areas}>
-              {areas.map(([a, v]) => (
-                <li key={a}>
-                  <span>{AREA_LABEL[a]}</span>
-                  <strong>
-                    {v.correct} de {v.total}
-                  </strong>
-                  <i style={{ '--v': v.correct / v.total } as React.CSSProperties} aria-hidden='true' />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
 
         <section className={`card ${s.wide}`} aria-labelledby='ultimas'>
           <h2 id='ultimas'>Últimas rodadas</h2>
