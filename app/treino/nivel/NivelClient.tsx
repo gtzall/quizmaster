@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import type { CharacterId } from '@/components/cast';
 import { PracticeRunner } from '@/components/quiz/PracticeRunner';
-import { FromAddress, Host, Setup } from '@/components/quiz/Setup';
+import { FromAddress, Go, Host } from '@/components/quiz/Setup';
 import { Choices } from '@/components/ui/Segmented';
 import { useSession } from '@/lib/client/useSession';
 import { KNOWN_YEARS } from '@/lib/questions/enem';
@@ -17,14 +16,10 @@ import {
 import { AREA_OPTIONS, yearOptions } from '@/lib/questions/options';
 import { TOPICS } from '@/lib/questions/topics';
 import { AREA_LABEL, isEnemArea } from '@/lib/questions/types';
+import s from './nivel.module.css';
+import { Sarrafo } from './Sarrafo';
 
 const COUNT = 10;
-const QUEM: Record<Nivel, CharacterId> = {
-  facil: 'caramelo',
-  media: 'skatista',
-  dificil: 'gotica',
-  'muito-dificil': 'bruxa',
-};
 
 export function NivelClient() {
   const [nivel, setNivel] = useState<Nivel>('facil');
@@ -67,73 +62,83 @@ export function NivelClient() {
       <Host
         {...{ session, retry, leave }}
         setup={
-          <Setup
-            title='Subir de nível'
-            lead='Dez questões do ENEM. Com sete certas, as próximas são mais difíceis. Com três ou menos, voltam um nível.'
-            who={QUEM[nivel]}
-            chosen={NOME_NIVEL[nivel]}
-            facts={[nomeArea, `${COUNT} questões`]}
-            action='Começar'
-            onStart={() => start(nivel)}
-            waiting={waiting}
-            onResume={play}
-          >
-            <Choices
-              name='nivel'
-              legend='Por onde começar'
-              options={NIVEIS.map(n => ({ value: n, label: NOME_NIVEL[n] }))}
-              value={nivel}
-              onChange={setNivel}
-            />
-            <Choices
-              name='area'
-              legend='Área'
-              options={AREA_OPTIONS}
-              value={area}
-              onChange={v => {
-                setArea(v);
-                setTopic('tudo');
-              }}
-            />
-            {isEnemArea(area) && (
-              <Choices
-                name='assunto'
-                legend='Assunto'
-                options={[
-                  { value: 'tudo', label: 'Um pouco de tudo' },
-                  ...TOPICS.filter(t => t.area === area).map(t => ({
-                    value: t.id,
-                    label: t.label,
-                  })),
-                ]}
-                value={topic}
-                onChange={setTopic}
-              />
-            )}
-            <Choices
-              name='ano'
-              legend='Ano'
-              options={[
-                { value: 'any', label: 'Qualquer um' },
-                ...yearOptions(KNOWN_YEARS),
-              ]}
-              value={year}
-              onChange={setYear}
-            />
-            <p className='muted'>
-              O nível não é opinião nossa: vem do parâmetro de dificuldade que o
-              INEP calcula com as respostas de quem fez a prova e publica nos{' '}
-              <a
-                href='https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem'
-                target='_blank'
-                rel='noreferrer'
-              >
-                microdados do ENEM
-              </a>
-              . Dividimos em quatro faixas fixas. Questões de língua estrangeira
-              ficam de fora, e as outras bancas não publicam essa medida.
-            </p>
-          </Setup>
+          <div className='wrap page'>
+            <div className={s.pagina}>
+              <header className='head'>
+                <h1>Subir de nível</h1>
+                <p>
+                  Dez questões do ENEM. Acertou sete, o sarrafo sobe. Três ou
+                  menos, ele desce.
+                </p>
+              </header>
+              <Sarrafo nivel={nivel} onChange={setNivel} />
+              <div className={s.partida}>
+                <Go
+                  chosen={nomeArea}
+                  facts={[
+                    `${COUNT} questões`,
+                    year === 'any' ? 'de qualquer ano' : `do ENEM ${year}`,
+                  ]}
+                  action='Começar'
+                  onStart={() => start(nivel)}
+                  waiting={waiting}
+                  onResume={play}
+                />
+              </div>
+              <div className={s.escolhas}>
+                <Choices
+                  name='area'
+                  legend='Área'
+                  options={AREA_OPTIONS}
+                  value={area}
+                  onChange={v => {
+                    setArea(v);
+                    setTopic('tudo');
+                  }}
+                />
+                {isEnemArea(area) && (
+                  <Choices
+                    name='assunto'
+                    legend='Assunto'
+                    options={[
+                      { value: 'tudo', label: 'Um pouco de tudo' },
+                      ...TOPICS.filter(t => t.area === area).map(t => ({
+                        value: t.id,
+                        label: t.label,
+                      })),
+                    ]}
+                    value={topic}
+                    onChange={setTopic}
+                  />
+                )}
+                <Choices
+                  name='ano'
+                  legend='Ano'
+                  options={[
+                    { value: 'any', label: 'Qualquer um' },
+                    ...yearOptions(KNOWN_YEARS),
+                  ]}
+                  value={year}
+                  onChange={setYear}
+                />
+                <p className='muted'>
+                  O nível não é opinião nossa. Os números no poste são a
+                  dificuldade que o INEP calcula com as respostas de quem fez a
+                  prova e publica nos{' '}
+                  <a
+                    href='https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem'
+                    target='_blank'
+                    rel='noreferrer'
+                  >
+                    microdados do ENEM
+                  </a>
+                  . Dividimos em quatro faixas fixas. Questões de língua
+                  estrangeira ficam de fora, e as outras bancas não publicam
+                  essa medida.
+                </p>
+              </div>
+            </div>
+          </div>
         }
       >
         {(round, run) => {

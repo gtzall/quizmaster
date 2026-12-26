@@ -1,0 +1,223 @@
+/* The desk goes from edge to edge of the window: a white top with a thickness, and what is on it. */
+.mesa {
+  position: relative;
+}
+/* The front of the desk, white where it meets the top and lost in the floor below. */
+.frente::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw) -16px;
+  background: linear-gradient(#fff, #fff0);
+}
+.cima {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 192px);
+  align-items: end;
+  gap: 4px;
+  min-height: 286px;
+}
+.voce {
+  width: min(100%, 178px);
+  margin: 0 auto -14px -6px;
+  line-height: 0;
+  /* What is behind the desk ends at the desk, the shadow too. */
+  clip-path: inset(-30% -30% 12px);
+}
+.coisas {
+  display: grid;
+  justify-items: end;
+}
+.tampo {
+  position: relative;
+  z-index: 1;
+  height: 20px;
+  margin-inline: calc(50% - 50vw);
+  background: linear-gradient(#fff 42%, #cfd4e2 42%, #dfe3ee);
+  box-shadow: 0 -1px 0 #e3e4eb, 0 12px 22px -10px #1b143030;
+}
+.frente {
+  position: relative;
+  isolation: isolate;
+  padding-top: 22px;
+}
+
+/* A calendar of tearing off, with its two rings. */
+.calendario {
+  position: relative;
+  width: 104px;
+  margin-right: 34px;
+  padding: 24px 6px 9px;
+  border-radius: 14px 14px 5px 5px;
+  background: linear-gradient(#ff6a4d 17px, #fff 0);
+  box-shadow: var(--shade);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  rotate: -2deg;
+  transform-origin: 0 100%;
+}
+.calendario::before,
+.calendario::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 26px;
+  width: 7px;
+  height: 17px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.calendario::after {
+  left: auto;
+  right: 26px;
+}
+.calendario b {
+  display: block;
+  font: 800 44px/1 var(--display);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pilha {
+  display: grid;
+  width: 100%;
+  filter: drop-shadow(0 3px 6px #1b143024);
+}
+.pilha li:nth-child(even) {
+  padding-left: 9px;
+}
+.pilha li:nth-child(odd) {
+  padding-right: 7px;
+}
+.pilha li:nth-child(3n + 1) {
+  padding-left: 4px;
+}
+.pilha a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: calc(44px + 12px * var(--g));
+  padding: 0 12px 0 15px;
+  border-radius: 5px 9px 9px 5px;
+  /* The spine, with its two bands. */
+  background: linear-gradient(90deg, #0000 6px, #ffffff80 6px 9px, #0000 0), linear-gradient(#ffffff4d, #0000 30% 78%, #17131c24), var(--cor);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 260ms var(--settle);
+}
+.pilha a span {
+  font-weight: 500;
+}
+.pilha a:active {
+  transform: translateX(-10px);
+}
+.pilha a:focus-visible {
+  z-index: 1;
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .pilha a:hover {
+    transform: translateX(-12px);
+  }
+}
+@media (max-width: 349px) {
+  .cima {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 170px);
+    gap: 4px;
+  }
+  .pilha a {
+    padding: 0 8px 0 13px;
+  }
+}
+@media (min-width: 600px) {
+  .cima {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  }
+  .voce {
+    width: 236px;
+    margin-inline: auto;
+  }
+  .pilha a {
+    font-size: 18px;
+  }
+}
+@media (min-width: 900px) {
+  .cima {
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 60px;
+    min-height: 330px;
+  }
+  .voce {
+    width: 310px;
+    margin: 0 0 -18px;
+    clip-path: inset(-30% -30% 16px);
+  }
+  .coisas {
+    grid-template-columns: minmax(0, 420px) auto;
+    align-items: end;
+    gap: 26px;
+    justify-content: space-between;
+    justify-items: stretch;
+  }
+  .pilha {
+    grid-row: 1;
+  }
+  .calendario {
+    width: 172px;
+    margin: 0 20px 0 0;
+    padding: 40px 10px 16px;
+    border-radius: 20px 20px 7px 7px;
+    background: linear-gradient(#ff6a4d 27px, #fff 0);
+    font-size: 17px;
+    rotate: none;
+  }
+  .calendario::before,
+  .calendario::after {
+    top: -9px;
+    left: 42px;
+    width: 10px;
+    height: 26px;
+    border-radius: 5px;
+  }
+  .calendario::after {
+    left: auto;
+    right: 42px;
+  }
+  .calendario b {
+    font-size: 82px;
+  }
+  .pilha a {
+    height: calc(46px + 16px * var(--g));
+    padding: 0 20px 0 24px;
+    border-radius: 7px 13px 13px 7px;
+    background: linear-gradient(90deg, #0000 9px, #ffffff80 9px 13px, #0000 0), linear-gradient(#ffffff4d, #0000 30% 78%, #17131c24), var(--cor);
+    font-size: 19px;
+  }
+  .pilha li:nth-child(even) {
+    padding-left: 22px;
+  }
+  .pilha li:nth-child(odd) {
+    padding-right: 18px;
+  }
+  .pilha li:nth-child(3n + 1) {
+    padding-left: 9px;
+  }
+  .tampo {
+    height: 28px;
+  }
+  .frente {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px 40px;
+    padding-top: 28px;
+  }
+}

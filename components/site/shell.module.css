@@ -194,32 +194,96 @@
 }
 
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 18px 48px;
   width: 100%;
-  padding: 28px var(--edge) calc(28px + var(--tab));
   color: var(--mut);
   font-size: 15px;
 }
-.foot p {
+.fim {
+  display: grid;
+  gap: 14px 48px;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 36px var(--edge) 0;
+}
+.tchau {
+  color: var(--ink);
+  font: 800 clamp(30px, 3.4vw, 46px) / 1 var(--display);
+  letter-spacing: -0.04em;
+}
+.credito {
   max-width: 62ch;
 }
 .foot ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 0 22px;
 }
 .foot li a {
   display: inline-block;
-  padding: 10px 0;
+  padding: 11px 0;
+  color: var(--ink);
+  font-size: 17px;
   font-weight: 600;
   text-decoration: none;
 }
 @media (hover: hover) {
   .foot li a:hover {
-    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+/* The street goes from edge to edge. On a phone its asphalt goes on under the bar, so the bar covers nobody. */
+.cena {
+  --alto: max(24vw, min(56vw, 330px));
+  position: relative;
+  overflow: hidden;
+  height: calc(var(--alto) + var(--tab));
+  margin-top: 10px;
+  background: linear-gradient(#1d2a57, #1d2a57) 0 100% / 100% calc(var(--tab) + 2px) no-repeat;
+}
+.rua {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: var(--alto);
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.onibus {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--alto) * 0.38);
+  width: auto;
+  max-width: none;
+  height: calc(var(--alto) * 0.58);
+  translate: -50%;
+}
+/* It arrives with the scroll that brings the footer, and stops where the page ends. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .onibus {
+      animation: chegar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes chegar {
+  from {
+    transform: translateX(-70vw);
+  }
+}
+@media (min-width: 900px) {
+  .fim {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    padding-top: 48px;
+  }
+  .foot nav {
+    justify-self: end;
+  }
+  .credito {
+    grid-column: 1 / -1;
   }
 }
 /* Five places and three buttons still share one line here. */

@@ -7,11 +7,12 @@ import { useAccount } from '@/lib/client/account';
 import { messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
-import { bringUp } from '@/lib/client/motion';
+import { bringUp, calm } from '@/lib/client/motion';
 import type { SavedRound } from '@/lib/client/saved';
 import { useAnswersInSight } from './useAnswersInSight';
 import { useRound, type Outcome } from '@/lib/client/useRound';
 import { Feedback } from './Feedback';
+import { Onda, type Origem } from './Onda';
 import { isLong, Options, Reading } from './QuestionView';
 import { Result } from './Result';
 import s from './runner.module.css';
@@ -41,6 +42,7 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
   const [problem, setProblem] = useState<string | null>(null);
   const [pointed, setPointed] = useState<number | null>(null);
   const [hurt, setHurt] = useState(false);
+  const [onda, setOnda] = useState<Origem | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const since = useRef(0);
   useFocusMode(!round.done);
@@ -61,7 +63,9 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
       setHeld(choice);
       setBusy(true);
       try {
-        await check(index, choice, Date.now() - since.current);
+        const { correct } = await check(index, choice, Date.now() - since.current);
+        const bubble = choice === correct && !calm() ? top.current?.querySelector('[aria-pressed="true"] i')?.getBoundingClientRect() : undefined;
+        if (bubble) setOnda({ x: bubble.x + bubble.width / 2, y: bubble.y + bubble.height / 2, curta: index > 0 && answers[index - 1] === questions[index - 1].correct });
       } catch (e) {
         setProblem(messageOf(e));
       } finally {
@@ -69,13 +73,14 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
         setBusy(false);
       }
     },
-    [busy, check, index]
+    [answers, busy, check, index, questions]
   );
 
   const go = useCallback(
     (to: number) => {
       setProblem(null);
       setPointed(null);
+      setOnda(null);
       change(r => ({ ...r, index: to }));
       window.scrollTo({ top: 0, behavior: 'instant' });
       top.current?.focus({ preventScroll: true });
@@ -117,6 +122,7 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
 
   return (
     <div className={s.stage} style={paint(look)} data-long={long} ref={top} tabIndex={-1}>
+      {onda && <Onda {...onda} />}
       <h1 className='sr-only'>{round.label}</h1>
       <div className={s.bar}>
         <button className={s.quit} onClick={() => onExit(false)} onPointerEnter={() => setHurt(true)} onPointerLeave={() => setHurt(false)}>
