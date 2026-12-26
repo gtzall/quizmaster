@@ -82,4 +82,4 @@ Em `/provas/plano`, a ordem das matérias segue o que foi marcado errado (`lib/a
 
 ## Fora da Vercel
 
-O site também roda em um servidor com disco próprio, como o Railway. `QM_DATA_DIR` aponta para uma pasta em um volume (por exemplo `/data`), e a chave que cifra os registros e assina as sessões é sorteada na primeira visita e fica nessa pasta: perder a pasta é perder as contas. Só vale para uma instância por vez. `NEXT_PUBLIC_SITE_URL` é o endereço público, usado nos links e nas prévias. No Railway as páginas saem com `noindex`.
+O site também roda em um servidor com disco próprio, como o Railway. `QM_DATA_DIR` aponta para uma pasta em um volume (por exemplo `/data`), e a chave que cifra os registros e assina as sessões é sorteada na primeira visita e fica nessa pasta: perder a pasta é perder as contas. Só vale para uma instância por vez. `NEXT_PUBLIC_SITE_URL` é o endereço público, usado nos links e nas prévias. No Railway as páginas saem com `noindex`; em outro lugar, `QM_NOINDEX=1` faz o mesmo.

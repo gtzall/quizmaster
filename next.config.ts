@@ -33,8 +33,8 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
-          // The copy on Railway is for trying out: search engines stay away from it.
-          ...(process.env.RAILWAY_ENVIRONMENT_ID ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
+          // Copies for trying out (Railway, or QM_NOINDEX anywhere): search engines stay away from them.
+          ...(process.env.RAILWAY_ENVIRONMENT_ID || process.env.QM_NOINDEX ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
         ],
       },
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
