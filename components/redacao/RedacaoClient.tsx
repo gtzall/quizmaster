@@ -170,7 +170,7 @@ function Comecar({ tema, uid }: { tema: Tema; uid: string | null }) {
       <p className='muted'>{nomeDoTema(tema)}</p>
       <h2>{tema.tema}</h2>
       <a className={s.proposta} href={propostaDe(tema)} target='_blank' rel='noreferrer'>
-        Textos de apoio, na página {tema.pagina} do caderno
+        Textos de apoio, página {tema.pagina} do caderno
       </a>
       <Choices
         name='modo'

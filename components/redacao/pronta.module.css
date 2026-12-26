@@ -126,6 +126,44 @@
   max-width: 24em;
   font-size: clamp(25px, 3vw, 38px);
 }
+.anotada {
+  display: grid;
+  gap: 26px;
+}
+.notas,
+.lida {
+  min-width: 0;
+}
+.lida {
+  display: grid;
+  gap: 16px;
+}
+/* A page of the same notebook: the margin line, and boxes ticked by hand. */
+.notas ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 20px 18px 20px 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, transparent 47px, #f3a79c 47px 48.500px, transparent 48.500px) #fff;
+  box-shadow: 0 10px 30px #1b14301c;
+}
+.notas li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 24px;
+  padding-left: 10px;
+  color: var(--mut);
+  line-height: 1.4;
+}
+.notas li[data-on='true'] {
+  color: #1d2a52;
+}
+.legenda {
+  margin-top: 14px;
+  color: var(--mut);
+  font-size: 15px;
+}
 .outras {
   display: flex;
   flex-wrap: wrap;
@@ -188,6 +226,16 @@
   }
   .texto {
     grid-column: 1 / -1;
+  }
+  .anotada[data-duas='false'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: start;
+    gap: 40px;
+  }
+  .anotada[data-duas='false'] .notas {
+    order: 1;
+    position: sticky;
+    top: 96px;
   }
   .duas {
     grid-template-columns: 1fr 1fr;

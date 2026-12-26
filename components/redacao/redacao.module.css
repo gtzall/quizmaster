@@ -295,8 +295,32 @@
     grid-column: 2;
     justify-self: start;
   }
+  /* The theme takes the whole line, and erasing goes beside the points. */
   .lista li {
-    align-items: end;
+    position: relative;
+  }
+  .item {
+    padding-right: 18px;
+  }
+  .apagar {
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    padding-right: 18px;
+  }
+  .sobre strong {
+    font-size: 18px;
+  }
+  .comecar {
+    gap: 14px;
+  }
+  .comecar h2 {
+    margin-top: -8px;
+    font-size: 22px;
+  }
+  .proposta {
+    margin-top: -10px;
+    font-size: 15px;
   }
 }
 @media (min-width: 900px) {

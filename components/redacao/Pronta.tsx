@@ -3,15 +3,17 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { focar } from '@/components/quiz/Cartao';
+import { Choices } from '@/components/ui/Segmented';
 import { Sheet } from '@/components/ui/Sheet';
 import { messageOf } from '@/lib/client/api';
 import { useGo } from '@/lib/client/going';
 import { useAccount } from '@/lib/client/account';
 import { apagarRedacao, criar, useRedacao } from '@/lib/client/redacoes';
 import { COMPETENCIAS } from '@/lib/redacao/criterios';
-import { comparar, pontos, proximo, quantasLinhas, total, zeroNaII, zeros } from '@/lib/redacao/regras';
+import { comparar, destacar, pontos, proximo, quantasLinhas, total, zeroNaII, zeros } from '@/lib/redacao/regras';
 import { nomeDoTema } from '@/lib/redacao/temas';
 import type { Redacao, Tema } from '@/lib/redacao/tipos';
+import { Quadradinho } from './Caneta';
 import { Leitura } from './Leitura';
 import s from './pronta.module.css';
 
@@ -142,7 +144,7 @@ export function Pronta({ redacao: r, tema, onRever }: { redacao: Redacao; tema: 
 
       <section className={s.texto} aria-label='A redação'>
         <h2>{tema.tema}</h2>
-        {antes && antes.modo === 'tela' && r.modo === 'tela' ? <Comparar antes={antes} depois={r} /> : <Leitura redacao={r} tema={tema.tema} />}
+        <Anotada redacao={r} antes={antes?.modo === 'tela' && r.modo === 'tela' ? antes : null} tema={tema.tema} inicial={treinar?.i ?? 0} />
         <div className={s.outras}>
           <button className='link' onClick={onRever}>
             Mudar a revisão
@@ -160,6 +162,43 @@ export function Pronta({ redacao: r, tema, onRever }: { redacao: Redacao; tema: 
           />
         </div>
       </section>
+    </div>
+  );
+}
+
+/**
+ * The essay with the notes of its own review: what was ticked in one competency, and the pen over the places of the
+ * text that competency looks at. It opens on the next one to train.
+ */
+function Anotada({ redacao: r, antes, tema, inicial }: { redacao: Redacao; antes: Redacao | null; tema: string; inicial: number }) {
+  const [numero, setNumero] = useState(COMPETENCIAS[inicial].numero);
+  const i = COMPETENCIAS.findIndex(c => c.numero === numero);
+  const c = COMPETENCIAS[i];
+  const comCaneta = r.modo === 'tela' && !antes;
+  const achou = useMemo(() => comCaneta && destacar(r.texto, c.lente, tema).some(p => p.some(x => x.on)), [c.lente, comCaneta, r.texto, tema]);
+  return (
+    <div className={s.anotada} data-duas={!!antes}>
+      <aside className={s.notas} aria-label='O que você marcou na revisão'>
+        <Choices name='ver' legend='O que você marcou em' options={COMPETENCIAS.map(c => ({ value: c.numero, label: c.curto }))} value={numero} onChange={setNumero} />
+        <ul key={numero}>
+          {c.perguntas
+            .filter(q => !q.contra || r.sim.includes(q.id))
+            .map(q => {
+              const on = r.sim.includes(q.id);
+              return (
+                <li key={q.id} data-on={on}>
+                  <Quadradinho on={on} contra={q.contra} />
+                  <span>
+                    <span className='sr-only'>{on ? 'Marcada: ' : 'Sem marcar: '}</span>
+                    {q.texto}
+                  </span>
+                </li>
+              );
+            })}
+        </ul>
+        {comCaneta && <p className={s.legenda}>{achou ? c.destaque : c.nada}</p>}
+      </aside>
+      <div className={s.lida}>{antes ? <Comparar antes={antes} depois={r} /> : <Leitura redacao={r} tema={tema} lente={c.lente} inteira />}</div>
     </div>
   );
 }
