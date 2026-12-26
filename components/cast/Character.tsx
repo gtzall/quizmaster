@@ -13,9 +13,9 @@ const BOX = '0 0 240 260';
 /** Below this the face is too small to act: one flat drawing, no layers. */
 const STILL_UNDER = 48;
 
-/** The white die-cut edge and the soft shadow, made from the silhouette. */
+/** The white die-cut edge and the soft shadow, made from the silhouette. White and the sharp edge come from one matrix: a flood cut by a transfer curve is another shader to build, in the middle of a change of pose. */
 const cutFilter = (id: string, merge: boolean) =>
-  `<filter id="${id}" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feComponentTransfer result="a"><feFuncA type="linear" slope="14" intercept="-.6"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="a" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="5" stdDeviation="5" flood-color="#1b1430" flood-opacity=".2" result="s"/>${merge ? '<feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>' : ''}</filter>`;
+  `<filter id="${id}" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 14 -.6" result="w"/><feDropShadow in="w" dx="0" dy="5" stdDeviation="5" flood-color="#1b1430" flood-opacity=".2" result="s"/>${merge ? '<feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>' : ''}</filter>`;
 
 const safe = (id: string) => `c${id.replace(/[^a-z0-9]/gi, '')}`;
 

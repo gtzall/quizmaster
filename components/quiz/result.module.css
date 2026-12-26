@@ -8,6 +8,7 @@
 }
 .panel {
   position: relative;
+  isolation: isolate;
   display: grid;
   /* On a phone the face and the score share a line, so what to do next is on the first screen. */
   grid-template-columns: auto auto;
@@ -16,12 +17,24 @@
   gap: 10px;
   margin: 20px 16px 0;
 }
-.panel::before {
+/*
+ * Light at the foot and the colour over it, let through by a ramp from full to
+ * nothing. Drawn as a gradient it is the same picture, but a rounded gradient is
+ * a shader the browser builds the first time it meets one, and this is the first
+ * screen of the result: it stopped for a quarter of a second or more.
+ */
+.panel::before,
+.panel::after {
   content: '';
   position: absolute;
+  z-index: -1;
   inset: 44px 0 0;
   border-radius: 34px;
-  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
+  background: color-mix(in oklab, var(--c), #fff 70%);
+}
+.panel::after {
+  background: color-mix(in oklab, var(--c), #fff 25%);
+  mask: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEACAQAAADYN9QTAAAAEklEQVR42mP4/5+JYRSNohGKABM9Ag0rcGG2AAAAAElFTkSuQmCC') 0 0 / 100% 100%;
 }
 .who {
   position: relative;
@@ -246,7 +259,8 @@
     margin: 0;
     min-height: 520px;
   }
-  .panel::before {
+  .panel::before,
+  .panel::after {
     inset: 150px 0 0;
   }
   .who {
@@ -282,7 +296,8 @@
   .panel {
     min-height: 0;
   }
-  .panel::before {
+  .panel::before,
+  .panel::after {
     inset: 110px 0 0;
   }
   .who {
