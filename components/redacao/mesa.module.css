@@ -8,9 +8,17 @@
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
+/* In an exam it shares the window with the booklet. */
+.tema[data-curto='true'] h2 {
+  font-size: clamp(20px, 2.3vw, 32px);
+  line-height: 1.1;
+}
 .tema p {
   color: var(--mut);
   font-size: 16px;
+}
+.tema a {
+  font-weight: 600;
 }
 .mesa {
   display: grid;
@@ -224,6 +232,53 @@
 }
 .plano {
   display: grid;
+}
+/* A phone: the theme is read once and the sheet is used all the time, so the sheet gets the room. */
+@media (max-width: 719px) {
+  .tema {
+    gap: 4px;
+  }
+  .tema :is(h1, h2) {
+    font-size: 20px;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .tema p {
+    font-size: 15px;
+  }
+  .deOnde {
+    display: none;
+  }
+  .mesa {
+    gap: 12px;
+  }
+  .modos {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .modos fieldset label {
+    padding: 0 clamp(5px, 2.6vw, 16px);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+/* The keyboard takes almost half of the phone: the theme and its link run on as one paragraph. */
+@media (max-width: 719px) and (max-height: 460px) {
+  .tema {
+    display: block;
+    line-height: 1.2;
+  }
+  .tema[data-curto] :is(h1, h2),
+  .tema p {
+    display: inline;
+    font-size: 16px;
+  }
+  .tema p {
+    margin-left: 0.4em;
+  }
+  .mesa {
+    gap: 8px;
+  }
 }
 @media (min-width: 1000px) {
   .mesa:not([data-estreita='true']) {

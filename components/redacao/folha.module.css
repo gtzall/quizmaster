@@ -137,8 +137,19 @@
     width: 100%;
   }
   .relogio {
-    min-width: 92px;
-    padding-inline: 10px;
+    min-width: 88px;
+    padding-inline: 8px;
+  }
+  .topo {
+    gap: 8px;
+    padding-block: 6px;
+  }
+  .nome {
+    font-size: 15px;
+  }
+  .escrever {
+    gap: 14px;
+    padding-top: 14px;
   }
 }
 /* A phone with the keyboard open: the bar gives its room to the text. */

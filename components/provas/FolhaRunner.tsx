@@ -18,6 +18,7 @@ import { useFocusMode } from '@/components/site/Shell';
 import { Sheet } from '@/components/ui/Sheet';
 import { limiteDaFolha, tempo } from '@/lib/acervo/folha';
 import { useRedacao } from '@/lib/client/redacoes';
+import { MAX_LINHAS } from '@/lib/redacao/linhas';
 import { quantasLinhas } from '@/lib/redacao/regras';
 import { messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
@@ -196,6 +197,12 @@ export function FolhaRunner({
   const branco = numeros.filter(n => folha.marcas[n - prova.de] === '.');
   const moldura = largo && aolado && versao.moldura;
   const caderno = useCaderno(versao.prova, moldura);
+  const qual = [
+    prova.versoes.length > 1 && `Caderno ${folha.versao}`,
+    folha.lingua,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   if (estado !== 'marcando')
     return (
@@ -240,11 +247,7 @@ export function FolhaRunner({
         <p className={s.nome}>
           {prova.titulo}
           <small>
-            {[
-              prova.versoes.length > 1 && `Caderno ${folha.versao}`,
-              folha.lingua,
-              escrevendo && ondeEsta[essa.guardado],
-            ]
+            {[qual, escrevendo && ondeEsta[essa.guardado]]
               .filter(Boolean)
               .join(', ')}
           </small>
@@ -316,8 +319,12 @@ export function FolhaRunner({
       )}
 
       <div className={s.lado}>
-        {feitas === 0 && anterior}
-        {!moldura && (
+        {feitas === 0 && !escrevendo && anterior}
+        {redacao && !escrevendo && (
+          <p className={s.qual}>{[prova.titulo, qual].filter(Boolean).join(', ')}</p>
+        )}
+        {/* While writing, the line under the theme already opens the booklet, on the right page. */}
+        {!moldura && !escrevendo && (
           <div className={s.abrir}>
             <a
               className='btn soft'
@@ -373,7 +380,7 @@ export function FolhaRunner({
           </div>
         ) : escrevendo ? (
           <div className={s.redacao} style={paint('pombo')}>
-            <TemaDaFolha tema={prova.tema!} nivel={2} />
+            <TemaDaFolha tema={prova.tema!} nivel={2} curto />
             <Mesa redacao={redacao} mudar={mudarRedacao} estreita={moldura} naProva />
           </div>
         ) : (
@@ -413,6 +420,14 @@ export function FolhaRunner({
         )}
 
         <div className={s.pe}>
+          {escrevendo && (
+            <p className={s.escritas}>
+              <b>{linhas}</b> de {MAX_LINHAS} linhas
+              <small data-alerta={essa.guardado === 'solta' || essa.guardado === 'fila'}>
+                {ondeEsta[essa.guardado]}
+              </small>
+            </p>
+          )}
           <p>
             <b>{feitas}</b> de {numeros.length} marcadas
             {redacao && <small>{linhas === 0 ? 'redação em branco' : linhas === 1 ? '1 linha na redação' : `${linhas} linhas na redação`}</small>}

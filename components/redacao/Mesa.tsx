@@ -101,20 +101,21 @@ const Parte = memo(function Parte({
 export function TemaDaFolha({
   tema,
   nivel = 1,
+  curto = false,
 }: {
   tema: Tema;
   nivel?: 1 | 2;
+  /** Inside an exam, which already says its own name. */ curto?: boolean;
 }) {
   const H = `h${nivel}` as const;
   return (
-    <header className={s.tema}>
+    <header className={s.tema} data-curto={curto}>
       <H>{tema.tema}</H>
       <p>
-        {nomeDoTema(tema)}. Os textos de apoio estão na{' '}
+        {!curto && <span className={s.deOnde}>{nomeDoTema(tema)}. </span>}
         <a href={propostaDe(tema)} target='_blank' rel='noreferrer'>
-          página {tema.pagina} do caderno oficial
+          Textos de apoio, página {tema.pagina} do caderno
         </a>
-        .
       </p>
     </header>
   );
