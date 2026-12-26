@@ -10,20 +10,22 @@
   --f: 14px;
   gap: 2px 5px;
 }
+/* Blocks and not grids inside the grid: ninety of these are laid out in the frame the flight starts, and three grids each took half as long again. */
 .cartao li {
   position: relative;
-  display: grid;
-  justify-items: center;
 }
 .cartao b {
-  display: grid;
+  display: block;
   width: 100%;
   max-width: 48px;
+  margin-inline: auto;
   aspect-ratio: 1;
 }
 .cartao b > span {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
   border-radius: 50%;
   background: var(--ink);
   color: #fff;
@@ -35,7 +37,9 @@
 }
 /* The right letter has its room from the start: nothing moves when it shows up. */
 .cartao em {
+  display: block;
   height: 22px;
+  text-align: center;
   color: var(--go-ink);
   font: 700 15px/22px var(--text);
 }

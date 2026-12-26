@@ -116,7 +116,7 @@ export function Cartao({ id, bolhas, tempos, onAbrir }: { id: string; bolhas: Bo
   );
 }
 
-/** The bars at the foot of the page stay away until the correction ends. */
+/** The bars at the foot of the page stay away until the correction ends. Asked for by whoever stands above the sheet, so it is done before the bubbles are measured and the page is laid out once, not twice. */
 function useSemRodape(on: boolean) {
   useLayoutEffect(() => {
     if (!on) return;
@@ -135,7 +135,6 @@ export function useCorrecao(id: string | null, n: number) {
   const [chegou] = useState(() => !!id && voo?.id === id);
   const [tempos] = useState<number[] | null>(() => (id && n && voo?.id === id && !calm() ? ritmo(n, Math.max(120, 620 - (performance.now() - voo.desde))) : null));
   const [fim, setFim] = useState(!tempos);
-  useSemRodape(!fim);
   useEffect(() => {
     if (fim) {
       if (voo?.id === id) voo = null;
@@ -173,7 +172,8 @@ export function Corretor({ look, bolhas, tempos, certas, total, state, worn, som
     });
     return () => cancelAnimationFrame(quadro);
   }, [bolhas, tempos]);
-  const vendo = !!tempos || somar;
+  const vendo = !!tempos || !!somar;
+  useSemRodape(vendo);
   return (
     <div className={r.panel}>
       <div className={r.who}>
@@ -190,7 +190,6 @@ export function Corretor({ look, bolhas, tempos, certas, total, state, worn, som
 
 /** Handed in, and the correction on its way: already the page of the result, with the bubbles still black. */
 export function Entregando({ id, look, bolhas, titulo, children, preso, acoes }: { id: string; look: CharacterId; bolhas: Bolha[]; titulo: string; children: ReactNode; preso: boolean; acoes?: ReactNode }) {
-  useSemRodape(!preso);
   return (
     <div className={`wrap ${r.page}`} style={paint(look)}>
       <div className={r.peak}>
