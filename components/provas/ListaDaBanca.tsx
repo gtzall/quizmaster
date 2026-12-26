@@ -9,6 +9,7 @@ import { ordemDaMateria } from '@/lib/acervo/plano';
 import { paint } from '@/lib/client/cast';
 import { abertas, marcadas, useFeitas } from '@/lib/client/folhas';
 import { chaveDe } from '@/lib/favoritos';
+import { Choices } from '@/components/ui/Segmented';
 import { Cartao, type Andamento } from './Cartao';
 import { IrParaAno } from './IrParaAno';
 import s from './catalogo.module.css';
@@ -16,6 +17,9 @@ import s from './catalogo.module.css';
 /** "1ª série, 1º dia" and "Ensino Médio, Matemática" belong to a part of the board's list. */
 const parteDe = (p: Ficha) => /^(\dª série|Ensino [^,]+), (.+)$/.exec(p.nome) ?? [p.nome, '', p.nome];
 
+/** Subjects with a booklet of their own in three years or more. */
+const materiasDe = (provas: Ficha[]) => [...new Set(provas.filter(p => !parteDe(p)[1]).map(p => p.nome))].filter(n => provas.filter(p => p.nome === n && p.blocos.length === 1).length > 2).sort();
+const TODAS = 'todas';
 
 /** From here on, scrolling to an old year is a chore. */
 const MUITOS = 6;
@@ -31,6 +35,7 @@ export function ListaDaBanca({
   quem: CharacterId;
 }) {
   const feitas = useFeitas();
+  const [materia, setMateria] = useState(TODAS);
   const [meio, setMeio] = useState<Record<string, number>>({});
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after mount
@@ -45,14 +50,22 @@ export function ListaDaBanca({
     const f = feitas?.find(f => f.prova === id);
     return f ? { certas: f.certas, total: f.total } : null;
   };
-  const partes = [...new Set(provas.map(p => parteDe(p)[1]))].sort();
+  const materias = materiasDe(provas);
+  const escolhidas = materia === TODAS ? provas : provas.filter(p => p.nome === materia);
+  const partes = [...new Set(escolhidas.map(p => parteDe(p)[1]))].sort();
   return partes.map((parte, i) => {
     const prefixo = i ? `ano${i + 1}` : 'ano';
-    const lista = provas.filter(p => parteDe(p)[1] === parte);
+    const lista = escolhidas.filter(p => parteDe(p)[1] === parte);
     const anos = [...new Set(lista.map(p => p.ano))];
     return (
       <section key={parte} className={s.anos} style={paint(quem)}>
-        <h2>{parte || 'Todas as provas'}</h2>
+        <h2>{parte || (materia === TODAS ? 'Todas as provas' : materia)}</h2>
+        {i === 0 && materias.length > 1 && (
+          <div className={s.materias}>
+            <Choices name='materia' legend='Matéria' options={[{ value: TODAS, label: 'Todas' }, ...materias.map(m => ({ value: m, label: m }))]} value={materia} onChange={setMateria} />
+            {materia !== TODAS && <p className='muted'>Só os cadernos separados. Nos outros anos, {materia} vem dentro da prova inteira.</p>}
+          </div>
+        )}
         {anos.length >= MUITOS && <IrParaAno anos={anos} prefixo={prefixo} nome={parte ? `Ir para o ano, ${parte}` : 'Ir para o ano'} />}
         {anos.length > lista.length * 0.8 ? (
           <ul className={s.grade}>

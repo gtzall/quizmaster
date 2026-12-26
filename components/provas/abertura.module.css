@@ -1,0 +1,195 @@
+/* The page itself is the sky and the ground: no card around the opening. */
+.cena {
+  --h: 250px;
+  position: relative;
+  height: var(--h);
+}
+.cena h1 {
+  position: absolute;
+  left: -0.04em;
+  bottom: calc(var(--h) * 0.2);
+  font-size: min(var(--h) * 0.56, 36vw);
+  line-height: 0.74;
+  letter-spacing: -0.035em;
+}
+.ceu {
+  position: absolute;
+  inset: 0;
+}
+.ceu > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* A length of nothing with a round end is a dot, and it stays round when the box is stretched. */
+.ceu path[data-t] {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 8px;
+  vector-effect: non-scaling-stroke;
+}
+.ceu [data-t='a'] {
+  stroke: var(--c);
+}
+.ceu [data-t='b'] {
+  stroke: color-mix(in oklab, var(--c), #fff 55%);
+}
+.ceu [data-t='marcada'] {
+  stroke: var(--ink);
+}
+/* Where the plane leaves no room for them, the line below already says the subjects. */
+.ceu > span {
+  display: none;
+  position: absolute;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ceu [data-lado='baixo'] {
+  translate: -7px 15px;
+}
+.ceu [data-lado='direita'] {
+  translate: 18px -50%;
+}
+.ceu [data-lado='esquerda'] {
+  translate: calc(-100% - 18px) -50%;
+}
+/* It never lands on the name, where it waits while few bubbles are marked, and its nose never leaves the window. */
+.aviao {
+  --w: 146px;
+  position: absolute;
+  left: clamp(62%, var(--x), 100% - var(--w) * 0.78 + (100vw - 100%) / 2 - 12px);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: 300 / 130;
+  transform: translate(-22%, -62%) rotate(-13deg);
+  filter: drop-shadow(0 8px 10px #1b14302b);
+  transition: left 900ms var(--settle), top 900ms var(--settle);
+}
+.aviao > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.piloto {
+  position: absolute;
+  left: 8%;
+  bottom: 28%;
+  width: 62%;
+  line-height: 0;
+  rotate: 9deg;
+}
+.texto {
+  display: grid;
+  gap: 24px 72px;
+  margin-top: 18px;
+}
+.fato {
+  font: 800 clamp(27px, 3vw, 38px) / 1.08 var(--display);
+  letter-spacing: -0.035em;
+}
+.partes {
+  margin: 8px 0 18px;
+}
+.sobre {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  color: var(--mut);
+}
+
+.abertura[data-voa='true'] .texto {
+  margin-top: -8px;
+}
+
+/* The other boards: the same bubbles, on the ground, and somebody of the class on them. */
+.abertura[data-voa='false'] .cena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  height: auto;
+}
+.abertura[data-voa='false'] h1 {
+  position: static;
+  padding-bottom: 14px;
+  font-size: clamp(39px, 12.4vw, 150px);
+  line-height: 0.9;
+}
+.quem {
+  width: clamp(114px, 24vw, 250px);
+  margin-bottom: -10px;
+  line-height: 0;
+  /* Whoever stands there ends at the line, the shadow too. */
+  clip-path: inset(-30% -30% 10px);
+}
+.fila {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 10px;
+}
+.fila i {
+  flex: 0 0 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--c);
+}
+.fila [data-t='b'] {
+  background: color-mix(in oklab, var(--c), #fff 55%);
+}
+.fila [data-t='marcada'] {
+  background: var(--ink);
+}
+@media (min-width: 600px) {
+  .cena {
+    --h: 320px;
+  }
+  .ceu path[data-t] {
+    stroke-width: 11px;
+  }
+  .abertura[data-voa='true'] .texto {
+    margin-top: 26px;
+  }
+  .aviao {
+    --w: 210px;
+  }
+}
+@media (min-width: 900px) {
+  .cena {
+    --h: clamp(300px, 43svh, 460px);
+  }
+  .cena h1 {
+    font-size: calc(var(--h) * 0.86);
+  }
+  .ceu path[data-t] {
+    stroke-width: 14px;
+  }
+  .aviao {
+    --w: calc(var(--h) * 0.98);
+  }
+  .texto {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    margin-top: 26px;
+  }
+  .fila {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .fila i {
+    flex: 0 0 min(14px, 1%);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+}
+@media (min-width: 1200px) {
+  .ceu > span {
+    display: block;
+  }
+}
