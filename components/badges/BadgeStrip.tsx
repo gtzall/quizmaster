@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Badge, BADGES, type BadgeId } from '@/components/cast';
 import { Sheet } from '@/components/ui/Sheet';
 import type { OwnView } from '@/lib/server/players';
@@ -10,6 +10,26 @@ import { BadgeRoom } from './BadgeRoom';
 /** Earned first, then the ones still to earn. */
 export const inOrder = (got: OwnView['badges']) =>
   [...BADGES].sort((a, b) => Number(b.id in got) - Number(a.id in got));
+
+/**
+ * Draws the blur behind the sheet once, too faint to see, while the page is
+ * quiet. The browser builds a shader for it the first time, and that stopped the
+ * medals in the middle of coming in. It has to cover the screen: a small one
+ * does not build it.
+ */
+export function warmBlur(after: number) {
+  let veil: HTMLElement | undefined;
+  const id = window.setTimeout(() => {
+    veil = document.createElement('i');
+    veil.className = s.veil;
+    document.body.append(veil);
+    window.setTimeout(() => veil?.remove(), 300);
+  }, after);
+  return () => {
+    window.clearTimeout(id);
+    veil?.remove();
+  };
+}
 
 /** Five medals on a card. Tap one and the whole collection opens on it. */
 export function BadgeStrip({
@@ -23,6 +43,7 @@ export function BadgeStrip({
   const list = useMemo(() => inOrder(got), [got]);
   const [open, setOpen] = useState<BadgeId | null>(null);
   const [seen, setSeen] = useState<BadgeId>(list[0].id);
+  useEffect(() => warmBlur(900), []);
   const show = (id: BadgeId) => {
     setSeen(id);
     setOpen(id);

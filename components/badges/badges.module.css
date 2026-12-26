@@ -43,6 +43,14 @@
   }
 }
 
+.veil {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(6px);
+  opacity: 0.02;
+  pointer-events: none;
+}
+
 .room {
   display: flex;
   flex-direction: column;
