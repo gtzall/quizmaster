@@ -27,7 +27,10 @@ export interface Competencia {
   oque: string;
   pagina: number;
   lente: Lente;
+  /** What the pen marked. */
   destaque: string;
+  /** What to say when it found nothing to mark. */
+  nada: string;
   perguntas: Pergunta[];
   /** From 200 down to 0. */
   niveis: [string, string, string, string, string, string];
@@ -41,7 +44,8 @@ export const COMPETENCIAS: readonly Competencia[] = [
     oque: 'Frases bem montadas e português formal: ortografia, acento, vírgula, concordância, regência e crase.',
     pagina: 12,
     lente: 'longas',
-    destaque: 'Em destaque, frases com mais de 35 palavras. É nelas que a vírgula costuma se perder.',
+    destaque: 'Com onda embaixo, frases com mais de 35 palavras. É nelas que a vírgula costuma se perder.',
+    nada: 'Nenhuma frase sua passa de 35 palavras, onde a vírgula costuma se perder.',
     perguntas: [
       { id: 'c1-frases', texto: 'Li em voz alta e toda frase tem começo, meio e fim, sem ficar cortada nem emendada por vírgula.', treino: 'Leia em voz alta e ponha ponto-final onde a ideia acaba.' },
       { id: 'c1-gramatica', texto: 'Conferi acento, crase, concordância e regência frase por frase.', treino: 'Faça uma leitura só para concordância e crase, sem olhar as ideias.' },
@@ -57,7 +61,8 @@ export const COMPETENCIAS: readonly Competencia[] = [
     oque: 'Falar do tema inteiro, num texto que defende uma opinião, com conhecimento seu que ajude a provar.',
     pagina: 14,
     lente: 'tema',
-    destaque: 'Em destaque, as palavras do tema que aparecem no texto. Um parágrafo sem nenhuma pede uma segunda leitura.',
+    destaque: 'Circuladas, as palavras do tema que aparecem no texto. Um parágrafo sem nenhuma pede uma segunda leitura.',
+    nada: 'Nenhuma palavra da frase do tema aparece no texto. Vale uma segunda leitura.',
     perguntas: [
       { id: 'c2-recorte', texto: 'Tratei de todas as partes da frase do tema, não só do assunto geral.', treino: 'Antes de escrever, separe a frase do tema em partes e use todas.' },
       { id: 'c2-opiniao', texto: 'A minha opinião aparece logo no começo.', treino: 'Escreva a tese numa frase só e ponha essa frase no primeiro parágrafo.' },
@@ -81,7 +86,8 @@ export const COMPETENCIAS: readonly Competencia[] = [
     oque: 'Argumentos escolhidos, em boa ordem e explicados até o fim, todos a favor da mesma opinião.',
     pagina: 28,
     lente: 'primeiras',
-    destaque: 'Em destaque, a primeira frase de cada parágrafo. Lidas em sequência, elas devem contar o seu plano.',
+    destaque: 'Sublinhada, a primeira frase de cada parágrafo. Lidas em sequência, elas devem contar o seu plano.',
+    nada: 'Não há texto para sublinhar.',
     perguntas: [
       { id: 'c3-ordem', texto: 'Cada parágrafo tem uma ideia, e a ordem faz sentido.', treino: 'Leia só a primeira frase de cada parágrafo e veja se elas formam um caminho.' },
       { id: 'c3-explica', texto: 'Expliquei por que cada argumento prova a minha opinião.', treino: 'Depois de cada fato, escreva uma frase que comece com “isso mostra que”.' },
@@ -104,7 +110,8 @@ export const COMPETENCIAS: readonly Competencia[] = [
     oque: 'Palavras que ligam frases e parágrafos e mostram a relação entre eles, sem repetição e sem enfeite.',
     pagina: 31,
     lente: 'repetidas',
-    destaque: 'Em destaque, palavras longas que aparecem quatro vezes ou mais. Repetir a palavra do tema é normal.',
+    destaque: 'Circuladas, palavras longas que aparecem quatro vezes ou mais. Repetir a palavra do tema é normal.',
+    nada: 'Nenhuma palavra longa aparece quatro vezes ou mais.',
     perguntas: [
       { id: 'c4-paragrafos', texto: 'Cada parágrafo começa ligado ao anterior.', treino: 'Comece os parágrafos 2, 3 e 4 com uma ligação que diga a relação com o anterior.' },
       { id: 'c4-sentido', texto: 'Cada conectivo diz a relação certa: causa, contraste, soma, conclusão.', treino: 'Troque um conectivo de cada vez e veja se o sentido continua o que você queria.' },
@@ -120,7 +127,8 @@ export const COMPETENCIAS: readonly Competencia[] = [
     oque: 'Uma ação concreta para o problema que você discutiu: quem faz, o quê, como, para quê e um detalhe.',
     pagina: 35,
     lente: 'final',
-    destaque: 'Em destaque, o último parágrafo, onde a proposta costuma ficar.',
+    destaque: 'Com um traço ao lado, o último parágrafo, onde a proposta costuma ficar.',
+    nada: 'Não há texto para marcar.',
     perguntas: [
       { id: 'c5-acao', texto: 'Diz o que deve ser feito, em vez de só dizer que falta algo.', treino: 'Escreva a ação com um verbo: criar, ampliar, fiscalizar.' },
       { id: 'c5-agente', texto: 'Diz quem vai fazer.', treino: 'Dê nome a quem age: um ministério, a escola, a família, a mídia.' },
@@ -132,6 +140,9 @@ export const COMPETENCIAS: readonly Competencia[] = [
     niveis: ['Proposta completa e detalhada, ligada ao que você discutiu.', 'Boa proposta, ligada ao que você discutiu.', 'Proposta mediana, ligada ao que você discutiu.', 'Proposta incompleta, ou solta do resto do texto.', 'Proposta vaga, ou só sobre o assunto geral.', 'Não tem proposta, ou ela é de outro assunto.'],
   },
 ];
+
+/** Kept with what the student ticked: the full grade of this competency, from 0 to 4, was already asked about. */
+export const certeza = (i: number) => `c${i + 1}-certeza`;
 
 /** Reasons for a zero in the whole essay (p. 7 to 9). The lines are counted here; the rest only the student can tell. */
 export const ZEROS = [

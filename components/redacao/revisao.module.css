@@ -201,6 +201,25 @@
     background: #dddee6;
   }
 }
+/* Asked once, by the pigeon that holds the sheet. */
+.certeza {
+  padding: 16px 18px 18px;
+  border-radius: 6px 22px 22px;
+  background: color-mix(in oklab, var(--c), #fff 65%);
+  line-height: 1.4;
+}
+.certeza > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.certeza button {
+  flex: 1 1 auto;
+}
+.certeza button:last-child {
+  background: #fff;
+}
 .zera {
   padding: 14px 18px;
   border-radius: 20px;
@@ -235,9 +254,16 @@
 @media (max-width: 999px) and (min-height: 561px) {
   .lado {
     top: -26px;
+    padding-bottom: 30px;
+  }
+  .revisao {
+    gap: 6px;
   }
   :global(html):has(.revisao) {
-    scroll-padding-top: calc(27dvh + 150px);
+    scroll-padding-top: calc(27dvh + 112px);
+  }
+  :global(html):has(.revisao [data-maior='true']) {
+    scroll-padding-top: calc(60dvh + 112px);
   }
 }
 @media (min-width: 1000px) {

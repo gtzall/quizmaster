@@ -1,10 +1,10 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { Fragment, useMemo, useRef, useState } from 'react';
 import type { useRedacao } from '@/lib/client/redacoes';
 import { calm } from '@/lib/client/motion';
-import { CARTILHA, COMPETENCIAS, naCartilha, ZEROS } from '@/lib/redacao/criterios';
-import { NIVEIS, poucas, pontos, quantasLinhas, zeros } from '@/lib/redacao/regras';
+import { CARTILHA, certeza, COMPETENCIAS, naCartilha, ZEROS } from '@/lib/redacao/criterios';
+import { cheiaSemMarcas, destacar, NIVEIS, poucas, pontos, quantasLinhas, zeros } from '@/lib/redacao/regras';
 import type { Redacao, Tema } from '@/lib/redacao/tipos';
 import { Leitura } from './Leitura';
 import s from './revisao.module.css';
@@ -17,8 +17,13 @@ export function Revisao({ redacao: r, tema, mudar, onVoltar, onPronta }: { redac
     return i <= 0 ? 0 : i + 1;
   });
   const [lente, setLente] = useState(true);
+  /** The step where a full grade was just given with nothing ticked. */
+  const [duvida, setDuvida] = useState<number | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
+  const passos = useRef<HTMLElement>(null);
+  const perguntas = useRef<HTMLUListElement>(null);
   const c = passo ? COMPETENCIAS[passo - 1] : null;
+  const achou = useMemo(() => !!c && destacar(r.texto, c.lente, tema.tema).some(p => p.some(x => x.on)), [c, r.texto, tema.tema]);
   const naTela = r.modo === 'tela';
   const n = quantasLinhas(r);
   const valem = pontos(r);
@@ -26,11 +31,26 @@ export function Revisao({ redacao: r, tema, mudar, onVoltar, onPronta }: { redac
 
   const ir = (i: number) => {
     setPasso(i);
+    setDuvida(null);
     requestAnimationFrame(() => {
       titulo.current?.focus({ preventScroll: true });
-      titulo.current?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'instant' : 'smooth' });
+      passos.current?.scrollIntoView({ block: 'start', behavior: calm() ? 'instant' : 'smooth' });
     });
   };
+  const darNota = (v: (typeof NIVEIS)[number]) => {
+    const notas = r.notas.map((n, j) => (j === passo - 1 ? v : n));
+    const pergunta = cheiaSemMarcas({ ...r, notas }, passo - 1);
+    // Written down as soon as it is asked, so it is asked once in each essay.
+    mudar(r => ({ notas: r.notas.map((n, j) => (j === passo - 1 ? v : n)), ...(pergunta && { sim: [...r.sim, certeza(passo - 1)] }) }));
+    if (pergunta) setDuvida(passo);
+  };
+  const reler = () => {
+    setDuvida(null);
+    const primeira = perguntas.current?.querySelector('input');
+    primeira?.focus({ preventScroll: true });
+    primeira?.closest('li')?.scrollIntoView({ block: 'start', behavior: calm() ? 'instant' : 'smooth' });
+  };
+  const temMarca = !!c?.perguntas.some(q => !q.contra && r.sim.includes(q.id));
   const alternar = (id: string) => mudar(r => ({ sim: r.sim.includes(id) ? r.sim.filter(x => x !== id) : [...r.sim, id] }));
   const pronto = (i: number) => (i ? r.notas[i - 1] !== null : passo > 0 || r.notas.some(n => n !== null));
 
@@ -41,7 +61,7 @@ export function Revisao({ redacao: r, tema, mudar, onVoltar, onPronta }: { redac
       </div>
 
       <div className={s.painel}>
-        <nav className={s.passos} aria-label='Partes da revisão'>
+        <nav ref={passos} className={s.passos} aria-label='Partes da revisão'>
           {['Zero', ...COMPETENCIAS.map(c => c.numero)].map((nome, i) => (
             <button key={nome} aria-current={passo === i ? 'step' : undefined} data-feito={pronto(i)} aria-label={i ? `Competência ${nome}, ${COMPETENCIAS[i - 1].nome}${r.notas[i - 1] === null ? '' : `, ${valem[i - 1]} pontos`}` : 'O que zera a redação'} onClick={() => ir(i)}>
               {nome}
@@ -98,13 +118,15 @@ export function Revisao({ redacao: r, tema, mudar, onVoltar, onPronta }: { redac
             <p className={s.oque}>{c.oque}</p>
             {naTela && (
               <p className={s.destaque}>
-                {lente && `${c.destaque} `}
-                <button className='link' aria-pressed={lente} onClick={() => setLente(!lente)}>
-                  {lente ? 'Tirar o destaque' : 'Mostrar onde olhar'}
-                </button>
+                {achou ? lente && `${c.destaque} ` : c.nada}
+                {achou && (
+                  <button className='link' onClick={() => setLente(!lente)}>
+                    {lente ? 'Tirar a caneta' : 'Mostrar onde olhar'}
+                  </button>
+                )}
               </p>
             )}
-            <ul className={s.perguntas} aria-label='Marque o que é verdade no seu texto'>
+            <ul ref={perguntas} className={s.perguntas} aria-label='Marque o que é verdade no seu texto'>
               {c.perguntas.map(q => (
                 <li key={q.id}>
                   <Marca id={q.id} texto={q.texto} on={r.sim.includes(q.id)} mudar={alternar} contra={q.contra} />
@@ -114,11 +136,33 @@ export function Revisao({ redacao: r, tema, mudar, onVoltar, onPronta }: { redac
             <fieldset className={s.niveis}>
               <legend>Que nota você daria?</legend>
               {NIVEIS.map((v, i) => (
-                <label key={v} data-on={r.notas[passo - 1] === v}>
-                  <input type='radio' name={`nota-${c.numero}`} checked={r.notas[passo - 1] === v} onChange={() => mudar(r => ({ notas: r.notas.map((n, j) => (j === passo - 1 ? v : n)) }))} />
-                  <b>{v}</b>
-                  <span>{c.niveis[i]}</span>
-                </label>
+                <Fragment key={v}>
+                  <label data-on={r.notas[passo - 1] === v}>
+                    <input type='radio' name={`nota-${c.numero}`} checked={r.notas[passo - 1] === v} onChange={() => darNota(v)} />
+                    <b>{v}</b>
+                    <span>{c.niveis[i]}</span>
+                  </label>
+                  {v === 200 && duvida === passo && r.notas[passo - 1] === 200 && !temMarca && (
+                    <div className={s.certeza}>
+                      <p role='status'>É a nota cheia, e nenhuma pergunta daqui está marcada. Quer passar por elas antes?</p>
+                      <div>
+                        <button type='button' className='btn small' onClick={reler}>
+                          Ver as perguntas
+                        </button>
+                        <button
+                          type='button'
+                          className='btn soft small'
+                          onClick={e => {
+                            e.currentTarget.closest('fieldset')?.querySelector<HTMLInputElement>('input:checked')?.focus({ preventScroll: true });
+                            setDuvida(null);
+                          }}
+                        >
+                          É 200 mesmo
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </Fragment>
               ))}
             </fieldset>
             {valem[passo - 1] !== r.notas[passo - 1] && (

@@ -1,12 +1,13 @@
 'use client';
 
-import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Character } from '@/components/cast';
 import { calm } from '@/lib/client/motion';
 import type { Lente } from '@/lib/redacao/criterios';
 import { linhasDe } from '@/lib/redacao/linhas';
 import { destacar } from '@/lib/redacao/regras';
 import type { Redacao } from '@/lib/redacao/tipos';
+import { Caneta } from './Caneta';
 import s from './leitura.module.css';
 import { Pagina } from './Pagina';
 
@@ -18,16 +19,48 @@ export function guardarPagina(id: string) {
 }
 const LENDO = 1500;
 
+/** On a phone the sheet shares the screen with the questions. How much of it was asked for lasts while the tab does. */
+const MAIOR = 'qm.leitura.maior.v1';
+function useMaior() {
+  const [maior, setMaior] = useState(() => {
+    try {
+      return sessionStorage.getItem(MAIOR) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const trocar = () => {
+    setMaior(!maior);
+    try {
+      sessionStorage.setItem(MAIOR, maior ? '0' : '1');
+    } catch {
+      // It lasts while the page is open.
+    }
+  };
+  return [maior, trocar] as const;
+}
+
 /**
  * The essay as whoever corrects it receives it. Handed in, the small sheet flies into the pigeon's wings, it reads
  * line by line, and the pen strokes become the text to read again. Any touch ends it.
  */
-export const Leitura = memo(function Leitura({ redacao: r, lente, tema }: { redacao: Redacao; lente?: Lente | null; tema: string }) {
+export const Leitura = memo(function Leitura({ redacao: r, lente, tema, inteira = false }: { redacao: Redacao; lente?: Lente | null; tema: string; /** The whole text at once, when nothing else needs the screen. */ inteira?: boolean }) {
   const folha = useRef<HTMLDivElement>(null);
+  const texto = useRef<HTMLDivElement>(null);
+  const [maior, trocar] = useMaior();
+  const [cabe, setCabe] = useState(true);
   const [lendo, setLendo] = useState(() => voo?.id === r.id && !calm());
   const [olho, setOlho] = useState({ x: 0, y: 0.7 });
   const linhas = useMemo(() => linhasDe(r.modo === 'papel' ? '' : r.texto, r.letra), [r.letra, r.modo, r.texto]);
   const partes = useMemo(() => (lente ? destacar(r.texto, lente, tema) : r.texto.split('\n').filter(p => p.trim()).map(t => [{ t, on: false }])), [lente, r.texto, tema]);
+
+  // A short text is all there already, and then there is nothing to open.
+  useEffect(() => {
+    const e = texto.current!;
+    const olha = new ResizeObserver(() => setCabe(e.scrollHeight <= innerHeight * 0.27 + 2));
+    olha.observe(e);
+    return () => olha.disconnect();
+  }, [r.texto]);
 
   useLayoutEffect(() => {
     if (!lendo || !voo) return;
@@ -76,7 +109,7 @@ export const Leitura = memo(function Leitura({ redacao: r, lente, tema }: { reda
   }, [lendo]);
 
   return (
-    <div className={s.leitor} data-lendo={lendo}>
+    <div className={s.leitor} data-lendo={lendo} data-inteira={inteira} data-maior={maior && !cabe}>
       <div className={s.quem}>
         <Character id='pombo' size='100%' state={lendo ? 'waiting' : 'idle'} look={lendo ? olho : undefined} follow={!lendo} />
       </div>
@@ -86,7 +119,7 @@ export const Leitura = memo(function Leitura({ redacao: r, lente, tema }: { reda
             <Pagina linhas={linhas} cabe={r.letra} contadas={r.modo === 'papel' ? (r.linhasNoPapel ?? 0) : 0} />
           </div>
         )}
-        <div className={s.texto} tabIndex={0} role='region' aria-label='Sua redação'>
+        <div ref={texto} id='texto-lido' className={s.texto} tabIndex={inteira ? undefined : 0} role='region' aria-label='Sua redação'>
           {r.modo === 'papel' ? (
             <p className={s.papel}>
               Sua redação está no papel{r.linhasNoPapel ? `, com ${r.linhasNoPapel} linhas` : ''}. Deixe a folha ao lado e leia como se fosse de outra pessoa.
@@ -96,7 +129,13 @@ export const Leitura = memo(function Leitura({ redacao: r, lente, tema }: { reda
           ) : (
             <p className={s.papel}>A folha está em branco.</p>
           )}
+          {lente && !lendo && r.modo === 'tela' && <Caneta key={lente} folha={texto} lente={lente} />}
         </div>
+        {!inteira && !cabe && (
+          <button className={s.abrir} aria-controls='texto-lido' onClick={trocar}>
+            {maior ? 'Mostrar menos texto' : 'Mostrar mais texto'}
+          </button>
+        )}
       </div>
     </div>
   );

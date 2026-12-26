@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { COMPETENCIAS, ZEROS } from './criterios';
+import { certeza, COMPETENCIAS, ZEROS } from './criterios';
 import { CABE } from './linhas';
 import { MAX_PLANO, MAX_TEXTO, NIVEIS } from './regras';
 import { TEMAS } from './temas';
 
 const id = z.uuid();
 const plano = z.string().max(MAX_PLANO);
-const marcas = new Set<string>([...COMPETENCIAS.flatMap(c => c.perguntas.map(p => p.id)), ...ZEROS.map(x => x.id)]);
+const marcas = new Set<string>([...COMPETENCIAS.flatMap(c => c.perguntas.map(p => p.id)), ...ZEROS.map(x => x.id), ...COMPETENCIAS.map((_, i) => certeza(i))]);
 const quando = z.number().int().min(0).max(8.64e15);
 
 export const redacaoSchema = z.object({

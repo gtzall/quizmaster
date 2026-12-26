@@ -1,4 +1,4 @@
-import { COMPETENCIAS, ZEROS, type Lente } from './criterios';
+import { certeza, COMPETENCIAS, ZEROS, type Lente } from './criterios';
 import { linhasDe, POUCAS_LINHAS } from './linhas';
 import type { Plano, Redacao } from './tipos';
 
@@ -29,6 +29,8 @@ export const pontos = (r: Redacao): (number | null)[] =>
     if (i === 4 && r.sim.includes('c5-direitos')) return 0;
     return r.sim.includes('c2-tangencia') && [1, 2, 4].includes(i) ? Math.min(n, 40) : n;
   });
+/** A full grade with none of its questions ticked, in a competency where nobody asked about it yet. */
+export const cheiaSemMarcas = (r: Redacao, i: number) => r.notas[i] === 200 && !r.sim.includes(certeza(i)) && !COMPETENCIAS[i].perguntas.some(q => !q.contra && r.sim.includes(q.id));
 /** Level 0 in II is off the theme or not an argumentative text, and that is a zero for the whole essay. */
 export const zeroNaII = (r: Redacao) => r.notas[1] === 0;
 /** Null until the five are marked. */
