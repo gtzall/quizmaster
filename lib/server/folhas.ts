@@ -3,6 +3,7 @@ import type { Prova } from '../acervo/tipos';
 import { readCode } from './classes';
 import { newCode, sameSecret, stamp } from './crypto';
 import { getPlayer } from './players';
+import { all, type Pool } from './pool';
 import { getJSON, list, putJSON, updateJSON } from './store';
 
 /** Answer sheets of official exams: the history of an account and the challenge between friends. No points come from here. */
@@ -64,6 +65,7 @@ export const placarDe = (d: DesafioDeProva, uid: string | null, folha: string | 
 export type PlacarDoDesafio = ReturnType<typeof placarDe>;
 
 /** Takes a person out of the challenges they were in. The link goes on working for the others. */
-export async function sairDosDesafios(uid: string) {
-  for (const key of await list(PREFIXO)) await updateJSON<DesafioDeProva>(key, d => (d?.gente.some(g => g.uid === uid) ? { ...d, gente: d.gente.filter(g => g.uid !== uid) } : null), { ttlDays: DIAS });
+export async function sairDosDesafios(uid: string, pool: Pool) {
+  const sair = (key: string) => updateJSON<DesafioDeProva>(key, d => (d?.gente.some(g => g.uid === uid) ? { ...d, gente: d.gente.filter(g => g.uid !== uid) } : null), { ttlDays: DIAS });
+  await all((await pool(() => list(PREFIXO))).map(key => pool(() => sair(key))));
 }

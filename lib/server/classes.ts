@@ -3,6 +3,7 @@ import { nickKey } from '../game/nickname';
 import { CLASS_NAMES, MAX_CLASSES, MAX_MEMBERS } from '../game/classes';
 import { newCode } from './crypto';
 import { changePlayer, getPlayer, memberPrefix, type Player } from './players';
+import { all, poolOf } from './pool';
 import { del, getJSON, list, putJSON } from './store';
 
 export interface ClassRecord {
@@ -66,14 +67,25 @@ export async function joinClass(userId: string, c: ClassRecord): Promise<Player 
 
 const dropFrom = (userId: string, code: string) => changePlayer(userId, p => (p.classes.includes(code) ? { ...p, classes: p.classes.filter(x => x !== code) } : null));
 
-/** When the owner leaves, the class closes for everyone. */
-export async function leaveClass(userId: string, c: ClassRecord): Promise<void> {
-  const leaving = c.ownerId === userId ? await list(memberPrefix(c.code)) : [memberKey(c.code, userId)];
-  if (c.ownerId === userId) await del(classKey(c.code));
-  for (const key of leaving) {
-    await dropFrom(key.split('/').pop()!.replace(/\.json$/, ''), c.code);
-    await del(key);
+/**
+ * When the owner leaves, the class closes for everyone: the others first, then the
+ * class, then the owner. If it stops half way, the owner can ask again and it goes on.
+ */
+export async function leaveClass(userId: string, c: Pick<ClassRecord, 'code' | 'ownerId'>, pool = poolOf(8)): Promise<void> {
+  const own = memberKey(c.code, userId);
+  const leave = (key: string) =>
+    pool(async () => {
+      await dropFrom(key.split('/').pop()!.replace(/\.json$/, ''), c.code);
+      await del(key);
+    });
+  if (c.ownerId === userId) {
+    const others = async () => all((await pool(() => list(memberPrefix(c.code)))).filter(key => key !== own).map(leave));
+    await others();
+    await pool(() => del(classKey(c.code)));
+    // Whoever came in while it was closing.
+    await others();
   }
+  await leave(own);
   revalidateTag(`turma-${c.code}`, { expire: 0 });
 }
 

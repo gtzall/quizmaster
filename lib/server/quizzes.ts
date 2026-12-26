@@ -132,11 +132,12 @@ export async function signQuizzes(ownerId: string, nick: string | null): Promise
   for (const q of await listByOwner(ownerId)) if (q.by !== nick) await updateJSON<QuizRecord>(quizKey(q.id), old => old && { ...old, by: nick });
 }
 
-export async function deleteQuiz(q: QuizRecord): Promise<void> {
+/** The owner's entry goes last: it is how a deletion that stopped half way finds the rest. */
+export async function deleteQuiz(q: Pick<QuizRecord, 'id' | 'ownerId'>): Promise<void> {
   await del(quizKey(q.id));
-  await del(ownerKey(q.ownerId, q.id));
   await del(modKey('pending', q.id));
   await del(modKey('approved', q.id));
+  await del(ownerKey(q.ownerId, q.id));
 }
 
 export async function setStatus(
@@ -156,8 +157,12 @@ async function load(keys: string[]): Promise<QuizRecord[]> {
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
+const keysOf = (ownerId: string) => list(`owners/${ownerId}/`);
 export const listByOwner = async (ownerId: string) =>
-  load(await list(`owners/${ownerId}/`));
+  load(await keysOf(ownerId));
+/** Without reading them, so a quiz whose record is already gone still counts. */
+export const idsByOwner = async (ownerId: string) =>
+  (await keysOf(ownerId)).map(idFromKey);
 // shortcut: reads each record; fine for a few hundred quizzes, add an index file beyond that.
 export const listApproved = async () =>
   (await load(await list('moderation/approved/'))).filter(
