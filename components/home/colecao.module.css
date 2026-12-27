@@ -7,10 +7,12 @@
   gap: 16px;
 }
 .fala h2 {
+  font-family: var(--titulo);
+  font-weight: 400;
   max-width: 13ch;
   font-size: clamp(38px, 6.4vw, 92px);
   line-height: 0.96;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
 }
 .fala p {
   max-width: 46ch;
@@ -177,6 +179,8 @@
     pointer-events: auto;
   }
   .fala h2 {
+  font-family: var(--titulo);
+  font-weight: 400;
     font-size: clamp(48px, 5.4vw, 84px);
   }
   .colunas {

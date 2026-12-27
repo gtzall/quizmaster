@@ -16,13 +16,13 @@
 }
 .nota h1 {
   font-size: 22px;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .nota h1 b {
   display: block;
   font-size: clamp(92px, 13vw, 176px);
   line-height: 0.86;
-  letter-spacing: -0.06em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 .nota h1 span {

@@ -18,7 +18,7 @@ export async function shareLink(url: string, text: string): Promise<'shared' | '
 }
 
 /** Shares a picture as a file, or saves it where files cannot be shared. */
-export async function sharePicture(svg: string, title: string, line: string): Promise<'shared' | 'saved' | 'cancelled'> {
+export async function sharePicture(src: string, title: string, line: string): Promise<'shared' | 'saved' | 'cancelled'> {
   const size = 1080;
   const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size });
   const g = canvas.getContext('2d')!;
@@ -29,16 +29,16 @@ export async function sharePicture(svg: string, title: string, line: string): Pr
   g.fillRect(0, 0, size, size);
 
   const img = new Image();
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  img.src = src;
   await img.decode();
   g.drawImage(img, 210, 80, 660, 660);
 
   const css = getComputedStyle(document.documentElement);
-  const display = css.getPropertyValue('--f-display') || 'sans-serif';
+  const display = css.getPropertyValue('--f-titulo') || 'sans-serif';
   const text = css.getPropertyValue('--f-text') || 'sans-serif';
   g.textAlign = 'center';
   g.fillStyle = '#17131c';
-  g.font = `800 92px ${display}`;
+  g.font = `400 82px ${display}`;
   g.fillText(title, size / 2, 860);
   g.fillStyle = '#676471';
   g.font = `400 36px ${text}`;
@@ -50,7 +50,7 @@ export async function sharePicture(svg: string, title: string, line: string): Pr
   }
   lines.forEach((l, i) => g.fillText(l, size / 2, 922 + i * 46));
   g.fillStyle = '#17131c';
-  g.font = `800 34px ${display}`;
+  g.font = `400 38px ${display}`;
   g.fillText('QuizMaster', size / 2, 1040);
 
   const blob = await new Promise<Blob>((ok, no) => canvas.toBlob(b => (b ? ok(b) : no(new Error('sem imagem'))), 'image/png'));

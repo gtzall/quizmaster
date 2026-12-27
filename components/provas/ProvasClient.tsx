@@ -1,14 +1,14 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
-import { Character, type CharacterId } from '@/components/cast';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { CharacterId } from '@/components/cast';
 import type { Ficha } from '@/lib/acervo/folha';
 import { paint } from '@/lib/client/cast';
 import { abertas, marcadas, useFeitas } from '@/lib/client/folhas';
 import { textoDeBusca } from '@/lib/acervo/busca';
 import { search } from '@/lib/search';
 import { Cartao, type Andamento } from './Cartao';
+import { Etiquetas } from './Etiquetas';
 import s from './catalogo.module.css';
 import { vezes } from './texto';
 
@@ -33,13 +33,19 @@ const SITUACAO: Record<string, string> = {
 };
 const PASSO = 24;
 
-/** The shelves. The address keeps the search and the filters, so a list can be sent to someone. */
+/** The search beside a pile of labels, one per board. The address keeps the search and the filters, so a list can be sent to someone. */
 export function ProvasClient({
   provas,
   estantes,
+  abre,
+  children,
 }: {
   provas: Ficha[];
   estantes: Estante[];
+  /** The title, over the search. */
+  abre: ReactNode;
+  /** The other ways in, under it. */
+  children: ReactNode;
 }) {
   const [f, setF] = useState(VAZIO);
   const [meio, setMeio] = useState<Record<string, number>>({});
@@ -109,6 +115,25 @@ export function ProvasClient({
   const achadas = filtrando
     ? provas.filter(p => passa(p, f)).sort((a, b) => b.ano - a.ano)
     : [];
+  const noMeio = provas.filter(p => p.id in meio);
+  /** The boards with the most exams on top. */
+  const pilha = useMemo(
+    () =>
+      estantes
+        .map(e => {
+          const anosDela = provas.filter(p => p.banca === e.id).map(p => p.ano);
+          return {
+            id: e.id,
+            nome: e.nome,
+            quem: e.quem,
+            n: anosDela.length,
+            de: Math.min(...anosDela),
+            ate: Math.max(...anosDela),
+          };
+        })
+        .sort((a, b) => b.n - a.n),
+    [estantes, provas]
+  );
   const anos = [...new Set(provas.map(p => p.ano))].sort((a, b) => b - a);
   const escolher = (
     k: Exclude<keyof Filtro, 'q'>,
@@ -137,126 +162,108 @@ export function ProvasClient({
 
   return (
     <>
-      <search className={s.busca}>
-        <input
-          className='input'
-          type='search'
-          value={f.q}
-          onChange={e => por({ q: e.target.value })}
-          placeholder='Fuvest 2024, ITA física, ENEM dia 2'
-          aria-label='Buscar uma prova'
-        />
-        <div className={s.filtros}>
-          {escolher(
-            'banca',
-            'Banca',
-            'Banca',
-            estantes.map(e => [e.id, e.nome])
-          )}
-          {escolher(
-            'ano',
-            'Ano',
-            'Ano',
-            anos.map(a => [String(a), String(a)])
-          )}
-          {escolher('jeito', 'Jeito de fazer', 'Jeito', Object.entries(JEITO))}
-          {escolher(
-            'situacao',
-            'Situação',
-            'Situação',
-            Object.entries(SITUACAO)
-          )}
-        </div>
-      </search>
-
-      {filtrando ? (
-        <section className={s.achadas} aria-labelledby='achadas'>
-          <div className={s.conta}>
-            <h2 id='achadas' role='status'>
-              {achadas.length
-                ? vezes(achadas.length, 'prova', 'provas')
-                : 'Nenhuma prova assim.'}
-            </h2>
-            <button className='link' onClick={() => por(VAZIO)}>
-              Limpar
-            </button>
+      <div className={s.lado}>
+        {abre}
+        <search className={s.busca}>
+          <input
+            className='input'
+            type='search'
+            value={f.q}
+            onChange={e => por({ q: e.target.value })}
+            placeholder='Fuvest 2024, ITA física, ENEM dia 2'
+            aria-label='Buscar uma prova'
+          />
+          <div className={s.filtros}>
+            {escolher(
+              'banca',
+              'Banca',
+              'Banca',
+              estantes.map(e => [e.id, e.nome])
+            )}
+            {escolher(
+              'ano',
+              'Ano',
+              'Ano',
+              anos.map(a => [String(a), String(a)])
+            )}
+            {escolher(
+              'jeito',
+              'Jeito de fazer',
+              'Jeito',
+              Object.entries(JEITO)
+            )}
+            {escolher(
+              'situacao',
+              'Situação',
+              'Situação',
+              Object.entries(SITUACAO)
+            )}
           </div>
-          {!achadas.length && (
-            <p className='muted'>
-              Tente só o nome da banca e o ano. Unesp ainda não entrou: não
-              achamos os gabaritos dela em página oficial que abra direto.
-            </p>
-          )}
-          <ul className={s.grade}>
-            {achadas.slice(0, mostra).map(p => (
-              <li key={p.id} style={paint(nome[p.banca].quem)}>
-                <Cartao
-                  p={p}
-                  sigla={nome[p.banca].nome}
-                  andamento={andamento.get(p.id)}
-                />
-              </li>
-            ))}
-          </ul>
-          {achadas.length > mostra && (
-            <button
-              className={`btn soft ${s.mais}`}
-              onClick={() => setMostra(mostra + PASSO)}
-            >
-              Mostrar mais
-            </button>
-          )}
-        </section>
-      ) : (
-        <>
-          {estantes.map(e => {
-            const dela = provas.filter(p => p.banca === e.id);
-            // Whatever was left halfway comes first on its shelf.
-            const ultimas = [
-              ...dela.filter(p => p.id in meio),
-              ...dela.filter(p => !(p.id in meio)),
-            ].slice(0, 8);
-            const anosDela = dela.map(p => p.ano);
-            return (
-              <section
-                key={e.id}
-                className={s.estante}
-                style={paint(e.quem)}
-                aria-labelledby={`b-${e.id}`}
+        </search>
+        {children}
+      </div>
+
+      <div className={s.monte}>
+        {filtrando ? (
+          <section className={s.achadas} aria-labelledby='achadas'>
+            <div className={s.conta}>
+              <h2 id='achadas' role='status'>
+                {achadas.length
+                  ? vezes(achadas.length, 'prova', 'provas')
+                  : 'Nenhuma prova assim.'}
+              </h2>
+              <button className='link' onClick={() => por(VAZIO)}>
+                Limpar
+              </button>
+            </div>
+            {!achadas.length && (
+              <p className='muted'>
+                Tente só o nome da banca e o ano. Unesp ainda não entrou: não
+                achamos os gabaritos dela em página oficial que abra direto.
+              </p>
+            )}
+            <ul className={s.grade}>
+              {achadas.slice(0, mostra).map(p => (
+                <li key={p.id} style={paint(nome[p.banca].quem)}>
+                  <Cartao
+                    p={p}
+                    sigla={nome[p.banca].nome}
+                    andamento={andamento.get(p.id)}
+                  />
+                </li>
+              ))}
+            </ul>
+            {achadas.length > mostra && (
+              <button
+                className={`btn soft ${s.mais}`}
+                onClick={() => setMostra(mostra + PASSO)}
               >
-                <Link className={s.dona} href={`/provas/${e.id}`}>
-                  <span className={s.quem}>
-                    <Character id={e.quem} size='100%' follow />
-                  </span>
-                  <span className={s.placa}>
-                    <h2 id={`b-${e.id}`}>{e.nome}</h2>
-                    <small>
-                      {dela.length} provas, de {Math.min(...anosDela)} a{' '}
-                      {Math.max(...anosDela)}
-                    </small>
-                  </span>
-                </Link>
-                <ul
-                  className={s.fila}
-                  tabIndex={0}
-                  aria-label={`Provas mais novas, ${e.nome}`}
-                >
-                  {ultimas.map(p => (
-                    <li key={p.id}>
-                      <Cartao p={p} andamento={andamento.get(p.id)} />
+                Mostrar mais
+              </button>
+            )}
+          </section>
+        ) : (
+          <>
+            {!!noMeio.length && (
+              <section className={s.achadas} aria-labelledby='no-meio'>
+                <h2 id='no-meio'>Continue de onde parou</h2>
+                <ul className={s.grade}>
+                  {noMeio.map(p => (
+                    <li key={p.id} style={paint(nome[p.banca].quem)}>
+                      <Cartao
+                        p={p}
+                        sigla={nome[p.banca].nome}
+                        andamento={andamento.get(p.id)}
+                      />
                     </li>
                   ))}
-                  <li>
-                    <Link className={s.todas} href={`/provas/${e.id}`}>
-                      Ver as {dela.length}
-                    </Link>
-                  </li>
                 </ul>
               </section>
-            );
-          })}
-        </>
-      )}
+            )}
+            <Etiquetas bancas={pilha} />
+          </>
+        )}
+      </div>
     </>
   );
 }

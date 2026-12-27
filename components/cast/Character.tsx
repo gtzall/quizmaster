@@ -1,36 +1,30 @@
 'use client';
 
-import { memo, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BadgeArt } from './Badge';
 import type { BadgeId } from './data';
 import { watch } from './gaze';
-import { artOf, DRAWINGS } from './art';
-import { kit } from './kit';
 import { toCharacter, type CharacterId, type CharacterState, type Look } from './types';
 import s from './cast.module.css';
 
-const BOX = '0 0 240 260';
-/** Below this the face is too small to act: one flat drawing, no layers. */
+/** Below this the face is too small to act: one flat picture, no layers. */
 const STILL_UNDER = 48;
+/** The pictures are this much wider than the box, so hats, ears and whiskers reach over it. */
+const WIDER = 1.339;
 
-/** The white die-cut edge and the soft shadow, made from the silhouette. White and the sharp edge come from one matrix: a flood cut by a transfer curve is another shader to build, in the middle of a change of pose. */
-const cutFilter = (id: string, merge: boolean) =>
-  `<filter id="${id}" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 14 -.6" result="w"/><feDropShadow in="w" dx="0" dy="5" stdDeviation="5" flood-color="#1b1430" flood-opacity=".2" result="s"/>${merge ? '<feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>' : ''}</filter>`;
+type Face = 'calmo' | 'fecha' | 'bem' | 'mal';
+const FACE: Record<CharacterState, Face> = {
+  idle: 'calmo',
+  thinking: 'calmo',
+  waiting: 'calmo',
+  right: 'bem',
+  winner: 'bem',
+  wrong: 'mal',
+  asleep: 'fecha',
+  shy: 'fecha',
+};
 
-const safe = (id: string) => `c${id.replace(/[^a-z0-9]/gi, '')}`;
-
-const never = () => () => undefined;
-/**
- * What the server drew is already in the page and React does not touch it while it wakes up. Drawing it
- * again only to throw it away was most of the first long task, so the drawing is made only when it changes.
- */
-function useDrawn(id: string) {
-  const waking = useSyncExternalStore(never, () => false, () => typeof window !== 'undefined');
-  const [kept, setKept] = useState(waking ? id : null);
-  // Once replaced it is gone, even if the same character comes back.
-  if (kept !== null && kept !== id) setKept(null);
-  return kept === id;
-}
+const at = (id: CharacterId, layer: string) => `/turma/p1/${id}-${layer}.webp`;
 
 export interface CharacterProps {
   id: CharacterId;
@@ -48,21 +42,26 @@ export interface CharacterProps {
 }
 
 /**
- * One bust. Four layers: the edge of the head, the edge of the shoulders, the
- * shoulders and the head, so a movement is two layers the compositor slides,
- * and the costly edge is painted once.
+ * One bust, painted beforehand and served in layers: the white edge of the head, the body, the eyes, and a head
+ * with its eye sockets open. The eyes slide under the head, so the lids and the glasses always cover them right.
  */
 export const Character = memo(function Character({ id: asked, state = 'idle', size = 120, look, follow = false, worn, label, still, className = '' }: CharacterProps) {
   // The ranking cache can hold a character that is gone.
   const id = toCharacter(asked);
-  const uid = safe(useId());
   const ref = useRef<HTMLSpanElement>(null);
   const flat = still ?? (typeof size === 'number' && size < STILL_UNDER);
-  const draw = DRAWINGS[id];
-  const drawn = useDrawn(`${id} ${flat}`);
-  const html = (make: () => string) => ({ __html: drawn ? '' : make() });
+  const face = FACE[state];
+  /** Faces asked for so far, and those that have arrived. The calm one stays until the next is here. */
+  const [awake, setAwake] = useState(false);
+  const [here, setHere] = useState<Record<string, true>>({});
 
   useEffect(() => (flat ? undefined : watch(ref.current!, follow)), [flat, follow]);
+  // The other faces come once the page is quiet, before anyone needs them.
+  useEffect(() => {
+    if (flat) return;
+    const t = window.setTimeout(() => setAwake(true), 1800);
+    return () => window.clearTimeout(t);
+  }, [flat]);
 
   const first = useRef(state);
   useEffect(() => {
@@ -74,21 +73,37 @@ export const Character = memo(function Character({ id: asked, state = 'idle', si
   const style = { width: size, ...(look ? { '--lx': look.x, '--ly': look.y } : {}) } as CSSProperties;
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
 
+  /* eslint-disable @next/next/no-img-element -- pictures of our own, already in the two sizes they are needed */
   if (flat)
     return (
       <span className={`${s.c} ${className}`} style={style} {...a11y}>
-        <svg viewBox={BOX} suppressHydrationWarning dangerouslySetInnerHTML={html(() => `${cutFilter(`${uid}f`, true)}<g filter="url(#${uid}f)">${artOf(id, uid)}</g>`)} />
+        <img src={at(id, 'mini')} alt='' width={190} height={195} decoding='async' />
       </span>
     );
 
-  const edge = drawn ? null : draw(kit(`${uid}e`, true));
-  const art = drawn ? null : draw(kit(uid, false));
+  const sizes = typeof size === 'number' ? `${Math.round(size * WIDER)}px` : 'auto, 240px';
+  const layer = (name: string, extra: React.ImgHTMLAttributes<HTMLImageElement> = {}) => (
+    <img key={`${id}-${name}`} loading='lazy' decoding='async' sizes={sizes} srcSet={`${at(id, `${name}-s`)} 320w, ${at(id, `${name}-g`)} 760w`} src={at(id, `${name}-s`)} alt='' width={320} height={329} {...extra} />
+  );
+  const faces: Face[] = awake ? ['calmo', 'fecha', 'bem', 'mal'] : face === 'calmo' ? ['calmo'] : ['calmo', face];
+  const shown = here[`${id}-${face}`] ? face : 'calmo';
   return (
-    <span ref={ref} className={`${s.c} ${className}`} style={style} data-state={state} data-who={id} {...a11y}>
-      <svg viewBox={BOX} className={s.head} suppressHydrationWarning dangerouslySetInnerHTML={html(() => `${cutFilter(`${uid}h`, false)}<g filter="url(#${uid}h)">${edge!.head}</g>`)} />
-      <svg viewBox={BOX} className={s.body} suppressHydrationWarning dangerouslySetInnerHTML={html(() => `${cutFilter(`${uid}b`, false)}<g filter="url(#${uid}b)">${edge!.body}</g>`)} />
-      <svg viewBox={BOX} className={s.body} suppressHydrationWarning dangerouslySetInnerHTML={html(() => art!.body)} />
-      <svg viewBox={BOX} className={s.head} suppressHydrationWarning dangerouslySetInnerHTML={html(() => art!.head)} />
+    <span ref={ref} className={`${s.c} ${className}`} style={style} data-state={state} data-who={id} data-face={shown} {...a11y}>
+      <span className={s.head}>{layer('borda')}</span>
+      <span className={s.body}>{layer('corpo')}</span>
+      <span className={s.head}>
+        <span className={s.eyes}>{layer('olhos')}</span>
+        {faces.map(f =>
+          layer(`cab-${f}`, {
+            'data-f': f,
+            // A picture the browser already had may be complete before React listens.
+            ref: (el: HTMLImageElement | null) => {
+              if (el?.complete && el.naturalWidth && !here[`${id}-${f}`]) setHere(h => (h[`${id}-${f}`] ? h : { ...h, [`${id}-${f}`]: true }));
+            },
+            onLoad: () => setHere(h => (h[`${id}-${f}`] ? h : { ...h, [`${id}-${f}`]: true })),
+          } as React.ImgHTMLAttributes<HTMLImageElement>)
+        )}
+      </span>
       {worn && (
         <span className={s.worn}>
           <BadgeArt id={worn} />
@@ -96,6 +111,7 @@ export const Character = memo(function Character({ id: asked, state = 'idle', si
       )}
     </span>
   );
+  /* eslint-enable @next/next/no-img-element */
 });
 
 /** The jolt of a new state, on top of the pose it is blending into. A second one replaces the first. */

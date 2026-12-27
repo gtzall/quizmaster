@@ -3,6 +3,8 @@
   padding: 0 0 48px;
 }
 .peak {
+  /* How much of the court the sheet covers. */
+  --sob: 48px;
   display: flex;
   flex-direction: column;
 }
@@ -49,8 +51,8 @@
   gap: 8px;
   margin: 0 0 48px;
   color: color-mix(in oklab, var(--c), #17131c 48%);
-  font: 800 clamp(58px, 18vw, 76px) / 1 var(--display);
-  letter-spacing: -0.04em;
+  font: 400 clamp(58px, 18vw, 76px) / 1 var(--titulo);
+  letter-spacing: 0;
 }
 .score small {
   font-size: 24px;

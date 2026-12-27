@@ -10,7 +10,7 @@
   bottom: calc(var(--h) * 0.2);
   font-size: min(var(--h) * 0.56, 36vw);
   line-height: 0.74;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
 }
 .ceu {
   position: absolute;
@@ -89,8 +89,8 @@
   margin-top: 18px;
 }
 .fato {
-  font: 800 clamp(27px, 3vw, 38px) / 1.08 var(--display);
-  letter-spacing: -0.035em;
+  font: 400 clamp(27px, 3vw, 38px) / 1.08 var(--titulo);
+  letter-spacing: 0;
 }
 .partes {
   margin: 8px 0 18px;

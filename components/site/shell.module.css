@@ -214,8 +214,8 @@
   align-items: center;
   gap: 14px;
   color: var(--ink);
-  font: 800 clamp(30px, 3.4vw, 46px) / 1 var(--display);
-  letter-spacing: -0.04em;
+  font: 400 clamp(30px, 3.4vw, 46px) / 1 var(--titulo);
+  letter-spacing: 0.015em;
 }
 .credito {
   max-width: 62ch;

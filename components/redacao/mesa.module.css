@@ -6,7 +6,7 @@
 .tema :is(h1, h2) {
   font-size: clamp(26px, 3.6vw, 46px);
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 /* In an exam it shares the window with the booklet. */
 .tema[data-curto='true'] h2 {
@@ -159,9 +159,9 @@
   gap: 8px;
 }
 .quanto b {
-  font: 800 34px/1 var(--display);
+  font: 400 34px/1 var(--titulo);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 .estima {
   color: var(--mut);
@@ -241,7 +241,7 @@
   .tema :is(h1, h2) {
     font-size: 20px;
     line-height: 1.12;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
   .tema p {
     font-size: 15px;

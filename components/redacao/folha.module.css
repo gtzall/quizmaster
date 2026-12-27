@@ -114,7 +114,7 @@
   max-width: 900px;
   font-size: clamp(26px, 3.6vw, 46px);
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 .cedo {
   width: 100%;

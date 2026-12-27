@@ -123,8 +123,8 @@
 }
 .ano {
   color: color-mix(in oklab, var(--c), #17131c 48%);
-  font: 800 40px/1 var(--display);
-  letter-spacing: -0.04em;
+  font: 400 40px/1 var(--titulo);
+  letter-spacing: 0;
 }
 .ano small {
   display: block;
@@ -152,75 +152,6 @@
 .jeito[data-feita='true'] {
   color: var(--go-deep);
 }
-.estante {
-  margin-bottom: 30px;
-}
-.dona {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  height: 122px;
-  padding-left: 10px;
-  text-decoration: none;
-}
-.dona::before {
-  content: '';
-  position: absolute;
-  inset: 30px 0 -40px;
-  border-radius: 34px;
-  background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 70%));
-}
-.quem {
-  position: relative;
-  width: 118px;
-  line-height: 0;
-  transition: transform 420ms var(--spring);
-}
-.placa {
-  position: relative;
-  align-self: center;
-  padding: 30px 14px 0 10px;
-}
-.placa h2 {
-  font-size: 30px;
-}
-.placa small {
-  display: block;
-  color: #2d2838;
-  font-size: 15px;
-  line-height: 1.35;
-}
-.fila {
-  position: relative;
-  display: grid;
-  grid-auto-columns: 158px;
-  grid-auto-flow: column;
-  gap: 8px;
-  overflow-x: auto;
-  margin: 0;
-  padding: 0 10px 10px;
-  border-radius: 0 0 34px 34px;
-  background: color-mix(in oklab, var(--c), #fff 70%);
-  scroll-padding: 10px;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  /* The eight shelves have seventy exams. The ones below the screen are laid out when they come near. */
-  content-visibility: auto;
-  contain-intrinsic-height: auto 190px;
-}
-.fila li {
-  scroll-snap-align: start;
-}
-.todas {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  min-height: 190px;
-  border-radius: 28px;
-  background: #ffffff8c;
-  font: 800 21px/1.1 var(--display);
-  text-decoration: none;
-}
 .anos {
   margin-top: 30px;
 }
@@ -239,55 +170,55 @@
   .cartao:hover {
     transform: translateY(-4px);
   }
-  .dona:hover .quem {
-    transform: translateY(-6px);
-  }
 }
 @media (min-width: 720px) {
   .atalhos {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-@media (min-width: 1000px) {
-  .busca {
-    grid-template-columns: minmax(280px, 1fr) minmax(0, 1.9fr);
-  }
-  .filtros {
-    align-items: center;
-  }
-  .estante {
-    display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
-    align-items: stretch;
-    padding-top: 26px;
-  }
-  .dona {
+/* On a phone the pile comes right after the search, and the other ways in after it. */
+@media (max-width: 999px) {
+  .mesa {
+    display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    height: auto;
-    padding: 0;
   }
-  .dona::before {
-    inset: 0;
-    border-radius: 34px 0 0 34px;
-    background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 62%));
+  .lado {
+    display: contents;
   }
-  .quem {
-    width: 172px;
-    margin-top: -40px;
+  .busca {
+    margin-bottom: 0;
   }
-  .placa {
-    align-self: stretch;
-    margin: -8px 8px 8px;
-    padding: 12px 16px 14px;
-    border-radius: 27px;
-    background: #fff;
+  .atalhos {
+    order: 1;
+    margin: 14px 0 0;
   }
-  .fila {
-    padding: 10px;
-    border-radius: 0 34px 34px 0;
-    background: linear-gradient(color-mix(in oklab, var(--c), #fff 25%), color-mix(in oklab, var(--c), #fff 62%));
+  .rodape {
+    order: 2;
+  }
+}
+@media (min-width: 1000px) {
+  .mesa {
+    display: grid;
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 0 64px;
+    align-items: start;
+  }
+  .lado {
+    position: sticky;
+    top: 24px;
+  }
+  .lado h1 {
+    font-size: 50px;
+  }
+  .atalhos {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+  .busca {
+    margin-bottom: 14px;
+  }
+  .rodape {
+    grid-column: 1 / -1;
   }
 }
 /* A year as one card: its exams are lines of an answer sheet, with a bubble each. */
@@ -305,8 +236,8 @@
 .porAno h3 {
   padding: 10px 14px 8px;
   color: color-mix(in oklab, var(--c), #17131c 56%);
-  font: 800 42px/1 var(--display);
-  letter-spacing: -0.045em;
+  font: 400 42px/1 var(--titulo);
+  letter-spacing: 0;
 }
 .porAno ul {
   padding: 4px 6px 4px 0;

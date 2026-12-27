@@ -1,0 +1,68 @@
+.faixa {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  overflow: hidden;
+  font-family: var(--bloco);
+  line-height: 1.02;
+  white-space: nowrap;
+  user-select: none;
+}
+.faixa > div {
+  display: flex;
+  width: max-content;
+}
+.faixa span {
+  padding: 0 0.14em;
+}
+.patas {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.patas img {
+  display: block;
+  width: 38%;
+  height: auto;
+}
+.patas img:last-child {
+  scale: -1 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faixa {
+    animation: puxa 620ms cubic-bezier(0.7, 0, 0.15, 1) var(--espera, 0ms)
+      backwards;
+  }
+  .faixa > div {
+    animation: anda 32s linear infinite;
+  }
+  .faixa[data-volta] > div {
+    animation-direction: reverse;
+  }
+  .patas img {
+    animation: pega 340ms var(--spring) var(--espera, 0ms) backwards;
+  }
+  .patas img:last-child {
+    animation-delay: calc(var(--espera, 0ms) + 110ms);
+  }
+}
+@keyframes puxa {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes anda {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pega {
+  from {
+    opacity: 0;
+    translate: 0 -90%;
+  }
+}

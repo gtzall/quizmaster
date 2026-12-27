@@ -76,8 +76,8 @@
 }
 .calendario b {
   display: block;
-  font: 800 44px/1 var(--display);
-  letter-spacing: -0.05em;
+  font: 400 44px/1 var(--titulo);
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 

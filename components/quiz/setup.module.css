@@ -36,8 +36,8 @@
   text-align: center;
 }
 .chosen {
-  font: 800 34px/1.05 var(--display);
-  letter-spacing: -0.035em;
+  font: 400 34px/1.05 var(--titulo);
+  letter-spacing: 0;
   text-wrap: balance;
 }
 .facts {

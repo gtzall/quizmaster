@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Mesa } from '@/components/account/Mesa';
 import { Abertura } from '@/components/provas/Abertura';
 import { tamanho } from '@/components/quiz/Onda';
-import { onibus, rua, tingir } from '@/components/site/cena';
+import { onibus, rua } from '@/components/site/cena';
 import { fichaDe } from '@/lib/acervo/folha';
 import { daBanca } from '@/lib/acervo/provas';
 import { CAIXA, trilha } from '@/lib/acervo/voo';
@@ -52,6 +52,6 @@ test('the last scene uses two inks and paper, and nothing broken', () => {
     const [r, , b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
     expect(c === '#ff6a4d' || b >= r).toBe(true);
   }
-  expect(tingir('#000')).toBe('#1d2a57');
-  expect(tingir('#ffffff80')).toBe('#ffffff80');
+  // Everyone on the bus travels inside the file: an image cannot load another one.
+  expect(onibus().match(/data:image\/webp;base64,/g)).toHaveLength(9);
 });

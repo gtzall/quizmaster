@@ -192,9 +192,9 @@
   line-height: 0;
   pointer-events: none;
 }
-.flying svg {
+.flying img {
+  display: block;
   width: 100%;
-  overflow: visible;
 }
 @media (min-width: 720px) {
   .ring {

@@ -21,9 +21,8 @@
   background: var(--card);
 }
 .say h2 {
-  font-size: clamp(30px, 4.4vw, 58px);
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font: 400 clamp(32px, 4.4vw, 58px) / 0.95 var(--titulo);
+  letter-spacing: 0.015em;
 }
 .say p {
   margin: 10px 0 18px;
@@ -60,8 +59,8 @@
 .facts b {
   display: block;
   min-height: 1em;
-  font: 800 46px/1 var(--display);
-  letter-spacing: -0.04em;
+  font: 400 46px/1 var(--titulo);
+  letter-spacing: 0;
 }
 .facts span {
   font-weight: 700;
@@ -230,8 +229,8 @@
 }
 .dela strong {
   display: block;
-  font: 800 clamp(34px, 5vw, 64px) / 1 var(--display);
-  letter-spacing: -0.045em;
+  font: 400 clamp(34px, 5vw, 64px) / 1 var(--titulo);
+  letter-spacing: 0;
 }
 .dela small {
   display: block;

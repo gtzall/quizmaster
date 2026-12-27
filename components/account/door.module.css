@@ -87,7 +87,7 @@
 .paper h1 {
   font-size: clamp(31px, 9vw, 44px);
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
 }
 .lead {
   margin: 8px 0 0;
@@ -267,7 +267,7 @@ a.hint {
   .paper h1 {
     font-size: clamp(40px, min(4.4vw, 6.3svh), 72px);
     line-height: 0.96;
-    letter-spacing: -0.05em;
+    letter-spacing: 0;
   }
   .lead {
     margin: 12px 0 8px;

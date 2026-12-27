@@ -240,7 +240,7 @@
   }
   .top h1 {
     font-size: 64px;
-    letter-spacing: -0.045em;
+    letter-spacing: 0;
   }
   .top p {
     font-size: 20px;

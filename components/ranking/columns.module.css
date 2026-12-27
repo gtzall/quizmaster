@@ -33,7 +33,8 @@
 .track {
   --fit: 3;
   --step: calc(100cqw / var(--fit));
-  --w: min(var(--step) * 0.8, 24cqh, 150px);
+  /* A third of it is left for whiskers and ears. */
+  --w: min(var(--step) * 0.65, 24cqh, 150px);
   /* 1.12 is the highest a column goes, 1.9 widths the biggest head and its hop. */
   --tall: min(var(--cap), (100cqh - var(--w) * 1.9) / 1.12);
   position: absolute;
@@ -105,7 +106,7 @@
 .column b {
   display: block;
   color: color-mix(in oklab, var(--c), #17131c 48%);
-  font: 800 40px/1 var(--display);
+  font: 400 40px/1 var(--titulo);
 }
 .column small {
   display: block;

@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { artOf, Badge, BADGE_IDS, BADGES, CAST, CAST_IDS, Character, CHARACTER_STATES, ROBOT_IDS, ROBOTS, toCast } from '@/components/cast';
+import { existsSync } from 'node:fs';
+import { Badge, BADGE_IDS, BADGES, CAST, CAST_IDS, Character, CHARACTER_STATES, ROBOT_IDS, ROBOTS, toCast } from '@/components/cast';
+import { Patas } from '@/components/faixa/Faixa';
 
 const all = [...CAST_IDS, ...ROBOT_IDS];
 
@@ -19,27 +21,23 @@ test('every character draws in every state, large and small, without a broken nu
       }
 });
 
-test('two of the same on a page never share an id', () => {
+test('every picture that can be asked for is in the site', () => {
   const html = renderToStaticMarkup(
     <>
+      {all.flatMap(id => CHARACTER_STATES.map(st => <Character key={id + st} id={id} state={st} size={200} />))}
       {all.map(id => (
-        <span key={id}>
-          <Character id={id} size={200} />
-          <Character id={id} size={30} />
-        </span>
+        <Character key={id} id={id} size={30} />
       ))}
-      {BADGE_IDS.map(id => (
-        <Badge key={id} id={id} locked />
+      {BADGE_IDS.flatMap(id => [<Badge key={id} id={id} nova />, <Badge key={`${id}x`} id={id} locked />])}
+      {all.map(id => (
+        <Patas key={id} id={id} />
       ))}
     </>
   );
-  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
-  expect(new Set(ids).size).toBe(ids.length);
-  for (const [, used] of html.matchAll(/url\(#([^)]+)\)/g)) expect(ids).toContain(used);
-});
-
-test('a still drawing has one mouth and open eyes', () => {
-  for (const id of all) expect(artOf(id, 'x')).not.toMatch(/data-p="(mouth|lid)"/);
+  const files = new Set([...html.matchAll(/\/(?:turma|medalhas)\/[\w/-]+\.(?:webp)/g)].map(m => m[0]));
+  expect(files.size).toBeGreaterThan(200);
+  expect([...files].filter(f => !existsSync(`public${f}`))).toEqual([]);
+  expect(all.filter(id => !existsSync(`assets/capa/${id}.png`) || !existsSync(`assets/onibus/${id}.webp`))).toEqual([]);
 });
 
 test('drawings are decoration unless they get a label', () => {

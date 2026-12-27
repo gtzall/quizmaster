@@ -22,8 +22,8 @@
   display: grid;
   justify-items: start;
   margin-bottom: 16px;
-  font: 800 clamp(96px, 29vw, 170px) / 1 var(--display);
-  letter-spacing: -0.06em;
+  font: 400 clamp(96px, 29vw, 170px) / 1 var(--titulo);
+  letter-spacing: 0;
   /* A white cut around the figures, like the edge of the class. */
   filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);
 }

@@ -1,320 +1,115 @@
-/* How each medal is made. It only plays when one has just been won; the last frame is the medal as it always is. */
 .badge {
   position: relative;
 }
+/* The light: a band that slides under a mask in the shape of the medal. */
 .luz {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask: var(--m) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.luz i {
+  position: absolute;
+  inset: -20% 0;
+  background: linear-gradient(105deg, #fff0 38%, #ffffff80 46% 52%, #fff0 60%);
+  translate: -62% 0;
+}
+.parte {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .badge[data-forja] > svg {
-    will-change: transform;
+  .badge[data-nova] .parte {
+    animation: 1.5s both;
   }
-  .badge[data-forja] [data-p] {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
+  .badge[data-nova] [data-parte='esq'] {
+    --de: -34%;
+    animation-name: encaixa;
   }
-  .badge[data-forja] [data-p='sombra'] {
-    animation: surge 300ms 240ms both;
+  .badge[data-nova] [data-parte='dir'] {
+    --de: 34%;
+    animation-name: encaixa;
   }
-  .badge[data-forja] [data-p='luz'] {
-    animation: passa 900ms 1080ms both cubic-bezier(0.4, 0, 0.3, 1);
+  .badge[data-nova] [data-parte='coisa'] {
+    animation-name: brota;
   }
-
-  /* Felt: the cloth falls and settles, the needle goes round, the face comes up from under it. */
-  .badge[data-forja='feltro'] [data-p='base'] {
-    animation: pano 560ms both;
+  .badge[data-nova] [data-inteira] {
+    animation: chega 1.5s both;
   }
-  .badge[data-forja='feltro'] [data-p='linha'] {
-    /* Cloth over the thread, drawn back as the needle advances. */
-    stroke-dasharray: 1000 1001;
-    animation: costura 760ms 420ms both cubic-bezier(0.5, 0, 0.3, 1);
-  }
-  .badge[data-forja='feltro'] [data-p='cara'] {
-    animation: sobe 620ms 700ms both var(--spring);
-  }
-
-  /* Wax: a drop spreads, the seal comes down on it, and the drawing is there when it lifts. */
-  .badge[data-forja='cera'] [data-p='base'] {
-    animation: gota 1240ms both;
-  }
-  .badge[data-forja='cera'] [data-p='marca'] {
-    animation: surge 1ms 880ms both;
-  }
-  .badge[data-forja='cera']::after {
-    content: '';
-    position: absolute;
-    inset: 6%;
-    border-radius: 50%;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%237f8797'/%3E%3Ccircle cx='48.500' cy='48' r='47.500' fill='%23a9b0be'/%3E%3Ccircle cx='47.500' cy='46.500' r='45' fill='%23dfe3ea'/%3E%3Ccircle cx='50' cy='50' r='41' fill='%23c3c9d4'/%3E%3Ccircle cx='54' cy='57' r='28' fill='%236b7382' fill-opacity='.2'/%3E%3Ccircle cx='52.500' cy='54' r='27' fill='%236b7382' fill-opacity='.35'/%3E%3Ccircle cx='50' cy='50' r='25' fill='%238e96a5'/%3E%3Ccircle cx='49' cy='48.500' r='23' fill='%23c9ced8'/%3E%3Ccircle cx='46.500' cy='45' r='17' fill='%23e6e9ef'/%3E%3Ccircle cx='44' cy='42' r='9' fill='%23fbfcfe'/%3E%3C/svg%3E") center / 100% 100%;
-    box-shadow: 0 14px 22px #1b143042;
-    animation: carimbo 1240ms both;
-  }
-
-  /* Steel: red from the fire, two blows, and it cools. */
-  .badge[data-forja='aco'] > svg:first-child {
-    animation: golpes 1000ms both;
-  }
-  .badge[data-forja='aco'] [data-p='marca'] {
-    animation: cunha 1000ms both;
-  }
-  .badge[data-forja='aco'] [data-p='quente'] {
-    animation: esfria 1420ms both;
-  }
-  .badge[data-forja='aco']::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 5px #fff, 0 0 0 3px #ff8a6a;
-    animation: faisca 1000ms both;
-  }
-
-  /* Enamel: the frame first, then the colour rises inside it like a liquid. */
-  .badge[data-forja='esmalte'] [data-p='base'] {
-    animation: aro 480ms both;
-  }
-  .badge[data-forja='esmalte'] [data-p='cor'] {
-    animation: enche 860ms 320ms both cubic-bezier(0.4, 0, 0.3, 1);
-  }
-  .badge[data-forja='esmalte'] [data-p='cara'] {
-    animation: sobe 620ms 760ms both var(--spring);
-  }
-  .badge[data-forja='esmalte'] [data-p='verniz'] {
-    animation: surge 320ms 1080ms both;
-  }
-
-  /* Glass: blown from a red drop, it wobbles and clears. */
-  .badge[data-forja='vidro'] > svg:first-child {
-    animation: sopro 1240ms both;
-  }
-  .badge[data-forja='vidro'] [data-p='quente'] {
-    animation: clareia 1300ms both;
-  }
-  .badge[data-forja='vidro'] [data-p='verniz'] {
-    animation: surge 320ms 1000ms both;
+  .badge[data-nova] .luz i {
+    animation: passa 900ms 1500ms both cubic-bezier(0.4, 0, 0.3, 1);
   }
 }
-@keyframes surge {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes passa {
-  0% {
-    transform: translateX(-90px);
-  }
-  78% {
-    transform: translateX(240px);
-    opacity: 1;
-  }
-  79% {
-    transform: none;
-    opacity: 0;
-  }
-}
-@keyframes pano {
+@keyframes encaixa {
   0% {
     opacity: 0;
-    transform: translateY(-80px) rotate(-11deg) scale(1.16);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+    transform: translate(var(--de), 8%) rotate(calc(var(--de) * 0));
+    animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.6);
   }
-  46% {
+  12% {
     opacity: 1;
-    transform: translateY(5px) rotate(1.5deg) scale(1.06, 0.92);
-    animation-timing-function: ease-out;
-  }
-  72% {
-    transform: scale(0.98, 1.025);
-  }
-}
-@keyframes costura {
-  from {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-  to {
-    opacity: 1;
-    stroke-dashoffset: -1000;
-  }
-}
-@keyframes sobe {
-  from {
-    transform: translateY(150px);
-  }
-}
-@keyframes gota {
-  0% {
-    transform: scale(0.08);
-    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
-  }
-  42% {
-    transform: scale(0.97);
-  }
-  60% {
-    transform: scale(0.98);
-    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
-  }
-  68% {
-    transform: scale(1.09, 1.05);
-  }
-}
-@keyframes carimbo {
-  0%,
-  34% {
-    opacity: 0;
-    transform: translateY(-74%) scale(1.34);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
-  }
-  44% {
-    opacity: 1;
-  }
-  61% {
-    opacity: 1;
-    transform: scale(0.86);
-  }
-  73% {
-    opacity: 1;
-    transform: scale(0.84);
-    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
-  }
-  94%,
-  100% {
-    opacity: 0;
-    transform: translateY(-58%) scale(1.26);
-  }
-}
-@keyframes golpes {
-  0% {
-    opacity: 0;
-    transform: scale(1.3);
-    animation-timing-function: ease-in;
-  }
-  16% {
-    opacity: 1;
-    transform: none;
   }
   36% {
     transform: none;
-    animation-timing-function: ease-out;
   }
-  40% {
-    transform: translateY(5%) scale(1.07, 0.9);
-    animation-timing-function: ease-out;
+  42% {
+    transform: scale(0.94);
   }
   50% {
-    transform: translateY(-1%) scale(0.98, 1.02);
-  }
-  66% {
     transform: none;
-    animation-timing-function: ease-out;
   }
-  70% {
-    transform: translateY(7%) scale(1.12, 0.86);
-    animation-timing-function: ease-out;
-  }
-  83% {
-    transform: translateY(-2%) scale(0.97, 1.03);
-  }
-}
-@keyframes cunha {
-  0%,
-  38% {
-    opacity: 0;
-  }
-  39%,
-  68% {
-    opacity: 0.45;
-  }
-  69% {
+  99% {
     opacity: 1;
   }
+  100% {
+    opacity: 0;
+  }
 }
-@keyframes esfria {
+@keyframes brota {
   0%,
-  50% {
-    opacity: 0.88;
+  42% {
+    opacity: 0;
+    transform: scale(0.1) rotate(-20deg);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  46% {
+    opacity: 1;
+  }
+  64% {
+    transform: scale(1.16) rotate(5deg);
+    animation-timing-function: ease-in-out;
+  }
+  78% {
+    transform: scale(0.96) rotate(-2deg);
+  }
+  90%,
+  99% {
+    opacity: 1;
+    transform: none;
   }
   100% {
     opacity: 0;
   }
 }
-@keyframes faisca {
+@keyframes chega {
   0%,
-  38% {
+  92% {
     opacity: 0;
-    transform: scale(0.7);
   }
-  39% {
-    opacity: 0.9;
-    transform: scale(0.8);
-  }
-  56% {
-    opacity: 0;
-    transform: scale(1.16);
-  }
-  68% {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-  69% {
-    opacity: 1;
-    transform: scale(0.8);
-  }
+  99%,
   100% {
-    opacity: 0;
-    transform: scale(1.36);
-  }
-}
-@keyframes aro {
-  0% {
-    opacity: 0;
-    transform: rotate(-70deg) scale(0.5);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  62% {
-    opacity: 1;
-    transform: rotate(7deg) scale(1.05);
-  }
-}
-@keyframes enche {
-  0% {
-    transform: translate(-40px, 214px);
-  }
-  70% {
-    transform: translate(18px, 26px);
-  }
-}
-@keyframes sopro {
-  0% {
-    transform: scale(0.14);
-    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
-  }
-  40% {
-    transform: scale(1.12, 1);
-    animation-timing-function: ease-in-out;
-  }
-  56% {
-    transform: scale(0.94, 1.07);
-    animation-timing-function: ease-in-out;
-  }
-  72% {
-    transform: scale(1.04, 0.975);
-    animation-timing-function: ease-in-out;
-  }
-  86% {
-    transform: scale(0.99, 1.012);
-  }
-}
-@keyframes clareia {
-  0%,
-  26% {
     opacity: 1;
   }
-  100% {
-    opacity: 0;
+}
+@keyframes passa {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(124%);
   }
 }

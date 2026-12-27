@@ -1,4 +1,5 @@
-import { artOf } from '@/components/cast/art';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import type { CharacterId } from '@/components/cast/types';
 
 /**
@@ -17,19 +18,9 @@ const r = (x: number, y: number, w: number, h: number, fill: string, rx = 0) => 
 const o = (x: number, y: number, raio: number, fill: string) => `<circle cx="${x}" cy="${y}" r="${raio}" fill="${fill}"/>`;
 const svg = (w: number, h: number, dentro: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${dentro}</svg>`;
 
-const canais = (hex: string) => {
-  const c = hex.length < 7 ? [...hex.slice(1, 4)].map(x => x + x) : [hex.slice(1, 3), hex.slice(3, 5), hex.slice(5, 7)];
-  return c.map(x => parseInt(x, 16));
-};
-/** Any colour, by how light it is, in the blue of the street. */
-export function tingir(hex: string) {
-  const [vr, vg, vb] = canais(hex);
-  const luz = (0.3 * vr + 0.59 * vg + 0.11 * vb) / 255;
-  const [de, ate, t] = luz < 0.5 ? [TINTA, MEIO, luz * 2] : [MEIO, '#ffffff', luz * 2 - 1];
-  const [a, b] = [canais(de), canais(ate)];
-  return `#${a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('')}${hex.length === 5 ? hex[4] + hex[4] : hex.slice(7)}`;
-}
-const pessoa = (id: CharacterId, uid: string) => artOf(id, uid).replace(/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b(?=")/gi, tingir);
+/** Painted beforehand in the two inks of the street. An image cannot load another one, so each goes inside. */
+const pessoa = (id: CharacterId) =>
+  `<image x="-40.7" y="-56.7" width="321.4" height="330" href="data:image/webp;base64,${readFileSync(path.join(process.cwd(), 'assets/onibus', `${id}.webp`)).toString('base64')}"/>`;
 
 export const RUA = { w: 1920, h: 460 };
 const CHAO = 372;
@@ -115,26 +106,26 @@ export function onibus() {
   const y = 62;
   const janela = (x: number, w: number) => r(x, y + 22, w, 104, CLARO, 12);
   const sentado = (id: CharacterId, uid: string, x: number, w: number, lado = 126, dy = 0) =>
-    `<clipPath id="j${uid}"><rect x="${x}" y="${y + 22}" width="${w}" height="104" rx="12"/></clipPath><g clip-path="url(#j${uid})"><svg x="${x + w / 2 - lado / 2}" y="${y + 24 + dy}" width="${lado}" height="${lado * 1.0833}" viewBox="0 0 240 260">${pessoa(id, uid)}</svg></g>`;
+    `<clipPath id="j${uid}"><rect x="${x}" y="${y + 22}" width="${w}" height="104" rx="12"/></clipPath><g clip-path="url(#j${uid})"><svg x="${x + w / 2 - lado / 2}" y="${y + 24 + dy}" width="${lado}" height="${lado * 1.0833}" viewBox="0 0 240 260">${pessoa(id)}</svg></g>`;
   const bancos = BANCOS.map((id, i) => janela(34 + i * 88, 80) + sentado(id, `o${i}`, 34 + i * 88, 80)).join('');
   const roda = (x: number) => p(`M${x - 50} 250a50 50 0 0 1 100 0z`, TINTA) + o(x, 254, 38, TINTA) + o(x, 254, 21, CLARO) + o(x, 254, 8, TINTA);
   return svg(
     ONIBUS.w,
     ONIBUS.h,
     // On the roof, because he does not pay the fare.
-    `<svg x="150" y="-12" width="74" height="80" viewBox="0 0 240 260">${pessoa('pombo', 'op')}</svg>` +
+    `<svg x="150" y="-12" width="74" height="80" viewBox="0 0 240 260">${pessoa('pombo')}</svg>` +
       p(`M12 ${y + 24}Q12 ${y} 36 ${y}H806Q836 ${y} 841 ${y + 30}L852 ${y + 122}V238Q852 252 838 252H26Q12 252 12 238z`, CORAL) +
       r(330, y - 12, 150, 14, TINTA, 6) +
       bancos +
       // The dog has the front window, open, and his head out of it.
       janela(562, 80) +
-      `<svg x="536" y="${y - 14}" width="134" height="140" viewBox="0 0 240 251">${pessoa('caramelo', 'oc')}</svg>` +
+      `<svg x="536" y="${y - 14}" width="134" height="140" viewBox="0 0 240 251">${pessoa('caramelo')}</svg>` +
       r(20, y + 126, 640, 10, TINTA) +
       r(666, y + 22, 74, 168, TINTA, 10) +
       r(672, y + 28, 28, 154, CLARO, 6) +
       r(706, y + 28, 28, 154, CLARO, 6) +
       `<clipPath id="jm"><path d="M752 ${y + 22}H818Q828 ${y + 22} 830 ${y + 34}L838 ${y + 114}Q838 ${y + 126} 826 ${y + 126}H752z"/></clipPath>` +
-      `<g clip-path="url(#jm)">${r(740, y + 10, 110, 124, CLARO)}<svg x="744" y="${y + 30}" width="96" height="104" viewBox="0 0 240 260">${pessoa('tita', 'om')}</svg></g>` +
+      `<g clip-path="url(#jm)">${r(740, y + 10, 110, 124, CLARO)}<svg x="744" y="${y + 30}" width="96" height="104" viewBox="0 0 240 260">${pessoa('tita')}</svg></g>` +
       r(40, 206, 590, 12, '#fff') +
       r(828, 214, 24, 16, '#fff', 6) +
       r(8, 212, 12, 22, TINTA, 4) +

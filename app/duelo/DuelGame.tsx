@@ -127,6 +127,8 @@ export function DuelGame({ initial, difficulty, onAgain, onExit }: { initial: Sa
         exitLabel={`${bot.name} acertou ${right}. Trocar de robô`}
         versus={
           <Versus
+            titulo={end === 'draw' ? 'Empate' : end === 'win' ? 'Vitória sua' : `Vitória de ${bot.name}`}
+            pe='Final'
             sides={[
               { look, name: 'Você', you: true, score: you, state: end === 'win' ? 'winner' : end === 'loss' ? 'wrong' : 'idle' },
               { look: bot.look, name: bot.name, robot: true, score: them, state: end === 'loss' ? 'winner' : end === 'win' ? 'wrong' : 'idle' },

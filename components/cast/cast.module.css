@@ -1,4 +1,4 @@
-/* A bust: 240 by 260 units. Every pose is a set of transitions, so any state can
+/* A bust in a box of 240 by 260. Every pose is a set of transitions, so any state can
    turn into any other halfway through. */
 .c {
   --turn: 0deg;
@@ -6,12 +6,6 @@
   --hx: 0%;
   --by: 0%;
   --bs: 1;
-  --shut: 0;
-  --lash: 1;
-  --lash-y: 0px;
-  --brow-y: 0px;
-  --brow-r: 0deg;
-  --ear: 0deg;
   position: relative;
   display: inline-block;
   flex: none;
@@ -20,13 +14,21 @@
   vertical-align: top;
   transform-origin: 50% 100%;
 }
-.c svg {
+.head,
+.body,
+.eyes {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
   pointer-events: none;
+}
+.c img:not(.patch) {
+  position: absolute;
+  left: -16.95%;
+  top: -21.8%;
+  width: 133.9%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 974 / 1000;
 }
 .head {
   transform: translate(var(--hx), var(--hy)) rotate(var(--turn));
@@ -38,80 +40,27 @@
   transform-origin: 50% 100%;
   transition: transform 620ms var(--spring) 30ms;
 }
-
-.c [data-p='iris'] {
-  transform: translate(calc((var(--lx, var(--rest)) - var(--rest)) * var(--w)), calc(var(--ly, 0) * var(--h)));
+/* They slide under the head, which has its sockets open. */
+.eyes {
+  transform: translate(calc(var(--lx, 0) * 2.1%), calc(var(--ly, 0) * 1.5%));
   transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.c [data-p='lid'] {
-  transform: translateY(calc((var(--shut) - 1) * var(--lid)));
-  transition: transform 90ms ease-in;
-}
-.c [data-p='lash'] {
-  transform: translateY(var(--lash-y)) scaleY(var(--lash));
-  transition: transform 90ms ease-in, opacity 60ms;
-}
-.c [data-bare] {
+.c [data-f]:not([data-f='calmo']) {
   opacity: 0;
 }
-.c [data-p='brow'] {
-  transform: translateY(var(--brow-y)) rotate(var(--brow-r));
-  transition: transform 420ms var(--spring);
-}
-.c [data-p='brow'][data-side='1'] {
-  transform: translateY(var(--brow-y)) rotate(calc(var(--brow-r) * -1));
-}
-.c [data-p='ear'] {
-  transform: rotate(var(--ear));
-  transition: transform 640ms var(--spring) 60ms;
-}
-.c [data-p='ear'][data-side='1'] {
-  transform: rotate(calc(var(--ear) * -1));
-}
-.c [data-p='hat'],
-.c [data-p='hair'],
-.c [data-p='earring'] {
-  transition: transform 700ms var(--spring) 70ms;
-}
-.c [data-p='jaw'],
-.c [data-p='beak'],
-.c [data-p='glasses'],
-.c [data-p='glint'] {
-  transition: transform 460ms var(--spring);
-}
-.c [data-p='glint'] {
-  transform: translateX(calc(var(--lx, 0) * 5px));
-}
-.c [data-p='mouth'] {
+.c:is([data-face='bem'], [data-face='mal']) [data-f='calmo'] {
   opacity: 0;
-  transform: scale(0.7, 0.4);
-  transition: transform 260ms var(--spring), opacity 70ms;
 }
-.c:is(:not([data-state]), [data-state='idle'], [data-state='waiting'], [data-state='thinking'], [data-state='shy']) [data-m='rest'],
-.c:is([data-state='right'], [data-state='winner']) [data-m='happy'],
-.c[data-state='wrong'] [data-m='sad'],
-.c[data-state='asleep'] [data-m='oh'] {
-  opacity: 1;
-  transform: none;
-}
-
-/* Shut eyes: the lash line falls to the bottom and turns into a smile of its own. */
-.c:is([data-blink], [data-state='asleep'], [data-state='shy']) {
-  --shut: 1;
-  --lash: -0.5;
-  --lash-y: 5px;
-}
-.c:is([data-blink], [data-state='asleep'], [data-state='winner'], [data-state='shy']) [data-bare] {
+.c[data-face='bem'] [data-f='bem'],
+.c[data-face='mal'] [data-f='mal'],
+.c[data-face='fecha'] [data-f='fecha'],
+.c[data-face='calmo'][data-blink] [data-f='fecha'] {
   opacity: 1;
 }
 
 .c[data-state='thinking'] {
   --turn: -4deg;
   --hy: -0.6%;
-  --brow-y: -3px;
-}
-.c[data-state='thinking'] [data-p='brow'][data-side='1'] {
-  transform: translateY(-7px) rotate(-5deg);
 }
 .c[data-state='waiting'] {
   --turn: 2deg;
@@ -120,8 +69,6 @@
   --turn: 4deg;
   --hy: -3%;
   --by: -1%;
-  --brow-y: -7px;
-  --ear: -8deg;
 }
 .c[data-state='wrong'] {
   --turn: -6deg;
@@ -129,64 +76,23 @@
   --hx: -0.8%;
   --by: 1.4%;
   --bs: 0.985;
-  --brow-y: -2px;
-  --brow-r: -13deg;
-  --ear: 14deg;
 }
 .c[data-state='winner'] {
   --turn: -5deg;
   --hy: -4%;
   --by: -1.4%;
-  --brow-y: -9px;
-  --shut: 1;
-  --lash: 0.85;
-  --lash-y: 5px;
-  --ear: -12deg;
 }
 /* Eyes shut on purpose, face turned away: someone is typing a password. */
 .c[data-state='shy'] {
   --turn: -7deg;
   --hy: 0.8%;
-  --brow-y: -5px;
-  --ear: 6deg;
 }
 .c[data-state='asleep'] {
   --turn: 8deg;
   --hy: 3.6%;
   --by: 1.6%;
   --bs: 0.98;
-  --brow-y: 3px;
-  --ear: 12deg;
 }
-.c[data-state='right'] [data-p='hat'] {
-  transform: translateY(-5px) rotate(-3deg);
-}
-.c[data-state='winner'] [data-p='hat'] {
-  transform: translateY(-9px) rotate(6deg);
-}
-.c[data-state='wrong'] [data-p='hat'] {
-  transform: translateY(5px) rotate(3deg);
-}
-.c:is([data-state='right'], [data-state='winner']) [data-p='hair'] {
-  transform: rotate(8deg);
-}
-.c[data-state='wrong'] [data-p='hair'] {
-  transform: rotate(-10deg);
-}
-.c:is([data-state='right'], [data-state='winner']) [data-p='jaw'] {
-  transform: translateY(9px);
-}
-.c:is([data-state='right'], [data-state='winner']) [data-p='beak'] {
-  transform: translateY(-3px);
-}
-/* She lowers the shades to look at the answer. */
-.c:is([data-state='right'], [data-state='wrong'], [data-state='thinking']) [data-shades] {
-  transform: translateY(19px);
-}
-.c[data-state='wrong'] [data-p='glasses']:not([data-shades]) {
-  transform: translateY(4px) rotate(5deg);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .c[data-state='asleep'] .body {
     animation: breathe 3.6s ease-in-out infinite alternate;
@@ -205,9 +111,9 @@
   line-height: 0;
 }
 .patch {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 .worn {
   position: absolute;

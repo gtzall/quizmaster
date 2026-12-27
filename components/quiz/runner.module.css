@@ -203,6 +203,32 @@
 .reasons button:active {
   transform: scale(0.96);
 }
+/* A right answer pulls a tape across the head of the sheet. */
+.acertou {
+  position: relative;
+  height: 58px;
+  margin: -30px -22px 14px;
+  overflow: hidden;
+  border-radius: 36px 36px 0 0;
+}
+.acertou > div {
+  left: 0;
+  top: 1px;
+  background: #3fc78a;
+  color: #0c3327;
+  font-size: 46px;
+  transform: rotate(-2.4deg);
+}
+/* She comes up from behind the tape, not in front of it. */
+.stage .sheet[data-right='true'][data-tight='true'] .who {
+  top: 6px;
+  clip-path: inset(-40% -30% 34%);
+}
+/* The word stays still, whole from its first letter. */
+.acertou > div > div {
+  padding-left: 14px;
+  animation: none;
+}
 /* Long options run right down to the sheet, so she stands on the paper itself. */
 .sheet[data-tight='true'] {
   padding-top: 30px;

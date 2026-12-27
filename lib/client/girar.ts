@@ -52,5 +52,5 @@ export function girar(el: HTMLElement, material: Material) {
   const { quadros, ms } = JEITO[material];
   el.animate(quadros, { duration: ms, id: 'gira' });
   if (material !== 'feltro' && material !== 'cera')
-    el.querySelector('[data-p="luz"]')?.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(230px)', offset: 0.6 }, { transform: 'translateX(230px)', opacity: 0, offset: 0.61 }, { transform: 'translateX(0)', opacity: 0, offset: 0.62 }, { transform: 'translateX(0)' }], { duration: ms, id: 'gira', easing: 'ease-in-out' });
+    el.querySelector('[data-p="luz"]')?.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(124%)', offset: 0.6 }, { transform: 'translateX(124%)', opacity: 0, offset: 0.61 }, { transform: 'translateX(0)', opacity: 0, offset: 0.62 }, { transform: 'translateX(0)' }], { duration: ms, id: 'gira', easing: 'ease-in-out' });
 }

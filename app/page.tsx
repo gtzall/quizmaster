@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Wordmark } from '@/components/brand/Wordmark';
 import { Colecao } from '@/components/home/Colecao';
 import { Crowd } from '@/components/home/Crowd';
+import { Palco } from '@/components/home/Palco';
 import s from '@/components/home/home.module.css';
 import { Warm } from '@/components/home/Warm';
 import { TryOne } from '@/components/home/TryOne';
@@ -21,13 +21,10 @@ export default async function Home() {
     <>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className={s.hero}>
-        <h1>
-          Estudar para o ENEM é melhor com a turma.
-        </h1>
-        <p className={s.lead} style={{ maxWidth: 'none' }}>
-          Questões reais, provas oficiais e o relógio correndo. Escolha quem você é, responda e chame a turma.
-        </p>
-        <div className={s.buttons}>
+        <Palco />
+        <h1>Estudar para o ENEM é melhor com a turma.</h1>
+        <div className={s.acao}>
+          <p className={s.lead}>Questões reais, provas oficiais e o relógio correndo.</p>
           <Link className='btn' href='/treino?ja=1'>
             Responder uma questão
           </Link>
@@ -35,10 +32,11 @@ export default async function Home() {
             Chamar um amigo
           </Link>
         </div>
-        <div className={s.palco}>
-          <Wordmark foot className={s.gigante} />
-          <Crowd />
-        </div>
+      </section>
+
+      <section className={s.voce} aria-labelledby='voce'>
+        <h2 id='voce'>Quem é você na turma?</h2>
+        <Crowd />
       </section>
 
       <Colecao />

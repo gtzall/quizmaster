@@ -22,7 +22,7 @@
 .fala h1 {
   font-size: clamp(36px, 5.4vw, 76px);
   line-height: 0.98;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
 }
 .fala p {
   margin: 10px 0 18px;
@@ -270,8 +270,8 @@
 }
 .coluna b {
   color: color-mix(in oklab, var(--c), #17131c 52%);
-  font: 800 46px/1 var(--display);
-  letter-spacing: -0.045em;
+  font: 400 46px/1 var(--titulo);
+  letter-spacing: 0;
 }
 .nome {
   margin-top: 6px;

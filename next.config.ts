@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
           ...(process.env.RAILWAY_ENVIRONMENT_ID || process.env.QM_NOINDEX ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
         ],
       },
+      // Their folder changes when they are painted again.
+      { source: '/:pasta(turma|medalhas)/:resto*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
     ];
   },

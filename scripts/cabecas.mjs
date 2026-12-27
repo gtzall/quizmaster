@@ -54,6 +54,22 @@ const LOOK = `(async () => {
   const name = () => box.querySelector('[class*=_column][data-centre=true]').innerText.replace(/\\n+/g, ' ');
   const cover = [...document.querySelectorAll('header h1, header p, header fieldset, [class*=leader], [class*=badges]:has(ul)')];
   const hit = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
+  // A picture has empty margins: only the painted part counts.
+  const seenArt = new Map();
+  const inked = img => {
+    if (!img.naturalWidth) return null;
+    if (!seenArt.has(img.src)) {
+      const w = 120, h = Math.round((120 * img.naturalHeight) / img.naturalWidth);
+      const c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d');
+      c.drawImage(img, 0, 0, w, h);
+      const px = c.getImageData(0, 0, w, h).data;
+      let l = w, r = 0, t = h, b = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 128) (l = Math.min(l, x)), (r = Math.max(r, x + 1)), (t = Math.min(t, y)), (b = Math.max(b, y + 1));
+      seenArt.set(img.src, r ? [l / w, r / w, t / h, b / h] : null);
+    }
+    const p = seenArt.get(img.src), q = img.getBoundingClientRect();
+    return p && { left: q.left + q.width * p[0], right: q.left + q.width * p[1], top: q.top + q.height * p[2], bottom: q.top + q.height * p[3], width: q.width };
+  };
   press('Home');
   for (let last = ''; ; press('ArrowRight')) {
     await settle();
@@ -63,7 +79,7 @@ const LOOK = `(async () => {
     const edge = box.getBoundingClientRect();
     for (const rider of box.querySelectorAll('[class*=_rider]')) {
       // The drawn shapes, not the frame around them: hats and ears count.
-      const parts = [...rider.querySelectorAll('svg')].map(v => v.lastElementChild.getBoundingClientRect()).filter(r => r.width);
+      const parts = [...rider.querySelectorAll('img')].map(inked).filter(r => r && r.width);
       const head = { left: Math.min(...parts.map(r => r.left)), right: Math.max(...parts.map(r => r.right)), top: Math.min(...parts.map(r => r.top)), bottom: Math.max(...parts.map(r => r.bottom)) };
       if (head.right <= edge.left + 6 || head.left >= edge.right - 6) continue;
       const who = rider.querySelector('[data-who]').dataset.who;

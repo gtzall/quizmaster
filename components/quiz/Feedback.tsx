@@ -7,6 +7,7 @@ import { canKeep, keep } from '@/lib/client/notebook';
 import { REASONS } from '@/lib/game/review';
 import { topicById } from '@/lib/questions/topics';
 import type { Question } from '@/lib/questions/types';
+import { Faixa } from '@/components/faixa/Faixa';
 import { isShort } from './QuestionView';
 import { Why } from './Why';
 import s from './runner.module.css';
@@ -52,11 +53,16 @@ export function Feedback({ question, open, choice, run, account, onNext, nextLab
   };
 
   return (
-    <section className={s.sheet} data-sheet data-open={open} data-tight={tight} aria-label='Correção' inert={!open}>
+    <section className={s.sheet} data-sheet data-open={open} data-right={right} data-tight={tight} aria-label='Correção' inert={!open}>
       <div className={s.who} aria-hidden='true'>
         {children}
       </div>
       <div className={s.paper}>
+        {right && open && (
+          <div className={s.acertou} aria-hidden='true'>
+            <Faixa>Acertou</Faixa>
+          </div>
+        )}
         <span className={s.grip} aria-hidden='true' />
         <h3>{heading}</h3>
         <div className={s.why}>

@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Character, colourOf } from '@/components/cast';
 import { FromAddress, Go, Host } from '@/components/quiz/Setup';
+import { Versus } from '@/components/quiz/Versus';
 import { Choices } from '@/components/ui/Segmented';
-import { paint } from '@/lib/client/cast';
 import { useLook } from '@/lib/client/look';
 import { useSession } from '@/lib/client/useSession';
 import { BASE_POINTS, BOT_PROFILES, DIFFICULTIES, MAX_SPEED_BONUS, ROUNDS, type Difficulty } from '@/lib/game/bot';
@@ -52,12 +52,13 @@ export function DueloClient() {
               <p>Mesma questão e mesmo relógio para os dois. Os três são robôs do site.</p>
             </header>
             <section className={s.ring}>
-              <div className={s.corner} style={paint(look)}>
-                <Character id={look} size='100%' state='waiting' look={{ x: 0.9, y: 0 }} />
-              </div>
-              <div className={s.corner} style={paint(bot.look)} data-theirs>
-                <Character key={bot.look} id={bot.look} size='100%' state='waiting' look={{ x: -0.9, y: 0 }} />
-              </div>
+              <Versus
+                titulo={`${ROUNDS} rodadas`}
+                sides={[
+                  { look, name: 'Você', you: true, score: 0, state: 'waiting' },
+                  { look: bot.look, name: bot.name, robot: true, score: 0, state: 'waiting' },
+                ]}
+              />
               <Go chosen={`Você contra ${bot.name}`} facts={[`ele acerta umas ${Math.round(bot.accuracy * 10)} em cada 10`, `${ROUNDS} rodadas`]} action={`Enfrentar ${bot.name}`} onStart={() => start()} waiting={waiting} onResume={play} />
             </section>
             <div className={s.choices}>

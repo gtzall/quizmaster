@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { Badge, BADGES, Character, medalhaSvg, type BadgeId, type BadgeInfo } from '@/components/cast';
+import { Badge, BADGES, Character, badgeSrc, type BadgeId, type BadgeInfo } from '@/components/cast';
 import { api, messageOf } from '@/lib/client/api';
 import { girar } from '@/lib/client/girar';
 import { useLook } from '@/lib/client/look';
@@ -76,8 +76,8 @@ export function BadgeRoom({ me, list, start, nova = false, onWorn }: { me: OwnVi
       if (!medal) continue;
       const on = one.dataset.on === 'true';
       medal.style.transform = on && (x || y) ? `rotateY(${(x * 24).toFixed(1)}deg) rotateX(${(y * -15).toFixed(1)}deg)` : '';
-      const light = medal.querySelector<SVGElement>('[data-p="luz"]');
-      if (light) light.style.transform = on && (f || x) ? `translateX(${(f * -240 + x * 90).toFixed(1)}px)` : '';
+      const light = medal.querySelector<HTMLElement>('[data-p="luz"]');
+      if (light) light.style.transform = on && (f || x) ? `translateX(${(62 + f * -110 + x * 42).toFixed(1)}%)` : '';
     }
   };
   const onKey = (e: KeyboardEvent) => {
@@ -135,7 +135,7 @@ export function BadgeRoom({ me, list, start, nova = false, onWorn }: { me: OwnVi
     if (id && from && target && !calm()) {
       const el = document.createElement('div');
       el.className = s.flying;
-      el.innerHTML = `<svg viewBox="-12 -12 224 224">${medalhaSvg(id, 'voando')}</svg>`;
+      el.append(Object.assign(new Image(), { src: badgeSrc(id, 'ganha-g'), alt: '' }));
       const w = target.width * 0.27;
       Object.assign(el.style, { left: `${target.right - target.width * 0.09 - w}px`, top: `${target.bottom - target.height * 0.03 - w}px`, width: `${w}px` });
       room.current!.closest('dialog')!.append(el);
@@ -165,8 +165,7 @@ export function BadgeRoom({ me, list, start, nova = false, onWorn }: { me: OwnVi
   }
 
   async function show() {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-12 -12 224 224">${medalhaSvg(b.id, 'foto')}</svg>`;
-    const done = await sharePicture(svg, b.name, b.rule).catch(() => null);
+    const done = await sharePicture(badgeSrc(b.id, 'ganha-g'), b.name, b.rule).catch(() => null);
     setSaid(done === 'saved' ? 'Imagem salva' : done === 'shared' ? 'Mandada' : null);
     if (!done) setProblem('Não deu para montar a imagem neste navegador.');
   }
