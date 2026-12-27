@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BadgeRoom } from '@/components/badges/BadgeRoom';
-import { inOrder } from '@/components/badges/BadgeStrip';
+import { inOrder, warmBlur } from '@/components/badges/BadgeStrip';
 import { Badge, badgeById, Character, type BadgeId } from '@/components/cast';
 import { Columns, type Seat } from '@/components/ranking/Columns';
 import { seatsOf } from '@/components/ranking/seats';
@@ -105,6 +105,9 @@ export function Result({ round, change, hand, study = false, account, title, onE
     return () => window.clearTimeout(id);
   }, [count, r.correct]);
   const over = prova ? correcao.fim : count >= r.correct;
+  // The new medal finishes being made first: its sheet opens on a tap after that.
+  const news = over && sent !== null && typeof sent === 'object' && !!sent.score?.badges.length;
+  useEffect(() => (news ? warmBlur(1800) : undefined), [news]);
 
   const rate = r.correct / total;
   const heading = title ?? (r.correct === total ? 'Gabaritou.' : rate >= 0.7 ? 'Mandou bem.' : rate >= 0.4 ? 'No caminho.' : 'Hoje foi difícil.');

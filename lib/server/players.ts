@@ -22,6 +22,7 @@ import {
 import { dueNow, mergeSlips, REASONS, review, SLIP_ID, type Marked, type Slips } from '../game/review';
 import { topicById } from '../questions/topics';
 import type { UserRecord } from './auth';
+import { all } from './pool';
 import { del, getJSON, list, putJSON, updateJSON } from './store';
 
 /**
@@ -207,8 +208,7 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
 /** Takes the person out of the ranking, frees the nickname and drops the record. */
 export async function erasePlayer(userId: string): Promise<void> {
   const { nick } = await getPlayer(userId);
-  await del(openKey(userId));
-  if (nick) await del(nameKey(nick));
+  await all([openKey(userId), ...(nick ? [nameKey(nick)] : [])].map(del));
   await del(playerKey(userId));
   revalidateTag('ranking', { expire: 0 });
 }

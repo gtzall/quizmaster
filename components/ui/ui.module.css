@@ -109,13 +109,21 @@
   align-items: end;
   justify-items: center;
 }
+/* One blur that fades in. One that grows makes the browser build a new shader for each size, a tenth of a second or more each. */
 .sheet::backdrop {
-  background: #eeeff400;
-  transition: background-color 300ms, backdrop-filter 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
-}
-.sheet[open]::backdrop {
   background: #eeeff4b8;
   backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+.sheet[open]::backdrop {
+  opacity: 1;
+}
+/* The rule for everything in globals.css does not reach a backdrop. */
+@media (prefers-reduced-motion: reduce) {
+  .sheet::backdrop {
+    transition-duration: 1ms;
+  }
 }
 .panel {
   position: relative;
@@ -189,8 +197,7 @@
     transform: translateY(105%);
   }
   .sheet[open]::backdrop {
-    background: #eeeff400;
-    backdrop-filter: blur(0);
+    opacity: 0;
   }
 }
 @media (min-width: 720px) {
