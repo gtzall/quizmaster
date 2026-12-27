@@ -119,6 +119,12 @@
 .sheet[open]::backdrop {
   opacity: 1;
 }
+/* The rule for everything in globals.css does not reach a backdrop. */
+@media (prefers-reduced-motion: reduce) {
+  .sheet::backdrop {
+    transition-duration: 1ms;
+  }
+}
 .panel {
   position: relative;
   display: flex;
