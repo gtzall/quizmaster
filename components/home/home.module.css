@@ -10,8 +10,8 @@
   text-wrap: balance;
   margin-top: clamp(28px, 7.1vh, 64px);
   padding: 0 16px;
-  font-size: clamp(44px, 6.4vw, 92px);
-  line-height: 0.96;
+  font-size: clamp(38px, 4.5vw, 72px);
+  line-height: 1;
   letter-spacing: -0.05em;
 }
 .lead {
@@ -32,11 +32,22 @@
 }
 
 /* Units are pixels of a stage 1440 wide. */
-.crowd {
+.palco {
   --u: calc(100vw / 1440);
   position: relative;
   flex: 1;
+  display: flex;
+  flex-direction: column;
   min-height: calc(var(--u) * 330);
+}
+/* The name stands behind the class, as large as the room left above the heads. */
+.gigante {
+  position: absolute;
+  inset: 26px 3vw calc(var(--u) * 206);
+}
+.crowd {
+  position: relative;
+  flex: 1;
 }
 .one {
   position: absolute;
@@ -89,8 +100,10 @@
   }
 }
 @media (min-width: 900px) and (max-height: 760px) {
-  .crowd {
+  .palco {
     --u: calc(100vw / 1700);
+  }
+  .crowd {
     width: calc(var(--u) * 1440);
     align-self: center;
   }
@@ -172,9 +185,12 @@
     min-height: calc(100svh - 68px);
   }
   /* Two rows of four: the faces stay big. */
-  .crowd {
+  .palco {
     --u: calc(100vw / 780);
-    min-height: calc(var(--u) * 430 + var(--tab));
+    min-height: calc(var(--u) * 590 + var(--tab));
+  }
+  .gigante {
+    inset: 18px 4vw calc(var(--u) * 405 + var(--tab) * 0.6 + 28px);
   }
   .one {
     bottom: calc(var(--u) * (var(--y) - 24) + var(--tab) * 0.6);
@@ -187,9 +203,6 @@
   }
   .one:nth-child(n + 5) {
     z-index: 1;
-  }
-  .hero br {
-    display: none;
   }
   .buttons > * {
     flex: 1 1 100%;

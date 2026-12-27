@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Espia } from '@/components/brand/Espia';
 import s from './shell.module.css';
 
 const LINKS = [
@@ -15,7 +16,10 @@ export function Footer() {
   return (
     <footer className={`shell-foot ${s.foot}`}>
       <div className={s.fim}>
-        <p className={s.tchau}>Até amanhã, turma.</p>
+        <p className={s.tchau}>
+          <Espia state='asleep' size={64} />
+          Até amanhã, turma.
+        </p>
         <nav aria-label='Rodapé'>
           <ul>
             {LINKS.map(([href, nome]) => (

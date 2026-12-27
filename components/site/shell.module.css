@@ -8,12 +8,16 @@
 }
 .logo {
   flex: none;
-  display: flex;
+  display: grid;
   align-items: center;
-  gap: 6px;
-  font: 800 24px/1 var(--display);
-  letter-spacing: -0.03em;
-  text-decoration: none;
+  min-height: 54px;
+}
+.nome {
+  width: clamp(142px, 13vw, 176px);
+  aspect-ratio: 952 / 216;
+}
+.logo .tinta {
+  color: var(--ink);
 }
 .links {
   display: flex;
@@ -206,6 +210,9 @@
   padding: 36px var(--edge) 0;
 }
 .tchau {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   color: var(--ink);
   font: 800 clamp(30px, 3.4vw, 46px) / 1 var(--display);
   letter-spacing: -0.04em;

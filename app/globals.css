@@ -1,5 +1,8 @@
 :root {
   --ink: #17131c;
+  /* Ballpoint blue. */
+  --brand: #2430f0;
+  --brand-deep: #161fb8;
   --mut: #676471;
   --ground: #f3f4f8;
   --ground-top: #fbfbfd;
@@ -157,7 +160,7 @@
     height: auto;
   }
   ::selection {
-    background: #17131c;
+    background: var(--brand);
     color: #fff;
   }
   :focus-visible {
@@ -232,7 +235,7 @@
     padding: 0 28px;
     border: 0;
     border-radius: 28px;
-    background: var(--ink);
+    background: var(--brand);
     color: #fff;
     font: 700 17px/1.15 var(--text);
     text-align: center;
@@ -268,7 +271,7 @@
   }
   @media (hover: hover) {
     .btn:hover {
-      background: #332d3d;
+      background: var(--brand-deep);
     }
     .btn.soft:hover {
       background: #dddee6;

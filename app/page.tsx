@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Wordmark } from '@/components/brand/Wordmark';
 import { Colecao } from '@/components/home/Colecao';
 import { Crowd } from '@/components/home/Crowd';
 import s from '@/components/home/home.module.css';
@@ -21,8 +22,7 @@ export default async function Home() {
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className={s.hero}>
         <h1>
-          Estudar para o ENEM{' '}
-          <br />é melhor com a turma.
+          Estudar para o ENEM é melhor com a turma.
         </h1>
         <p className={s.lead} style={{ maxWidth: 'none' }}>
           Questões reais, provas oficiais e o relógio correndo. Escolha quem você é, responda e chame a turma.
@@ -35,7 +35,10 @@ export default async function Home() {
             Chamar um amigo
           </Link>
         </div>
-        <Crowd />
+        <div className={s.palco}>
+          <Wordmark foot className={s.gigante} />
+          <Crowd />
+        </div>
       </section>
 
       <Colecao />
