@@ -32,10 +32,11 @@ async function read<T>(key: string): Promise<{ value: T; etag: string } | null> 
   let sealed: string;
   let etag = '';
   if (blobEnabled()) {
-    const res = await blobGet(key, { access: 'private', useCache: false });
+    // Above about 1 KB the store compresses the answer and its ETag no longer matches in `ifMatch`, so every update failed (seen on the test site).
+    const res = await blobGet(key, { access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' } });
     if (!res || res.statusCode !== 200) return null;
     sealed = await new Response(res.stream).text();
-    etag = res.blob.etag;
+    etag = res.blob.etag.replace(/^W\//, '');
   } else {
     try {
       sealed = await fs.readFile(localPath(key), 'utf8');
