@@ -53,7 +53,7 @@ export function Patas({
     >
       {/* eslint-disable @next/next/no-img-element -- pictures of our own */}
       <img
-        src={`/turma/p1/${id}-pata.webp`}
+        src={`/turma/p2/${id}-pata.webp`}
         alt=''
         width={300}
         height={214}
@@ -61,7 +61,7 @@ export function Patas({
         decoding='async'
       />
       <img
-        src={`/turma/p1/${id}-pata.webp`}
+        src={`/turma/p2/${id}-pata.webp`}
         alt=''
         width={300}
         height={214}

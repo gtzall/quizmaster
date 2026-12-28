@@ -24,7 +24,7 @@ const FACE: Record<CharacterState, Face> = {
   shy: 'fecha',
 };
 
-const at = (id: CharacterId, layer: string) => `/turma/p1/${id}-${layer}.webp`;
+const at = (id: CharacterId, layer: string) => `/turma/p2/${id}-${layer}.webp`;
 
 export interface CharacterProps {
   id: CharacterId;

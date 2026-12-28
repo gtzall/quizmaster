@@ -45,7 +45,7 @@ test('a dot of the wave is there only while the wave passes', () => {
 });
 
 test('the last scene uses two inks and paper, and nothing broken', () => {
-  for (const svg of [rua(), onibus()]) expect(svg).not.toMatch(/NaN|undefined|Infinity/);
+  for (const svg of [rua(), onibus()]) expect(svg.replace(/base64,[^"]*/g, '')).not.toMatch(/NaN|undefined|Infinity/);
   // Coral is the only colour that is not from the blue ink.
   const cores = new Set([...(rua() + onibus()).matchAll(/"(#[0-9a-f]{6})[0-9a-f]{0,2}"/g)].map(m => m[1]));
   for (const c of cores) {
