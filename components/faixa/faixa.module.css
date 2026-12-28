@@ -35,7 +35,7 @@
       backwards;
   }
   .faixa > div {
-    animation: anda 32s linear infinite;
+    animation: anda var(--tempo, 32s) linear infinite;
   }
   .faixa[data-volta] > div {
     animation-direction: reverse;

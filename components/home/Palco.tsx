@@ -15,7 +15,7 @@ export function Palco() {
   return (
     <div className={s.palco} aria-hidden='true'>
       <Faixa className={s.enem}>ENEM</Faixa>
-      <Faixa className={s.fuvest} vezes={5}>
+      <Faixa className={s.fuvest} vezes={10}>
         Fuvest
       </Faixa>
       {ATRAS.map(([id, c], i) => (

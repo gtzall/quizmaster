@@ -14,10 +14,13 @@
   transform: rotate(-13deg);
 }
 .fuvest {
+  /* Long enough to leave the stage at both ends on any screen. It turns around its middle, so the middle stays put. */
+  --longo: calc(100vw + 160svh);
   --espera: 400ms;
-  left: 42%;
+  --tempo: 64s;
+  left: calc(82% - var(--longo) / 2);
   top: calc(var(--u) * 330);
-  width: 80%;
+  width: var(--longo);
   background: #1d7a5f;
   color: #ffd3c8;
   font-size: calc(var(--u) * 140);
@@ -144,9 +147,8 @@
     font-size: calc(var(--u) * 96);
   }
   .fuvest {
-    left: 30%;
+    left: calc(95% - var(--longo) / 2);
     top: calc(var(--u) * 150);
-    width: 130%;
     font-size: calc(var(--u) * 78);
   }
   .nerd {
