@@ -1,6 +1,6 @@
 import type { Question } from '../questions/types';
 import { readCode } from './classes';
-import { newCode, sameSecret, stamp } from './crypto';
+import { newCode, stamp, stampOk } from './crypto';
 import { teller } from './explanations';
 import { getPlayer, giveBadge } from './players';
 import { questionsById } from './questions';
@@ -38,7 +38,7 @@ const replyPrefix = (code: string) => `desafio-respostas/${code}/`;
 
 /** The pass proves someone finished the challenge, so the answers are no spoiler to them. */
 export const passFor = (code: string) => stamp(`desafio.${code}`);
-export const passOk = (code: string, pass: string | null) => !!pass && sameSecret(pass, passFor(code));
+export const passOk = (code: string, pass: string | null) => !!pass && stampOk(`desafio.${code}`, pass);
 
 export async function getChallenge(raw: string): Promise<Challenge | null> {
   const code = readCode(raw);

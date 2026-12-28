@@ -1,14 +1,15 @@
 import type { UserRecord } from './auth';
-import { verifyPassword } from './crypto';
+import { stamp, verifyPassword } from './crypto';
 import { fail } from './http';
+import { getJSON, updateJSON } from './store';
 
 /**
  * Login throttle. It never locks an account: past the free tries, each new try
  * on the same key waits its turn, and the gap doubles every 4 failures. The
  * owner's right password always gets through; guessing slows to 2 a minute.
  */
-// shortcut: counters live in one serverless instance and guessing spread over many
-// IPs is only slowed per IP; move to a shared store if the site gets attacked.
+// shortcut: these counters live in one serverless instance. Failures on one account are
+// also counted in the store, below; one address trying many accounts is not.
 const WINDOW_MS = 15 * 60_000;
 const MAX_WAIT_MS = 8_000;
 const MAX_GAP_MS = 30_000;
@@ -76,12 +77,57 @@ export function loginOk(key: string, one = false): void {
   else entries.delete(key);
 }
 
+/**
+ * Failures on one account, seen by every server. One address stops first, so by
+ * itself it cannot shut the owner out; many addresses together can, for up to an
+ * hour, and a recovery code still works, because it has its own count.
+ */
+const SHARED_MS = 3600_000;
+const PER_ADDRESS = 20;
+const PER_ACCOUNT = 100;
+interface Failures {
+  reset: number;
+  total: number;
+  by: Record<string, number>;
+}
+const failuresKey = (account: string) => `tentativas/${stamp(`tentativa.${account}`)}.json`;
+const addressMark = (ip: string) => stamp(`endereco.${ip}`);
+const live = (f: Failures | null) => (f && f.reset > Date.now() ? f : null);
+
+/** The refusal when an account had too many wrong guesses, or null. Only reads. */
+export async function tooManyFailures(account: string, ip: string): Promise<Response | null> {
+  const f = live(await getJSON<Failures>(failuresKey(account)));
+  if (!f || (f.total < PER_ACCOUNT && (f.by[addressMark(ip)] ?? 0) < PER_ADDRESS)) return null;
+  const minutes = Math.ceil((f.reset - Date.now()) / 60_000);
+  return Response.json(
+    { error: `Muitas tentativas erradas. Espere ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'} e tente de novo.` },
+    { status: 429, headers: { 'Retry-After': String(minutes * 60), 'Cache-Control': 'no-store' } }
+  );
+}
+
+/** Written only when a guess is wrong, so a normal sign-in costs no write. */
+export async function countFailure(account: string, ip: string): Promise<void> {
+  const mark = addressMark(ip);
+  await updateJSON<Failures>(
+    failuresKey(account),
+    old => {
+      const f = live(old) ?? { reset: Date.now() + SHARED_MS, total: 0, by: {} };
+      return { ...f, total: f.total + 1, by: { ...f.by, [mark]: (f.by[mark] ?? 0) + 1 } };
+    },
+    { ttlDays: 1 }
+  );
+}
+
 /** Asks for the password again before something that cannot be undone. Returns the refusal, or null. */
 export async function samePerson(req: Request, user: UserRecord, password: string): Promise<Response | null> {
   const key = `again:${clientIp(req)}:${user.id}`;
-  const tooSoon = await holdLogin([takeTurn(key, 5)]);
+  const ip = clientIp(req);
+  const tooSoon = (await holdLogin([takeTurn(key, 5)])) ?? (await tooManyFailures(`de-novo:${user.id}`, ip));
   if (tooSoon) return tooSoon;
-  if (!(await verifyPassword(password, user.passwordHash))) return fail('A senha não confere.', 403);
+  if (!(await verifyPassword(password, user.passwordHash))) {
+    await countFailure(`de-novo:${user.id}`, ip);
+    return fail('A senha não confere.', 403);
+  }
   loginOk(key);
   return null;
 }

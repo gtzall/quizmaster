@@ -21,6 +21,7 @@ export default function PrivacidadePage() {
           <li>Sem conta: os resultados, os favoritos e as redações ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
           <li>Num desafio de prova oficial: o apelido, se houver, o personagem, os acertos e o tempo de quem fez, por 60 dias. Só vê quem também entregou a prova.</li>
           <li>Na competição, se você entrar: apelido, personagem, conquistas, questões na sua revisão, pontos por dia e em quais turmas está.</li>
+          <li>Tentativas erradas de entrar: quantas foram numa conta e um código que representa o endereço de internet de quem tentou, sem o endereço em si. Servem para barrar quem tenta adivinhar senhas. Contam por uma hora e são apagadas em até um dia.</li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
           <li>Um cookie com um número sorteado para este navegador, por 8 dias. Serve só para a mesma resposta não valer ponto duas vezes: ele não diz quem você é.</li>
         </ul>

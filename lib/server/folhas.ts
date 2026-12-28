@@ -1,7 +1,7 @@
 import { corrigir, juntar, type Entrega, type Feita } from '../acervo/folha';
 import type { Prova } from '../acervo/tipos';
 import { readCode } from './classes';
-import { newCode, sameSecret, stamp } from './crypto';
+import { newCode, stamp, stampOk } from './crypto';
 import { getPlayer } from './players';
 import { all, type Pool } from './pool';
 import { getJSON, list, putJSON, updateJSON } from './store';
@@ -35,7 +35,7 @@ export const PREFIXO = 'desafios-prova/';
 const doDesafio = (code: string) => `${PREFIXO}${code}.json`;
 
 export const passe = (code: string) => stamp(`desafio-prova.${code}`);
-export const passeOk = (code: string, p: string | null) => !!p && sameSecret(p, passe(code));
+export const passeOk = (code: string, p: string | null) => !!p && stampOk(`desafio-prova.${code}`, p);
 
 export async function lerDesafio(cru: string): Promise<DesafioDeProva | null> {
   const code = readCode(cru);

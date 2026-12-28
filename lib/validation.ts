@@ -1,16 +1,26 @@
 import { z } from 'zod';
 import { DEFAULT_LOOK } from '@/components/cast/types';
 import { LETTERS } from '@/lib/questions/types';
+import { senhaFraca } from '@/lib/senha';
 
 z.config(z.locales.ptBR());
 
 const text = (min: number, max: number) => z.string().trim().min(min).max(max);
 
-export const signupSchema = z.object({
-  name: text(2, 60),
-  email: z.string().trim().toLowerCase().max(160).pipe(z.email()),
-  password: z.string().min(8).max(200),
-});
+const newPassword = z.string().min(8).max(200);
+/** Refuses a password that falls to the first guesses. */
+const forte = <T extends { password: string }>(sobre: (d: T) => string[]) => (d: T, ctx: z.RefinementCtx) => {
+  const message = senhaFraca(d.password, sobre(d));
+  if (message) ctx.addIssue({ code: 'custom', path: ['password'], message });
+};
+
+export const signupSchema = z
+  .object({
+    name: text(2, 60),
+    email: z.string().trim().toLowerCase().max(160).pipe(z.email()),
+    password: newPassword,
+  })
+  .superRefine(forte(d => [d.name, d.email]));
 
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().max(160),
@@ -19,7 +29,7 @@ export const loginSchema = z.object({
 
 export const passwordSchema = loginSchema.pick({ password: true });
 
-export const recoverSchema = z.object({ email: loginSchema.shape.email, code: z.string().trim().min(1).max(40), password: signupSchema.shape.password });
+export const recoverSchema = z.object({ email: loginSchema.shape.email, code: z.string().trim().min(1).max(40), password: newPassword }).superRefine(forte(d => [d.email]));
 
 export const adminSchema = z.object({
   username: z
@@ -30,7 +40,7 @@ export const adminSchema = z.object({
   password: z.string().min(12).max(200),
   /** ADMIN_SETUP_CODE, asked for once. */
   code: z.string().max(200).default(''),
-});
+}).superRefine(forte(d => [d.username]));
 
 /** Blank boxes are dropped here, for the editor and the server alike, and the marked answer moves with them. */
 export const quizQuestionSchema = z

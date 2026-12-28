@@ -11,7 +11,9 @@ npm run verify     # typecheck, lint, testes e build
 npm run check:cabecas -- http://localhost:3000/ranking   # nenhuma cabeça cortada, em nove tamanhos (abre um navegador)
 ```
 
-Sem `BLOB_READ_WRITE_TOKEN`, contas, progresso e quizzes ficam em `.data/` (ignorado pelo git). Com o token, vão para um Vercel Blob privado, sempre criptografados (AES-256-GCM, chave derivada por HKDF do token).
+Sem `BLOB_READ_WRITE_TOKEN`, contas, progresso e quizzes ficam em `.data/` (ignorado pelo git). Com o token, vão para um Vercel Blob privado, sempre criptografados (AES-256-GCM).
+
+A chave dos dados vem de `QM_SECRET` (32 caracteres ou mais, só em produção). Sem ela, é derivada do token do Blob: quem tem o token lê tudo, e trocar o token deixa os dados ilegíveis. Ao cadastrar `QM_SECRET`, o que já existia continua abrindo e passa para a chave nova quando é regravado. Guarde uma cópia: sem ela ninguém lê os dados. Antes de trocar o token do Blob, ponha o token antigo em `QM_OLD_SECRET`. Com `QM_OLD_SECRET=none`, o site deixa de aceitar o que foi gravado antes de `QM_SECRET`.
 
 ## Admin
 

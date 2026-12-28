@@ -1,12 +1,14 @@
 import { createHash } from 'node:crypto';
 import { cookies } from 'next/headers';
 import {
+  DUMMY_HASH,
   hashPassword,
+  isOldHash,
   newCode,
   newId,
   SESSION_TTL_S,
   signSession,
-  stamp,
+  stamps,
   verifyPassword,
   verifySession,
   type SessionPayload,
@@ -81,8 +83,16 @@ export async function getUser(id: string): Promise<UserRecord | null> {
   return getJSON<UserRecord>(userKey(id));
 }
 
-// Equalises timing between "no such email" and "wrong password".
-const DUMMY_HASH = 'scrypt$AAAAAAAAAAAAAAAAAAAAAA$' + 'A'.repeat(86);
+/** Checks a password. With the right one, `renew` gets a stronger hash if the kept one is from before. */
+async function checkPassword(password: string, stored: string | undefined, renew: (passwordHash: string) => Promise<unknown>): Promise<boolean> {
+  const ok = await verifyPassword(password, stored ?? DUMMY_HASH);
+  if (stored && isOldHash(stored)) {
+    if (ok) await renew(await hashPassword(password));
+    // An old hash is quicker to check, and that would tell that the account exists.
+    else await verifyPassword(password, DUMMY_HASH);
+  }
+  return ok && !!stored;
+}
 
 export async function checkLogin(
   email: string,
@@ -90,17 +100,18 @@ export async function checkLogin(
 ): Promise<UserRecord | null> {
   const ref = await getJSON<{ userId: string }>(emailKey(email));
   const user = ref ? await getUser(ref.userId) : null;
-  const ok = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
-  return ok && user ? user : null;
+  const old = user?.passwordHash;
+  const ok = await checkPassword(password, old, passwordHash => updateJSON<UserRecord>(userKey(user!.id), u => (u?.passwordHash === old ? { ...u!, passwordHash } : null)));
+  return ok ? user : null;
 }
 
 const CODES = 6;
-const codeHash = (userId: string, code: string) => stamp(`codigo.${userId}.${code.toLowerCase().replace(/[^a-z0-9]/g, '')}`);
+const codeHashes = (userId: string, code: string) => stamps(`codigo.${userId}.${code.toLowerCase().replace(/[^a-z0-9]/g, '')}`);
 
 /** Gives new recovery codes, to be shown once, and drops the old ones. Each has about 59 bits, so a keyed hash is enough. */
 export async function freshCodes(userId: string): Promise<string[]> {
   const codes = Array.from({ length: CODES }, () => newCode(12).match(/.{4}/g)!.join('-'));
-  await updateJSON<UserRecord>(userKey(userId), u => u && { ...u, codes: codes.map(c => codeHash(userId, c)) });
+  await updateJSON<UserRecord>(userKey(userId), u => u && { ...u, codes: codes.map(c => codeHashes(userId, c)[0]) });
   return codes;
 }
 
@@ -110,8 +121,8 @@ export async function resetPassword(email: string, code: string, password: strin
   // Worked out either way, so the time does not tell which e-mails exist.
   const passwordHash = await hashPassword(password);
   if (!ref) return null;
-  const hash = codeHash(ref.userId, code);
-  return updateJSON<UserRecord>(userKey(ref.userId), u => (u?.codes?.includes(hash) ? { ...u, passwordHash, codes: u.codes.filter(c => c !== hash), since: Math.floor(Date.now() / 1000) } : null));
+  const hashes = codeHashes(ref.userId, code);
+  return updateJSON<UserRecord>(userKey(ref.userId), u => (u?.codes?.some(c => hashes.includes(c)) ? { ...u, passwordHash, codes: u.codes.filter(c => !hashes.includes(c)), since: Math.floor(Date.now() / 1000) } : null));
 }
 
 export async function eraseUser(user: UserRecord): Promise<void> {
@@ -141,7 +152,8 @@ export async function checkAdminLogin(
   password: string
 ): Promise<boolean> {
   const admin = await getJSON<AdminRecord>(ADMIN_KEY);
-  const ok = await verifyPassword(password, admin?.passwordHash ?? DUMMY_HASH);
+  const old = admin?.passwordHash;
+  const ok = await checkPassword(password, old, passwordHash => updateJSON<AdminRecord>(ADMIN_KEY, a => (a?.passwordHash === old ? { ...a!, passwordHash } : null)));
   return ok && !!admin && admin.username === username.trim().toLowerCase();
 }
 

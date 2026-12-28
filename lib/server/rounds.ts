@@ -5,7 +5,7 @@ import type { Marked } from '../game/review';
 import { SECONDS_PER_QUESTION } from '../game/scoring';
 import { topicOf } from '../questions/topicOf';
 import type { Question } from '../questions/types';
-import { decrypt, encrypt, newId, sameSecret, stamp } from './crypto';
+import { decrypt, encrypt, newId, stamp, stampOk } from './crypto';
 import { teller } from './explanations';
 
 /**
@@ -122,7 +122,7 @@ export const proofOf = (round: Round, answers: readonly (number | null)[]) => {
 };
 export function readProof(round: Round, proof: string): (number | null)[] | null {
   const [card, mac = ''] = proof.split('.');
-  return card.length === round.qs.length && sameSecret(mac, stamp(proofText(round, card))) ? [...card].map(fromMark) : null;
+  return card.length === round.qs.length && stampOk(proofText(round, card), mac) ? [...card].map(fromMark) : null;
 }
 
 const receiptText = (round: string, i: number, choice: number | null, ms: number) => `recibo.${round}.${i}.${mark(choice)}.${ms}`;
@@ -163,7 +163,7 @@ export function readReceipts(round: Round, receipts: readonly string[]): (number
     const index = Number(i);
     if (!mac || !(index in answers) || used.has(index)) continue;
     const choice = fromMark(c);
-    if (!sameSecret(mac, stamp(receiptText(round.id, index, choice, Number(ms))))) continue;
+    if (!stampOk(receiptText(round.id, index, choice, Number(ms)), mac)) continue;
     used.add(index);
     answers[index] = choice;
   }

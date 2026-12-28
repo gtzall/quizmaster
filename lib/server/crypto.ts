@@ -8,16 +8,13 @@ import {
   randomInt,
   scrypt as scryptCb,
   timingSafeEqual,
+  type ScryptOptions,
 } from 'node:crypto';
 import { linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
-const scrypt = promisify(scryptCb) as (
-  pw: string,
-  salt: Buffer,
-  len: number
-) => Promise<Buffer>;
+const scrypt = promisify(scryptCb) as (pw: string, salt: Buffer, len: number, opts: ScryptOptions) => Promise<Buffer>;
 
 /**
  * On a server with its own disk (QM_DATA_DIR on a volume) the secret is drawn once
@@ -44,7 +41,8 @@ function secretOnDisk(dir: string): string {
   return secret;
 }
 
-function rootSecret(): string {
+/** The secret that comes with the place the site runs in. It also opens the store, so it should not be the one that seals the data. */
+function platformSecret(): string {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (token) return token;
   if (process.env.NODE_ENV === 'production' && process.env.VERCEL) {
@@ -56,9 +54,31 @@ function rootSecret(): string {
   return 'quizmaster-local-dev-secret';
 }
 
+/** A secret of its own for the data. Without it, everything works as before, with the platform's. */
+function ownSecret(): string | null {
+  const own = process.env.QM_SECRET?.trim();
+  if (own && own.length < 32) throw new Error('QM_SECRET needs at least 32 characters');
+  return own || null;
+}
+
+/**
+ * What sealed the data before QM_SECRET existed. QM_OLD_SECRET keeps it readable after
+ * the store token is changed; "none" stops accepting it, once nothing old is left.
+ */
+function oldSecret(): string | null {
+  const old = process.env.QM_OLD_SECRET?.trim();
+  return old === 'none' ? null : old || platformSecret();
+}
+
+type Purpose = 'store' | 'session' | 'round';
+/** The key in use, then the one from before, if it still counts. */
+const keysFor = (purpose: Purpose): Buffer[] => {
+  const own = ownSecret();
+  return (own ? [own, oldSecret()] : [platformSecret()]).filter(s => s !== null).map(s => deriveKey(purpose, s));
+};
+
 const keyCache = new Map<string, Buffer>();
-export function deriveKey(purpose: 'store' | 'session' | 'round'): Buffer {
-  const secret = rootSecret();
+function deriveKey(purpose: Purpose, secret: string): Buffer {
   const id = `${purpose}:${secret}`;
   let key = keyCache.get(id);
   if (!key) {
@@ -70,21 +90,27 @@ export function deriveKey(purpose: 'store' | 'session' | 'round'): Buffer {
   return key;
 }
 
+/** Marks what was sealed with QM_SECRET. The dot never appears in base64url. */
+const OWN = 's2.';
+
 /** AES-256-GCM. Output: base64url(iv | tag | ciphertext). */
 export function encrypt(plain: string): string {
   const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', deriveKey('store'), iv);
+  const cipher = createCipheriv('aes-256-gcm', keysFor('store')[0], iv);
   const body = Buffer.concat([cipher.update(plain, 'utf8'), cipher.final()]);
-  return Buffer.concat([iv, cipher.getAuthTag(), body]).toString('base64url');
+  return (ownSecret() ? OWN : '') + Buffer.concat([iv, cipher.getAuthTag(), body]).toString('base64url');
 }
 
 /** Throws when the data was tampered with or encrypted with another key. */
 export function decrypt(sealed: string): string {
-  const raw = Buffer.from(sealed, 'base64url');
+  const own = sealed.startsWith(OWN);
+  const secret = own ? ownSecret() : ownSecret() ? oldSecret() : platformSecret();
+  if (!secret) throw new Error(own ? 'QM_SECRET is missing: this data was sealed with it' : 'sealed with a secret that is no longer accepted');
+  const raw = Buffer.from(own ? sealed.slice(OWN.length) : sealed, 'base64url');
   if (raw.length < 28) throw new Error('sealed data too short');
   const decipher = createDecipheriv(
     'aes-256-gcm',
-    deriveKey('store'),
+    deriveKey('store', secret),
     raw.subarray(0, 12)
   );
   decipher.setAuthTag(raw.subarray(12, 28));
@@ -94,24 +120,36 @@ export function decrypt(sealed: string): string {
   ]).toString('utf8');
 }
 
+/** One of the settings OWASP recommends for scrypt: 32 MB and three passes. Kept inside the hash, so it can grow later. */
+const COST = '32768.8.3';
+/** Node's default, in hashes from before the cost was written down. */
+const OLD_COST = '16384.8.1';
+
+const stretch = (password: string, salt: Buffer, length: number, cost: string) => {
+  const [N, r, p] = cost.split('.').map(Number);
+  return scrypt(password.normalize('NFKC'), salt, length, { N, r, p, maxmem: 256 * N * r });
+};
+
+/** For an account that does not exist: checking it takes as long as a real one. */
+export const DUMMY_HASH = `scrypt$${COST}$${'A'.repeat(22)}$${'A'.repeat(86)}`;
+export const isOldHash = (stored: string) => stored.split('$')[1] !== COST;
+
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
-  const hash = await scrypt(password.normalize('NFKC'), salt, 64);
-  return `scrypt$${salt.toString('base64url')}$${hash.toString('base64url')}`;
+  const hash = await stretch(password, salt, 64, COST);
+  return `scrypt$${COST}$${salt.toString('base64url')}$${hash.toString('base64url')}`;
 }
 
 export async function verifyPassword(
   password: string,
   stored: string
 ): Promise<boolean> {
-  const [kind, saltB64, hashB64] = stored.split('$');
+  const parts = stored.split('$');
+  if (parts.length === 3) parts.splice(1, 0, OLD_COST);
+  const [kind, cost, saltB64, hashB64] = parts;
   if (kind !== 'scrypt' || !saltB64 || !hashB64) return false;
   const expected = Buffer.from(hashB64, 'base64url');
-  const actual = await scrypt(
-    password.normalize('NFKC'),
-    Buffer.from(saltB64, 'base64url'),
-    expected.length
-  );
+  const actual = await stretch(password, Buffer.from(saltB64, 'base64url'), expected.length, cost);
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
@@ -127,7 +165,7 @@ export const SESSION_TTL_S = 60 * 60 * 24 * 7;
 
 export function signSession(payload: SessionPayload): string {
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  const mac = createHmac('sha256', deriveKey('session'))
+  const mac = createHmac('sha256', keysFor('session')[0])
     .update(body)
     .digest('base64url');
   return `${body}.${mac}`;
@@ -140,12 +178,12 @@ export function verifySession(
   if (!token) return null;
   const [body, mac] = token.split('.');
   if (!body || !mac) return null;
-  const expected = createHmac('sha256', deriveKey('session'))
-    .update(body)
-    .digest();
   const given = Buffer.from(mac, 'base64url');
-  if (given.length !== expected.length || !timingSafeEqual(given, expected))
-    return null;
+  const signed = keysFor('session').some(key => {
+    const expected = createHmac('sha256', key).update(body).digest();
+    return given.length === expected.length && timingSafeEqual(given, expected);
+  });
+  if (!signed) return null;
   try {
     const p = JSON.parse(
       Buffer.from(body, 'base64url').toString('utf8')
@@ -165,9 +203,10 @@ export function verifySession(
   }
 }
 
-/** Short proof that the server said `text`. */
-export const stamp = (text: string) =>
-  createHmac('sha256', deriveKey('round')).update(text).digest('base64url').slice(0, 27);
+/** Short proof that the server said `text`: the one made now, then the one from before QM_SECRET. */
+export const stamps = (text: string) => keysFor('round').map(key => createHmac('sha256', key).update(text).digest('base64url').slice(0, 27));
+export const stamp = (text: string) => stamps(text)[0];
+export const stampOk = (text: string, given: string) => stamps(text).some(s => sameSecret(s, given));
 
 /** Compares two strings of any length without telling how much of them matched. */
 export function sameSecret(a: string, b: string): boolean {
