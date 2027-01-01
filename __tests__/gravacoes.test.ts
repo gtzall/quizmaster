@@ -42,7 +42,7 @@ let writes = 0;
 beforeEach(() => {
   const real = disk.write;
   jest.spyOn(disk, 'write').mockImplementation((...a) => {
-    writes++;
+    if (a[0] !== 'uso.json') writes++; // the day's totals are one write every ten minutes for everybody
     return real(...a);
   });
 });

@@ -1,8 +1,10 @@
 jest.mock('next/cache', () => ({ unstable_cache: (f: () => unknown) => f, revalidateTag: () => undefined }));
 const jar = new Map<string, string>();
 jest.mock('next/headers', () => ({ cookies: async () => ({ get: (k: string) => (jar.has(k) ? { value: jar.get(k) } : undefined), set: (k: string, v: string) => void jar.set(k, v), delete: (k: string) => void jar.delete(k) }) }));
+// A plain copy, so the writes can be watched and made to fail.
+jest.mock('@/lib/server/backends/disk', () => ({ __esModule: true, ...jest.requireActual('@/lib/server/backends/disk') }));
 
-import { mkdtempSync, promises as fs, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { POST as signup } from '@/app/api/auth/signup/route';
@@ -14,6 +16,7 @@ import { POST } from '@/app/api/uso/route';
 import { PROVAS } from '@/lib/acervo/provas';
 import { dayOf, shiftDay } from '@/lib/game/ranking';
 import { contar, DIAS_DE_USO, ESPERA_MS, gravarUso, lerUso, MAX_NO_DIA } from '@/lib/server/uso';
+import * as disk from '@/lib/server/backends/disk';
 import { getJSON, list, putJSON } from '@/lib/server/store';
 import type { Dia } from '@/lib/uso';
 
@@ -44,7 +47,7 @@ const hoje = async (): Promise<Dia> => {
 
 describe('writing little', () => {
   it('holds the starts in memory, and the end of something writes them together, once every ten minutes', async () => {
-    const escritas = jest.spyOn(fs, 'writeFile');
+    const escritas = jest.spyOn(disk, 'write');
     for (let i = 0; i < 20; i++) contar(['rodadas'], AGORA);
     await assentar();
     expect(escritas).not.toHaveBeenCalled();
@@ -62,7 +65,7 @@ describe('writing little', () => {
 
   it('goes back to memory when the store fails', async () => {
     contar(['provas'], AGORA);
-    jest.spyOn(fs, 'writeFile').mockRejectedValueOnce(new Error('store is down'));
+    jest.spyOn(disk, 'write').mockRejectedValueOnce(new Error('store is down'));
     await expect(gravarUso(AGORA)).rejects.toThrow('down');
     contar(['provas'], AGORA);
     await gravarUso(AGORA);
