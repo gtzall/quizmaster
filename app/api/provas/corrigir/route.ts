@@ -6,6 +6,8 @@ import { currentUser } from '@/lib/server/auth';
 import { entrarNoDesafio, guardar, lerDesafio, participante, passe, placarDe } from '@/lib/server/folhas';
 import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
+import { primeiraEntrega } from '@/lib/server/rounds';
+import { contar } from '@/lib/server/uso';
 
 /**
  * Corrects an answer sheet with the official key. The key is public, so nothing here gives points: anyone could copy it.
@@ -24,6 +26,7 @@ export async function POST(req: Request) {
   const versao = prova.versoes.find(v => v.nome === e.versao)!;
   const base = { ...correcao, gabarito: versao.gabarito, conferidoEm: prova.conferidoEm };
   if (e.so) return json(base);
+  if (await primeiraEntrega(e.id)) contar(['entregues']);
 
   if (uid) await guardar(uid, [{ id: e.id, prova: prova.id, versao: e.versao, certas: correcao.certas, total: correcao.total, ms: e.ms, em: new Date().toISOString(), ...faltaram(correcao.itens) }]);
 

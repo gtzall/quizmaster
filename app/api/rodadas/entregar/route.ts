@@ -6,7 +6,8 @@ import { provenAnswers } from '@/lib/server/finish';
 import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
 import { countRound, ownView } from '@/lib/server/players';
-import { ownerOf, proofOf, reveal, scoreRound } from '@/lib/server/rounds';
+import { ownerOf, primeiraEntrega, proofOf, reveal, scoreRound } from '@/lib/server/rounds';
+import { contar } from '@/lib/server/uso';
 import { varrerHoje } from '@/lib/server/varrer';
 import { toCast } from '@/components/cast/types';
 import { finishSchema } from '@/lib/validation';
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
   varrerHoje();
   const { round, answers } = proven;
   const { facts, hits, maxHits } = scoreRound(round, answers);
+  if (facts.answered && (await primeiraEntrega(round.id))) contar(['terminadas']);
   const user = await currentUser();
   const mine = !!user && user.id === (await ownerOf(round, user.id));
   const known = await reveal(round.id, hits.map(h => h.id), [mine ? user.id : null, round.uid, round.dev, await deviceOf()]);
@@ -47,5 +49,6 @@ export async function POST(req: Request) {
 
   if (!mine) return json({ ...result, score: null });
   const counted = await countRound(user.id, round.id, facts, hits.map(h => ({ ...h, known: known.has(h.id) })), maxHits);
+  if (counted.day) contar(counted.day === 'back' ? ['ativas', 'voltaram'] : ['ativas']);
   return json({ ...result, score: { gained: counted.gained, before: counted.before, badges: counted.badges, counted: counted.counted, repeated: counted.repeated, free: !!round.free, me: ownView(counted.player) } });
 }

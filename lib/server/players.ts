@@ -18,6 +18,7 @@ import {
   type Days,
   type RoundFacts,
   type Runner,
+  shiftDay,
 } from '../game/ranking';
 import { dueNow, mergeSlips, REASONS, review, SLIP_ID, type Marked, type Slips } from '../game/review';
 import { topicById } from '../questions/topics';
@@ -159,11 +160,14 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
   let repeated = 0;
   let fresh: BadgeId[] = [];
   let before = 0;
+  /** The first round of the day, and whether there was one yesterday too. */
+  let day: 'first' | 'back' | null = null;
   const next = await changePlayer(userId, p => {
     // Runs again if another request wrote first, so nothing is carried over.
     gained = 0;
     repeated = 0;
     fresh = [];
+    day = null;
     before = periodPoints(p.days, 'semana', today);
     if (p.rounds.includes(roundId)) return null;
     const week = p.week.start === start ? p.week : { start, seen: [], areas: [] };
@@ -182,6 +186,7 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
       seen.add(h.id);
     }
     gained = counted * POINTS_PER_HIT;
+    if (facts.answered && !(today in p.days)) day = shiftDay(today, -1) in p.days ? 'back' : 'first';
     const days = facts.answered ? { ...p.days, [today]: (p.days[today] ?? 0) + gained } : p.days;
     const kept = Object.fromEntries(Object.entries(days).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, MAX_DAYS));
     const total = p.hits + counted;
@@ -202,7 +207,7 @@ export async function countRound(userId: string, roundId: string, facts: RoundFa
       badges: { ...p.badges, ...Object.fromEntries(fresh.map(b => [b, new Date(now).toISOString()])) },
     };
   });
-  return { counted: next !== null, gained, repeated, badges: fresh, before, player: next ?? (await getPlayer(userId)) };
+  return { counted: next !== null, gained, repeated, badges: fresh, before, day: day as 'first' | 'back' | null, player: next ?? (await getPlayer(userId)) };
 }
 
 /** Takes the person out of the ranking, frees the nickname and drops the record. */

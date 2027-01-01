@@ -11,6 +11,7 @@ import { fail, json } from '@/lib/server/http';
 import { getPlayer } from '@/lib/server/players';
 import { loadQuestions, type SourceRequest } from '@/lib/server/questions';
 import { isDifficulty, isRoundMode, openRound } from '@/lib/server/rounds';
+import { contar } from '@/lib/server/uso';
 import { AREA_LABEL, isEnemArea } from '@/lib/questions/types';
 
 /** Hands out a round: the questions without their answers, and the sealed ticket that knows them. */
@@ -22,6 +23,7 @@ export async function GET(req: Request) {
     const c = await getChallenge(p.get('code') ?? '');
     if (!c) return fail('Esse desafio não existe mais.', 404);
     const round = openRound({ uid, mode: 'desafio', label: c.label, questions: c.questions, desafio: c.code, dev: await markDevice() });
+    contar(['rodadas']);
     return json({ ...round, notice: null });
   }
 
@@ -85,5 +87,6 @@ export async function GET(req: Request) {
   const set = await loadQuestions(request);
   // Nothing to play: the notice says why, and a round without questions is never opened.
   if (!set.questions.length) return set.notice ? fail(set.notice, 503) : fail('Nenhuma questão encontrada para essa escolha.', 404);
+  contar(['rodadas']);
   return json({ ...openRound({ uid, mode, label: named, questions: set.questions, robot, dev: await markDevice(), free: request.source === 'revisao' || request.source === 'favoritas' }), notice: set.notice });
 }

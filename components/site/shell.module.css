@@ -284,7 +284,15 @@
   .fim {
     grid-template-columns: auto 1fr;
     align-items: baseline;
+    column-gap: 24px;
     padding-top: 48px;
+  }
+  /* Seven links still fit in one line beside the goodbye. */
+  .foot ul {
+    gap: 0 14px;
+  }
+  .foot li a {
+    font-size: 16px;
   }
   .foot nav {
     justify-self: end;

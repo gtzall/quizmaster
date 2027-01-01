@@ -31,6 +31,11 @@ export default function PrivacidadePage() {
             Recados da página de <Link href='/contato'>contato</Link>: o assunto, o texto, a versão do site, a parte do site de onde você veio e o dia. O seu e-mail só se você pedir
             resposta: ele é apagado quando o recado é resolvido ou em 30 dias, o que vier antes. O recado some em 180 dias, ou 30 dias depois de resolvido.
           </li>
+          <li>
+            Quantas vezes o site foi usado, só como total do dia: rodadas começadas e terminadas, provas oficiais abertas e entregues, redações começadas, contas criadas, contas que
+            estudaram e quantas delas também tinham estudado no dia anterior. Este último sai dos dias de estudo que a sua conta já guarda, e só a soma é anotada. Não há cookie, número
+            de identificação nem endereço de internet nessa contagem, e por ela não dá para saber o que uma pessoa fez. Os totais ficam 180 dias.
+          </li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
           <li>Um cookie com um número sorteado para este navegador, por 8 dias. Serve só para a mesma resposta não valer ponto duas vezes: ele não diz quem você é.</li>
         </ul>

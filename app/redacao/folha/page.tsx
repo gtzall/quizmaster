@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Abrindo, FolhaClient } from '@/components/redacao/FolhaClient';
+import { ContarRedacao } from '@/components/uso/ContarRedacao';
 import { TEMAS } from '@/lib/redacao/temas';
 import { pageMeta } from '@/lib/site';
 
@@ -14,6 +15,7 @@ export default function FolhaPage() {
       <Suspense fallback={<Abrindo />}>
         <FolhaClient />
       </Suspense>
+      <ContarRedacao />
       <script dangerouslySetInnerHTML={{ __html: CEDO }} />
     </>
   );

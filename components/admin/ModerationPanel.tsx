@@ -125,6 +125,10 @@ export function ModerationPanel({ pending, approved, unread, reports }: { pendin
           <h2>Avisos</h2>
           <p className='muted'>{reports === 0 ? 'Nenhum erro avisado nem recado esperando você.' : `${reports === 1 ? 'Falta 1' : `Faltam ${reports}`} para resolver, entre erros avisados e recados.`}</p>
         </Link>
+        <Link className={`card ${s.go}`} href='/admin/uso'>
+          <h2>Uso</h2>
+          <p className='muted'>Quantas rodadas, provas, redações e contas por dia, sem dizer de quem.</p>
+        </Link>
         <section className='card' aria-labelledby='publicos'>
           <h2 id='publicos'>Na lista pública: {approved.length}</h2>
           {approved.length === 0 ? (

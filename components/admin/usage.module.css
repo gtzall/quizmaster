@@ -1,0 +1,136 @@
+.grafico {
+  display: grid;
+  gap: 8px;
+}
+.grafico > h2 + p {
+  margin: 0;
+}
+.valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-height: 52px;
+  margin-top: 8px;
+}
+.valor strong {
+  font: 400 44px/1 var(--bloco);
+}
+.valor strong[data-sem='true'] {
+  font: 700 21px/1.2 var(--text);
+}
+.valor span {
+  color: var(--mut);
+}
+.area {
+  position: relative;
+  height: 190px;
+  margin-top: 6px;
+  border-block: 1px solid var(--line);
+  container-type: inline-size;
+}
+/* The scale: the line above is this much, the one below is zero. */
+.topo {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  color: var(--mut);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.colunas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+}
+.colunas i {
+  position: relative;
+}
+.colunas i::before {
+  content: '';
+  position: absolute;
+  inset: auto 1px 0;
+  height: calc(var(--v) * 100%);
+  border-radius: 4px 4px 0 0;
+  background: var(--brand);
+}
+/* No number on that day: a mark at the foot, and not a column of height zero. */
+.colunas i[data-sem='true']::before {
+  height: 3px;
+  border-radius: 0;
+  background: var(--line);
+}
+.colunas i[data-visto='true'] {
+  background: #2430f014;
+}
+.colunas i[data-visto='true']::before {
+  background: var(--ink);
+}
+.area input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  /* Up and down still scroll the page. */
+  touch-action: pan-y;
+}
+.area input::-webkit-slider-runnable-track {
+  height: 100%;
+}
+.area input::-webkit-slider-thumb {
+  appearance: none;
+  width: calc(100cqi / var(--n));
+  height: 100%;
+}
+.area input::-moz-range-thumb {
+  width: calc(100cqi / var(--n));
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.pontas {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mut);
+  font-size: 14px;
+}
+.rolar {
+  overflow-x: auto;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shade);
+}
+.rolar table {
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.rolar :is(th, td) {
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+}
+.rolar thead th {
+  border: 0;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+.rolar tr > :first-child {
+  position: sticky;
+  left: 0;
+  padding-left: 18px;
+  background: var(--card);
+  text-align: left;
+  white-space: nowrap;
+}
+.rolar td[colspan] {
+  color: var(--mut);
+  text-align: left;
+}

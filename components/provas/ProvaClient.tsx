@@ -16,6 +16,7 @@ import { api } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { criar } from '@/lib/client/redacoes';
 import { marcadas, useFeitas, useFolha, type Folha } from '@/lib/client/folhas';
+import { contarAberta, contarRedacao } from '@/lib/client/uso';
 import { formatClock } from '@/lib/game/scoring';
 import { FolhaResultado } from './FolhaResultado';
 import { FolhaRunner } from './FolhaRunner';
@@ -107,15 +108,19 @@ export function ProvaClient({ prova }: { prova: ProvaDaPagina }) {
         so,
         questoes: prova.questoes,
       });
-    else
+    else {
+      const redacao = prova.tema && comRedacao ? criar({ tema: prova.tema.id, prova: prova.id, limite: 0 }, user?.id ?? null) : null;
+      contarAberta('provas');
+      if (redacao) contarRedacao(redacao);
       abrir({
         titulo: prova.titulo,
         versao,
         lingua,
         desafio: convite && convite !== 'sumiu' ? convite.code : undefined,
-        ...(prova.tema && { redacao: comRedacao ? criar({ tema: prova.tema.id, prova: prova.id, limite: 0 }, user?.id ?? null) : null }),
+        ...(prova.tema && { redacao }),
         questoes: prova.questoes,
       });
+    }
     setAberta(true);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };

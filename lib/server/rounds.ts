@@ -92,6 +92,12 @@ async function first(key: string, value: string, days = 1): Promise<string> {
   return shared;
 }
 
+/** Whether this round or sheet is being handed in for the first time, so one sent twice is counted once. */
+export async function primeiraEntrega(id: string): Promise<boolean> {
+  const eu = newId(6);
+  return (await first(`contada.${id}`, eu)) === eu;
+}
+
 const mark = (choice: number | null) => (choice === null ? 'x' : String(choice));
 const fromMark = (c: string) => (c === 'x' ? null : Number(c));
 
