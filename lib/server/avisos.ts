@@ -123,3 +123,33 @@ export async function lerAvisos(agora = Date.now()): Promise<Grupo[]> {
   const grupos = Object.values(arrumar((await getJSON<Caixa>(KEY))?.grupos ?? {}, dayOf(agora)));
   return grupos.sort((a, b) => Number(!!a.resolvido) - Number(!!b.resolvido) || quantos(b) - quantos(a) || b.ultimo.localeCompare(a.ultimo));
 }
+
+export async function varrerAvisos(agora = Date.now()): Promise<void> {
+  const dia = dayOf(agora);
+  await updateJSON<Caixa>(
+    KEY,
+    c => {
+      const grupos = c && arrumar(c.grupos, dia);
+      return c && grupos !== c.grupos ? { ...c, grupos: grupos! } : null;
+    },
+    { ttlDays: DIAS }
+  );
+}
+
+export const ACOES = ['resolver', 'reabrir', 'apagar'] as const;
+export type Acao = (typeof ACOES)[number];
+
+/** The owner's hand on one group. False when it is not there any more. */
+export async function mudarAviso(alvo: string, acao: Acao, agora = Date.now()): Promise<boolean> {
+  return !!(await updateJSON<Caixa>(
+    KEY,
+    c => {
+      const g = c && Object.hasOwn(c.grupos, alvo) ? c.grupos[alvo] : null;
+      if (!c || !g) return null;
+      if (acao === 'apagar') return { ...c, grupos: Object.fromEntries(Object.entries(c.grupos).filter(([k]) => k !== alvo)) };
+      // Undefined leaves the field out of the record.
+      return { ...c, grupos: { ...c.grupos, [alvo]: acao === 'resolver' ? { ...g, resolvido: dayOf(agora), voltou: undefined } : { ...g, resolvido: undefined } } };
+    },
+    { ttlDays: DIAS }
+  ));
+}

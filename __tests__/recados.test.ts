@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { POST } from '@/app/api/contato/route';
 import { DIAS_CONTATO, DIAS_RECADO, parteDoSite } from '@/lib/contato';
-import { guardarRecado, lerRecados, MAX_RECADOS, MAX_RECADOS_POR_DIA, recadoSchema, varrerRecados } from '@/lib/server/recados';
+import { guardarRecado, lerRecados, mudarRecado, MAX_RECADOS, MAX_RECADOS_POR_DIA, recadoSchema, varrerRecados } from '@/lib/server/recados';
 import { getJSON, list, putJSON } from '@/lib/server/store';
 
 const root = mkdtempSync(path.join(tmpdir(), 'qm-r-'));
@@ -73,4 +73,20 @@ it('answers anyone, refuses what it does not know and stops a flood', async () =
   let ultimo = 0;
   for (let i = 0; i < 15; i++) ultimo = (await post(base)).status;
   expect(ultimo).toBe(429);
+});
+
+it('the owner can solve, open again and delete, and solving takes the e-mail for good', async () => {
+  await guardarRecado(um({ email: 'ana@example.com' }), AGORA);
+  await guardarRecado(um({ email: 'bia@example.com', texto: 'Outro recado.' }), AGORA);
+  const [b, a] = await lerRecados(AGORA);
+  expect(await mudarRecado(a.id, 'resolver', AGORA)).toBe(true);
+  expect(await list('recados-contato/')).toEqual([`recados-contato/${b.id}.json`]);
+  expect((await lerRecados(AGORA)).map(r => [r.id, r.resolvido])).toEqual([[b.id, undefined], [a.id, '2027-01-10']]);
+  await mudarRecado(a.id, 'reabrir', AGORA);
+  const volta = (await lerRecados(AGORA)).find(r => r.id === a.id)!;
+  expect([volta.resolvido, volta.email]).toEqual([undefined, undefined]);
+  await mudarRecado(b.id, 'apagar', AGORA);
+  expect(await list('recados-contato/')).toEqual([]);
+  expect(await lerRecados(AGORA)).toHaveLength(1);
+  expect(await mudarRecado('nao-existe-aqui-', 'resolver', AGORA)).toBe(false);
 });

@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { ASSUNTOS, DIAS_CONTATO, DIAS_RECADO, DIAS_RECADO_RESOLVIDO, MAX_RECADO, type Assunto } from '../contato';
 import { dayOf, shiftDay } from '../game/ranking';
-import { limpar } from './avisos';
+import { limpar, type Acao } from './avisos';
 import { newId } from './crypto';
-import { del, getJSON, list, putJSON, updateJSON } from './store';
+import { del, getJSON, putJSON, updateJSON } from './store';
 
 /**
  * Messages from the contact page. Like a report, they do not say who wrote. An e-mail only exists when the person
@@ -31,8 +31,7 @@ interface Contato {
 }
 
 const KEY = 'recados.json';
-const PREFIXO = 'recados-contato/';
-const doContato = (id: string) => `${PREFIXO}${id}.json`;
+const doContato = (id: string) => `recados-contato/${id}.json`;
 export const MAX_RECADOS = 200;
 export const MAX_RECADOS_POR_DIA = 100;
 
@@ -87,13 +86,13 @@ export async function guardarRecado(n: NovoRecado, agora = Date.now()): Promise<
 }
 
 export type RecadoLido = Recado & { email?: string };
-/** For the owner: open ones first, the newest on top, with the e-mail of who asked for an answer. */
-export async function lerRecados(agora = Date.now()): Promise<RecadoLido[]> {
+/** For the owner: open ones first, the newest on top, with the e-mail of who asked for an answer unless it is only to count. */
+export async function lerRecados(agora = Date.now(), emails = true): Promise<RecadoLido[]> {
   const hoje = dayOf(agora);
   const lista = ((await getJSON<Caixa>(KEY))?.lista ?? []).filter(r => vale(r, hoje));
   const comEmail = await Promise.all(
     lista.map(async ({ contato, ...r }): Promise<RecadoLido> => {
-      const c = contato && r.em >= shiftDay(hoje, -DIAS_CONTATO) ? await getJSON<Contato>(doContato(r.id)) : null;
+      const c = emails && contato && r.em >= shiftDay(hoje, -DIAS_CONTATO) ? await getJSON<Contato>(doContato(r.id)) : null;
       return c ? { ...r, contato, email: c.email } : r;
     })
   );
@@ -107,9 +106,29 @@ export async function lerRecados(agora = Date.now()): Promise<RecadoLido[]> {
  */
 export async function varrerRecados(agora = Date.now()): Promise<void> {
   const hoje = dayOf(agora);
-  for (const key of await list(PREFIXO)) {
-    const c = await getJSON<Contato>(key);
-    if (c && c.em < shiftDay(hoje, -DIAS_CONTATO)) await del(key);
-  }
-  await updateJSON<Caixa>(KEY, c => (c?.lista.some(r => !vale(r, hoje)) ? { ...c, lista: c.lista.filter(r => vale(r, hoje)) } : null), { ttlDays: DIAS_RECADO });
+  const passou = (r: Recado) => !!r.contato && r.em < shiftDay(hoje, -DIAS_CONTATO);
+  const antes = (await getJSON<Caixa>(KEY))?.lista ?? [];
+  if (!antes.some(r => passou(r) || !vale(r, hoje))) return;
+  // The e-mails first: if this stops halfway, the message still says there is one to take.
+  for (const r of antes) if (passou(r)) await del(doContato(r.id));
+  await updateJSON<Caixa>(KEY, c => c && { ...c, lista: c.lista.filter(r => vale(r, hoje)).map(r => (passou(r) ? { ...r, contato: undefined } : r)) }, { ttlDays: DIAS_RECADO });
+}
+
+/** The owner's hand on one message. Solving it takes the e-mail away for good: undoing does not bring it back. */
+export async function mudarRecado(id: string, acao: Acao, agora = Date.now()): Promise<boolean> {
+  let tinha = false;
+  const feito = await updateJSON<Caixa>(
+    KEY,
+    c => {
+      const r = c?.lista.find(x => x.id === id);
+      if (!c || !r) return null;
+      tinha = !!r.contato;
+      if (acao === 'apagar') return { ...c, lista: c.lista.filter(x => x !== r) };
+      const novo: Recado = acao === 'resolver' ? { ...r, resolvido: dayOf(agora), contato: undefined } : { ...r, resolvido: undefined };
+      return { ...c, lista: c.lista.map(x => (x === r ? novo : x)) };
+    },
+    { ttlDays: DIAS_RECADO }
+  );
+  if (feito && tinha && acao !== 'reabrir') await del(doContato(id));
+  return !!feito;
 }

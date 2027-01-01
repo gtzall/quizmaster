@@ -100,7 +100,7 @@ function Row({ quiz, actions }: { quiz: Listed; actions: Action[] }) {
   );
 }
 
-export function ModerationPanel({ pending, approved, unread }: { pending: Listed[]; approved: Listed[]; unread: number }) {
+export function ModerationPanel({ pending, approved, unread, reports }: { pending: Listed[]; approved: Listed[]; unread: number; /** Mistakes and messages nobody solved yet. */ reports: number }) {
   const router = useRouter();
   return (
     <div className={s.panel}>
@@ -120,6 +120,10 @@ export function ModerationPanel({ pending, approved, unread }: { pending: Listed
         <Link className={`card ${s.go}`} href='/admin/explicacoes'>
           <h2>Explicações</h2>
           <p className='muted'>{unread === 0 ? 'Você leu todas. Dá para reler, editar ou esconder.' : `${unread === 1 ? 'Falta 1' : `Faltam ${unread}`} para ler. Aluno só vê a que você já leu.`}</p>
+        </Link>
+        <Link className={`card ${s.go}`} href='/admin/avisos'>
+          <h2>Avisos</h2>
+          <p className='muted'>{reports === 0 ? 'Nenhum erro avisado nem recado esperando você.' : `${reports === 1 ? 'Falta 1' : `Faltam ${reports}`} para resolver, entre erros avisados e recados.`}</p>
         </Link>
         <section className='card' aria-labelledby='publicos'>
           <h2 id='publicos'>Na lista pública: {approved.length}</h2>

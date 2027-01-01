@@ -7,6 +7,7 @@ import { fail, json, readBody } from '@/lib/server/http';
 import { clientIp, overLimit } from '@/lib/server/limits';
 import { countRound, ownView } from '@/lib/server/players';
 import { ownerOf, proofOf, reveal, scoreRound } from '@/lib/server/rounds';
+import { varrerHoje } from '@/lib/server/varrer';
 import { toCast } from '@/components/cast/types';
 import { finishSchema } from '@/lib/validation';
 
@@ -17,6 +18,7 @@ export async function POST(req: Request) {
   if (!body.ok) return body.res;
   const proven = await provenAnswers(body.data);
   if (!proven) return fail('Essa rodada venceu. Comece outra.', 410);
+  varrerHoje();
   const { round, answers } = proven;
   const { facts, hits, maxHits } = scoreRound(round, answers);
   const user = await currentUser();

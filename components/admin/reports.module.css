@@ -1,0 +1,55 @@
+.lista {
+  display: grid;
+  gap: 16px;
+}
+details > .lista {
+  margin-top: 8px;
+}
+.um {
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.um h2 {
+  margin-top: 6px;
+}
+.motivos {
+  display: grid;
+  gap: 6px;
+}
+.motivos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 16px;
+  border-radius: 16px;
+  background: var(--ground);
+}
+.textos {
+  display: grid;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 3px solid var(--line);
+}
+.textos small,
+.sobre {
+  color: var(--mut);
+  font-size: 15px;
+}
+.texto,
+.textos p {
+  white-space: pre-line;
+}
+.texto {
+  font-size: 18px;
+}
+.questao {
+  display: grid;
+  gap: 20px;
+  padding: 8px 0 6px;
+}
+.desfazer {
+  flex: none;
+  min-height: 44px;
+  margin-left: auto;
+}
