@@ -115,9 +115,28 @@ li[data-par='true'] .quem {
     opacity: 0;
   }
 }
+/* A wide tape drops far along its tilt: the long name keeps its count beside it, or the next tape covers it. */
+@media (min-width: 560px) {
+  li[data-tam='g'] .papel {
+    flex-direction: row;
+    gap: 9px;
+  }
+  li[data-tam='g'] .papel b {
+    font-size: 27px;
+  }
+  li[data-tam='g'] .papel small {
+    padding-top: 6px;
+  }
+}
+/* Letters and heads shrink with the column, so the head of the next tape stays clear of the years. */
 @media (min-width: 1000px) {
   .pilha {
-    --h: 122px;
+    --h: clamp(98px, 9vw, 122px);
+    --letra: clamp(44px, 7.4vw - 30px, 78px);
+    --cara: clamp(100px, 9.6vw + 2px, 150px);
+    --fora: calc((100vw - min(100vw, 1160px)) / 4);
+    --longe: calc(18% + var(--fora));
+    --perto: calc(clamp(0%, (100vw - 1000px) / 80, 5%) + var(--fora));
     padding: 118px 0 40px;
     margin-inline: 0 calc((100vw - min(100vw, 1160px)) / -2 - var(--edge));
   }
@@ -128,42 +147,40 @@ li[data-par='true'] .quem {
   .papel i {
     display: block;
   }
-  .papel b {
-    font-size: 78px;
-  }
+  .papel b,
   li[data-tam='m'] .papel b {
     padding: 0;
-    font-size: 78px;
+    font-size: var(--letra);
   }
   li[data-tam='g'] .papel b {
-    padding: 16px 0 0;
-    font-size: 37px;
+    padding: calc(var(--letra) * 0.2) 0 0;
+    font-size: calc(var(--letra) * 0.474);
   }
   li[data-tam='g'] .papel {
-    flex-direction: row;
     gap: 18px;
   }
   .papel small,
   li[data-tam='g'] .papel small {
-    padding-top: 13px;
+    padding-top: calc(var(--letra) * 0.167);
   }
   .papel small {
     font-size: 17px;
+    white-space: nowrap;
   }
   .quem {
-    right: calc(18% + (100vw - min(100vw, 1160px)) / 4);
-    bottom: 40px;
-    width: 150px;
+    right: var(--longe);
+    bottom: calc(var(--cara) * 0.267);
+    width: var(--cara);
   }
   li[data-par='true'] .quem {
-    right: calc(5% + (100vw - min(100vw, 1160px)) / 4);
+    right: var(--perto);
   }
   .pilha .patas {
-    right: calc(18% + (100vw - min(100vw, 1160px)) / 4 + 8px);
-    top: -14px;
-    width: 134px;
+    right: calc(var(--longe) + var(--cara) * 0.053);
+    top: calc(var(--cara) * -0.093);
+    width: calc(var(--cara) * 0.893);
   }
   .pilha li[data-par='true'] .patas {
-    right: calc(5% + (100vw - min(100vw, 1160px)) / 4 + 8px);
+    right: calc(var(--perto) + var(--cara) * 0.053);
   }
 }
