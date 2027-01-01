@@ -10,6 +10,7 @@ import { useLook } from '@/lib/client/look';
 import { bringUp, calm } from '@/lib/client/motion';
 import type { SavedRound } from '@/lib/client/saved';
 import { useAnswersInSight } from './useAnswersInSight';
+import { ondeDaRodada } from '@/lib/avisos';
 import { useRound, type Outcome } from '@/lib/client/useRound';
 import { Feedback } from './Feedback';
 import { Onda, type Origem } from './Onda';
@@ -165,7 +166,7 @@ export function PracticeRunner({ initial, study = false, onExit, exitLabel, onAg
               </button>
             </div>
           )}
-          <Feedback key={q.id} question={q} open={shown} choice={answers[index]} run={run} account={!!user} onNext={next} nextLabel={last ? 'Ver resultado' : 'Próxima questão'}>
+          <Feedback key={q.id} question={q} open={shown} choice={answers[index]} run={run} account={!!user} onde={ondeDaRodada(round.slot)} onNext={next} nextLabel={last ? 'Ver resultado' : 'Próxima questão'}>
             <Character id={look} state={state} size='100%' look={shown ? { x: -0.5, y: -0.4 } : lookAt(held ?? pointed, q.alternatives.length)} />
           </Feedback>
         </div>

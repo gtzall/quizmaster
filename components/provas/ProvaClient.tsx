@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { Reportar } from '@/components/avisos/Reportar';
 import { Favoritar } from '@/components/favoritos/Favoritar';
 import { Character, type CharacterId } from '@/components/cast';
 import { toCharacter } from '@/components/cast/types';
@@ -374,6 +375,15 @@ export function ProvaClient({ prova }: { prova: ProvaDaPagina }) {
               . Provas oficiais não dão pontos no ranking, porque o gabarito é
               público. O QuizMaster não tem ligação com a banca.
             </p>
+            <Reportar
+              sobre='prova'
+              id={prova.id}
+              nome='esta prova'
+              onde='prova'
+              versao={versao}
+              numeros={[prova.de, prova.de + prova.questoes - 1]}
+              className={s.avisar}
+            />
           </section>
         </div>
       </div>

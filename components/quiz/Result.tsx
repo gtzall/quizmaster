@@ -5,9 +5,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BadgeRoom } from '@/components/badges/BadgeRoom';
 import { inOrder, warmBlur } from '@/components/badges/BadgeStrip';
 import { Badge, badgeById, Character, type BadgeId } from '@/components/cast';
+import { Reportar } from '@/components/avisos/Reportar';
 import { Columns, type Seat } from '@/components/ranking/Columns';
 import { seatsOf } from '@/components/ranking/seats';
 import { Sheet } from '@/components/ui/Sheet';
+import { podeAvisar } from '@/lib/avisos';
 import { useAccount } from '@/lib/client/account';
 import { api, messageOf } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
@@ -260,6 +262,7 @@ export function Result({ round, change, hand, study = false, account, title, onE
                 Próxima
               </button>
             </div>
+            {podeAvisar(questions[opened].id) && <Reportar key={questions[opened].id} sobre='questao' id={questions[opened].id} nome={`a questão ${opened + 1}`} onde='resultado' className={s.avisar} />}
           </div>
         )}
       </Sheet>

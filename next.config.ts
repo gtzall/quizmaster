@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { MOLDURAS } from './lib/acervo/molduras';
+import { version } from './package.json';
 
 const booklets = MOLDURAS.map(h => `https://${h}`).join(' ');
 const csp = [
@@ -23,6 +24,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   turbopack: { root: process.cwd() },
+  // Goes with a report of a mistake, so the owner knows which build the person had open.
+  env: { NEXT_PUBLIC_VERSAO: [version, (process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.RAILWAY_GIT_COMMIT_SHA)?.slice(0, 7)].filter(Boolean).join('+') },
   async headers() {
     return [
       {

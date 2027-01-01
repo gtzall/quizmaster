@@ -70,6 +70,11 @@
 .dica + .dica {
   margin-top: 6px;
 }
+/* After .dica, aligned with its text. */
+button.avisar {
+  margin-left: -10px;
+  font-size: 15px;
+}
 .teclas,
 .troca {
   display: none;

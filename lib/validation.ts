@@ -120,6 +120,7 @@ const FIELD: Record<string, string> = {
   password: 'Senha',
   username: 'Usuário',
   code: 'Código',
+  texto: 'Texto',
 };
 
 /** First zod issue as a short Portuguese message, e.g. "Questão 2, enunciado: ...". */

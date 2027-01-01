@@ -89,3 +89,6 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+.avisar {
+  margin: 14px 0 0 -10px;
+}

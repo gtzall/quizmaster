@@ -199,6 +199,7 @@ export function DuelGame({ initial, difficulty, onAgain, onExit }: { initial: Sa
             choice={answers[index]}
             run={0}
             account={!!user}
+            onde='duelo'
             onNext={next}
             nextLabel={last ? 'Ver o placar' : 'Próxima rodada'}
             title={shown ? (now.points > now.botPoints ? `Rodada sua: ${now.points} a ${now.botPoints}.` : now.points < now.botPoints ? `Rodada de ${bot.name}: ${now.botPoints} a ${now.points}.` : now.points ? 'Rodada empatada.' : 'Ninguém pontuou.') : ''}

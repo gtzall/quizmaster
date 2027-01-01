@@ -232,6 +232,10 @@
   gap: 24px;
   padding-top: 8px;
 }
+.avisar {
+  justify-self: center;
+  margin-top: -12px;
+}
 .steps {
   display: grid;
   grid-template-columns: 1fr 1fr;

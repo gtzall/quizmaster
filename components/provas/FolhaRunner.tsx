@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { Character } from '@/components/cast';
+import { Reportar } from '@/components/avisos/Reportar';
 import { Entregando, guardarBolhas, VOO } from '@/components/quiz/Cartao';
 import { Mesa, ondeEsta, TemaDaFolha } from '@/components/redacao/Mesa';
 import { Conflito } from '@/components/redacao/Conflito';
@@ -368,6 +369,17 @@ export function FolhaRunner({
             No teclado, as letras marcam e passam para a próxima.
           </span>
         </p>}
+        {!escrevendo && !pausada && (
+          <Reportar
+            sobre='prova'
+            id={prova.id}
+            nome='esta prova'
+            onde='cartao'
+            versao={folha.versao}
+            numeros={[prova.de, prova.de + folha.marcas.length - 1]}
+            className={s.avisar}
+          />
+        )}
 
         {pausada ? (
           <div className={s.pausa}>

@@ -180,6 +180,10 @@
   display: grid;
   gap: 10px;
 }
+.avisar {
+  display: block;
+  margin: 4px auto -14px;
+}
 .reasons {
   display: flex;
   flex-wrap: wrap;

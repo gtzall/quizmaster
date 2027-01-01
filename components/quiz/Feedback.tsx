@@ -5,8 +5,10 @@ import { useState, type ReactNode } from 'react';
 import { messageOf } from '@/lib/client/api';
 import { canKeep, keep } from '@/lib/client/notebook';
 import { REASONS } from '@/lib/game/review';
+import { podeAvisar, type Onde } from '@/lib/avisos';
 import { topicById } from '@/lib/questions/topics';
 import type { Question } from '@/lib/questions/types';
+import { Reportar } from '@/components/avisos/Reportar';
 import { Faixa } from '@/components/faixa/Faixa';
 import { isShort } from './QuestionView';
 import { Why } from './Why';
@@ -20,6 +22,8 @@ interface Props {
   account: boolean;
   onNext: () => void;
   nextLabel: string;
+  /** Where in the site this is, for who reports a mistake. */
+  onde: Onde;
   /** Says something else in place of the usual title and text, as the duel does. */
   title?: string;
   text?: ReactNode;
@@ -32,7 +36,7 @@ interface Props {
 const PRAISE = ['Isso.', 'Certa.', 'Boa.', 'É essa mesmo.'];
 
 /** The sheet that comes up with the answer: what happened, why, and what to do about it. */
-export function Feedback({ question, open, choice, run, account, onNext, nextLabel, title, text, tight = !isShort(question), children }: Props) {
+export function Feedback({ question, open, choice, run, account, onNext, nextLabel, onde, title, text, tight = !isShort(question), children }: Props) {
   const q = question;
   const [kept, setKept] = useState<'no' | 'asking' | 'yes'>('no');
   const [problem, setProblem] = useState<string | null>(null);
@@ -106,6 +110,7 @@ export function Feedback({ question, open, choice, run, account, onNext, nextLab
             </button>
           )}
         </div>
+        {podeAvisar(q.id) && <Reportar sobre='questao' id={q.id} nome='a questão' onde={onde} className={s.avisar} />}
       </div>
     </section>
   );

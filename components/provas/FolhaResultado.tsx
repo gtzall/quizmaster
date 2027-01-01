@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Character } from '@/components/cast';
+import { Reportar } from '@/components/avisos/Reportar';
 import {
   Cartao,
   Corretor,
@@ -261,6 +262,15 @@ export function FolhaResultado({
                 );
               })}
             </ol>
+            <Reportar
+              sobre='prova'
+              id={prova.id}
+              nome='esta prova'
+              onde='resultado'
+              versao={folha.versao}
+              numeros={[prova.de, prova.de + prova.questoes - 1]}
+              className={s.avisar}
+            />
           </section>}
         </>
       )}
