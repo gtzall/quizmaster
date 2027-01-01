@@ -43,7 +43,7 @@ export function Crowd() {
           }}
         >
           {picked === id && <span className={s.you}>Você</span>}
-          <Character id={id} size='100%' follow state={cheer === id ? 'right' : 'idle'} />
+          <Character id={id} size='100%' follow state={cheer === id ? 'right' : undefined} />
         </button>
       ))}
     </div>

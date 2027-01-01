@@ -28,6 +28,7 @@ const at = (id: CharacterId, layer: string) => `/turma/p2/${id}-${layer}.webp`;
 
 export interface CharacterProps {
   id: CharacterId;
+  /** Left out for someone who only looks around: then the glad and the sad face are never downloaded. */
   state?: CharacterState;
   /** Width in px, or any CSS length. */
   size?: number | string;
@@ -45,9 +46,10 @@ export interface CharacterProps {
  * One bust, painted beforehand and served in layers: the white edge of the head, the body, the eyes, and a head
  * with its eye sockets open. The eyes slide under the head, so the lids and the glasses always cover them right.
  */
-export const Character = memo(function Character({ id: asked, state = 'idle', size = 120, look, follow = false, worn, label, still, className = '' }: CharacterProps) {
+export const Character = memo(function Character({ id: asked, state: told, size = 120, look, follow = false, worn, label, still, className = '' }: CharacterProps) {
   // The ranking cache can hold a character that is gone.
   const id = toCharacter(asked);
+  const state = told ?? 'idle';
   const ref = useRef<HTMLSpanElement>(null);
   const flat = still ?? (typeof size === 'number' && size < STILL_UNDER);
   const face = FACE[state];
@@ -85,7 +87,7 @@ export const Character = memo(function Character({ id: asked, state = 'idle', si
   const layer = (name: string, extra: React.ImgHTMLAttributes<HTMLImageElement> = {}) => (
     <img key={`${id}-${name}`} loading='lazy' decoding='async' sizes={sizes} srcSet={`${at(id, `${name}-s`)} 320w, ${at(id, `${name}-g`)} 760w`} src={at(id, `${name}-s`)} alt='' width={320} height={329} {...extra} />
   );
-  const faces: Face[] = awake ? ['calmo', 'fecha', 'bem', 'mal'] : face === 'calmo' ? ['calmo'] : ['calmo', face];
+  const faces: Face[] = awake ? (told ? ['calmo', 'fecha', 'bem', 'mal'] : ['calmo', 'fecha']) : face === 'calmo' ? ['calmo'] : ['calmo', face];
   const shown = here[`${id}-${face}`] ? face : 'calmo';
   return (
     <span ref={ref} className={`${s.c} ${className}`} style={style} data-state={state} data-who={id} data-face={shown} {...a11y}>
