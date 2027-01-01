@@ -56,7 +56,7 @@ export default function PrivacidadePage() {
         </ul>
         <h2>Onde e como</h2>
         <p>
-          Os dados ficam num armazenamento privado da Vercel, criptografados com AES-256-GCM antes de serem gravados. Ao criar conta ou entrar, o histórico, os
+          Os dados ficam num armazenamento privado, criptografados com AES-256-GCM antes de serem gravados. Ao criar conta ou entrar, o histórico, os
           favoritos, o plano de estudo e as redações que estavam no seu navegador vão para a sua conta.
         </p>
         <h2>Com quem compartilhamos</h2>
