@@ -6,7 +6,7 @@ import { QuizPlay } from '@/components/quizzes/QuizPlay';
 import { ShareBox } from '@/components/quizzes/ShareBox';
 import { currentUser, isAdmin } from '@/lib/server/auth';
 import { canView, getQuiz, quizToQuestions } from '@/lib/server/quizzes';
-import { SITE_URL } from '@/lib/site';
+import { pageMeta, SITE_URL } from '@/lib/site';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -22,9 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { quiz } = data;
   const listed = quiz.visibility === 'public' && quiz.status === 'approved';
   return {
-    title: quiz.title,
-    description: quiz.description || `Quiz de ${quiz.subject} com ${quiz.questions.length} questões.`,
-    alternates: { canonical: `/quizzes/${quiz.id}` },
+    ...pageMeta(quiz.title, quiz.description || `Quiz de ${quiz.subject} com ${quiz.questions.length} questões.`, `/quizzes/${quiz.id}`),
     robots: { index: listed },
   };
 }

@@ -3,7 +3,8 @@ import { SITE_URL } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/api/', '/admin', '/conta', '/meus-quizzes'] },
+    // The private pages say noindex themselves. Blocking them here would hide that, and a linked address could still be listed.
+    rules: { userAgent: '*', allow: '/', disallow: '/api/' },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
