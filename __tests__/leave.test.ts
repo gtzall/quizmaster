@@ -55,7 +55,7 @@ async function world() {
     const people = [bia, ...(mine ? [ana] : [])].map(u => ({ id: `folha-${i}`, uid: u.id, nick: u === ana ? NICK : 'Fica Aqui', look: 'nerd', certas: 1, total: 2, ms: 3 }));
     await putJSON(`desafios-prova/abcdefghj${i}.json`, { code: `abcdefghj${i}`, prova: 'x', em: now, gente: people });
   }
-  for (const kind of ['progress', 'folhas', 'favoritos', 'redacoes']) for (const u of [ana, bia]) await putJSON(`${kind}/${u.id}.json`, {});
+  for (const kind of ['progress', 'folhas', 'favoritos', 'redacoes', 'planos']) for (const u of [ana, bia]) await putJSON(`${kind}/${u.id}.json`, {});
   return { ana, bia, caio, hers, other, stays };
 }
 type World = Awaited<ReturnType<typeof world>>;
@@ -74,7 +74,7 @@ async function gone({ ana, bia, caio, hers, other, stays }: World) {
   expect(await getJSON('desafios/abcdefghj3.json')).toMatchObject({ by: { nick: null, userId: null, look: 'nerd' } });
   expect(await getJSON('desafios-prova/abcdefghj3.json')).toMatchObject({ gente: [{ uid: bia.id }] });
   expect(await list('desafio-respostas/')).toHaveLength(8);
-  for (const kind of ['progress', 'folhas', 'favoritos', 'redacoes']) expect(await list(`${kind}/`)).toEqual([`${kind}/${bia.id}.json`]);
+  for (const kind of ['progress', 'folhas', 'favoritos', 'redacoes', 'planos']) expect(await list(`${kind}/`)).toEqual([`${kind}/${bia.id}.json`]);
 }
 
 describe('leaving', () => {

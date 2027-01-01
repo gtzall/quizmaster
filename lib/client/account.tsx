@@ -7,6 +7,7 @@ import type { OwnView } from '../server/players';
 import { adiantada, api } from './api';
 import { setLook } from './look';
 import { handOver } from './notebook';
+import { acertarPlano, planoPorLevar, sairDoPlano } from './plano';
 import { dropRound, readUnsent } from './saved';
 import type { Outcome } from './useRound';
 
@@ -77,8 +78,9 @@ async function postAttempts(attempts: Attempt[]): Promise<boolean> {
 }
 
 /** What only this browser knows goes to the account. Runs at sign-in, and on each visit in case the connection had dropped. */
-async function bringAlong(): Promise<number> {
+async function bringAlong(uid: string): Promise<number> {
   await handOver().catch(() => undefined);
+  if (planoPorLevar(uid)) await acertarPlano(uid).catch(() => undefined);
   for (const { slot, at, ticket, receipts, answers, mode } of readUnsent())
     await api<Outcome>('/api/rodadas/entregar', { body: { ticket, receipts, answers: mode === 'prova' ? answers : undefined } }).then(
       // No score: the round is of someone else who uses this browser.
@@ -108,7 +110,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           window.removeEventListener('online', ask);
           setUser(d.user);
           remember(d.user);
-          if (d.user) void bringAlong();
+          if (d.user) void bringAlong(d.user.id);
+          else sairDoPlano();
           void comRedacoes(m => (d.user ? m.levarRedacoes(d.user.id) : m.sairDasRedacoes())).catch(() => undefined);
         })
         .catch(() => {
@@ -135,15 +138,17 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     void comRedacoes(m => m.levarRedacoes(u.id)).catch(() => undefined);
     // The character chosen in the account comes along.
     await api<{ me: OwnView }>('/api/perfil').then(d => d.me.nick && setLook(d.me.look), () => undefined);
-    return bringAlong();
+    return bringAlong(u.id);
   }, []);
 
   const signOut = useCallback(async () => {
     // What is still on its way goes first, while the session lasts.
     await comRedacoes(m => user && m.levarRedacoes(user.id)).catch(() => undefined);
+    if (user && planoPorLevar(user.id)) await acertarPlano(user.id).catch(() => undefined);
     await fetch('/api/auth/logout', { method: 'POST' });
     setUser(null);
     remember(null);
+    sairDoPlano();
     await comRedacoes(m => m.sairDasRedacoes()).catch(() => undefined);
   }, [user]);
 

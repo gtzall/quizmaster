@@ -60,6 +60,8 @@ A rodada fica guardada no navegador a cada resposta: atualizar a página, perder
 
 Em `/provas/plano`, a ordem das matérias segue o que foi marcado errado (`lib/acervo/plano.ts`). Questão em branco aparece à parte e não conta como erro.
 
+O plano que a pessoa começou fica no navegador (`qm.plano.v1`) e, com conta, em `planos/<id da conta>.json`. Cada um tem um plano só, então a regra (`lib/plano.ts`) é: **vale o que mudou por último; no empate, o da conta**. Parar também é uma mudança e fica registrado, senão uma cópia antiga traria o plano de volta. Quando o plano do navegador encontra outro na conta, a página diz qual ficou e deixa usar o outro. Sair da conta tira a cópia do navegador. Apagar a conta apaga o plano, e baixar os dados o inclui.
+
 - `ACERVO_FONTES=pasta node scripts/acervo/<banca>.mjs` lê de novo as páginas e os arquivos de uma banca, um pedido por vez. A pasta fica fora do repositório. Depois dele, `tempos.mjs <banca>` lê o tempo oficial na capa dos cadernos.
 - `node scripts/acervo/links.mjs` confere se todos os links abrem e quais sites deixam o caderno aparecer ao lado do cartão. A lista usada na CSP está em `lib/acervo/molduras.ts`.
 - `__tests__/acervo.test.ts` falha com link que falta, número errado de respostas ou letra impossível.

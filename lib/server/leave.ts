@@ -7,6 +7,7 @@ import { all, poolOf } from './pool';
 import { deleteQuiz, idsByOwner, listByOwner } from './quizzes';
 import { chaveDosFavoritos, favoritosDe } from './favoritos';
 import { chaveDasFolhas, folhasDe, sairDosDesafios } from './folhas';
+import { chaveDoPlano, planoDe } from './plano';
 import { chaveDasRedacoes, redacoesDe } from './redacoes';
 import { del, list, updateJSON } from './store';
 
@@ -34,7 +35,7 @@ export async function deleteAccount(user: UserRecord): Promise<void> {
     each(listed('desafios/'), key => updateJSON<Challenge>(key, c => (c?.by.userId === user.id ? { ...c, by: { ...c.by, nick: null, userId: null } } : null), { ttlDays: TTL_DAYS })),
     sairDosDesafios(user.id, pool),
     each(pool(() => idsByOwner(user.id)), id => deleteQuiz({ id, ownerId: user.id })),
-    ...[chaveDasFolhas, chaveDosFavoritos, chaveDasRedacoes].map(keyOf => pool(() => del(keyOf(user.id)))),
+    ...[chaveDasFolhas, chaveDosFavoritos, chaveDasRedacoes, chaveDoPlano].map(keyOf => pool(() => del(keyOf(user.id)))),
     pool(() => eraseHistory(user.id)),
   ]);
   await erasePlayer(user.id);
@@ -50,6 +51,7 @@ export async function everythingOf(user: UserRecord) {
     historico: await getHistory(user.id),
     provas: await folhasDe(user.id),
     favoritos: await favoritosDe(user.id),
+    plano: (await planoDe(user.id))?.plano ?? null,
     redacoes: (await redacoesDe(user.id)).map(g => g.redacao),
     quizzes: (await listByOwner(user.id)).map(q => ({ ...q, ownerId: undefined })),
   };

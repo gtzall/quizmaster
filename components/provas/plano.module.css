@@ -378,3 +378,18 @@
     display: block;
   }
 }
+/* Two plans met at sign-in: says which one stayed and gives the other back. */
+.outro {
+  margin-bottom: 16px;
+  display: grid;
+  gap: 2px;
+}
+.outro p + p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+}
+.outro button {
+  min-height: 44px;
+}

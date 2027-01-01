@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Character } from '@/components/cast';
 import { Choices } from '@/components/ui/Segmented';
 import type { Ficha } from '@/lib/acervo/folha';
@@ -10,7 +10,9 @@ import { readLocalHistory, useAccount } from '@/lib/client/account';
 import { api } from '@/lib/client/api';
 import { paint } from '@/lib/client/cast';
 import { useFeitas } from '@/lib/client/folhas';
+import { acertarPlano, esquecerOutro, guardarPlano, planoDaqui } from '@/lib/client/plano';
 import { computeStats, type Stats } from '@/lib/game/stats';
+import type { Plano } from '@/lib/plano';
 import s from './plano.module.css';
 import { vezes } from './texto';
 
@@ -19,7 +21,6 @@ const PRAZOS = [
   { value: '13', label: '13 semanas', note: '90 dias' },
   { value: '26', label: '26 semanas', note: 'meio ano' },
 ];
-const GUARDADO = 'qm.plano.v1';
 const ehDia = (d: string | null | undefined): d is string => !!d && /^20\d\d-[01]\d-[0-3]\d$/.test(d) && !Number.isNaN(Date.parse(d));
 
 const data = (dia: string, o: Intl.DateTimeFormatOptions) => new Date(`${dia}T12:00:00Z`).toLocaleDateString('pt-BR', { ...o, timeZone: 'UTC' });
@@ -43,6 +44,10 @@ export function PlanoClient({ provas }: { provas: Ficha[] }) {
   const [porArea, setPorArea] = useState<Stats['byArea']>();
   const [rodadas, setRodadas] = useState<Rodada[]>([]);
   const agoraRef = useRef<HTMLElement>(null);
+  /** The plan that did not stay when the one of the browser met the one of the account. */
+  const [outro, setOutro] = useState<Plano | null>(null);
+  /** Once something is chosen here, what arrives from the account does not change the screen. */
+  const mexeu = useRef(false);
 
   useEffect(() => {
     if (!ready) return;
@@ -60,33 +65,36 @@ export function PlanoClient({ provas }: { provas: Ficha[] }) {
         () => undefined
       );
   }, [ready, user]);
-  useEffect(() => {
+  const mostrar = useCallback(() => {
+    if (mexeu.current) return;
     const p = new URLSearchParams(window.location.search);
-    let g: { meta?: string; semanas?: string; desde?: string } = {};
-    try {
-      g = (JSON.parse(localStorage.getItem(GUARDADO) ?? 'null') as typeof g | null) ?? {};
-    } catch {
-      // Storage blocked: the address still says everything.
-    }
+    const { plano, outro } = planoDaqui();
+    const g: Partial<Plano> = plano ?? {};
+    setOutro(outro);
     // An address with a goal says it all; without one, the plan that is going on.
     const de = p.has('meta') ? { meta: p.get('meta'), semanas: p.get('semanas'), desde: p.get('desde') ?? (g.meta === p.get('meta') && g.semanas === p.get('semanas') ? g.desde : null) } : g;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after mount
-    setHoje(diaDe(new Date()));
     if (METAS.some(x => x.id === de.meta)) setId(de.meta!);
     if (PRAZOS.some(x => x.value === de.semanas)) setPrazo(de.semanas!);
-    if (ehDia(de.desde)) setDesde(de.desde);
+    setDesde(ehDia(de.desde) ? de.desde : null);
   }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after mount
+    setHoje(diaDe(new Date()));
+    mostrar();
+  }, [mostrar]);
+  useEffect(() => {
+    if (user) void acertarPlano(user.id).then(mostrar, () => undefined);
+  }, [mostrar, user]);
   const por = (m: string, n: string, d: string | null) => {
     setId(m);
     setPrazo(n);
     setDesde(d);
-    window.history.replaceState(null, '', `?meta=${m}&semanas=${n}${d ? `&desde=${d}` : ''}`);
-    try {
-      if (d) localStorage.setItem(GUARDADO, JSON.stringify({ meta: m, semanas: n, desde: d }));
-      else localStorage.removeItem(GUARDADO);
-    } catch {
-      // Storage blocked: the address keeps it.
-    }
+    setOutro(null);
+    mexeu.current = true;
+    // The account keeps a plan that is going on. An address with the same would get old when it changes on another device.
+    window.history.replaceState(null, '', user && d ? window.location.pathname : `?meta=${m}&semanas=${n}${d ? `&desde=${d}` : ''}`);
+    // Looking at another goal does not stop the plan that is going on.
+    if (d || desde) void guardarPlano(d ? { meta: m, semanas: n, desde: d } : null, user?.id ?? null);
   };
 
   const meta = METAS.find(m => m.id === id)!;
@@ -105,7 +113,8 @@ export function PlanoClient({ provas }: { provas: Ficha[] }) {
   const atual = semanas[agora];
   const falta = atual.tarefas.findIndex((_, k) => !feito[agora][k]);
   const de = (i: number) => (inicio ? maisDias(inicio, 7 * i) : null);
-  const titulo = `${meta.nome} em ${prazo === '13' ? '90 dias' : `${prazo} semanas`}`;
+  const nomeDe = (nome: string, n: string) => `${nome} em ${n === '13' ? '90 dias' : `${n} semanas`}`;
+  const titulo = nomeDe(meta.nome, prazo);
   /** The week with the oldest exam left behind becomes this one. */
   const empurrar = () => {
     por(id, prazo, maisDias(hoje!, -7 * atrasadas[0].i));
@@ -156,6 +165,28 @@ export function PlanoClient({ provas }: { provas: Ficha[] }) {
     <div style={paint(meta.quem)}>
       {/* Once it is going, the plan comes first and the choice waits at the end. */}
       {!desde && escolhas}
+      {outro && (
+        <div className={`note ${s.outro}`}>
+          <p>
+            Este navegador e a sua conta tinham planos diferentes. Ficou o que mudou por último. O outro era {nomeDe(METAS.find(m => m.id === outro.meta)?.nome ?? outro.meta, outro.semanas)}, começado em{' '}
+            {data(outro.desde, { day: 'numeric', month: 'long' })}.
+          </p>
+          <p>
+            <button className='link' onClick={() => por(outro.meta, outro.semanas, outro.desde)}>
+              Usar o outro
+            </button>
+            <button
+              className='link'
+              onClick={() => {
+                setOutro(null);
+                esquecerOutro();
+              }}
+            >
+              Ficar com este
+            </button>
+          </p>
+        </div>
+      )}
 
       <section className={s.capa} aria-labelledby='plano'>
         <div className={s.dizer}>
@@ -265,7 +296,7 @@ export function PlanoClient({ provas }: { provas: Ficha[] }) {
         </section>
       )}
       <p className={s.aviso}>
-        É um jeito de organizar o estudo, não uma promessa de vaga. As dez questões de cada semana são do ENEM e servem de base. O treino e a revisão contam quando são feitos na semana deles, e a prova conta sempre. O link desta página guarda a sua meta.
+        É um jeito de organizar o estudo, não uma promessa de vaga. As dez questões de cada semana são do ENEM e servem de base. O treino e a revisão contam quando são feitos na semana deles, e a prova conta sempre. {user ? 'O plano fica na sua conta e aparece em qualquer aparelho em que você entrar.' : 'O plano fica neste navegador, e o link desta página guarda a sua meta. Se você criar uma conta, ele vai junto.'}
       </p>
     </div>
   );
