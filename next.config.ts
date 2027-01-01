@@ -13,6 +13,7 @@ const csp = [
   `connect-src 'self' ${booklets}`,
   // Official booklets that their sites let others show, beside the answer sheet. See lib/acervo/molduras.ts.
   `frame-src 'self' ${booklets}`,
+  "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

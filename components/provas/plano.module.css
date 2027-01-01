@@ -320,6 +320,12 @@
   padding: 7px 0;
   text-decoration-color: #b9b8c4;
 }
+/* 44 px to the finger. */
+@media (pointer: coarse) {
+  .semana a {
+    padding: 12px 0;
+  }
+}
 [data-quando='antes'] > .semana {
   background: none;
   box-shadow: none;

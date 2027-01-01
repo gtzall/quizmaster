@@ -113,7 +113,7 @@ export function AccountClient() {
           Sua conta foi apagada, com tudo o que estava nela.
         </p>
       )}
-      {imported > 0 && <p className={`note ${s.note}`}>{imported === 1 ? 'Um resultado que estava' : `${imported} resultados que estavam`} neste navegador já estão na sua conta.</p>}
+      {imported > 0 && <p className={`note ${s.note}`}>{imported === 1 ? 'O resultado que estava neste navegador já está na sua conta.' : `Os ${imported} resultados que estavam neste navegador já estão na sua conta.`}</p>}
 
       <Mesa look={look} worn={worn === undefined ? view?.worn : worn} areas={areas} dias={me?.streak ?? null}>
         <div className={s.placa}>

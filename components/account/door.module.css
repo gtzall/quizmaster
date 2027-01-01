@@ -197,6 +197,10 @@ a.hint {
     min-height: 50px;
     padding-block: 10px;
   }
+  .secret button {
+    top: 3px;
+    bottom: 3px;
+  }
 }
 @media (min-width: 600px) and (max-width: 899px) {
   .door {
