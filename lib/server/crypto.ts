@@ -54,9 +54,16 @@ function platformSecret(): string {
   return 'quizmaster-local-dev-secret';
 }
 
-/** A secret of its own for the data. Without it, everything works as before, with the platform's. */
+const onPostgres = () => !!process.env.DATABASE_URL?.trim();
+
+/**
+ * A secret of its own for the data. Without it, everything works as before, with the platform's.
+ * Postgres brings no secret that could take its place, so there it is required, on any machine: the
+ * address of the real database can end up on a laptop too.
+ */
 function ownSecret(): string | null {
   const own = process.env.QM_SECRET?.trim();
+  if (!own && onPostgres()) throw new Error('QM_SECRET is required with DATABASE_URL: 32 characters or more, and the same one always');
   if (own && own.length < 32) throw new Error('QM_SECRET needs at least 32 characters');
   return own || null;
 }
@@ -67,7 +74,10 @@ function ownSecret(): string | null {
  */
 function oldSecret(): string | null {
   const old = process.env.QM_OLD_SECRET?.trim();
-  return old === 'none' ? null : old || platformSecret();
+  if (old) return old === 'none' ? null : old;
+  // A database that began on Postgres has nothing from before.
+  if (onPostgres() && !process.env.BLOB_READ_WRITE_TOKEN && !process.env.QM_DATA_DIR) return null;
+  return platformSecret();
 }
 
 type Purpose = 'store' | 'session' | 'round';

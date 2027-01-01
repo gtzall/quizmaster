@@ -1,18 +1,13 @@
-import { promises as fs } from 'node:fs';
-import path from 'node:path';
-import {
-  BlobPreconditionFailedError,
-  del as blobDel,
-  get as blobGet,
-  list as blobList,
-  put as blobPut,
-} from '@vercel/blob';
+import * as blob from './backends/blob';
+import * as disk from './backends/disk';
+import * as pg from './backends/postgres';
+import type { Backend, WriteOptions } from './backends/types';
 import { decrypt, encrypt } from './crypto';
 
 /**
- * Tiny key/value store on a private Vercel Blob store. Every record is
- * AES-256-GCM encrypted before upload. Without BLOB_READ_WRITE_TOKEN it falls
- * back to JSON files under .data/ (local dev and tests).
+ * Tiny key/value store. Every record is AES-256-GCM encrypted before it leaves here. It goes to
+ * Postgres with DATABASE_URL, to a private Vercel Blob store with BLOB_READ_WRITE_TOKEN, and
+ * without either to JSON files under .data/ (local dev and tests).
  */
 
 const KEY_RE = /^[a-z0-9][a-z0-9_-]*(\/[a-z0-9_-]+)*\.json$/i;
@@ -22,55 +17,37 @@ export function assertKey(key: string): void {
     throw new Error(`invalid store key: ${key}`);
 }
 
-const blobEnabled = () => !!process.env.BLOB_READ_WRITE_TOKEN;
-const dataDir = () =>
-  process.env.QM_DATA_DIR ?? path.join(/* turbopackIgnore: true */ process.cwd(), '.data');
-const localPath = (key: string) => path.join(dataDir(), ...key.split('/'));
+const backend = (): Backend => (process.env.DATABASE_URL?.trim() ? pg : process.env.BLOB_READ_WRITE_TOKEN ? blob : disk);
 
-async function read<T>(key: string): Promise<{ value: T; etag: string } | null> {
+async function read(key: string): Promise<{ text: string; tag: string } | null> {
   assertKey(key);
-  let sealed: string;
-  let etag = '';
-  if (blobEnabled()) {
-    // Above about 1 KB the store compresses the answer and its ETag no longer matches in `ifMatch`, so every update failed (seen on the test site).
-    const res = await blobGet(key, { access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' } });
-    if (!res || res.statusCode !== 200) return null;
-    sealed = await new Response(res.stream).text();
-    etag = res.blob.etag.replace(/^W\//, '');
-  } else {
-    try {
-      sealed = await fs.readFile(localPath(key), 'utf8');
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
-      throw e;
-    }
-  }
-  return { value: JSON.parse(decrypt(sealed)) as T, etag };
+  const found = await backend().read(key);
+  return found && { text: decrypt(found.sealed), tag: found.tag };
 }
 
 export async function getJSON<T>(key: string): Promise<T | null> {
-  return (await read<T>(key))?.value ?? null;
+  const found = await read(key);
+  return found && (JSON.parse(found.text) as T);
 }
 
 const queues = new Map<string, Promise<unknown>>();
 
 /**
  * Read, change and write one record without losing a concurrent change. Calls in
- * this process wait in line per key; other instances are caught by the ETag, and
- * then `change` runs again on the fresh record. Returning null writes nothing.
+ * this process wait in line per key; other instances are caught by the version, and
+ * then `change` runs again on the fresh record. Returning null writes nothing, and
+ * neither does returning what was already there.
  */
 export async function updateJSON<T>(key: string, change: (current: T | null) => T | null, opts: { ttlDays?: number } = {}): Promise<T | null> {
   const run = async () => {
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const found = await read<T>(key);
-      const next = change(found?.value ?? null);
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const found = await read(key);
+      const next = change(found && (JSON.parse(found.text) as T));
       if (next === null) return null;
-      try {
-        if (await putJSON(key, next, { ...opts, ...(found ? { ifMatch: found.etag } : { createOnly: true }) })) return next;
-      } catch (e) {
-        if (!(e instanceof BlobPreconditionFailedError)) throw e;
-      }
-      await new Promise(r => setTimeout(r, 40 * 2 ** attempt * Math.random()));
+      // With a time to live, writing again is also what makes it last longer.
+      if (!opts.ttlDays && found?.text === JSON.stringify(next)) return next;
+      if (await putJSON(key, next, { ...opts, ...(found ? { ifMatch: found.tag } : { createOnly: true }) })) return next;
+      await new Promise(r => setTimeout(r, Math.min(1500, 40 * 2 ** attempt) * Math.random()));
     }
     throw new Error(`too many concurrent writes on ${key}`);
   };
@@ -85,82 +62,22 @@ export async function updateJSON<T>(key: string, change: (current: T | null) => 
 
 /**
  * Writes a record. With `createOnly` it refuses to overwrite and returns false
- * when the key already exists (used for unique emails and the single admin).
- * `ifMatch` and `ttlDays` only act on Vercel Blob, not on the local files.
+ * when the key already exists (used for unique emails and the single admin). With
+ * `ifMatch` it returns false when the record is not the one that was read.
  */
-export async function putJSON(
-  key: string,
-  value: unknown,
-  opts: { createOnly?: boolean; ifMatch?: string; ttlDays?: number } = {}
-): Promise<boolean> {
+export async function putJSON(key: string, value: unknown, opts: WriteOptions = {}): Promise<boolean> {
   assertKey(key);
-  const sealed = encrypt(JSON.stringify(value));
-  if (blobEnabled()) {
-    try {
-      await blobPut(key, sealed, {
-        access: 'private',
-        addRandomSuffix: false,
-        allowOverwrite: !opts.createOnly,
-        contentType: 'application/octet-stream',
-        cacheControlMaxAge: 60,
-        ...(opts.ifMatch ? { ifMatch: opts.ifMatch } : {}),
-        ...(opts.ttlDays ? { ttlDays: opts.ttlDays } : {}),
-      });
-      return true;
-    } catch (e) {
-      if (opts.createOnly && e instanceof Error && /exist/i.test(e.message))
-        return false;
-      throw e;
-    }
-  }
-  const file = localPath(key);
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  try {
-    await fs.writeFile(file, sealed, { flag: opts.createOnly ? 'wx' : 'w' });
-    return true;
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === 'EEXIST') return false;
-    throw e;
-  }
+  return backend().write(key, encrypt(JSON.stringify(value)), opts);
 }
 
 /** Keys under a prefix such as "owners/abc/". */
 export async function list(prefix: string): Promise<string[]> {
   if (!/^[a-z0-9_/-]*$/i.test(prefix) || prefix.includes('..'))
     throw new Error('invalid prefix');
-  if (blobEnabled()) {
-    const keys: string[] = [];
-    let cursor: string | undefined;
-    do {
-      const page = await blobList({ prefix, cursor, limit: 1000 });
-      keys.push(...page.blobs.map(b => b.pathname));
-      cursor = page.hasMore ? page.cursor : undefined;
-    } while (cursor);
-    return keys;
-  }
-  const out: string[] = [];
-  async function walk(dir: string, rel: string) {
-    let entries: import('node:fs').Dirent[];
-    try {
-      entries = await fs.readdir(dir, { withFileTypes: true });
-    } catch {
-      return;
-    }
-    for (const e of entries) {
-      const r = rel ? `${rel}/${e.name}` : e.name;
-      if (e.isDirectory()) await walk(path.join(dir, e.name), r);
-      else if (e.name.endsWith('.json') && r.startsWith(prefix)) out.push(r);
-    }
-  }
-  await walk(dataDir(), '');
-  return out;
+  return backend().list(prefix);
 }
 
 export async function del(key: string): Promise<void> {
   assertKey(key);
-  if (blobEnabled()) {
-    await blobDel(key);
-    return;
-  }
-  await fs.rm(localPath(key), { force: true });
+  await backend().del(key);
 }

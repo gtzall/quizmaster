@@ -20,6 +20,9 @@ const csp = [
   "form-action 'self'",
 ].join('; ');
 
+// Said here so that a deploy without it stops at the build, and the one before goes on working. See lib/server/crypto.ts.
+if (process.env.DATABASE_URL?.trim() && (process.env.QM_SECRET?.trim().length ?? 0) < 32) throw new Error('DATABASE_URL needs QM_SECRET, with 32 characters or more. See README.md, "Banco de dados".');
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,

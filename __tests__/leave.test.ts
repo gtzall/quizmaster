@@ -1,8 +1,11 @@
 jest.mock('next/cache', () => ({ unstable_cache: (f: () => unknown) => f, revalidateTag: () => undefined }));
+// A copy, so that each test can put something in front of the store.
+jest.mock('@/lib/server/backends/disk', () => ({ __esModule: true, ...jest.requireActual('@/lib/server/backends/disk') }));
 
-import { mkdtempSync, promises as fs, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import * as disk from '@/lib/server/backends/disk';
 import { createUser, getUser, type UserRecord } from '@/lib/server/auth';
 import { createClass, getClass, joinClass, removeMember } from '@/lib/server/classes';
 import { deleteAccount } from '@/lib/server/leave';
@@ -80,10 +83,10 @@ async function gone({ ana, bia, caio, hers, other, stays }: World) {
 describe('leaving', () => {
   it('asks the store at most eight things at a time, and not one by one', async () => {
     const w = await world();
-    const real = { readFile: fs.readFile, writeFile: fs.writeFile, rm: fs.rm };
+    const real = { read: disk.read, write: disk.write, del: disk.del };
     let [busy, most] = [0, 0];
-    for (const name of ['readFile', 'writeFile', 'rm'] as const)
-      jest.spyOn(fs, name).mockImplementation((async (...args: unknown[]) => {
+    for (const name of ['read', 'write', 'del'] as const)
+      jest.spyOn(disk, name).mockImplementation((async (...args: unknown[]) => {
         most = Math.max(most, ++busy);
         await new Promise(r => setTimeout(r, 5));
         try {
@@ -103,10 +106,10 @@ describe('leaving', () => {
     // Every third write or deletion is a place to stop: enough to go through each kind of record.
     for (let at = 1; ; at += 3) {
       const w = await world();
-      const real = { writeFile: fs.writeFile, rm: fs.rm };
+      const real = { write: disk.write, del: disk.del };
       let n = 0;
-      for (const name of ['writeFile', 'rm'] as const)
-        jest.spyOn(fs, name).mockImplementation((async (...args: unknown[]) => {
+      for (const name of ['write', 'del'] as const)
+        jest.spyOn(disk, name).mockImplementation((async (...args: unknown[]) => {
           if (++n >= at) throw new Error('store is down');
           return (real[name] as (...a: unknown[]) => Promise<unknown>)(...args);
         }) as never);
