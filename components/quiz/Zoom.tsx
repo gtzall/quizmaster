@@ -8,11 +8,21 @@ import s from './question.module.css';
 /** An exam image. Maps and charts have small print, so a tap opens it as large as the screen. */
 export function Zoom({ src, alt }: { src: string; alt: string }) {
   const [open, setOpen] = useState(false);
+  const [lost, setLost] = useState(false);
+  const [tries, setTries] = useState(0);
+  const again = () => {
+    setLost(false);
+    setTries(tries + 1);
+  };
   return (
     <span className={s.figure}>
-      <button type='button' className={s.zoom} aria-label={`Ampliar: ${alt}`} onClick={() => setOpen(true)}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- remote exam images of unknown size */}
-        <img src={src} alt={alt} loading='lazy' />
+      <button type='button' className={s.zoom} aria-label={lost ? 'A imagem não abriu. Tentar de novo' : `Ampliar: ${alt}`} onClick={lost ? again : () => setOpen(true)}>
+        {lost ? (
+          'A imagem não abriu. Toque para tentar de novo.'
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- remote exam images of unknown size
+          <img key={tries} src={src} alt={alt} loading='lazy' onError={() => setLost(true)} />
+        )}
       </button>
       {open &&
         createPortal(

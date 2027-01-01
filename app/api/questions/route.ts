@@ -83,5 +83,7 @@ export async function GET(req: Request) {
     : `${mode === 'prova' ? 'Prova' : mode === 'estudo' ? 'Estudo' : 'Treino'}${request.source === 'enem' ? ' do ENEM' : ''}${request.source === 'enem' && request.year !== 'any' ? ` ${request.year}` : ''}, ${area}`;
   const named = request.source === 'revisao' ? 'Revisão das erradas' : request.source === 'favoritas' ? 'Suas favoritas' : request.source === 'assunto' ? `Treino, ${request.topic.label}` : request.source === 'nivel' ? `Treino ${NOME_NIVEL[request.level].toLowerCase()}, ${request.topic?.label ?? (request.area === 'todas' ? 'todas as áreas' : AREA_LABEL[request.area])}` : label;
   const set = await loadQuestions(request);
+  // Nothing to play: the notice says why, and a round without questions is never opened.
+  if (!set.questions.length) return set.notice ? fail(set.notice, 503) : fail('Nenhuma questão encontrada para essa escolha.', 404);
   return json({ ...openRound({ uid, mode, label: named, questions: set.questions, robot, dev: await markDevice(), free: request.source === 'revisao' || request.source === 'favoritas' }), notice: set.notice });
 }

@@ -127,7 +127,7 @@ export function Options({ question: q, selected, reveal, onSelect, disabled = fa
                   {alt.text}
                   {alt.image && (
                     // eslint-disable-next-line @next/next/no-img-element -- remote exam image of unknown size
-                    <img src={alt.image} alt={`Imagem da alternativa ${alt.letter}`} loading='lazy' />
+                    <img src={alt.image} alt={`Imagem da alternativa ${alt.letter}`} loading='lazy' onError={e => (e.currentTarget.alt = 'A imagem não abriu. Atualize a página para tentar de novo.')} />
                   )}
                 </span>
                 {marker && selected === i && (

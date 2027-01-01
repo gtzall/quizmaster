@@ -82,7 +82,7 @@ export async function loadQuestions(req: SourceRequest): Promise<QuestionSet> {
   if (req.source === 'nivel') {
     const years = req.year === 'any' ? sample(KNOWN_YEARS, req.topic ? 8 : 5) : [req.year];
     const exams = await Promise.all(years.map(y => fetchEnemYear(y).catch(() => [])));
-    if (!exams.some(e => e.length)) return { questions: [], notice: null };
+    if (!exams.some(e => e.length)) return { questions: [], notice: 'A API do ENEM não respondeu agora. Tente de novo daqui a pouco.' };
     const pool = exams.flat().filter(q => q.level === req.level && (req.area === 'todas' || q.area === req.area) && (!req.topic || topicOf(q)?.id === req.topic.id));
     const questions = req.area === 'todas' ? sampleEvenly(pool, q => q.area, count) : sample(pool, count);
     return { questions, notice: questions.length < count ? `Com esse filtro achamos ${questions.length} de nível ${NOME_NIVEL[req.level].toLowerCase()}.` : null };
