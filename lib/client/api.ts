@@ -10,15 +10,20 @@ export async function adiantada<T>(url: string): Promise<T | null> {
   return performance.now() < 15_000 ? ((await pedido) as T | null) : null;
 }
 
-/** JSON call to our own API. Throws with a message that can be shown as it is. */
-export async function api<T>(url: string, init: { method?: string; body?: unknown; headers?: Record<string, string> } = {}): Promise<T> {
+/** Browsers refuse a larger body in a request that outlives its page. */
+const KEEPALIVE_MAX = 60_000;
+
+/** JSON call to our own API. Throws with a message that can be shown as it is. `keepalive`: it arrives even if the page closes now. */
+export async function api<T>(url: string, init: { method?: string; body?: unknown; headers?: Record<string, string>; keepalive?: boolean } = {}): Promise<T> {
   const pronta = init.method || init.body !== undefined ? null : await adiantada<T>(url);
   if (pronta) return pronta;
   const done = working();
+  const body = init.body === undefined ? undefined : JSON.stringify(init.body);
   const res = await fetch(url, {
     method: init.method ?? (init.body === undefined ? 'GET' : 'POST'),
     headers: { ...(init.body === undefined ? {} : { 'Content-Type': 'application/json' }), ...init.headers },
-    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    body,
+    keepalive: !!init.keepalive && new Blob([body ?? '']).size < KEEPALIVE_MAX,
     // A connection that hangs must end in a message, not in a page that waits forever.
     signal: AbortSignal.timeout(30_000),
   })

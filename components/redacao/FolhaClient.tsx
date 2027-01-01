@@ -42,7 +42,7 @@ export function Abrindo() {
 }
 
 function Aberta({ id }: { id: string }) {
-  const { redacao: r, guardado, conflito, mudar, resolver } = useRedacao(id || null);
+  const { redacao: r, guardado, conflito, mudar, resolver, subir } = useRedacao(id || null);
   const escrevendo = r?.estado === 'escrevendo';
   useFocusMode(!!r && r.estado !== 'feita');
   const estado = r?.estado;
@@ -71,7 +71,7 @@ function Aberta({ id }: { id: string }) {
   return (
     <div style={paint('pombo')}>
       {escrevendo ? (
-        <Escrever r={r} tema={tema} guardado={ondeEsta[guardado]} alerta={guardado === 'solta' || guardado === 'fila'} mudar={mudar} />
+        <Escrever r={r} tema={tema} guardado={ondeEsta[guardado]} alerta={guardado === 'solta' || guardado === 'fila'} mudar={mudar} subir={subir} />
       ) : r.estado === 'revisando' ? (
         <div className={s.quadro}>
           <Topo tema={tema} guardado={ondeEsta[guardado]} />
@@ -120,8 +120,9 @@ function Topo({ tema, guardado, alerta = false, antes, children }: { tema: Tema;
 }
 
 type Mudar = ReturnType<typeof useRedacao>['mudar'];
+type Subir = ReturnType<typeof useRedacao>['subir'];
 
-function Escrever({ r, tema, guardado, alerta, mudar }: { r: Redacao; tema: Tema; guardado: string; alerta: boolean; mudar: Mudar }) {
+function Escrever({ r, tema, guardado, alerta, mudar, subir }: { r: Redacao; tema: Tema; guardado: string; alerta: boolean; mudar: Mudar; subir: Subir }) {
   const [parado, setParado] = useState(false);
   const semRelogio = r.limite === 0;
   const gasto = useTempo(r.ms, !parado && !semRelogio);
@@ -142,6 +143,12 @@ function Escrever({ r, tema, guardado, alerta, mudar }: { r: Redacao; tema: Tema
     return () => document.removeEventListener('visibilitychange', some, true);
   }, [guardarTempo]);
 
+  const pausar = () => {
+    setParado(!parado);
+    if (parado) return;
+    guardarTempo();
+    void subir();
+  };
   const nada = vazia(r) || (r.modo === 'tela' ? !r.texto.trim() : !quantasLinhas(r));
   const entregar = () => {
     guardarPagina(r.id);
@@ -150,7 +157,7 @@ function Escrever({ r, tema, guardado, alerta, mudar }: { r: Redacao; tema: Tema
   return (
     <div className={s.quadro}>
       <Topo tema={tema} guardado={guardado} alerta={alerta} antes={guardarTempo}>
-        {!semRelogio && <Relogio gasto={gasto} limite={r.limite} parado={parado} onClick={() => setParado(!parado)} />}
+        {!semRelogio && <Relogio gasto={gasto} limite={r.limite} parado={parado} onClick={pausar} />}
       </Topo>
       <div className={`wrap page ${s.escrever}`}>
         <TemaDaFolha tema={tema} />

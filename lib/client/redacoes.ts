@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { horaDeMandar, OLHAR_MS, SO_TEMPO_MS } from '../redacao/envio';
 import { LETRA } from '../redacao/linhas';
 import { PLANO_VAZIO, vazia } from '../redacao/regras';
 import type { Redacao } from '../redacao/tipos';
@@ -10,7 +11,8 @@ import { api, messageOf } from './api';
 
 /**
  * Essays in this browser. Every key pressed is written here first, so closing the tab, losing the connection or a
- * failed save never takes text away. With an account the copy goes to it a moment later.
+ * failed save never takes text away. With an account a copy goes to it from time to time, and always
+ * when the person leaves. See lib/redacao/envio.ts.
  */
 interface Copia {
   redacao: Redacao;
@@ -103,29 +105,34 @@ type Envio = 'nada' | 'foi' | { conflito: Guardada } | { apagada: true };
 /** One at a time per essay, even with two tabs open on it. */
 const umaVez = <T>(id: string, f: () => Promise<T>): Promise<T> => (navigator.locks ? navigator.locks.request(PREFIXO + id, f) : f()) as Promise<T>;
 
-const enviar = (id: string, uid: string) =>
-  umaVez<Envio>(id, async () => {
-    for (;;) {
-      const c = pegar(id);
-      if (!c?.suja || c.dono !== uid || vazia(c.redacao)) return 'nada';
-      const { mudada } = c.redacao;
-      // Written down before it leaves, so a lost answer is not taken for someone else's change.
-      por(id, { ...c, enviadas: [...new Set([...(c.enviadas ?? []), mudada])].slice(-50) });
-      const r = await api<Salvo>('/api/redacoes', { body: { redacao: c.redacao, base: c.base } });
-      const agora = pegar(id);
-      if (!agora) return 'nada';
-      if ('conflito' in r) {
-        // The copy there is the one this browser sent before, and only the answer was lost.
-        if (!agora.enviadas?.includes(r.conflito.redacao.mudada)) return r;
-        por(id, { ...agora, base: r.conflito.rev });
-        continue;
-      }
-      if (!('rev' in r)) return { apagada: true };
-      // More may have been typed while this was on its way.
-      por(id, { ...agora, base: r.rev, suja: agora.redacao.mudada !== mudada, enviadas: [] });
-      return 'foi';
+/** `saindo`: the page may be gone before the answer, so the browser is asked to finish sending without it. */
+async function levar(id: string, uid: string, saindo = false): Promise<Envio> {
+  for (;;) {
+    const c = pegar(id);
+    if (!c?.suja || c.dono !== uid || vazia(c.redacao)) return 'nada';
+    const { mudada } = c.redacao;
+    // Written down before it leaves, so a lost answer is not taken for someone else's change.
+    por(id, { ...c, enviadas: [...new Set([...(c.enviadas ?? []), mudada])].slice(-50) });
+    const r = await api<Salvo>('/api/redacoes', { body: { redacao: c.redacao, base: c.base }, keepalive: saindo });
+    const agora = pegar(id);
+    if (!agora) return 'nada';
+    if ('conflito' in r) {
+      // Another one from here arrived while this was on its way.
+      if (agora.base !== c.base) continue;
+      // The copy there is the one this browser sent before, and only the answer was lost.
+      if (!agora.enviadas?.includes(r.conflito.redacao.mudada)) return r;
+      por(id, { ...agora, base: r.conflito.rev });
+      continue;
     }
-  });
+    if (!('rev' in r)) return { apagada: true };
+    // A later one already arrived.
+    if (r.rev < agora.base) return 'foi';
+    // More may have been typed while this was on its way.
+    por(id, { ...agora, base: r.rev, suja: agora.redacao.mudada !== mudada, enviadas: agora.enviadas?.filter(m => m > mudada) ?? [] });
+    return 'foi';
+  }
+}
+const enviar = (id: string, uid: string) => umaVez(id, () => levar(id, uid));
 function por(id: string, c: Copia) {
   if (gravar(id, c)) semLugar.delete(id);
   else semLugar.set(id, c);
@@ -202,6 +209,7 @@ export function useRedacoes() {
 }
 
 export type Guardado = 'conta' | 'aqui' | 'indo' | 'fila' | 'solta';
+/** What should not wait: the essay was handed in, or the browser does not keep it. */
 const ESPERA = 2500;
 
 /** One essay, open. Two tabs show the same text, because each key goes through the storage they share. */
@@ -212,29 +220,41 @@ export function useRedacao(id: string | null) {
   const [erro, setErro] = useState<string | null>(null);
   const [solta, setSolta] = useState(false);
   const [conflito, setConflito] = useState<Guardada | 'apagada' | null>(null);
+  const [indo, setIndo] = useState(false);
   const relogio = useRef(0);
+  const ida = useRef({ emDia: 0, falhou: false });
   const atual = useRef<string | null>(null);
 
   const mostrar = useCallback(() => {
     if (id) setCopia(pegar(id));
   }, [id]);
 
-  const subir = useCallback(async () => {
-    if (!id || !uid) return;
-    try {
-      const r = await enviar(id, uid);
-      setErro(null);
-      if (typeof r === 'object') setConflito('conflito' in r ? r.conflito : 'apagada');
-    } catch (e) {
-      setErro(messageOf(e));
-    } finally {
-      if (atual.current === id) mostrar();
-    }
-  }, [id, mostrar, uid]);
+  const subir = useCallback(
+    async (saindo = false) => {
+      if (!id || !uid) return;
+      const c = pegar(id);
+      setIndo(!!c?.suja && !vazia(c.redacao));
+      try {
+        // The queue takes a moment that a closing page does not have. Two at once do no harm: see `levar`.
+        const r = await (saindo ? levar(id, uid, true) : enviar(id, uid));
+        setErro(null);
+        ida.current = { emDia: Date.now(), falhou: false };
+        if (typeof r === 'object') setConflito('conflito' in r ? r.conflito : 'apagada');
+      } catch (e) {
+        setErro(messageOf(e));
+        ida.current.falhou = true;
+      } finally {
+        setIndo(false);
+        if (atual.current === id) mostrar();
+      }
+    },
+    [id, mostrar, uid]
+  );
 
   useEffect(() => {
     if (!id || !ready) return;
     atual.current = id;
+    ida.current = { emDia: Date.now(), falhou: false };
     let fora = false;
     void (async () => {
       const c = pegar(id);
@@ -258,12 +278,16 @@ export function useRedacao(id: string | null) {
     })();
     const outra = (e: StorageEvent) => e.key === PREFIXO + id && mostrar();
     // Leaving the tab is the last chance to send, and the network coming back the first.
-    const sair = () => document.hidden && void subir();
+    const sair = () => document.hidden && void subir(true);
     const voltar = () => void subir();
+    const olhar = () => {
+      const c = pegar(id);
+      if (c?.suja && horaDeMandar({ ...ida.current, mexida: c.redacao.mudada, naConta: c.base > 0 }, Date.now())) void subir();
+    };
     window.addEventListener('storage', outra);
     window.addEventListener('online', voltar);
     document.addEventListener('visibilitychange', sair);
-    const insiste = window.setInterval(voltar, 20_000);
+    const insiste = window.setInterval(olhar, OLHAR_MS);
     return () => {
       fora = true;
       atual.current = null;
@@ -280,12 +304,15 @@ export function useRedacao(id: string | null) {
     (f: Partial<Redacao> | ((r: Redacao) => Partial<Redacao>)) => {
       const c = id ? pegar(id) : null;
       if (!c) return;
-      const redacao = { ...c.redacao, ...(typeof f === 'function' ? f(c.redacao) : f), mudada: Math.max(Date.now(), c.redacao.mudada + 1) };
-      const nova = { ...c, redacao, suja: true };
+      const novo = typeof f === 'function' ? f(c.redacao) : f;
+      const agora = Date.now();
+      // The clock alone stays here and goes along with the next word, unless a good while went by.
+      const soTempo = Object.keys(novo).join() === 'ms' && agora - c.redacao.mudada < SO_TEMPO_MS;
+      const nova = { ...c, redacao: { ...c.redacao, ...novo, ...(soTempo ? {} : { mudada: Math.max(agora, c.redacao.mudada + 1) }) }, suja: c.suja || !soTempo };
       por(id!, nova);
       setSolta(semLugar.has(id!));
       setCopia(nova);
-      if (!uid) return;
+      if (!uid || (nova.redacao.estado === c.redacao.estado && !semLugar.has(id!))) return;
       window.clearTimeout(relogio.current);
       relogio.current = window.setTimeout(() => void subir(), ESPERA);
     },
@@ -313,6 +340,6 @@ export function useRedacao(id: string | null) {
     [conflito, id, mostrar, subir, uid]
   );
 
-  const guardado: Guardado = solta ? 'solta' : !uid ? 'aqui' : erro ? 'fila' : copia?.suja ? 'indo' : 'conta';
-  return { redacao: copia === undefined ? undefined : (copia?.redacao ?? null), guardado, erro, conflito, mudar, resolver, uid };
+  const guardado: Guardado = solta ? 'solta' : !uid ? 'aqui' : erro ? 'fila' : !copia?.suja ? 'conta' : indo ? 'indo' : 'aqui';
+  return { redacao: copia === undefined ? undefined : (copia?.redacao ?? null), guardado, erro, conflito, mudar, resolver, subir, uid };
 }

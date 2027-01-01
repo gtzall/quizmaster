@@ -111,7 +111,7 @@ export function FolhaRunner({
   const [agora, setAgora] = useState(() => Date.now());
   const pausada = folha.pausaDesde !== null;
   const essa = useRedacao(folha.redacao ?? null);
-  const { redacao, mudar: mudarRedacao } = essa;
+  const { redacao, mudar: mudarRedacao, subir: subirRedacao } = essa;
   const [vendo, setVendo] = useState<'cartao' | 'redacao'>('cartao');
   const escrevendo = vendo === 'redacao' && !!redacao && !!prova.tema;
   const linhas = redacao ? (quantasLinhas(redacao) ?? 0) : 0;
@@ -176,7 +176,8 @@ export function FolhaRunner({
       })),
     [mudar]
   );
-  const pausar = () =>
+  const pausar = () => {
+    if (!pausada) void subirRedacao();
     mudar(f =>
       f.pausaDesde === null
         ? { ...f, pausaDesde: Date.now() }
@@ -186,6 +187,7 @@ export function FolhaRunner({
             pausaDesde: null,
           }
     );
+  };
 
   const passou = Math.floor(gasto(folha, agora) / 1000);
   const minutos = limiteDaFolha(prova, folha.redacao);
