@@ -20,7 +20,7 @@ function connect(address: string): postgres.Sql {
     ssl: here ? false : { rejectUnauthorized: true },
     max: 5,
     idle_timeout: 20,
-    connect_timeout: 10,
+    connect_timeout: 5,
     prepare: false,
     fetch_types: false,
     onnotice: () => undefined,
@@ -40,7 +40,7 @@ export async function close(): Promise<void> {
   await old?.sql.end({ timeout: 5 });
 }
 
-const PATIENCE_MS = 10_000;
+const PATIENCE_MS = 6000;
 /** The connection went away: a server that was frozen, or a database that went to sleep. The ones with five characters come from Postgres. */
 const LOST = new Set(['CONNECTION_CLOSED', 'CONNECTION_ENDED', 'CONNECTION_DESTROYED', 'CONNECT_TIMEOUT', 'NO_ANSWER', 'ECONNRESET', 'EPIPE', 'ETIMEDOUT', '57P01', '57P02', '57P03']);
 const NO_TABLE = '42P01';

@@ -8,12 +8,56 @@ Plataforma de estudo com questões reais do ENEM (2009 a 2023, via [enem.dev](ht
 npm install
 npm run dev        # http://localhost:3000
 npm run verify     # typecheck, lint, testes e build
+npm run migrar     # copia os dados do Blob para o Postgres, veja Banco de dados
 npm run check:cabecas -- http://localhost:3000/ranking   # nenhuma cabeça cortada, em nove tamanhos (abre um navegador)
 ```
 
-Sem `BLOB_READ_WRITE_TOKEN`, contas, progresso e quizzes ficam em `.data/` (ignorado pelo git). Com o token, vão para um Vercel Blob privado, sempre criptografados (AES-256-GCM).
+Os dados ficam no Postgres, no Vercel Blob ou na pasta `.data/`: veja [Banco de dados](#banco-de-dados). Na sua máquina, sem nenhuma variável, é `.data/` (ignorada pelo git).
 
-A chave dos dados vem de `QM_SECRET` (32 caracteres ou mais, só em produção). Sem ela, é derivada do token do Blob: quem tem o token lê tudo, e trocar o token deixa os dados ilegíveis. Ao cadastrar `QM_SECRET`, o que já existia continua abrindo e passa para a chave nova quando é regravado. Guarde uma cópia: sem ela ninguém lê os dados. Antes de trocar o token do Blob, ponha o token antigo em `QM_OLD_SECRET`. Com `QM_OLD_SECRET=none`, o site deixa de aceitar o que foi gravado antes de `QM_SECRET`.
+## Banco de dados
+
+O site guarda registros cifrados (AES-256-GCM) por chave, e escolhe o lugar nesta ordem:
+
+1. **Postgres**, quando existe `DATABASE_URL`. É o indicado em produção. Uma tabela só, `registros`, que o site cria no primeiro uso.
+2. **Vercel Blob** privado, quando existe `BLOB_READ_WRITE_TOKEN`. Serve para testar: o plano grátis conta cada gravação e cada listagem, e bloqueia o Blob por 30 dias quando a cota do mês acaba.
+3. **Pasta `.data/`**, ou a de `QM_DATA_DIR`, sem nenhum dos dois.
+
+A chave dos dados vem de `QM_SECRET` (32 caracteres ou mais). **Guarde uma cópia: sem ela ninguém lê os dados.** Com Postgres ela é obrigatória, e sem ela o deploy para no build. Com Blob, sem ela, a chave é derivada do token: quem tem o token lê tudo, e trocar o token deixa os dados ilegíveis. Ao cadastrar `QM_SECRET`, o que já existia continua abrindo e passa para a chave nova quando é regravado. Antes de trocar o token do Blob, ponha o token antigo em `QM_OLD_SECRET`. Com `QM_OLD_SECRET=none`, o site deixa de aceitar o que foi gravado antes de `QM_SECRET`.
+
+A conexão sempre confere o certificado do banco, mesmo que o endereço diga `sslmode=require` ou `disable`. Só um banco na própria máquina (`localhost`) fica sem TLS.
+
+### Passar do Blob para o Postgres
+
+Faça numa hora sem ninguém usando o site: o que for gravado nos minutos entre a cópia e o site novo entrar no ar fica só no Blob. Siga a ordem, que impede um deploy no meio do caminho de abrir o site com o banco vazio.
+
+1. Na Vercel, em **Settings**, **Environment Variables**, veja se `QM_SECRET` já existe em Production. **Se existe, não mude.** Se não existe, crie uma (`openssl rand -base64 48`), guarde uma cópia fora da Vercel e cadastre em Production. Deixe `BLOB_READ_WRITE_TOKEN` onde está.
+2. Nas configurações do projeto, confira que a versão do Node é 22 ou mais nova e troque o **Build Command** por:
+
+   ```bash
+   npm run migrar -- --gravar && npm run build
+   ```
+
+3. Em **Storage**, crie um banco **Neon** no plano grátis, na mesma região das funções do projeto. Conecte ao projeto só em **Production** e sem prefixo nas variáveis.
+4. De volta às variáveis, confira que apareceu `DATABASE_URL` e que o endereço tem `-pooler` no nome do servidor. As outras que o Neon cria não são usadas.
+5. Faça um deploy novo em Production. No registro do build deve aparecer `Tudo certo`, com quantos registros foram copiados e abertos, sem mostrar nenhum conteúdo. Se algo não conferir, o build falha e o site continua como estava, no Blob. Se a linha não aparecer, a cópia não rodou: volte para o Blob, como está abaixo, e confira o passo 2.
+6. Assim que o site novo entrar no ar, volte o **Build Command** ao padrão. Se ele ficar, o próximo build para de propósito: copiar de novo traria de volta contas apagadas depois da mudança.
+7. Entre na sua conta e no `/admin` e veja se está tudo lá.
+
+O Blob não é alterado. Deixe-o como está por algumas semanas. Antes de apagar o Blob ou tirar `BLOB_READ_WRITE_TOKEN`, copie o token para `QM_OLD_SECRET`: os códigos de recuperação criados antes de `QM_SECRET` dependem dele.
+
+Para olhar antes, sem gravar, rode na sua máquina, com Node 22.18 ou mais novo e as mesmas variáveis em um arquivo `.env.migracao` (ignorado pelo git; apague depois): `node --env-file=.env.migracao scripts/migrar-banco.mjs`. Com `--gravar` no fim, a cópia é feita dali. As opções estão no começo do script.
+
+### Voltar para o Blob
+
+Tire `DATABASE_URL` de Production (ou desconecte o banco em **Storage**) e faça **Redeploy**. O site volta ao Blob como ele estava no dia da mudança. O que foi gravado depois continua no Postgres, mas não aparece no site: não há cópia automática no sentido contrário. Mantenha `QM_SECRET`.
+
+### Testar com Postgres
+
+`QM_TEST_DATABASE_URL=postgres://... npm test` roda os testes do armazenamento também no Postgres. O banco precisa ter "teste" no nome, porque é esvaziado. Sem a variável, essa parte é pulada.
+
+### Quanto se grava
+
+Medido em `__tests__/gravacoes.test.ts` (`QM_MEDIR=1` mostra os números): uma hora de redação são de 13 a 18 gravações, e uma prova de 45 questões são 2. Gravar o que já estava lá não conta.
 
 ## Admin
 
@@ -22,7 +66,7 @@ Existe um único administrador. Na primeira visita a `/admin` aparece "Criar adm
 ## Competição
 
 - **Pontos:** 10 por questão certa. A rodada sai do servidor sem gabarito, junto de um bilhete cifrado; cada resposta é conferida em `/api/rodadas/conferir` e a rodada fecha em `/api/rodadas/entregar`. O navegador nunca envia pontuação. Vale a primeira resposta de cada questão, cada questão pontua uma vez por semana, até 200 por dia, e ninguém pontua mais rápido que uma questão a cada 3 segundos. Uma resposta que o servidor já mostrou nesta semana àquela conta ou àquele navegador não pontua de novo, e a revisão (questões escolhidas) nunca pontua. O gabarito do ENEM é público e dá para usar dois aparelhos, então nada disso impede alguém de consultar a prova em outra aba.
-- **Ranking:** semana (de segunda a domingo), mês e ano no fuso de São Paulo. Cada pessoa tem um registro só, com os pontos por dia; o ranking é calculado a partir deles e guardado por até 5 minutos. A gravação confere o ETag do Blob e refaz a conta se outra requisição gravou antes.
+- **Ranking:** semana (de segunda a domingo), mês e ano no fuso de São Paulo. Cada pessoa tem um registro só, com os pontos por dia; o ranking é calculado a partir deles e guardado por até 5 minutos. A gravação confere a versão do registro e refaz a conta se outra requisição gravou antes.
 - **Robôs:** com menos de 8 pessoas, os três robôs do duelo (Tilt, Chip e Titã) completam o ranking, marcados como robôs. Fazem 10 questões por dia com a pontaria que têm no duelo.
 - **Turmas:** código de 10 caracteres sorteado, até 45 pessoas. O nome sai de uma lista pronta.
 - **Desafios:** o link repete as mesmas questões por 60 dias e não vale pontos.
@@ -86,16 +130,16 @@ O plano que a pessoa começou fica no navegador (`qm.plano.v1`) e, com conta, em
 - **Folha:** `/redacao/folha?id=` serve para escrever, revisar e ver o resultado. As linhas são uma estimativa (`lib/redacao/linhas.ts`): o INEP não diz quantas letras cabem numa linha, e o aluno pode acertar pela própria letra.
 - **Revisão:** perguntas e níveis de `lib/redacao/criterios.ts`, resumidos da Cartilha do Participante 2026, com a página de cada um. Não há correção automática. A nota é a que o aluno se dá, e não entra nos acertos nem no ranking.
 - **Com a prova:** no 1º dia do ENEM dá para escolher "Com redação" (tempo oficial inteiro) ou "Só o cartão" (uma hora a menos, conta nossa, a mesma de `/prova`). A redação é uma redação comum com o `id` da prova; a folha só guarda o `id` dela. Em `/prova` ela não entra, porque ali são questões soltas, sem caderno nem tema.
-- **Onde fica:** cada tecla grava no navegador (`qm.redacao.<id>`). Com conta, a cópia vai para `redacoes/<id da conta>.json`, cifrada, até 60 por conta. Se ela mudou em outro aparelho, o aluno escolhe entre as duas ou guarda ambas (`lib/client/redacoes.ts`).
+- **Onde fica:** cada tecla grava no navegador (`qm.redacao.<id>`). Com conta, a cópia vai para `redacoes/<id da conta>.json`, cifrada, até 60 por conta: a cada 3 a 5 minutos enquanto se escreve, e na hora ao sair da página, parar o relógio ou entregar (`lib/redacao/envio.ts`). Se ela mudou em outro aparelho, o aluno escolhe entre as duas ou guarda ambas (`lib/client/redacoes.ts`).
 - **Quem lê:** só quem escreveu. Nenhuma rota devolve a redação de outra pessoa, nem para o administrador. Apagar a conta apaga todas, e baixar os dados as inclui.
 
 ## Estrutura
 
 - `lib/questions`: tipos, normalizadores (ENEM, Open Trivia DB) e o banco local de reserva
 - `lib/game`: pontuação, tempo da prova, robô do duelo, estatísticas e as regras do ranking, dos apelidos e das conquistas
-- `lib/server`: store (Blob ou `.data/`), criptografia, autenticação, quizzes, progresso, rodadas, ranking, turmas e desafios
+- `lib/server`: store (Postgres, Blob ou `.data/`, em `backends/`), criptografia, autenticação, quizzes, progresso, rodadas, ranking, turmas e desafios
 - `app/api`: rotas que validam tudo no servidor
 
 ## Fora da Vercel
 
-O site também roda em um servidor com disco próprio, como o Railway. `QM_DATA_DIR` aponta para uma pasta em um volume (por exemplo `/data`), e a chave que cifra os registros e assina as sessões é sorteada na primeira visita e fica nessa pasta: perder a pasta é perder as contas. Só vale para uma instância por vez. `NEXT_PUBLIC_SITE_URL` é o endereço público, usado nos links e nas prévias. No Railway as páginas saem com `noindex`; em outro lugar, `QM_NOINDEX=1` faz o mesmo.
+O site também roda em um servidor com disco próprio, como o Railway. Com `DATABASE_URL` e `QM_SECRET`, os dados vão para o Postgres e nada fica no disco. Sem elas, `QM_DATA_DIR` aponta para uma pasta em um volume (por exemplo `/data`), e a chave que cifra os registros e assina as sessões é sorteada na primeira visita e fica nessa pasta: perder a pasta é perder as contas. Só vale para uma instância por vez. `NEXT_PUBLIC_SITE_URL` é o endereço público, usado nos links e nas prévias. No Railway as páginas saem com `noindex`; em outro lugar, `QM_NOINDEX=1` faz o mesmo.

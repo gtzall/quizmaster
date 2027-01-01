@@ -28,7 +28,11 @@ async function keep(path, res) {
   await Promise.all([trim(PAGES), trim(FILES)]);
 }
 
-self.addEventListener('install', e => e.waitUntil(fetch(OFFLINE, { cache: 'reload' }).then(r => keep(OFFLINE, r)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => {
+  // Nothing of ours to do with these. Going through here while this worker sleeps, what a page sends as it closes could get lost.
+  if (e.addRoutes) e.waitUntil(e.addRoutes({ condition: { urlPattern: '/api/*' }, source: 'network' }).catch(() => undefined));
+  e.waitUntil(fetch(OFFLINE, { cache: 'reload' }).then(r => keep(OFFLINE, r)).then(() => self.skipWaiting()));
+});
 self.addEventListener('activate', e =>
   e.waitUntil(
     caches
