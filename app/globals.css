@@ -461,6 +461,17 @@ html[data-corrigindo] .shell-foot {
   }
 }
 
+/* The round was asked for in the address and is on its way: the shape of a question instead of the choices. */
+html[data-abrindo] :is(.escolhas, .shell-foot),
+html:not([data-abrindo]) .abrindo {
+  display: none;
+}
+
+/* Between a page that sends the person on and the one that opens, main is empty: the street would jump to the top for a moment. */
+main:empty ~ .shell-foot {
+  display: none;
+}
+
 /* The door to the account is a whole screen: no bar at the foot of it. */
 html:has([data-door]) {
   --tab: 0px;

@@ -35,7 +35,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='pt-BR' className={`${titulo.variable} ${bloco.variable} ${display.variable} ${text.variable}`}>
+    // A page may mark it before React arrives: see /treino.
+    <html suppressHydrationWarning lang='pt-BR' className={`${titulo.variable} ${bloco.variable} ${display.variable} ${text.variable}`}>
       <body>
         <a href='#conteudo' className='skip'>
           Pular para o conteúdo
