@@ -44,6 +44,14 @@ Em `/admin/explicacoes` o administrador lê uma por uma: um toque aprova e abre 
 
 O site não envia e-mail. No cadastro a pessoa recebe seis códigos de recuperação, mostrados uma vez e guardados só em hash; `/recuperar` troca um código por uma senha nova. Em `/conta` dá para gerar outros, baixar os próprios dados e apagar a conta.
 
+## Avisos, recados e uso
+
+- **Reportar erro:** numa questão, depois de responder, no resultado e no cartão das provas oficiais. Vai o `id`, o motivo, um texto opcional de até 300 letras, a parte do site e a versão; nada que diga quem mandou. Avisos da mesma questão ficam juntos em `avisos.json` (`lib/server/avisos.ts`), com limite por endereço, por dia e de espaço. Somem em 180 dias, ou 30 depois de resolvidos. As questões de conhecimentos gerais ficam de fora: vêm do Open Trivia DB sem número para achar de novo.
+- **Contato:** `/contato` guarda sugestão, problema ou pedido sobre dados em `recados.json`. O e-mail só existe se a pessoa pedir resposta, num registro à parte, apagado quando o recado é resolvido ou em 30 dias. O site não manda e-mail: a resposta sai do e-mail do administrador.
+- **`/admin/avisos`:** os dois juntos, para ler, resolver, desfazer e apagar. Nada avisa quando chega algo novo: é preciso abrir.
+- **`/admin/uso`:** totais por dia dos últimos 30 dias (`lib/server/uso.ts`): rodadas, provas, redações, contas e, só para quem tem conta, quem estudou também no dia anterior. Sem cookie, número de identificação ou endereço. As somas ficam na memória e são gravadas juntas em `uso.json`, a cada dez minutos no máximo por servidor, porque o plano gratuito do Blob conta gravações. O que estava na memória de um servidor desligado se perde. Ficam 180 dias.
+- **Limpeza:** avisos e recados velhos são apagados uma vez por dia, quando alguém termina uma rodada (`lib/server/varrer.ts`).
+
 ## Teste fechado
 
 Com `QM_BETA_CODES` vazia, qualquer pessoa cria conta. Com códigos separados por vírgula, o cadastro pede um deles, conferido no servidor em tempo constante e com limite de tentativas por endereço (`lib/server/beta.ts`), e o rodapé diz que o site está em teste. Estudar sem conta não muda, e quem já tem conta continua entrando. Um código serve para várias pessoas e acaba quando sai da lista. Código com menos de 8 caracteres é ignorado, e uma lista sem nenhum código bom fecha o cadastro para todos. O link `/cadastro?convite=CODIGO` já preenche o campo. As páginas leem a variável no build: depois de mudar, publique de novo.

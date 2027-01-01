@@ -7,7 +7,7 @@ export const metadata = pageMeta('Privacidade', 'Quais dados o QuizMaster guarda
 
 export default function PrivacidadePage() {
   return (
-    <Page narrow title='Privacidade' lead='O que guardamos, quem vê e como apagar. Versão de dezembro de 2026.'>
+    <Page narrow title='Privacidade' lead='O que guardamos, quem vê e como apagar. Versão de janeiro de 2027.'>
       <article className={s.doc}>
         <h2>O que guardamos</h2>
         <ul>
@@ -82,7 +82,22 @@ export default function PrivacidadePage() {
           </li>
         </ul>
         <p>
-          Para qualquer outro pedido ou dúvida sobre os seus dados, use a página de <Link href='/contato?assunto=privacidade'>contato</Link>. Não precisa de conta.
+          Para qualquer outro pedido ou dúvida sobre os seus dados, use a página de <Link href='/contato?assunto=privacidade'>contato</Link>. Não precisa de conta. Quem lê é o
+          administrador do site. Para receber resposta, deixe um e-mail no recado.
+        </p>
+        {/* A draft that says what the site does today. The owner still has to approve it, and a lawyer should read it. */}
+        <h2>Se você tem menos de 18 anos</h2>
+        <p>Muita gente que estuda para essas provas tem menos de 18. O site não pergunta a idade, então não sabe quem é. Por isso, as regras são as mesmas para todo mundo:</p>
+        <ul>
+          <li>Dá para estudar, fazer provas e escrever redação sem conta e sem dizer quem você é.</li>
+          <li>A conta pede só nome, e-mail e senha. O nome não aparece para outras pessoas e não precisa ser o completo. Não pedimos escola, telefone, endereço, documento nem foto.</li>
+          <li>Você começa fora do ranking público e só entra se quiser. Escolha um apelido que não diga o seu nome, a sua escola nem a sua idade.</li>
+          <li>Ninguém manda mensagem para ninguém aqui dentro, e não há anúncios.</li>
+          <li>Num quiz que você criar, num aviso ou num recado, não escreva dados seus nem de outra pessoa.</li>
+        </ul>
+        <p>
+          Antes de criar a conta, mostre esta página a quem cuida de você. <strong>Se você é mãe, pai ou responsável:</strong> o jeito mais rápido de ver ou apagar tudo é abrir a conta
+          junto com ele ou ela, em <Link href='/conta'>Você</Link>. Para dúvidas e pedidos, use a página de <Link href='/contato?assunto=privacidade'>contato</Link>.
         </p>
         <h2>Se esquecer a senha</h2>
         <p>
