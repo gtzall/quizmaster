@@ -7,6 +7,7 @@ const LINKS = [
   ['/favoritos', 'Favoritos'],
   ['/turmas', 'Turmas'],
   ['/quizzes', 'Quizzes'],
+  ['/contato', 'Contato'],
   ['/privacidade', 'Privacidade'],
   ['/termos', 'Termos'],
 ] as const;

@@ -27,6 +27,10 @@ export default function PrivacidadePage() {
             tem conta. E-mail e telefone escritos no texto são apagados antes. O aviso some 180 dias depois da última vez que alguém avisou a mesma coisa, ou 30 dias depois de
             resolvido.
           </li>
+          <li>
+            Recados da página de <Link href='/contato'>contato</Link>: o assunto, o texto, a versão do site, a parte do site de onde você veio e o dia. O seu e-mail só se você pedir
+            resposta: ele é apagado quando o recado é resolvido ou em 30 dias, o que vier antes. O recado some em 180 dias, ou 30 dias depois de resolvido.
+          </li>
           <li>Um cookie de sessão, necessário para manter você conectado por até 7 dias. Não usamos cookies de publicidade nem de rastreamento.</li>
           <li>Um cookie com um número sorteado para este navegador, por 8 dias. Serve só para a mesma resposta não valer ponto duas vezes: ele não diz quem você é.</li>
         </ul>
@@ -72,6 +76,9 @@ export default function PrivacidadePage() {
             link, sem dizer de quem veio.
           </li>
         </ul>
+        <p>
+          Para qualquer outro pedido ou dúvida sobre os seus dados, use a página de <Link href='/contato?assunto=privacidade'>contato</Link>. Não precisa de conta.
+        </p>
         <h2>Se esquecer a senha</h2>
         <p>
           O site não manda e-mail. Ao criar a conta você recebe seis códigos, e cada um troca a senha uma vez. Guardamos só o hash deles, então não dá para

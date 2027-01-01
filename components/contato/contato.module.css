@@ -1,0 +1,65 @@
+.contato {
+  position: relative;
+  padding-top: 84px;
+}
+/* It stands on the edge of the card. */
+.pombo {
+  position: absolute;
+  right: 22px;
+  top: 0;
+  width: 118px;
+  height: 84px;
+  overflow: clip;
+  overflow-clip-margin: 0;
+  line-height: 0;
+}
+.form,
+.foi {
+  position: relative;
+  display: grid;
+  gap: 20px;
+}
+.form :global(.field) {
+  margin: 0;
+}
+.foi h2:focus {
+  outline: 0;
+}
+.quero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.quero input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+.form .email {
+  margin-top: 12px;
+}
+@media (max-width: 420px) {
+  .form fieldset {
+    display: grid;
+  }
+  .form fieldset label {
+    padding: 0 6px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 720px) {
+  .contato {
+    margin-top: -28px;
+    padding-top: 102px;
+  }
+  .pombo {
+    right: 40px;
+    width: 144px;
+    height: 102px;
+  }
+}
