@@ -58,8 +58,10 @@ export function Sheet({ open, onClose, label, children, tall = false }: { open: 
       className={s.sheet}
       data-tall={tall}
       aria-label={label}
-      onClose={() => open && onClose()}
+      onClose={e => e.target === e.currentTarget && open && onClose()}
       onCancel={e => {
+        // React also brings here the one of a sheet opened from inside this one.
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onClose();
       }}
