@@ -19,6 +19,8 @@ export const signupSchema = z
     name: text(2, 60),
     email: z.string().trim().toLowerCase().max(160).pipe(z.email()),
     password: newPassword,
+    /** Asked for only while the test is closed. */
+    convite: z.string().trim().max(80).default(''),
   })
   .superRefine(forte(d => [d.name, d.email]));
 

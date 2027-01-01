@@ -21,7 +21,7 @@ export default function PrivacidadePage() {
           <li>Sem conta: os resultados, os favoritos, o plano de estudo e as redações ficam só no armazenamento local do seu navegador. As respostas passam pelo servidor só para serem corrigidas.</li>
           <li>Num desafio de prova oficial: o apelido, se houver, o personagem, os acertos e o tempo de quem fez, por 60 dias. Só vê quem também entregou a prova.</li>
           <li>Na competição, se você entrar: apelido, personagem, conquistas, questões na sua revisão, pontos por dia e em quais turmas está.</li>
-          <li>Tentativas erradas de entrar: quantas foram numa conta e um código que representa o endereço de internet de quem tentou, sem o endereço em si. Servem para barrar quem tenta adivinhar senhas. Contam por uma hora e são apagadas em até um dia.</li>
+          <li>Tentativas erradas de entrar: quantas foram numa conta, ou com um convite que não vale, e um código que representa o endereço de internet de quem tentou, sem o endereço em si. Servem para barrar quem tenta adivinhar senhas e convites. Contam por uma hora e são apagadas em até um dia.</li>
           <li>
             Avisos de erro numa questão ou prova: qual é, o motivo, o que você escrever, em que parte do site estava, a versão do site e o dia. Não guardamos quem mandou, nem se
             tem conta. E-mail e telefone escritos no texto são apagados antes. O aviso some 180 dias depois da última vez que alguém avisou a mesma coisa, ou 30 dias depois de

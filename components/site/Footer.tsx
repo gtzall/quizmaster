@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Espia } from '@/components/brand/Espia';
+import { betaFechado } from '@/lib/server/beta';
 import s from './shell.module.css';
 
 const LINKS = [
@@ -30,6 +31,11 @@ export function Footer() {
             ))}
           </ul>
         </nav>
+        {betaFechado() && (
+          <p className={s.credito}>
+            O site está em teste com poucas pessoas. Pode falhar e mudar. <Link href='/contato'>Conte o que você achou</Link>.
+          </p>
+        )}
         <p className={s.credito}>
           QuizMaster, TCC de Gustavo Almeida. Questões do ENEM: INEP, pela API aberta <a href='https://enem.dev'>enem.dev</a>. Conhecimentos gerais:{' '}
           <a href='https://opentdb.com'>Open Trivia DB</a>, em inglês.

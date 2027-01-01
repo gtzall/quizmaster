@@ -96,6 +96,14 @@
 .error {
   margin-top: 14px;
 }
+.beta {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.beta a {
+  font-weight: 700;
+}
 .field {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -228,6 +236,16 @@ a.hint {
     min-height: max(620px, 100svh);
     /* It goes up behind the bar, which is 99 px tall. */
     margin-top: -99px;
+  }
+  /* One field more, under the same bar. */
+  .door[data-beta] {
+    min-height: max(810px, 100svh);
+  }
+  .door[data-beta]:has(.error) {
+    min-height: max(900px, 100svh);
+  }
+  .door[data-beta] .side {
+    align-items: safe center;
   }
   .liquid[data-kind='wide'] {
     display: block;

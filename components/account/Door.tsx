@@ -64,7 +64,7 @@ const safeBack = (search: string) => {
 };
 
 /** Sign-in, sign-up and recovery are one place: the class on one side, the form on the other, and they trade. */
-export function Door() {
+export function Door({ beta = false }: { beta?: boolean }) {
   const path = usePathname();
   const kind: Kind = path === '/cadastro' ? 'cadastro' : path === '/recuperar' ? 'recuperar' : 'entrar';
   const side = kind === 'entrar' ? 0 : 1;
@@ -73,6 +73,8 @@ export function Door() {
   const { signedIn } = useAccount();
   const look = useLook();
   const text = TEXT[kind];
+  /** The closed test: an account asks for an invitation. */
+  const fechado = beta && kind === 'cadastro';
 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -92,6 +94,8 @@ export function Door() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after mount
     setSearch(window.location.search);
   }, []);
+
+  const convite = new URLSearchParams(search).get('convite')?.slice(0, 80) ?? '';
 
   // The new side comes in once the shape has gone by; each one jumps to the new place.
   const was = useRef(kind);
@@ -158,7 +162,7 @@ export function Door() {
   const people: CastId[] = [look, ...CAST_IDS.filter(id => id !== look)].slice(0, PLACES.length);
 
   return (
-    <div className={s.door} data-door data-side={side} style={paint(look)}>
+    <div className={s.door} data-door data-side={side} data-beta={fechado || undefined} style={paint(look)}>
       <Liquid kind='wide' side={side} jolt={jolt} />
       <Liquid kind='tall' side={side} jolt={jolt} />
       <div className={s.crowd} ref={crowd} aria-hidden='true'>
@@ -195,11 +199,24 @@ export function Door() {
         ) : (
           <form className={s.paper} onSubmit={submit} onFocus={watch} onInput={watch} onBlur={() => setAt('away')} aria-busy={busy}>
             <h1>{text.title}</h1>
-            <p className={s.lead}>{text.lead}</p>
+            {!fechado ? (
+              <p className={s.lead}>{text.lead}</p>
+            ) : (
+              <p className={s.beta}>
+                O site está em teste: a conta é só com convite. <Link href='/estudar'>Estudar</Link> não precisa de conta. Algo deu errado? <Link href='/contato'>Conte aqui</Link>.
+              </p>
+            )}
             {error && (
               <p className={`error ${s.error}`} role='alert'>
                 {error}
               </p>
+            )}
+            {fechado && (
+              <div className={s.field}>
+                <label htmlFor='convite'>Código do convite</label>
+                {/* A link with the code in it fills this in. */}
+                <input className='input' id='convite' name='convite' key={convite} defaultValue={convite} autoComplete='off' autoCapitalize='none' spellCheck={false} required maxLength={80} />
+              </div>
             )}
             {kind === 'cadastro' && (
               <div className={s.field}>

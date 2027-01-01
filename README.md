@@ -44,6 +44,10 @@ Em `/admin/explicacoes` o administrador lê uma por uma: um toque aprova e abre 
 
 O site não envia e-mail. No cadastro a pessoa recebe seis códigos de recuperação, mostrados uma vez e guardados só em hash; `/recuperar` troca um código por uma senha nova. Em `/conta` dá para gerar outros, baixar os próprios dados e apagar a conta.
 
+## Teste fechado
+
+Com `QM_BETA_CODES` vazia, qualquer pessoa cria conta. Com códigos separados por vírgula, o cadastro pede um deles, conferido no servidor em tempo constante e com limite de tentativas por endereço (`lib/server/beta.ts`), e o rodapé diz que o site está em teste. Estudar sem conta não muda, e quem já tem conta continua entrando. Um código serve para várias pessoas e acaba quando sai da lista. Código com menos de 8 caracteres é ignorado, e uma lista sem nenhum código bom fecha o cadastro para todos. O link `/cadastro?convite=CODIGO` já preenche o campo. As páginas leem a variável no build: depois de mudar, publique de novo.
+
 ## A turma
 
 Oito personagens (`components/cast/turma.ts`) e três robôs (`robos.ts`), desenhados em SVG. Cada um tem duas camadas, ombros e cabeça, e o CSS move olhos, sobrancelhas, boca e cabeça conforme o estado. Para trocar um desenho, basta mudar a entrada dele: o resto do site só conhece o `id`. Em desenvolvimento, `/elenco` mostra todos (`?quem=bruxa` abre os estados de um, `?figuras=1` as conquistas).
